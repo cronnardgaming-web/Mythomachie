@@ -411,3 +411,30 @@ Jusqu'à 1 Mo par fichier (MP3, OGG, WAV ou M4A). Sur le site, chaque son est en
 Le site GitHub refuse les fichiers de plus de 25 Mo. Dans Admin › Musiques, le bouton « Envoyer un fichier » de chaque ligne envoie la musique dans le stockage Supabase (dossier `musiques/` du stockage `images`, jusqu'à 50 Mo) et remplit son adresse. Exportez ensuite config.json.
 
 Pour un jeu en ligne, une musique de 3 à 5 Mo se charge bien plus vite : un MP3 à 128 kb/s pèse environ 1 Mo par minute.
+
+## Enchaînement des animations (metteur en scène, étape 1)
+
+Chaque action se joue maintenant comme une petite séquence, au lieu de tout lancer en même temps :
+
+1. **La cause** : la carte jouée (montrée en grand si c'est l'adversaire), l'attaque, le pouvoir, l'achat.
+2. **Les effets, au moment de l'impact** : or, puissance, soins, pioche, dégâts. Les chiffres de dégâts et de soins apparaissent quand le coup touche, pas avant.
+3. **Les conséquences** : la créature tuée reste visible jusqu'au coup, puis meurt ; le coup fatal et l'écran de fin viennent après.
+
+Chaque son part au moment exact de son image : il n'y a plus de file d'attente qui décale « Or » d'une demi-seconde après « Carte ».
+
+L'ordinateur (1 contre 1 et 2 contre 2) attend la fin de la séquence en cours avant d'agir, au lieu de pauses fixes. Au changement de tour : défausse, puis bannière (la pioche se fait en bas de l'écran pendant ce temps), puis la bannière se lit avant la première action de l'ordinateur.
+
+Un tour de l'ordinateur dure à peu près autant qu'avant (environ 11 secondes pour 5 cartes), mais les actions ne se chevauchent plus.
+
+Aucun script Supabase, rien à exporter.
+
+## Enchaînement des animations, étape 2
+
+- **Réglage « Vitesse »** (Réglages › Animations, à côté du niveau) : Rapide, Normale (celle d'avant, par défaut), Cinématique. Le choix est gardé dans le navigateur du joueur. En Rapide, les grands moments gardent leur vitesse : écran VS, pouvoir divin, entrée épique et légendaire, coup fatal, écran de fin, ouverture de paquet, cartes gagnées.
+- **Clic pour accélérer** : pendant une séquence (tour de l'ordinateur ou de l'adversaire, ou votre propre action), un clic sur le plateau l'accélère ×4 : les animations, les effets à venir, les sons programmés et l'attente de l'ordinateur.
+- **Clics mis en file** : si vous jouez une carte, attaquez, achetez ou finissez votre tour pendant une séquence, l'action est gardée (jusqu'à 3), la séquence en cours s'accélère, puis vos actions se jouent l'une après l'autre.
+- **En ligne (1 contre 1 et 2 contre 2)** : les états reçus de l'adversaire attendent la fin de la séquence en cours et se rejouent un par un. Si plusieurs actions arrivent dans le même état, elles sont rejouées l'une après l'autre (carte montrée, effets, attaque…). Au-delà de 3 états en attente, le jeu accélère pour rattraper le retard.
+
+Tours de l'ordinateur mesurés (5 cartes) : environ 8 s en Rapide, 11 s en Normale, 14 s en Cinématique, 3 à 4 s en cliquant pour accélérer.
+
+Aucun script Supabase, rien à exporter.
