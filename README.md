@@ -438,3 +438,7 @@ Aucun script Supabase, rien à exporter.
 Tours de l'ordinateur mesurés (5 cartes) : environ 8 s en Rapide, 11 s en Normale, 14 s en Cinématique, 3 à 4 s en cliquant pour accélérer.
 
 Aucun script Supabase, rien à exporter.
+
+### Correctifs
+- Le son de la bannière de tour part avec la bannière (il n'attend plus derrière les sons de défausse et de pioche).
+- Une carte achetée ou défaussée n'apparaît sur la pile de défausse (image du dessus et nombre) qu'à l'arrivée de la carte qui vole.

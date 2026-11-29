@@ -4565,6 +4565,30 @@ function ajusterEventail(){
   m.style.setProperty("--chev", chev.toFixed(1) + "px");
 }
 addEventListener("resize", () => { if(S) ajusterEventail(); });
+// Cartes encore en vol vers la défausse (achat, fin de tour) : la pile ne les montre qu’à leur arrivée
+const PILE_ATTENTE = new Map();
+function cleAttentePile(idx){ return (S ? S.idPartie : "") + "|" + idx; }
+function rafraichirPile(idx){
+  const el = document.querySelector(`.pile-defausse[data-joueur="${idx}"]`);
+  if(!el || !S || !S.joueurs[idx]) return null;
+  const t = document.createElement("div"); t.innerHTML = htmlPile(S.joueurs[idx], "defausse", el.classList.contains("petite"));
+  const nv = t.firstElementChild; if(nv) el.replaceWith(nv);
+  return nv;
+}
+function retenirPile(idx, nb, ms){
+  if(!nb || !S) return;
+  const cle = cleAttentePile(idx), id = S.idPartie;
+  PILE_ATTENTE.set(cle, (PILE_ATTENTE.get(cle) || 0) + nb);
+  rafraichirPile(idx);
+  let fait = false;
+  const liberer = () => {
+    if(fait) return; fait = true;
+    PILE_ATTENTE.set(cle, Math.max(0, (PILE_ATTENTE.get(cle) || 0) - nb));
+    if(S && S.idPartie===id){ const p = rafraichirPile(idx); if(p) pulser(p); }
+  };
+  minuteur(liberer, ms);
+  setTimeout(liberer, ms + 4000);   // sécurité : la pile ne reste jamais fausse
+}
 function htmlPile(j, type, petite){
   const idx = S.joueurs.indexOf(j);
   if(type==="deck"){
@@ -4573,7 +4597,8 @@ function htmlPile(j, type, petite){
       <div class="pile-tas">${couches ? Array.from({length:couches}, (_, k) => `<span class="dos-pile" style="--i:${k}"><span>${NOM_JEU.charAt(0)}</span></span>`).join("") : `<span class="pile-vide"></span>`}<span class="pile-nb">${n}</span></div>
       <span class="pile-nom">Deck</span></div>`;
   }
-  const n = j.defausse.length, haut = j.defausse[n-1];
+  const cache = Math.min(PILE_ATTENTE.get(cleAttentePile(idx)) || 0, j.defausse.length);
+  const n = j.defausse.length - cache, haut = j.defausse[n-1];
   return `<div class="pile pile-defausse ${petite ? "petite" : ""}" data-joueur="${idx}" role="button" tabindex="0" data-act="voir-defausse" data-id="${idx}" title="Voir la défausse : ${n} carte${n>1 ? "s" : ""}${haut && CARTES[haut.id] ? `, dessus : ${esc(CARTES[haut.id].nom)}` : ""}">
     <div class="pile-tas">${haut && CARTES[haut.id] ? htmlCarte({id:haut.id}) : `<span class="pile-vide"></span>`}<span class="pile-nb">${n}</span></div>
     <span class="pile-nom">Défausse${!petite && j.bannies.length ? ` <span class="pile-bannies" title="Cartes bannies : ${j.bannies.length}">${symMot("bannir")}\u00a0${j.bannies.length}</span>` : ""}</span></div>`;
@@ -4730,7 +4755,8 @@ function banniereTourMaintenant(texte, sousTexte, adverse, qui, relance){
   const b = document.getElementById("banniere");
   if(!b) return;
   const j = typeof qui==="number" ? (S && S.joueurs[qui]) : qui;
-  jouerSon("banniere_tour");
+  // Le son part avec la bannière (pas derrière les sons de défausse et de pioche)
+  if(typeof jouerSonCale==="function") jouerSonCale("banniere_tour", 280); else jouerSon("banniere_tour", {immediat:true});
   const portrait = j && j.heros && niveauAnim() ? htmlPortraitHeros(j, "bt-portrait") : "";
   b.innerHTML = `<span class="banniere-bande"><span class="bt-ligne">${portrait}<span class="bt-textes"><b>${esc(texte)}</b>${sousTexte ? `<small>${esc(sousTexte)}</small>` : ""}</span></span></span>`;
   b.classList.toggle("adverse", !!adverse);
@@ -8488,7 +8514,6 @@ function animerEvenement(ev){
       const bourse = moi ? document.querySelector(".ressource.or .jeton") : document.querySelector(`.medaillon[data-joueur="${ev.j}"]`), rb = bourse && bourse.getBoundingClientRect();
       if(prix && rb) for(let k = 0; k<Math.min(5, prix); k++) voler(icoVolante("or", 22), centre(rb), centre(av.r), 380, k*55, {e0:.8, e2:.6, o2:0});
       voler(clone, centre(av.r), centre(rp), 600, prix ? 220 : 0, {e0:1, e2:rp.width/av.r.width, o2:1});
-      setTimeout(() => pulser(pile.closest(".pile")), (600 + (prix ? 220 : 0))*FX_LENT);
       break;
     }
     case "attaque": {
@@ -8772,6 +8797,11 @@ function jouerEffets(){
   };
   nouveaux.forEach(ev => {
     const d = plan ? plan.get(ev.n) || 0 : 0;
+    if(niveau>=2 && ev.t==="achat" && POS_AVANT[ev.src]){
+      const idA = ev.src==="base" ? REGLES.carteBase : idDeUid(ev.src), prix = idA && CARTES[idA] ? CARTES[idA].prix || 0 : 0;
+      retenirPile(ev.j, 1, d + (600 + (prix ? 220 : 0))*FX_LENT/(SCENE.accel || 1));
+    }
+    if(niveau>=2 && ev.t==="defausse" && (ev.uids || []).length) retenirPile(ev.j, ev.uids.length, d + (460 + ev.uids.length*45)*FX_LENT/(SCENE.accel || 1));
     if(d <= 30) return lancer(ev);
     // En attendant son tour : la créature qui va mourir reste visible, la carte piochée reste cachée
     if(ev.t==="mort" && !FANTOMES.has(ev.uid)){
@@ -8893,7 +8923,6 @@ function animerEvenement2(ev, niveau){
       if(niveau<2) return;
       const a = pileRect(ev.j, "defausse"); if(!a) return;
       (ev.uids || []).forEach((u, k) => { const cl = cloneCarte(u); if(cl) voler(cl.el, cl.c, centre(a), 460, k*45, {e0:1, e2:a.width/cl.r.width, o2:.95}); });
-      setTimeout(() => pulser(document.querySelector(`.pile-defausse[data-joueur="${ev.j}"]`)), (460 + (ev.uids || []).length*45)*FX_LENT);
       break;
     }
     case "mort": {
