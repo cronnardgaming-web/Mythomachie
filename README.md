@@ -442,3 +442,4 @@ Aucun script Supabase, rien à exporter.
 ### Correctifs
 - Le son de la bannière de tour part avec la bannière (il n'attend plus derrière les sons de défausse et de pioche).
 - Une carte achetée ou défaussée n'apparaît sur la pile de défausse (image du dessus et nombre) qu'à l'arrivée de la carte qui vole.
+- Le son d'ouverture de paquet part sans attendre le son du clic, et son point fort tombe à l'instant où le papier cède (fin de la tension, quand le haut du sachet s'arrache). Le moment fort est mesuré directement dans votre fichier son.

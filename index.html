@@ -11714,7 +11714,7 @@ const idCartePaquet = x => typeof x==="string" ? x : x && x.id;
 function sonsActionProg(act, id){
   const P = PROG.paquet;
   // Avec l’animation, le son d’ouverture est joué à l’instant où le sachet se déchire
-  if((act==="paquet-acheter" || act==="paquet-offert") && niveauAnim()===0) setTimeout(() => jouerSon("paquet_ouvrir", {fixe:true}), 150);
+  if((act==="paquet-acheter" || act==="paquet-offert") && niveauAnim()===0) setTimeout(() => jouerSon("paquet_ouvrir", {fixe:true, immediat:true}), 150);
   if(act==="paquet-reveler" && P){ const d = CARTES[idCartePaquet(P.cartes[Number(id)])] || {}; jouerSon(d.rarete==="legendaire" ? "carte_revelee_legendaire" : d.rarete==="epique" ? "carte_revelee_epique" : d.rarete==="rare" ? "carte_revelee_rare" : "carte_revelee", {fixe:d.rarete==="legendaire"}); }
   if(act==="paquet-tout" && P){
     const r = P.cartes.filter((_, i) => !P.reveles.has(i)).map(x => (CARTES[idCartePaquet(x)] || {}).rarete);
@@ -11935,6 +11935,7 @@ const RANG_TIRAGE = t => { const m = /^v(\+?):/.exec(t); if(m) return m[1] ? 2.5
 function ouvrirBoosterAnime({id, source, appel, titre, faction, apres}){
   const niv = niveauAnim(), vite = niv<2 ? 0.55 : 1, ms = x => Math.round(x * vite);
   const avant = {...PROG.collection};
+  try { picSon("paquet_ouvrir"); } catch(e) {}   // prépare le son de déchirure pendant que le paquet grandit
   const rect = source ? source.getBoundingClientRect() : null;
   PROG.occupe = true;
   const couche = document.createElement("div");
@@ -11960,7 +11961,10 @@ function ouvrirBoosterAnime({id, source, appel, titre, faction, apres}){
     rafraichir().then(() => { if(apres) apres(); render(); }).catch(() => {});
     // 2. Le sachet se déchire : un tracé irrégulier, différent à chaque ouverture
     await new Promise(r => setTimeout(r, ms(150)));
-    jouerSon("paquet_ouvrir", {fixe:true});
+    // Le son part tout de suite (pas derrière le clic) et son point fort tombe quand le papier cède :
+    // à la fin de la tension, quand le haut du sachet s’arrache
+    const cede = ms(300) * FX_GRAND, retard = await jouerSonCale("paquet_ouvrir", cede, 250);
+    if(retard > 0) await new Promise(r => setTimeout(r, retard));
     await dechirerBooster(boite, L, H, ms);
     // 3. Les cartes sortent une à une, les plus rares en dernier
     const n = ordre.length, ecart = 14, larg = Math.min(150, (innerWidth - 40 - ecart*(n-1)) / n), haut2 = larg * 1.4;
