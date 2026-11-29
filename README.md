@@ -266,7 +266,7 @@ Messages de la boîte aux lettres, notes de mise à jour et cadeaux automatiques
 En ligne, le journal de partie circule en français et chaque joueur le lit dans sa langue : un joueur anglophone peut affronter un joueur francophone.
 
 ## Soutenir le jeu (PayPal)
-Dans **Admin › Publication › Soutenir le jeu**, collez le lien de votre bouton de don PayPal (https://www.paypal.biz/…, https://paypal.me/… ou https://www.paypal.com/donate/?hosted_button_id=…), puis exportez config.json. Un bouton « Soutenir le jeu » apparaît sur l’accueil et dans les crédits ; il ouvre PayPal dans un nouvel onglet. Seuls les liens PayPal en https sont acceptés. Lien vide : le bouton est masqué.
+Dans **Admin › Finances › Soutenir le jeu**, collez le lien de votre bouton de don PayPal (https://www.paypal.biz/…, https://paypal.me/… ou https://www.paypal.com/donate/?hosted_button_id=…), puis exportez config.json. Un bouton « Soutenir le jeu » apparaît sur l’accueil et dans les crédits ; il ouvre PayPal dans un nouvel onglet. Seuls les liens PayPal en https sont acceptés. Lien vide : le bouton est masqué.
 
 ## Bêta test
 Pendant la bêta, l’accueil affiche un bandeau « Bêta test » et un tampon « Bêta » sur le logo. **Admin › Publication › Bêta test** : modifier le texte (et sa version anglaise) ou décocher la mention à la sortie de la bêta, puis exporter config.json.
@@ -278,8 +278,8 @@ Exécutez **supabase-correctif-cartes-saison.sql** : il rétablit l’interdicti
 Exécutez **supabase-saison-travaux-enchaines.sql** (après supabase-saisons.sql) : un travail ne se débloque qu’une fois le précédent accompli (et sa date d’ouverture passée), et ses quêtes ne comptent que les parties jouées depuis ce déblocage. Les parties de 2 contre 2 comptent désormais pour les quêtes de saison.
 
 ## Cadeaux automatiques sous condition, registre des achats
-- Exécutez **supabase-cadeaux-conditions.sql** : dans Admin › Récompenses › Cadeaux automatiques, un palier peut dépendre d’un nombre de parties jouées entre deux dates (ex. 100 parties pendant la bêta) ou d’un nombre de travaux accomplis dans une saison (ex. les 12 travaux d’Héraclès). Le message et son cadeau (une carte promotionnelle par exemple) partent dès que la condition est remplie.
-- Exécutez **supabase-achats.sql** : Admin › Publication › Achats et soutiens, registre des sommes reçues (brut, frais PayPal, net), totaux par mois, export CSV pour la comptabilité. Le lien de soutien PayPal ajoute le pseudo et le début de l’identifiant du joueur à l’objet de la transaction.
+- Exécutez **supabase-cadeaux-conditions.sql** : dans Admin › Économie et récompenses › Cadeaux automatiques, un palier peut dépendre d’un nombre de parties jouées entre deux dates (ex. 100 parties pendant la bêta) ou d’un nombre de travaux accomplis dans une saison (ex. les 12 travaux d’Héraclès). Le message et son cadeau (une carte promotionnelle par exemple) partent dès que la condition est remplie.
+- Exécutez **supabase-achats.sql** : Admin › Finances › Achats et soutiens, registre des sommes reçues (brut, frais PayPal, net), totaux par mois, export CSV pour la comptabilité. Le lien de soutien PayPal ajoute le pseudo et le début de l’identifiant du joueur à l’objet de la transaction.
 
 ## Jouer entre joueurs
 Exécuter `supabase-jouer-entre-joueurs.sql` une fois (SQL Editor, puis Run), après `supabase-abandons.sql`. Il peut être relancé sans risque.
@@ -387,7 +387,7 @@ Tout se teste dans Admin › Animations (rubriques « Combat » et « Menus »).
 
 ## Bruitages des nouvelles animations
 
-Admin › Bruitages contient 24 nouveaux emplacements, rangés dans « Combat : nouvelles animations » et « Menus : nouvelles animations » : écran VS, bannière de tour, morts par panthéon, entrées épique et légendaire, gros dégâts, battement de cœur, jauge qui crépite, coup fatal, pouvoir par panthéon, pièces, carte qui tournoie, enveloppe, travail de saison, cote qui monte ou baisse, top 10.
+Admin › Bruitages contient 24 nouveaux emplacements, rangés par thème (voir « Admin réorganisée » plus bas) : écran VS, bannière de tour, morts par panthéon, entrées épique et légendaire, gros dégâts, battement de cœur, jauge qui crépite, coup fatal, pouvoir par panthéon, pièces, carte qui tournoie, enveloppe, travail de saison, cote qui monte ou baisse, top 10.
 
 - Chaque emplacement donne une idée de son et une durée conseillée.
 - Plusieurs fichiers par emplacement : le jeu en tire un au hasard à chaque fois.
@@ -443,3 +443,72 @@ Aucun script Supabase, rien à exporter.
 - Le son de la bannière de tour part avec la bannière (il n'attend plus derrière les sons de défausse et de pioche).
 - Une carte achetée ou défaussée n'apparaît sur la pile de défausse (image du dessus et nombre) qu'à l'arrivée de la carte qui vole.
 - Le son d'ouverture de paquet part sans attendre le son du clic, et son point fort tombe à l'instant où le papier cède (fin de la tension, quand le haut du sachet s'arrache). Le moment fort est mesuré directement dans votre fichier son.
+
+## Revue des animations (passe « nickel »)
+
+**Menus**
+- Gains d'or et d'encre : si la bourse n'est pas visible (page défilée, mobile), une bourse flottante apparaît en haut de l'écran, par-dessus tout, et reçoit les pièces et gouttes. Le compteur n'augmente qu'à l'arrivée des pièces et défile jusqu'au nouveau total.
+- Cartes et illustrations gagnées : présentées après l'arrivée des pièces, plus en même temps.
+- Boîte aux lettres : l'enveloppe ne s'ouvre que quand le joueur ouvre le message (elle ne réapparaissait plus par-dessus la carte gagnée) et s'efface quand on récupère le cadeau.
+- Ouverture de paquet : le sachet tient dans l'écran sur mobile en paysage ; le bouton « Passer » est lisible sur le fond sombre.
+
+**Combat : les nombres suivent les animations**
+- PV des héros et des créatures : changent à l'impact du coup, plus au moment du clic.
+- Or et puissance : montent quand les pièces arrivent ; un achat retire l'or quand les pièces partent.
+- Deck : diminue carte par carte pendant la pioche.
+- Défausse : une créature détruite n'y entre qu'à la fin de sa mort (comme les achats et la fin de tour).
+- Jauge du pouvoir divin : se remplit au moment des morts.
+- « Partie terminée » dans l'en-tête n'apparaît qu'avec l'écran de fin, plus pendant le coup fatal.
+
+**Combat : cartes jouées**
+- Vos créatures volent de la main jusqu'à leur place sur le plateau ; l'entrée épique ou légendaire se joue quand elles touchent le plateau.
+- Vos sorts montent au-dessus de la main, s'illuminent et se dissipent ; l'or et la puissance partent de là.
+- Créatures de l'adversaire : l'entrée épique ou légendaire (colonne de lumière) se joue quand la carte montrée en grand se pose, plus avant.
+
+
+## Admin réorganisée
+
+Le menu est rangé par métier :
+
+| Groupe | Pages |
+|---|---|
+| Accueil | Tableau de bord |
+| Contenu du jeu | Cartes, Héros et divinités, Panthéons, Règles |
+| Économie et récompenses | **Économie** (nouvelle page : or, chances et prix des paquets, cartes offertes, encre), Boosters, Saisons, Cadeaux automatiques |
+| Joueurs | Liste des joueurs, Boîte aux lettres, Surveillance |
+| Statistiques | Vue d’ensemble, Par divinité, Par carte |
+| Habillage | Animations, Musiques, Bruitages, Traductions |
+| Communication | Notes de mise à jour, Bêta test |
+| Finances | Soutenir le jeu, Achats et soutiens |
+| Technique | Sauvegarde et publication (config.json), Serveur (catalogue, accès administrateur, tests) |
+
+- **Économie** : sortie de la page Serveur, qui ne garde que le catalogue, l’accès administrateur et les tests.
+- **Bruitages** : les sons sont rangés par thème (début de partie et tours, cartes et ressources, combat, morts, combos, pouvoirs divins, tension et fin de partie, paquets, menus et récompenses, classement), dans l’ordre des panthéons : égyptien, hindou, nordique, grec. Les groupes « nouvelles animations » ont disparu. Les sons déjà déposés ne bougent pas.
+- **Boosters** : le titre de la page vient en premier, puis l’apparence des paquets, puis leur contenu.
+- **Animations** : le réglage de vitesse est à côté du niveau.
+- **Tableau de bord** : raccourcis dans l’ordre du menu, avec l’économie.
+- **Titres** : sur chaque page, le titre est plus grand que les sections, et les sections plus grandes que les sous-sections.
+- **Correctifs** : la page Cadeaux automatiques ne bloque plus le navigateur quand le serveur ne renvoie aucun palier ; les braises dorées de l’accueil ne restent plus affichées par-dessus l’administration.
+
+## Sorties programmées : saison, panthéon et cartes à venir
+
+Exécuter `supabase-sorties.sql` une fois dans Supabase (SQL Editor, puis Run), après tous les autres scripts. Il peut être relancé sans risque et reprend `supabase-cartes-a-venir.sql`. Ensuite : Technique › Serveur › « Envoyer le catalogue », puis exporter config.json.
+
+**Saisons**
+- Une saison envoyée au serveur reste invisible pour les joueurs jusqu'à sa **date d'annonce** (nouveau champ), ou jusqu'à son ouverture si ce champ est vide. L'annonce (« Prochaine saison ») ne s'affiche que s'il n'y a pas de saison en cours.
+- Nombre d'étapes libre : « Ajouter une étape », « Supprimer cette étape ».
+- **Vocabulaire de la saison** : « travail / travaux / accompli », « monde / mondes / exploré »…, en français et en anglais, utilisé sur la page Saison et l'accueil.
+- Modèle **« L'Exploration des Neuf Mondes »** : 9 mondes (Midgard → Asgard), panthéon nordique, début le 28 décembre 2026, 27 quêtes et 4 paliers à ajuster.
+- Enchaînement : sous les dates, l'admin indique si la saison commence bien le lendemain de la fin de la précédente (ou s'il y a un trou ou un chevauchement).
+- Page Saison : « fin le … » affiche désormais le dernier jour de la saison (avant : le lendemain).
+
+**Panthéon à venir**
+- Admin › Panthéons : **date de sortie** par panthéon. Avant cette date, rien n'est visible pour les joueurs : choix du panthéon (2 contre 2, « au hasard »), paquet en boutique, collection, filtres, aide du jeu, statistiques. Ses cartes ne sortent ni des paquets ni de la fabrication (le catalogue envoyé au serveur leur donne la date du panthéon).
+- « Ajouter un panthéon » le crée directement « à venir » (dans 5 mois). Vous configurez tout : nom, couleur, symbole, divinités (Admin › Héros et divinités), cartes, versions de dévotion, apparence du paquet, **style de mort** (sable, lotus, glace, marbre ou classique), sons (mort, combo et pouvoir du panthéon apparaissent dans Bruitages).
+- **« Tester ce panthéon »** : partie de test contre l'ordinateur avec le panthéon, même à venir. Rien n'est enregistré.
+
+**Tableau de bord**
+- **Sorties programmées** : calendrier des annonces, ouvertures de saison, sorties de panthéon et de cartes.
+- **Aperçu « comme un joueur »** : choisissez une date, et le jeu s'affiche tel qu'un joueur le verra ce jour-là (cartes, panthéons, boutique, collection, page Saison). Un bandeau permet d'en sortir. Les achats et les parties pendant l'aperçu restent réels.
+
+**Côté serveur** : les cartes à venir (et celles d'un panthéon à venir) ne sortent plus des paquets ni des boosters spéciaux, et ne se fabriquent pas ; le paquet d'un panthéon à venir est refusé.
