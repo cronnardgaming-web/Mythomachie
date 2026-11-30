@@ -512,3 +512,28 @@ Exécuter `supabase-sorties.sql` une fois dans Supabase (SQL Editor, puis Run), 
 - **Aperçu « comme un joueur »** : choisissez une date, et le jeu s'affiche tel qu'un joueur le verra ce jour-là (cartes, panthéons, boutique, collection, page Saison). Un bandeau permet d'en sortir. Les achats et les parties pendant l'aperçu restent réels.
 
 **Côté serveur** : les cartes à venir (et celles d'un panthéon à venir) ne sortent plus des paquets ni des boosters spéciaux, et ne se fabriquent pas ; le paquet d'un panthéon à venir est refusé.
+
+## Symboles pour tous les effets et glossaire en combat
+
+Les cartes n'affichent plus de phrases : chaque effet a un symbole et un nom, suivi de sa valeur.
+
+| Symbole | Nom | Effet |
+|---|---|---|
+| pièce | Or | +X or |
+| épée | Puissance | +X puissance |
+| cœur | Soin | +X PV au héros |
+| cartes | Pioche | piochez X cartes |
+| trait de feu | **Courroux** | X dégâts à une créature adverse au hasard |
+| explosion | **Cataclysme** | X dégâts à chaque créature adverse |
+| double chevron | **Renfort** | vos créatures gagnent +A/+V |
+| portail | **Invocation** | X jetons (nom du jeton à côté) |
+| cercle barré | Bannir | bannissez X cartes |
+| carte barrée | **Malédiction** | l'adversaire défausse X cartes |
+| flèches circulaires | Recyclage | piochez X puis défaussez X |
+| œil | Prophétie | vos X prochains achats vont sur le deck |
+| carte qui remonte | Résurgence | X cartes de la défausse sur le deck |
+| enclume | **Équipement** | +X/+X à la créature équipée |
+
+- **Glossaire** : une case « Glossaire » sous le journal (sur mobile : le bouton 📖 dans la barre du haut) ouvre la liste de tous les symboles : ressources, effets, déclencheurs (Conjuration, Écho, Combo, Sacrifice) et capacités. Échap ou « Fermer » le referme. Le même glossaire est dans l'aide du jeu.
+- Au survol d'un symbole, une bulle rappelle son nom et son effet ; au survol du nom d'un jeton, ses caractéristiques.
+- Le journal, l'atelier de deck et les bulles d'aide gardent le texte complet.

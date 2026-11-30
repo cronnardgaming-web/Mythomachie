@@ -274,6 +274,24 @@ fieldset.survol{border-color:var(--cible);border-style:dashed;border-width:2px}
 /* Icônes des effets */
 .ico-effet{display:inline-block;width:1.3em;height:1.3em;vertical-align:-0.3em;margin-left:.06em;cursor:help;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
 .ico-effet svg{width:100%;height:100%;display:block}
+.nom-jeton{margin-left:.2em;font-weight:600;cursor:help}
+.glossaire-ouvrir{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;text-align:left;background:var(--zone);border:1px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--ink);cursor:pointer;font:inherit}
+.glossaire-ouvrir:hover,.glossaire-ouvrir:focus-visible{border-color:var(--bronze);background:color-mix(in srgb, var(--zone) 85%, var(--bronze))}
+.glossaire-ouvrir .gl-ico{font-size:22px}
+.glossaire-ouvrir b{display:block;font-family:var(--titre, inherit);letter-spacing:.04em}
+.glossaire-ouvrir small{color:var(--ink-2);font-size:12.5px}
+.bouton-glossaire-compact{display:none}
+body.compact .bouton-glossaire-compact{display:inline-flex}
+body.compact .cote .glossaire-ouvrir{display:none}
+.boite-glossaire{max-width:min(720px,94vw);max-height:88vh;display:flex;flex-direction:column}
+.boite-glossaire .glossaire-liste{overflow:auto;padding-right:6px}
+.glossaire-liste section{margin-bottom:12px}
+.glossaire-liste h3{margin:8px 0 6px;font-size:15px}
+.gl-ligne{display:grid;grid-template-columns:4.2em 1fr;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid color-mix(in srgb, var(--line) 60%, transparent)}
+.gl-sym{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;font-size:18px}
+.gl-sym .sym-faction{font-size:13px}
+.gl-txt{font-size:14px;line-height:1.35}
+.gl-txt b{display:block}
 .effet-part{white-space:nowrap;margin:0 .12em}
 .carte .texte{font-size:7cqw}
 
@@ -3321,7 +3339,7 @@ ajouterTraductions("en", {
   "Ticket de partie inconnu.":"Unknown game ticket.", "Ticket introuvable.":"Ticket not found.", "Trop de demandes en attente.":"Too many pending requests.",
   "Trop de parties commencées en une heure : patientez un peu.":"Too many games started in an hour: please wait a little.", "Trophée inconnu.":"Unknown trophy.",
   "Valeurs invalides : l’or et l’encre doivent être des nombres entiers positifs.":"Invalid values: gold and ink must be positive whole numbers.", "Version du jeu obsolète : rechargez la page.":"Outdated game version: reload the page.",
-  "Votre adversaire est toujours présent.":"Your opponent is still here.", "Changer ▾":"Change ▾", "Changer de deck":"Change deck", "Aucun deck complet :":"No complete deck:", "construire un deck":"build a deck", "Choisir votre deck":"Choose your deck", "Ce deck sert pour « Jouer », contre un joueur comme contre l’ordinateur en attendant.":"This deck is used for “Play”, against a player and against the computer while you wait.", "Avec :":"With:", "dure environ six semaines et propose une série d’étapes, ouvertes à intervalles réguliers (les travaux d’Héraclès, les mondes nordiques…). Elles s’enchaînent : une étape ne se débloque qu’une fois la précédente accomplie. Une étape ouverte le reste jusqu’à la fin de la saison : vous pouvez rattraper votre retard.":"lasts about six weeks and offers a series of stages, opening at regular intervals (the labours of Heracles, the Norse worlds…). They follow one another: a stage unlocks only once the previous one is completed. An opened stage stays open until the end of the season: you can catch up.", "Chaque étape compte plusieurs":"Each stage has several", ", qui rapportent un peu d’or ou d’encre. Elles comptent les parties jouées (contre l’ordinateur, en ligne ou en 2 contre 2) depuis le déblocage de l’étape. Une étape est accomplie quand toutes ses quêtes sont réclamées.":", which give a little gold or ink. They count games played (against the computer, online or in 2 vs 2) since the stage was unlocked. A stage is completed when all its quests are claimed.", "récompensent le nombre d’étapes accomplies : cartes de saison, paquets offerts, illustrations exclusives, titres.":"reward the number of stages completed: season cards, free packs, exclusive artwork, titles.", "ne s’obtiennent qu’en accomplissant les étapes de la saison ; elles rejoignent ensuite les paquets.":"can only be earned by completing the season’s stages; they then join the packs.", ", accomplissez ses étapes pour gagner des cartes exclusives et une illustration unique.":", complete its stages to earn exclusive cards and a unique artwork.", "Vitesse":"Speed", "Rapide":"Fast", "Normale":"Normal", "Cinématique":"Cinematic", "Vitesse des animations":"Animation speed", "« Réduites » garde les éclats et les chiffres, sans objets qui volent. « Rapide » accélère les combats ; les grands moments (VS, pouvoir divin, coup fatal) gardent leur ampleur. Pendant une animation, un clic sur le plateau l’accélère.":"“Reduced” keeps sparks and numbers, without flying objects. “Fast” speeds up fights; big moments (VS, divine power, final blow) keep their full scale. During an animation, click the board to speed it up.", "Pouvoir divin":"Divine power", "Cote":"Rating", "Ordinateur · Expert":"Computer · Expert", "Travail accompli !":"Labour complete!", "Top 10 !":"Top 10!", "Classement :":"Rating:", "Nouvelle carte !":"New card!", "Nouvelle illustration !":"New artwork!", "Génial !":"Awesome!", "Suivante":"Next", "paquet":"pack", "paquets":"packs", "1 contre 1 · saison":"1 vs 1 · season", "1 contre 1 · depuis toujours":"1 vs 1 · all time", "cote de la saison":"season rating", "au classement":"in the ranking", "pas encore classé":"not ranked yet", "jours avant la fin de la saison":"days until the season ends", "Aucune saison en cours.":"No season in progress.", "Jouer une partie classée":"Play a ranked game", "Jouer !":"Play!", "Cote":"Rating", "Rang":"Rank", "Joueur":"Player", "Classement de la saison":"Season ranking", "Récompenses de fin de saison":"End-of-season rewards", "Pour les joueurs ayant terminé au moins une partie classée pendant la saison. À la fin de la saison, toutes les cotes repartent à 1200.":"For players who finished at least one ranked game during the season. At the end of the season, all ratings go back to 1200.", "Place libre":"Free spot", "(vous)":"(you)", "La suite du classement":"The rest of the ranking", "Récompense":"Reward", "Fin de saison aujourd’hui":"Season ends today", "Fin de saison demain":"Season ends tomorrow", "Pas encore classé cette saison : jouez une partie en ligne.":"Not ranked yet this season: play an online game.", "Personne n’est encore classé cette saison. Soyez le premier sur le podium !":"Nobody is ranked yet this season. Be the first on the podium!", "Personne n’est encore classé en 2 contre 2 : soyez le premier sur le podium !":"Nobody is ranked in 2 vs 2 yet: be the first on the podium!", "Terminez au moins une partie classée cette saison pour recevoir une récompense.":"Finish at least one ranked game this season to earn a reward.", "Champions de la saison":"Champions of the season", "Actuellement :":"Currently:", "J’ai compris":"Got it", "Partie perdue pendant votre absence":"Game lost while you were away", "Cote :":"Rating:", "Vous n’êtes pas revenu à temps dans votre partie contre":"You did not come back in time to your game against", "Vous n’avez plus joué pendant plusieurs tours dans votre partie contre":"You stopped playing for several turns in your game against", "Défaite : vous n’êtes pas revenu à temps et votre adversaire a été déclaré vainqueur.":"Defeat: you did not come back in time and your opponent was declared the winner.", "Votre partie vous attend !":"Your game is waiting for you!", "C’est à vous de jouer.":"It’s your turn.", "Revenir dans la partie":"Back to the game", "Connexion…":"Connecting…", "Votre adversaire doit aussi être connecté pour reprendre.":"Your opponent must also be online to resume.", "Vous êtes l’hôte : la partie reprend dès que vous revenez.":"You are the host: the game resumes as soon as you return.", "Cette partie n’est plus disponible.":"This game is no longer available.", "Cette partie est terminée ou n’est plus disponible.":"This game is over or no longer available.", "Contre":"Against", "Affichée":"Displayed", "Pas encore obtenue.":"Not obtained yet.", "À trouver dans :":"Found in:", "Afficher cette illustration":"Display this artwork", "Illustration d’origine.":"Original artwork.", "Comment l’obtenir :":"How to get it:", "1 contre 1":"1 vs 1", "victoires contre l’ordinateur":"wins against the computer", "victoires contre un joueur":"wins against a player", "Vous avez déjà 9 decks : supprimez-en un pour en créer un nouveau.":"You already have 9 decks: delete one to create a new one.",
+  "Votre adversaire est toujours présent.":"Your opponent is still here.", "Changer ▾":"Change ▾", "Changer de deck":"Change deck", "Aucun deck complet :":"No complete deck:", "construire un deck":"build a deck", "Choisir votre deck":"Choose your deck", "Ce deck sert pour « Jouer », contre un joueur comme contre l’ordinateur en attendant.":"This deck is used for “Play”, against a player and against the computer while you wait.", "Avec :":"With:", "Inflige ce nombre de dégâts à une créature adverse choisie au hasard.":"Deals this much damage to a random enemy creature.", "Inflige ce nombre de dégâts à chaque créature adverse.":"Deals this much damage to each enemy creature.", "Vos créatures en jeu gagnent ce bonus d’attaque et de points de vie.":"Your creatures in play gain this attack and health bonus.", "Pose ce nombre de créatures sur votre plateau (des jetons : elles disparaissent à leur mort).":"Puts this many creatures on your board (tokens: they vanish when they die).", "Votre adversaire défausse ce nombre de cartes de sa main, de son choix.":"Your opponent discards this many cards of their choice from their hand.", "Équipe une de vos créatures : elle gagne ce bonus. Sans créature, votre héros gagne la puissance.":"Equips one of your creatures: it gains this bonus. Without a creature, your hero gains the power.", "Glossaire des symboles":"Symbol glossary", "Glossaire":"Glossary", "Tous les symboles des cartes":"Every symbol on the cards", "Ressources":"Resources", "Effets":"Effects", "Quand l’effet se déclenche":"When the effect triggers", "Capacités des créatures":"Creature abilities", "Sans symbole":"No symbol", "Effet immédiat quand vous jouez la carte.":"Immediate effect when you play the card.", "Bonus déclenché si une autre carte du panthéon indiqué par le symbole a été jouée ce tour.":"Bonus triggered if another card from the pantheon shown by the symbol was played this turn.", "Le chiffre à côté d’un symbole donne sa force :":"The number next to a symbol gives its strength:", "suivi du Courroux inflige 3 dégâts,":"followed by Wrath deals 3 damage,", "suivi du renfort donne +2 attaque et +1 PV.":"followed by reinforce gives +2 attack and +1 health.", "dure environ six semaines et propose une série d’étapes, ouvertes à intervalles réguliers (les travaux d’Héraclès, les mondes nordiques…). Elles s’enchaînent : une étape ne se débloque qu’une fois la précédente accomplie. Une étape ouverte le reste jusqu’à la fin de la saison : vous pouvez rattraper votre retard.":"lasts about six weeks and offers a series of stages, opening at regular intervals (the labours of Heracles, the Norse worlds…). They follow one another: a stage unlocks only once the previous one is completed. An opened stage stays open until the end of the season: you can catch up.", "Chaque étape compte plusieurs":"Each stage has several", ", qui rapportent un peu d’or ou d’encre. Elles comptent les parties jouées (contre l’ordinateur, en ligne ou en 2 contre 2) depuis le déblocage de l’étape. Une étape est accomplie quand toutes ses quêtes sont réclamées.":", which give a little gold or ink. They count games played (against the computer, online or in 2 vs 2) since the stage was unlocked. A stage is completed when all its quests are claimed.", "récompensent le nombre d’étapes accomplies : cartes de saison, paquets offerts, illustrations exclusives, titres.":"reward the number of stages completed: season cards, free packs, exclusive artwork, titles.", "ne s’obtiennent qu’en accomplissant les étapes de la saison ; elles rejoignent ensuite les paquets.":"can only be earned by completing the season’s stages; they then join the packs.", ", accomplissez ses étapes pour gagner des cartes exclusives et une illustration unique.":", complete its stages to earn exclusive cards and a unique artwork.", "Vitesse":"Speed", "Rapide":"Fast", "Normale":"Normal", "Cinématique":"Cinematic", "Vitesse des animations":"Animation speed", "« Réduites » garde les éclats et les chiffres, sans objets qui volent. « Rapide » accélère les combats ; les grands moments (VS, pouvoir divin, coup fatal) gardent leur ampleur. Pendant une animation, un clic sur le plateau l’accélère.":"“Reduced” keeps sparks and numbers, without flying objects. “Fast” speeds up fights; big moments (VS, divine power, final blow) keep their full scale. During an animation, click the board to speed it up.", "Pouvoir divin":"Divine power", "Cote":"Rating", "Ordinateur · Expert":"Computer · Expert", "Travail accompli !":"Labour complete!", "Top 10 !":"Top 10!", "Classement :":"Rating:", "Nouvelle carte !":"New card!", "Nouvelle illustration !":"New artwork!", "Génial !":"Awesome!", "Suivante":"Next", "paquet":"pack", "paquets":"packs", "1 contre 1 · saison":"1 vs 1 · season", "1 contre 1 · depuis toujours":"1 vs 1 · all time", "cote de la saison":"season rating", "au classement":"in the ranking", "pas encore classé":"not ranked yet", "jours avant la fin de la saison":"days until the season ends", "Aucune saison en cours.":"No season in progress.", "Jouer une partie classée":"Play a ranked game", "Jouer !":"Play!", "Cote":"Rating", "Rang":"Rank", "Joueur":"Player", "Classement de la saison":"Season ranking", "Récompenses de fin de saison":"End-of-season rewards", "Pour les joueurs ayant terminé au moins une partie classée pendant la saison. À la fin de la saison, toutes les cotes repartent à 1200.":"For players who finished at least one ranked game during the season. At the end of the season, all ratings go back to 1200.", "Place libre":"Free spot", "(vous)":"(you)", "La suite du classement":"The rest of the ranking", "Récompense":"Reward", "Fin de saison aujourd’hui":"Season ends today", "Fin de saison demain":"Season ends tomorrow", "Pas encore classé cette saison : jouez une partie en ligne.":"Not ranked yet this season: play an online game.", "Personne n’est encore classé cette saison. Soyez le premier sur le podium !":"Nobody is ranked yet this season. Be the first on the podium!", "Personne n’est encore classé en 2 contre 2 : soyez le premier sur le podium !":"Nobody is ranked in 2 vs 2 yet: be the first on the podium!", "Terminez au moins une partie classée cette saison pour recevoir une récompense.":"Finish at least one ranked game this season to earn a reward.", "Champions de la saison":"Champions of the season", "Actuellement :":"Currently:", "J’ai compris":"Got it", "Partie perdue pendant votre absence":"Game lost while you were away", "Cote :":"Rating:", "Vous n’êtes pas revenu à temps dans votre partie contre":"You did not come back in time to your game against", "Vous n’avez plus joué pendant plusieurs tours dans votre partie contre":"You stopped playing for several turns in your game against", "Défaite : vous n’êtes pas revenu à temps et votre adversaire a été déclaré vainqueur.":"Defeat: you did not come back in time and your opponent was declared the winner.", "Votre partie vous attend !":"Your game is waiting for you!", "C’est à vous de jouer.":"It’s your turn.", "Revenir dans la partie":"Back to the game", "Connexion…":"Connecting…", "Votre adversaire doit aussi être connecté pour reprendre.":"Your opponent must also be online to resume.", "Vous êtes l’hôte : la partie reprend dès que vous revenez.":"You are the host: the game resumes as soon as you return.", "Cette partie n’est plus disponible.":"This game is no longer available.", "Cette partie est terminée ou n’est plus disponible.":"This game is over or no longer available.", "Contre":"Against", "Affichée":"Displayed", "Pas encore obtenue.":"Not obtained yet.", "À trouver dans :":"Found in:", "Afficher cette illustration":"Display this artwork", "Illustration d’origine.":"Original artwork.", "Comment l’obtenir :":"How to get it:", "1 contre 1":"1 vs 1", "victoires contre l’ordinateur":"wins against the computer", "victoires contre un joueur":"wins against a player", "Vous avez déjà 9 decks : supprimez-en un pour en créer un nouveau.":"You already have 9 decks: delete one to create a new one.",
   "Vous avez déjà le nombre maximum d’exemplaires.":"You already have the maximum number of copies.", "Vous avez déjà remplacé une quête aujourd’hui.":"You have already replaced a quest today.",
   "Vous ne pouvez défier que vos amis.":"You can only challenge your friends.", "Vous ne pouvez inviter que vos amis.":"You can only invite your friends.",
   "Vous n’avez pas de paquet offert de ce type.":"You have no free pack of this type.", "Vous n’êtes pas dans ce salon.":"You are not in this lobby.",
@@ -3706,6 +3724,14 @@ function decrireFR(e){
 // Texte d’un équipement selon les réglages (par défaut : puissance immédiate et bonus permanent attaque + PV)
 function texteArme(d, html){
   const b = d.bonus || 0, pu = html ? icone("puissance") : " puissance";
+  if(html){
+    // Symboles : la puissance immédiate et l’équipement (+X/+X)
+    const eq = REGLES.armesPermanentes ? (REGLES.armesVie ? `+${b}/+${b}` : `+${b}`) : `+${b} (${d.durabilite}×)`;
+    const parts = [];
+    if(REGLES.armesImmediat || REGLES.armesHeros) parts.push(`+${b}${pu}`);
+    parts.push(`${icone("equipement")}\u00a0${eq}`);
+    return parts.map(x => `<span class="effet-part">${x}</span>`).join(" ");
+  }
   const equipe = REGLES.armesPermanentes
     ? (REGLES.armesVie ? `Équipe une créature : +${b}/+${b}.` : `Équipe une créature : +${b} attaque.`)
     : `Équipe une créature : +${b} attaque, ${d.durabilite} attaques.`;
@@ -4412,6 +4438,12 @@ function nomAffiche(j){
 const NOMS_RARETE = {commune:"Commune", rare:"Rare", epique:"Épique", legendaire:"Légendaire"};
 const TEXTES_AIDE = {
   recyclage:"Piochez, puis choisissez autant de cartes de votre main à défausser.",
+  fleche:"Inflige ce nombre de dégâts à une créature adverse choisie au hasard.",
+  onde:"Inflige ce nombre de dégâts à chaque créature adverse.",
+  renfort:"Vos créatures en jeu gagnent ce bonus d’attaque et de points de vie.",
+  invocation:"Pose ce nombre de créatures sur votre plateau (des jetons : elles disparaissent à leur mort).",
+  tourment:"Votre adversaire défausse ce nombre de cartes de sa main, de son choix.",
+  equipement:"Équipe une de vos créatures : elle gagne ce bonus. Sans créature, votre héros gagne la puissance.",
   prophetie:"La prochaine carte que vous achetez ce tour va sur le dessus de votre deck : elle sera dans votre prochaine main.",
   resurgence:"Choisissez une carte de votre défausse et remettez-la sur le dessus de votre deck.",
   provocation:"Les créatures et le héros adverses doivent viser cette créature avant les autres.",
@@ -4445,10 +4477,46 @@ const ICONES = {
   or:'<circle cx="12" cy="12" r="9" fill="#f0c64e" stroke="#7a520a" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#7a520a" stroke-width="1.6"/>',
   soin:'<path d="M12 20.5s-7.3-4.5-9-9C1.8 8.3 3.9 5 7.3 5c2 0 3.6 1.1 4.7 2.6C13.1 6.1 14.7 5 16.7 5c3.4 0 5.5 3.3 4.3 6.5-1.7 4.5-9 9-9 9z" fill="#e5564a" stroke="#6e1810" stroke-width="1.3"/>',
   puissance:'<path d="M20.5 3.5 20 8 9.6 18.4l-4-4L16 4z" fill="#e3e7ec" stroke="#2f343b" stroke-width="1.2" stroke-linejoin="round"/><path d="M4.2 13.2l6.6 6.6M3 20.2l3.4-3.4" stroke="#b8873d" stroke-width="2.4" stroke-linecap="round"/>',
-  pioche:'<rect x="4" y="4.5" width="11" height="15" rx="2" fill="#7fa9d6" stroke="#1d3654" stroke-width="1.3" transform="rotate(-10 9.5 12)"/><rect x="9" y="4" width="11" height="15" rx="2" fill="#cfe1f3" stroke="#1d3654" stroke-width="1.3" transform="rotate(8 14.5 11.5)"/>'
+  pioche:'<rect x="4" y="4.5" width="11" height="15" rx="2" fill="#7fa9d6" stroke="#1d3654" stroke-width="1.3" transform="rotate(-10 9.5 12)"/><rect x="9" y="4" width="11" height="15" rx="2" fill="#cfe1f3" stroke="#1d3654" stroke-width="1.3" transform="rotate(8 14.5 11.5)"/>',
+  // Courroux (dégâts à une créature au hasard) : un trait de feu qui s’abat
+  fleche:'<path d="M2.8 3c4.1 2.5 8.1 5.9 11.4 9.4" stroke="#f6c453" stroke-width="2.3" stroke-linecap="round" fill="none"/><path d="M3.2 7.6c3 1.6 6.1 3.8 8.8 6.5" stroke="#e8743b" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M7.4 2.8c1.8 2.4 3.8 4.9 6.3 7.5" stroke="#e8743b" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="16.4" cy="16.4" r="5.2" fill="#e8501f" stroke="#5a1a08" stroke-width="1.2"/><circle cx="15.4" cy="15.4" r="2.3" fill="#ffd27a"/>',
+  // Cataclysme (dégâts à toutes les créatures) : une explosion qui s’étend
+  onde:'<circle cx="12" cy="12" r="10.2" fill="none" stroke="#b8481a" stroke-width="1.6" stroke-dasharray="3 2.2"/><path d="M12 3.4l1.9 5 5.1-1.9-2.3 4.9 4.8 2.4-5.2 1.3 1 5.3-4.3-3.2-3.7 3.9.3-5.4-5.3-.6 4.4-3.1L5.6 7.2l5 1.6z" fill="#f08a3c" stroke="#6b2c0c" stroke-width="1.1" stroke-linejoin="round"/><circle cx="12" cy="12.4" r="2.2" fill="#ffd27a"/>',
+  renfort:'<path d="M5 12.8 12 5.8l7 7" fill="none" stroke="#2f8a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18.8 12 11.8l7 7" fill="none" stroke="#6cc27f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+  invocation:'<ellipse cx="12" cy="17.6" rx="8.2" ry="3.1" fill="#8a5cc7" stroke="#3a1f5e" stroke-width="1.2"/><path d="M12 3.2c-2.1 2.7-3.1 5.2-3.1 7.8a3.1 3.1 0 0 0 6.2 0c0-2.6-1-5.1-3.1-7.8z" fill="#cdb0f2" stroke="#3a1f5e" stroke-width="1.2"/><circle cx="5.8" cy="9" r="1.2" fill="#cdb0f2"/><circle cx="18.4" cy="7.4" r="1.2" fill="#cdb0f2"/>',
+  // L’adversaire défausse : une carte barrée
+  tourment:'<rect x="4.5" y="3.5" width="11" height="15" rx="2" fill="#eadbc2" stroke="#5a2318" stroke-width="1.3" transform="rotate(-12 10 11)"/><path d="M13.6 13.4l6.6 6.6M20.2 13.4l-6.6 6.6" stroke="#c0392b" stroke-width="2.8" stroke-linecap="round"/>',
+  recyclage:'<path d="M19 9.6A7.6 7.6 0 0 0 5.7 7.9" fill="none" stroke="#1f8a8a" stroke-width="2.4" stroke-linecap="round"/><path d="M5 4.2v4.2h4.2" fill="none" stroke="#1f8a8a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 14.4a7.6 7.6 0 0 0 13.3 1.7" fill="none" stroke="#3fb0b0" stroke-width="2.4" stroke-linecap="round"/><path d="M19 19.8v-4.2h-4.2" fill="none" stroke="#3fb0b0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  prophetie:'<path d="M2.4 12S6 5.4 12 5.4 21.6 12 21.6 12 18 18.6 12 18.6 2.4 12 2.4 12z" fill="#efe3fb" stroke="#4b2a72" stroke-width="1.4"/><circle cx="12" cy="12" r="3.7" fill="#8e5bd1" stroke="#4b2a72" stroke-width="1.2"/><circle cx="12" cy="12" r="1.4" fill="#24123a"/>',
+  resurgence:'<rect x="3.2" y="9.4" width="9" height="12" rx="1.8" fill="#d8c7a3" stroke="#4b3a1a" stroke-width="1.2"/><path d="M7.7 9.6V8.2a5 5 0 0 1 5-5h3.2" fill="none" stroke="#2f8a6a" stroke-width="2.4" stroke-linecap="round"/><path d="M15 1 18.6 3.2 15 5.4" fill="none" stroke="#2f8a6a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13.2" y="9.4" width="7.6" height="10" rx="1.6" fill="#86cdb0" stroke="#1d4a3a" stroke-width="1.2"/>',
+  // Équipement : une enclume
+  equipement:'<path d="M2.8 6.8h12.7c2.9 0 5.2 1.7 5.7 3.7-2.4 0-3.8.8-4.5 2.2H14v2.4l2.6 3.1H7.4l2.6-3.1v-2.4H8C5 12.7 2.8 10.4 2.8 6.8z" fill="#aab2bc" stroke="#2f343b" stroke-width="1.2" stroke-linejoin="round"/>'
 };
-const NOMS_ICONES = {or:"Or", soin:"Soin", puissance:"Puissance", pioche:"Pioche"};
-const icone = k => `<span class="ico-effet" data-aide="${k}" data-titre="${NOMS_ICONES[k]}" role="img" aria-label="${NOMS_ICONES[k]}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[k]}</svg></span>`;
+const NOMS_ICONES = {or:"Or", soin:"Soin", puissance:"Puissance", pioche:"Pioche", fleche:"Courroux", onde:"Cataclysme", renfort:"Renfort", invocation:"Invocation", tourment:"Malédiction", recyclage:"Recyclage", prophetie:"Prophétie", resurgence:"Résurgence", equipement:"Équipement"};
+const NOMS_ICONES_EN = {or:"Gold", soin:"Healing", puissance:"Power", pioche:"Draw", fleche:"Wrath", onde:"Cataclysm", renfort:"Reinforce", invocation:"Summon", tourment:"Curse", recyclage:"Recycle", prophetie:"Prophecy", resurgence:"Resurgence", equipement:"Equipment"};
+const nomIcone = k => (LANGUE==="en" ? NOMS_ICONES_EN : NOMS_ICONES)[k] || k;
+const icone = k => `<span class="ico-effet" data-aide="${k}" data-titre="${nomIcone(k)}" role="img" aria-label="${nomIcone(k)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[k]}</svg></span>`;
+// ----- Glossaire : tous les symboles des cartes, avec leur nom et leur effet -----
+function htmlGlossaireListe(){
+  const ligne = (sym, nom, texte) => `<div class="gl-ligne"><span class="gl-sym">${sym}</span><span class="gl-txt"><b>${esc(nom)}</b>${esc(texte)}</span></div>`;
+  const ic = k => ligne(icone(k), nomIcone(k), TEXTES_AIDE[k] || "");
+  const sy = k => ligne(symMot(k), nomMot(k), TEXTES_AIDE[k] || "");
+  const combo = ligne(Object.keys(FACTIONS_JEU()).map(k => symCombo(k)).join(""), TERMES.allie || "Combo", "Bonus déclenché si une autre carte du panthéon indiqué par le symbole a été jouée ce tour.");
+  const sections = [
+    ["Ressources", ["or", "puissance", "soin", "pioche"].map(ic).join("")],
+    ["Effets", ["fleche", "onde", "renfort", "invocation"].map(ic).join("") + sy("bannir") + ["tourment", "recyclage", "prophetie", "resurgence", "equipement"].map(ic).join("")],
+    ["Quand l’effet se déclenche", sy("conjuration") + sy("echo") + combo + sy("sacrifice") + ligne("", "Sans symbole", "Effet immédiat quand vous jouez la carte.")],
+    ["Capacités des créatures", ["provocation", "rapidite", "resistance", "ethere"].map(sy).join("")]
+  ];
+  return `<div class="glossaire-liste">${sections.map(([t, h]) => `<section><h3>${esc(t)}</h3>${h}</section>`).join("")}
+    <p class="aide">Le chiffre à côté d’un symbole donne sa force : <b>3</b> suivi du Courroux inflige 3 dégâts, <b>+2/+1</b> suivi du renfort donne +2 attaque et +1 PV.</p></div>`;
+}
+function htmlBoiteGlossaire(){
+  return `<div class="boite boite-glossaire" role="dialog" aria-label="Glossaire des symboles">
+    <h2>Glossaire des symboles</h2>${htmlGlossaireListe()}
+    <div class="actions"><button type="button" class="btn" data-act="fermer-glossaire">Fermer</button></div></div>`;
+}
+const boutonGlossaire = () => `<button type="button" class="glossaire-ouvrir" data-act="glossaire"><span class="gl-ico" aria-hidden="true">📖</span><span><b>Glossaire</b><small>Tous les symboles des cartes</small></span></button>`;
 // Symbole du combo : le symbole de la faction à jouer, sur sa couleur
 function symCombo(f){
   if(!f || !FACTIONS[f]) return symMot("allie");
@@ -4461,6 +4529,7 @@ function symMot(k){
   return `<span class="sym-mot" data-aide="${k}" data-titre="${esc(nom)}" role="img" aria-label="${esc(nom)}"><svg viewBox="0 0 24 24" aria-hidden="true">${SYMBOLES[k] || ""}</svg></span>`;
 }
 // Texte d’un effet avec le symbole Bannir à la place de la phrase
+// Chaque effet a son symbole et son nom (voir le glossaire) : la carte n’affiche que des symboles et des chiffres
 function decrireHTML(e){
   const p = [];
   if(e.or) p.push(`+${e.or}${icone("or")}`);
@@ -4468,16 +4537,16 @@ function decrireHTML(e){
   if(e.soin) p.push(`+${e.soin}${icone("soin")}`);
   if(e.pioche) p.push(`+${e.pioche}${icone("pioche")}`);
   if(e.bannir) p.push(`${symMot("bannir")}\u00a0${e.bannir}`);
-  const mots = [];
-  if(e.degatsTous) mots.push(`${e.degatsTous} dégâts à chaque créature adverse`);
-  if(e.degatsHasard) mots.push(`${e.degatsHasard} dégâts à une créature adverse au hasard`);
-  if(e.renfort) mots.push(`vos créatures gagnent +${e.renfort.atk}/+${e.renfort.vie}`);
-  if(e.invoque && e.invoque.id && e.invoque.n) mots.push(`invoque ${e.invoque.n} ${esc(CARTES[e.invoque.id] ? CARTES[e.invoque.id].nom : "?")}`);
-  mots.push(...textesNouveauxEffets(e, true));
-  const icones = p.map(x => `<span class="effet-part">${x}</span>`).join(" ");
-  const texte = mots.join(", ");
-  if(!icones && !texte) return "Aucun effet.";
-  return [icones, texte ? texte.charAt(0).toUpperCase() + texte.slice(1) + "." : ""].filter(Boolean).join(" ");
+  if(e.degatsHasard) p.push(`${e.degatsHasard}${icone("fleche")}`);
+  if(e.degatsTous) p.push(`${e.degatsTous}${icone("onde")}`);
+  if(e.renfort) p.push(`+${e.renfort.atk || 0}/+${e.renfort.vie || 0}${icone("renfort")}`);
+  if(e.invoque && e.invoque.id && e.invoque.n){ const jt = CARTES[e.invoque.id]; p.push(`${e.invoque.n}${icone("invocation")}<span class="nom-jeton" data-aide="carte" data-titre="${esc(jt ? traduireNom(jt.nom) : "?")}" data-texte="${esc(jt ? `${jt.attaque}/${jt.vie}${(jt.mots || []).length ? ", " + jt.mots.map(m => nomMot(m)).join(", ") : ""}` : "")}">${esc(jt ? traduireNom(jt.nom) : "?")}</span>`); }
+  if(e.defausse) p.push(`${e.defausse}${icone("tourment")}`);
+  if(e.recyclage) p.push(`${e.recyclage}${icone("recyclage")}`);
+  if(e.prophetie) p.push(`${e.prophetie}${icone("prophetie")}`);
+  if(e.resurgence) p.push(`${e.resurgence}${icone("resurgence")}`);
+  if(!p.length) return LANGUE==="en" ? "No effect." : "Aucun effet.";
+  return p.map(x => `<span class="effet-part">${x}</span>`).join(" ");
 }
 // Lignes de texte d’une carte, avec symboles (version affichée sur les cartes)
 function lignesHTML(d){
@@ -4673,6 +4742,7 @@ function render(){
     <span class="mode">${S.mode==="ia" ? "Contre l’ordinateur" : enLigne() ? `En ligne, partie ${EN.code}` : "Deux joueurs sur cet écran"}</span>
     <span class="tour-info">Tour ${tourAffiche()}</span><span class="pastille-tour ${finAnnoncee() ? "" : S.courant===me || S.mode==="duo" ? "a-moi" : "adverse"}">${finAnnoncee() ? "Partie terminée" : S.mode==="duo" ? `Au tour de ${esc(S.joueurs[S.courant].nom)}` : S.courant===me ? "À vous de jouer" : S.mode==="ia" ? "Tour de l’ordinateur" : "Tour de l’adversaire"}</span>
     ${htmlSon(false)}
+    <button type="button" class="btn-discret bouton-glossaire-compact" data-act="glossaire" aria-label="Glossaire des symboles" title="Glossaire des symboles">📖</button>
     <button type="button" class="btn-discret" data-act="nouvelle">${enLigne() ? "Quitter la partie" : "Nouvelle partie"}</button>
   </header>
   <div class="table-jeu">
@@ -4714,6 +4784,7 @@ function render(){
         </div>
       </section>
       <details class="journal" ${ui.journalFerme ? "" : "open"}><summary>Journal</summary><ol>${S.journal.slice(-10).reverse().map(l => `<li>${journalHTML(l)}</li>`).join("")}</ol></details>
+      ${boutonGlossaire()}
     </aside>
   </div>`;
   ajusterEventail();
@@ -4935,7 +5006,9 @@ function renderCouche(){
   const couche = document.getElementById("couche");
   let h = "";
   const regles = "";
-  if(S && ui.voirDefausse!=null && S.joueurs[ui.voirDefausse]){
+  if(S && ui.glossaire){
+    h = htmlBoiteGlossaire();
+  } else if(S && ui.voirDefausse!=null && S.joueurs[ui.voirDefausse]){
     h = htmlVoirDefausse();
   } else if(!S && ui.ecran!=="jeu"){
     // Profil, collection, decks, boutique… : l’accueil ne doit jamais se poser par-dessus,
@@ -6418,6 +6491,8 @@ document.addEventListener("click", e => {
   }
   if(act==="commencer"){ ui.couvert = false; return render(); }
   if(!S) return;
+  if(act==="glossaire"){ ui.glossaire = true; return renderCouche(); }
+  if(act==="fermer-glossaire"){ ui.glossaire = false; return renderCouche(); }
   if(act==="voir-defausse"){ ui.voirDefausse = Number(id); return renderCouche(); }
   if(act==="fermer-defausse"){ ui.voirDefausse = null; return renderCouche(); }
   // 2 contre 2 : bénéficiaire choisi des soins et renforts
@@ -8227,6 +8302,7 @@ function pageRegles(){
       <div class="defile-tableau"><table class="tableau"><thead><tr><th>Panthéon</th><th>Moins de ${seuilsDevotion()[0]} cartes</th><th>${seuilsDevotion()[0]} à ${seuilsDevotion()[1]-1} cartes</th><th>${seuilsDevotion()[1]} cartes</th></tr></thead><tbody>
       ${Object.entries(FACTIONS_JEU()).map(([k,f]) => `<tr><td>${symCombo(k)} ${esc(f.nom)}</td>${[0, 1, 2].map(p => { const h = HEROS[cleHeros(k, p)] || heroDe({heros:k}); return `<td><b>${esc(h.nom || "")}</b><br><span class="aide">${esc(h.pouvoir ? h.pouvoir.nom : "")} : ${decrireHTML((h.pouvoir && h.pouvoir.effet) || {})}</span></td>`; }).join("")}</tr>`).join("")}
       </tbody></table></div>`],
+    ["symboles", "Glossaire des symboles", htmlGlossaireListe()],
     ["mots", "Les mots-clés", `<table class="tableau"><tbody>${mots.map(k => `<tr><td>${symMot(k)} <b>${esc(nomMot(k))}</b></td><td>${esc(TEXTES_AIDE[k] || "")}</td></tr>`).join("")}</tbody></table>`],
     ["combos", "Les combos", `<p>Un effet précédé d’un <b>symbole de faction</b> est un combo : il se déclenche si une <b>autre</b> carte de cette faction est jouée dans le même tour, avant ou après. Une carte ne déclenche jamais son propre combo.</p>
       <p>${Object.keys(FACTIONS_JEU()).map(k => `${symCombo(k)} ${esc(FACTIONS[k].nom)}`).join(" &nbsp; ")}</p>`],
@@ -10288,6 +10364,7 @@ function render2v2(){
         </div>
       </section>
       <details class="journal" ${ui.journalFerme ? "" : "open"}><summary>Journal</summary><ol>${S.journal.slice(-12).reverse().map(l => `<li>${journalHTML(l)}</li>`).join("")}</ol></details>
+      ${boutonGlossaire()}
     </aside>
   </div>`;
   ajusterEventail();
@@ -10380,6 +10457,7 @@ document.addEventListener("click", e => {
   else if(s && s.classList.contains("montre")) survolCarte(null);
 });
 document.addEventListener("keydown", e => {
+  if(e.key==="Escape" && S && ui.glossaire){ ui.glossaire = false; renderCouche(); return; }
   if(e.key==="Escape" && S && ui.voirDefausse!=null){ ui.voirDefausse = null; renderCouche(); }
   if((e.key==="Enter" || e.key===" ") && e.target.classList && e.target.classList.contains("pile-defausse")){ e.preventDefault(); e.target.click(); }
 });
