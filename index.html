@@ -390,6 +390,8 @@ body.compact .cote .glossaire-ouvrir{display:none}
 .champ-res{width:110px;font:inherit;font-size:15px;color:var(--ink);background:var(--table);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
 .actions-res{display:flex;gap:8px;align-items:center}
 .fx-carte .carte{--w:100%;width:100%}
+/* La copie d’une créature garde exactement la taille qu’elle avait sur le plateau (même rétrécie) */
+.fx-carte > .crea{width:100%;margin:0}
 .fx-eclat{position:absolute;width:120px;height:120px;border-radius:50%;pointer-events:none}
 .fx-eclat.impact{background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(255,226,140,.85) 25%,rgba(255,160,60,.35) 50%,transparent 70%)}
 .fx-eclat.soin{width:150px;height:150px;background:radial-gradient(circle,rgba(220,255,225,.9) 0,rgba(110,220,140,.7) 30%,rgba(60,180,100,.25) 55%,transparent 72%)}
@@ -1748,6 +1750,8 @@ button.medaillon[data-act="pouvoir"]{cursor:pointer}
   -webkit-text-stroke:1px rgba(0,0,0,.55);text-shadow:0 2px 6px rgba(0,0,0,.5);animation:flotter 2.3s ease-out forwards}
 .flottant.degat{color:#ff6b55}
 .flottant.soin{color:#7fe0a0}
+.flottant.bonus{color:#ffd36b;font-size:24px;letter-spacing:.02em;text-shadow:0 0 8px rgba(255,190,60,.8),0 2px 3px rgba(0,0,0,.8)}
+.flottant{margin-top:calc(var(--pile, 0) * 1.05em)}
 @keyframes flotter{0%{opacity:0;transform:translate(-50%,8px) scale(.7)}15%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-46px) scale(1)}}
 .crea.arrivee{animation:arrivee .8s cubic-bezier(.2,.8,.3,1.25)}
 @keyframes arrivee{from{opacity:0;transform:translateY(-22px) scale(.7)}to{opacity:1;transform:none}}
@@ -4805,7 +4809,8 @@ function finAnnoncee(){ return S && S.vainqueur!==null && (!niveauAnim() || ui.f
 function instantane(){
   const jv = S.joueurs[vue()] || S.joueurs[0];
   return {id:S.idPartie, courant:S.courant, couvert:ui.couvert, pv:S.joueurs.map(j => j.pv), or:jv.or, combat:jv.combat, deck:S.joueurs.map(j => j.deck.length), morts:S.joueurs.map(j => j.morts || 0),
-          crea:Object.fromEntries(S.joueurs.flatMap(j => j.plateau.map(c => [c.uid, vieRestante(c)])))};
+          crea:Object.fromEntries(S.joueurs.flatMap(j => j.plateau.map(c => [c.uid, vieRestante(c)]))),
+          atk:Object.fromEntries(S.joueurs.flatMap(j => j.plateau.map(c => [c.uid, atkTotal(c)])))};
 }
 // Effet affiché à l’instant d’impact de l’action en cours (l’élément est retrouvé au moment voulu)
 function aLImpact(sel, fn){
@@ -4821,7 +4826,28 @@ function flottant(el, d){
   if(d<0 && fxPossible()) return setTimeout(() => { if(document.body.contains(el)) flottantImmediat(el, d); }, 300*FX_LENT);
   flottantImmediat(el, d);
 }
+// Indicateurs flottants : sur une même cible, ils se suivent (dégâts, puis bonus, puis soins) et s’empilent sans se chevaucher
+const FILE_INDIC = new WeakMap();
+function indiquer(el, valeur, type, priorite = 0){
+  if(!el) return;
+  const now = performance.now(), ecart = 300*FX_LENT/(SCENE.accel || 1);
+  const f = FILE_INDIC.get(el) || {libre:0, actifs:0};
+  const depart = Math.max(now, f.libre);
+  f.libre = depart + ecart; FILE_INDIC.set(el, f);
+  const poser = () => {
+    if(!document.body.contains(el)) return;
+    const s = document.createElement("span");
+    s.className = "flottant " + type + (type==="degat" && typeof valeur==="number" ? " " + classeDegats(valeur) : "");
+    s.textContent = typeof valeur==="number" ? (valeur>0 ? "+" : "") + valeur : valeur;
+    s.style.setProperty("--pile", f.actifs);   // décalé vers le bas si un autre est encore visible
+    f.actifs++;
+    el.appendChild(s);
+    setTimeout(() => { s.remove(); f.actifs = Math.max(0, f.actifs - 1); }, 1200*FX_LENT);
+  };
+  if(depart - now > 15) setTimeout(poser, depart - now); else poser();
+}
 function flottantImmediat(el, d){
+  if(el) return indiquer(el, d, d<0 ? "degat" : "soin", d<0 ? 0 : 2);
   const s = document.createElement("span");
   s.className = "flottant " + (d<0 ? "degat " + classeDegats(d) : "soin");
   s.textContent = (d>0 ? "+" : "") + d;
@@ -4867,9 +4893,28 @@ function animerChangements(){
   for(const [uid, v] of Object.entries(apres.crea)){
     const el = document.querySelector(`.crea[data-id="${uid}"]`);
     if(!el) continue;
-    if(uid in avant.crea && v!==avant.crea[uid] && retient){
-      const sel = `.crea[data-id="${uid}"] .pv`; afficherValeur(sel, avant.crea[uid]);
-      aLImpact(sel, () => { if(lot===AFF_LOT){ afficherValeur(sel, v); AFFICHAGE.delete(sel); } });
+    if(uid in avant.crea && (v!==avant.crea[uid] || (avant.atk && avant.atk[uid]!==apres.atk[uid]))){
+      const dv = v - avant.crea[uid], da = avant.atk && uid in avant.atk ? apres.atk[uid] - avant.atk[uid] : 0;
+      const plan = SCENE.plan && SCENE.plan.id===S.idPartie ? SCENE.plan : null;
+      const arme = plan ? (S.evt || []).find(e => e.t==="arme" && e.cible===uid && plan.delais.has(e.n)) : null;
+      const selA = `.crea[data-id="${uid}"] .atk`, selP = `.crea[data-id="${uid}"] .pv`;
+      if(da!==0 || arme){
+        // Bonus d’attaque et de PV (équipement, renfort) : les deux chiffres changent ensemble, à l’arrivée de l’équipement
+        const quand = !plan ? 0 : arme ? (plan.delais.get(arme.n) || 0) + impactFx(arme, niveauAnim()) / (SCENE.accel || 1) : Math.max(0, plan.impact);
+        if(plan){ afficherValeur(selA, avant.atk[uid]); afficherValeur(selP, avant.crea[uid]); }
+        const montrer = () => {
+          if(lot===AFF_LOT){ afficherValeur(selA, apres.atk[uid]); afficherValeur(selP, v); AFFICHAGE.delete(selA); AFFICHAGE.delete(selP); }
+          const e = document.querySelector(`.crea[data-id="${uid}"]`); if(!e) return;
+          const sg = n => (n>=0 ? "+" : "") + n;
+          indiquer(e, `${sg(da)}/${sg(dv)}`, da<0 || dv<0 ? "degat" : "bonus", 1);
+          pulser(e.querySelector(".atk")); pulser(e.querySelector(".pv"));
+          if(dv<0 && !arme) chocDegats(dv, false);
+        };
+        if(quand > 20) minuteur(montrer, quand); else montrer();
+      } else {
+        if(retient){ afficherValeur(selP, avant.crea[uid]); aLImpact(selP, () => { if(lot===AFF_LOT){ afficherValeur(selP, v); AFFICHAGE.delete(selP); } }); }
+        aLImpact(`.crea[data-id="${uid}"]`, e => { indiquer(e, dv, dv<0 ? "degat" : "soin", dv<0 ? 0 : 2); if(dv<0) chocDegats(dv, false); });
+      }
     }
     if(!(uid in avant.crea)){
       const at = SCENE.plan && SCENE.plan.id===S.idPartie && SCENE.plan.atterrit && SCENE.plan.atterrit.get(uid);
@@ -4879,17 +4924,32 @@ function animerChangements(){
         minuteur(() => atterrir(uid), at.t + (at.revele ? 700 : 400));   // sécurité si le vol n’a pas lieu
       } else { el.classList.add("arrivee"); const idc = idDeUid(uid); try { entreeRarete(el, idc && CARTES[idc] ? CARTES[idc].rarete : "", niveauAnim()); } catch(e) {} }
     }
-    else if(v!==avant.crea[uid]){ const dv = v - avant.crea[uid]; aLImpact(`.crea[data-id="${uid}"]`, e => { flottantCale(e, dv); if(dv<0) chocDegats(dv, false); }); }
   }
   apres.pv.forEach((pv, i) => {
     const d = pv - avant.pv[i];
     if(!d) return;
     if(!document.querySelector(`.medaillon[data-joueur="${i}"]`)) return;
-    if(retient){
-      const sel = `.medaillon[data-joueur="${i}"] .pv-ecu`; afficherValeur(sel, avant.pv[i]);
-      aLImpact(sel, () => { if(lot===AFF_LOT){ afficherValeur(sel, pv); AFFICHAGE.delete(sel); } });
+    const plan = SCENE.plan && SCENE.plan.id===S.idPartie ? SCENE.plan : null;
+    const soins = plan ? (S.evt || []).filter(e => e.t==="soin" && e.j===i && plan.delais.has(e.n)) : [];
+    const totalSoin = soins.reduce((n, e) => n + (e.v || 0), 0);
+    const degats = soins.length ? d - totalSoin : d<0 ? d : 0, soin = soins.length ? totalSoin : d>0 ? d : 0;
+    const sel = `.medaillon[data-joueur="${i}"] .pv-ecu`, selM = `.medaillon[data-joueur="${i}"]`;
+    let pvAff = avant.pv[i];
+    if(retient || soins.length) afficherValeur(sel, pvAff);
+    const fin = () => { if(lot===AFF_LOT){ afficherValeur(sel, pv); AFFICHAGE.delete(sel); } };
+    // Les dégâts au moment du coup
+    if(degats<0) aLImpact(selM, el => {
+      if(lot===AFF_LOT){ pvAff += degats; afficherValeur(sel, soin ? pvAff : pv); }
+      indiquer(el, degats, "degat", 0); el.classList.remove("touche"); void el.offsetWidth; el.classList.add("touche"); chocDegats(degats, true);
+    });
+    // Les soins au moment de leur effet (après les dégâts s’ils arrivent ensemble)
+    if(soin>0){
+      const tSoin = soins.length ? Math.max(...soins.map(e => plan.delais.get(e.n) || 0)) + 250*FX_LENT/(SCENE.accel || 1) : -1;
+      const montrer = () => { const el = document.querySelector(selM); fin(); if(el) indiquer(el, soin, "soin", 2); };
+      if(tSoin > 20) minuteur(montrer, tSoin); else if(degats<0) aLImpact(selM, () => setTimeout(montrer, 280*FX_LENT)); else aLImpact(selM, montrer);
     }
-    aLImpact(`.medaillon[data-joueur="${i}"]`, el => { flottantCale(el, d); if(d<0){ el.classList.remove("touche"); void el.offsetWidth; el.classList.add("touche"); chocDegats(d, true); } });
+    if(!soin && degats>=0) aLImpact(selM, () => fin());
+    minuteur(fin, 6000);   // sécurité : la vraie valeur finit toujours par s’afficher
   });
   if(monTour && (apres.courant!==avant.courant || (avant.couvert && !apres.couvert))) banniereTour(texteTour, sousTexte, false, apres.courant);
   else if(tourAdverse && apres.courant!==avant.courant) banniereTour(qui, sousTexte, true, apres.courant);
@@ -4912,13 +4972,15 @@ function poserCarteJouee(ev, niveau){
   const av = POS_AVANT[ev.uid]; if(!av) return;
   const c0 = centre(av.r);
   const clone = document.createElement("div"); clone.className = "fx-carte";
-  clone.style.width = av.r.width + "px"; clone.style.marginLeft = -av.r.width/2 + "px"; clone.style.marginTop = -av.r.height/2 + "px";
+  const aw = av.w || av.r.width, ah = av.h || av.r.height;
+  clone.style.width = aw + "px"; clone.style.marginLeft = -aw/2 + "px"; clone.style.marginTop = -ah/2 + "px";
   clone.innerHTML = av.html;
   const cible = document.querySelector(`#app .crea[data-id="${ev.uid}"]`);
+  const app = document.getElementById("app"), zoom = app && app.offsetWidth ? app.getBoundingClientRect().width / app.offsetWidth : 1;
   if(ev.type==="creature" && cible){
     const rc = cible.getBoundingClientRect(), c1 = centre(rc);
     ORIGINES.set(ev.uid, c1);
-    const anim = voler(clone, c0, c1, 330, 0, {milieu:{x:(c0.x + c1.x)/2, y:Math.min(c0.y, c1.y) - 40}, e0:1, e1:1.08, e2:rc.width/av.r.width, o2:1});
+    const anim = voler(clone, c0, c1, 330, 0, {milieu:{x:(c0.x + c1.x)/2, y:Math.min(c0.y, c1.y) - 40}, e0:1, e1:1.08, e2:((cible.offsetWidth * zoom) || rc.width)/aw, o2:1});
     const fin = () => { clone.remove(); atterrir(ev.uid); };
     anim.finished.then(fin, fin);
   } else {
@@ -8773,9 +8835,12 @@ function calqueFx(){
 function memoriserPositions(){
   POS_AVANT = {};
   if(!S) return;
+  // Taille réelle de mise en page (sans rotation de l’éventail, ni effet de survol ou d’arrivée), au zoom de l’écran
+  const app = document.getElementById("app"), zoom = app && app.offsetWidth ? app.getBoundingClientRect().width / app.offsetWidth : 1;
   document.querySelectorAll("#app [data-uid], #app .crea[data-id], #couche [data-uid]").forEach(el => {
     const r = el.getBoundingClientRect();
-    if(r.width) POS_AVANT[el.dataset.uid || el.dataset.id] = {r, html:el.outerHTML};
+    const z = el.closest("#app") ? zoom : 1;
+    if(r.width) POS_AVANT[el.dataset.uid || el.dataset.id] = {r, w:el.offsetWidth * z || r.width, h:el.offsetHeight * z || r.height, html:el.outerHTML};
   });
   document.querySelectorAll("#app .medaillon[data-joueur]").forEach(el => { POS_AVANT["heros-" + el.dataset.joueur] = {r:el.getBoundingClientRect()}; });
   const ma = document.querySelector("#app .main-adverse"); if(ma) POS_AVANT["main-adverse"] = {r:ma.getBoundingClientRect()};
@@ -8996,7 +9061,7 @@ function impactFx(ev, niveau){
     case "attaque": return 310*L;
     case "frappe": return 360*L;
     case "pouvoir": return (niveau>=2 ? 560 : 300)*FX_GRAND;
-    case "arme": return 300*L;
+    case "arme": return (niveau>=2 ? 440 : 300)*L;
     case "sacrifice": return 280*L;
     case "carte": return (niveau>=2 ? 330 : 120)*L;
     default: return 0;
@@ -9226,9 +9291,12 @@ document.addEventListener("change", e => {
 function cloneCarte(uid){
   const av = POS_AVANT[uid]; if(!av || !av.html) return null;
   const el = document.createElement("div"); el.className = "fx-carte";
-  el.style.width = av.r.width + "px"; el.style.marginLeft = -av.r.width/2 + "px"; el.style.marginTop = -av.r.height/2 + "px";
+  const w = av.w || av.r.width, h = av.h || av.r.height;
+  el.style.width = w + "px"; el.style.marginLeft = -w/2 + "px"; el.style.marginTop = -h/2 + "px";
   el.innerHTML = av.html;
-  return {el, c:centre(av.r), r:av.r};
+  // Rectangle « à plat » (centré au même endroit) : les effets de mort s’y calent
+  const c = centre(av.r), r = {left:c.x - w/2, top:c.y - h/2, width:w, height:h, right:c.x + w/2, bottom:c.y + h/2};
+  return {el, c, r};
 }
 function dosVolant(largeur){
   const el = document.createElement("div"); el.className = "fx-dos";

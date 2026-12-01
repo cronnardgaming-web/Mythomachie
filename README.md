@@ -537,3 +537,10 @@ Les cartes n'affichent plus de phrases : chaque effet a un symbole et un nom, su
 - **Glossaire** : une case « Glossaire » sous le journal (sur mobile : le bouton 📖 dans la barre du haut) ouvre la liste de tous les symboles : ressources, effets, déclencheurs (Conjuration, Écho, Combo, Sacrifice) et capacités. Échap ou « Fermer » le referme. Le même glossaire est dans l'aide du jeu.
 - Au survol d'un symbole, une bulle rappelle son nom et son effet ; au survol du nom d'un jeton, ses caractéristiques.
 - Le journal, l'atelier de deck et les bulles d'aide gardent le texte complet.
+- Morts des créatures (surtout la mort grecque en marbre) : la copie animée garde exactement la taille de la créature sur le plateau, même quand elle est rétrécie (mobile, plateau plein). Avant, elle reprenait la taille standard et débordait.
+
+## Équipements et indicateurs de gains
+- Quand un équipement est posé, l’attaque et les PV de la créature changent **ensemble**, au moment où l’équipement la touche.
+- Le gain de PV d’un équipement (ou d’un renfort +X/+X) n’est plus affiché comme un soin : un seul indicateur doré « +3/+3 ».
+- Indicateurs flottants mis en file par cible : jamais deux nombres l’un sur l’autre ; ils se suivent (≈0,3 s d’écart, accéléré par le clic) et s’empilent.
+- Héros : quand dégâts et soin arrivent dans le même enchaînement, chacun a son indicateur au moment de son effet, au lieu d’un seul total.
