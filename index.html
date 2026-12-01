@@ -224,6 +224,24 @@ fieldset.survol{border-color:var(--cible);border-style:dashed;border-width:2px}
 .adm-stats select{font:inherit;font-size:15px;color:var(--ink);background:var(--table);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
 .page-profil{display:flex;flex-direction:column;gap:16px;max-width:1000px}
 .bloc-profil{background:var(--zone);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.parr-code{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0}
+.parr-code .actions{margin:0}
+.parr-code-val{font-family:Cinzel,"Times New Roman",serif;font-weight:700;font-size:24px;letter-spacing:.08em;padding:6px 14px;border:2px dashed var(--bronze, #b08a4a);border-radius:8px;background:var(--table-2);user-select:all}
+.parr-paliers{list-style:none;padding:0;margin:10px 0;display:grid;gap:4px;font-size:15px}
+.parr-paliers .ico-parr{display:inline-block;width:1.6em}
+.parr-compte{margin:12px 0 8px}
+.parr-filleuls{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.parr-filleuls li{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:var(--table-2);border-radius:8px;padding:8px 12px;border-left:4px solid var(--line)}
+.parr-filleuls li.valide{border-left-color:var(--cible, #4a9a5a)}
+.parr-etapes{display:inline-flex;flex-wrap:wrap;gap:4px 10px;font-size:14px;color:var(--ink-2)}
+.parr-etapes span::before{content:"○ "}
+.parr-etapes span.fait{color:var(--ink)}
+.parr-etapes span.fait::before{content:"✓ ";color:#3f8f55}
+.parr-ok{color:#3f8f55;font-weight:600}
+.adm-parrain{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;background:var(--table-2)}
+.adm-parrain summary{cursor:pointer}
+.adm-parrain.suspect{border-color:var(--danger)}
+.adm-parr-alerte{color:var(--danger);font-weight:600;margin-left:6px}
 .bloc-profil h2,.adm-stats h2{font-size:19px;margin:0 0 8px}
 .adm-stats h2{margin-top:22px}
 .bloc-profil h3,.adm-stats h3{font-family:Cinzel,serif;font-size:15px;margin:18px 0 8px}
@@ -3343,7 +3361,15 @@ ajouterTraductions("en", {
   "Ticket de partie inconnu.":"Unknown game ticket.", "Ticket introuvable.":"Ticket not found.", "Trop de demandes en attente.":"Too many pending requests.",
   "Trop de parties commencées en une heure : patientez un peu.":"Too many games started in an hour: please wait a little.", "Trophée inconnu.":"Unknown trophy.",
   "Valeurs invalides : l’or et l’encre doivent être des nombres entiers positifs.":"Invalid values: gold and ink must be positive whole numbers.", "Version du jeu obsolète : rechargez la page.":"Outdated game version: reload the page.",
-  "Votre adversaire est toujours présent.":"Your opponent is still here.", "Changer ▾":"Change ▾", "Changer de deck":"Change deck", "Aucun deck complet :":"No complete deck:", "construire un deck":"build a deck", "Choisir votre deck":"Choose your deck", "Ce deck sert pour « Jouer », contre un joueur comme contre l’ordinateur en attendant.":"This deck is used for “Play”, against a player and against the computer while you wait.", "Avec :":"With:", "Inflige ce nombre de dégâts à une créature adverse choisie au hasard.":"Deals this much damage to a random enemy creature.", "Inflige ce nombre de dégâts à chaque créature adverse.":"Deals this much damage to each enemy creature.", "Vos créatures en jeu gagnent ce bonus d’attaque et de points de vie.":"Your creatures in play gain this attack and health bonus.", "Pose ce nombre de créatures sur votre plateau (des jetons : elles disparaissent à leur mort).":"Puts this many creatures on your board (tokens: they vanish when they die).", "Votre adversaire défausse ce nombre de cartes de sa main, de son choix.":"Your opponent discards this many cards of their choice from their hand.", "Équipe une de vos créatures : elle gagne ce bonus. Sans créature, votre héros gagne la puissance.":"Equips one of your creatures: it gains this bonus. Without a creature, your hero gains the power.", "Glossaire des symboles":"Symbol glossary", "Glossaire":"Glossary", "Tous les symboles des cartes":"Every symbol on the cards", "Ressources":"Resources", "Effets":"Effects", "Quand l’effet se déclenche":"When the effect triggers", "Capacités des créatures":"Creature abilities", "Sans symbole":"No symbol", "Effet immédiat quand vous jouez la carte.":"Immediate effect when you play the card.", "Bonus déclenché si une autre carte du panthéon indiqué par le symbole a été jouée ce tour.":"Bonus triggered if another card from the pantheon shown by the symbol was played this turn.", "Le chiffre à côté d’un symbole donne sa force :":"The number next to a symbol gives its strength:", "suivi du Courroux inflige 3 dégâts,":"followed by Wrath deals 3 damage,", "suivi du renfort donne +2 attaque et +1 PV.":"followed by reinforce gives +2 attack and +1 health.", "dure environ six semaines et propose une série d’étapes, ouvertes à intervalles réguliers (les travaux d’Héraclès, les mondes nordiques…). Elles s’enchaînent : une étape ne se débloque qu’une fois la précédente accomplie. Une étape ouverte le reste jusqu’à la fin de la saison : vous pouvez rattraper votre retard.":"lasts about six weeks and offers a series of stages, opening at regular intervals (the labours of Heracles, the Norse worlds…). They follow one another: a stage unlocks only once the previous one is completed. An opened stage stays open until the end of the season: you can catch up.", "Chaque étape compte plusieurs":"Each stage has several", ", qui rapportent un peu d’or ou d’encre. Elles comptent les parties jouées (contre l’ordinateur, en ligne ou en 2 contre 2) depuis le déblocage de l’étape. Une étape est accomplie quand toutes ses quêtes sont réclamées.":", which give a little gold or ink. They count games played (against the computer, online or in 2 vs 2) since the stage was unlocked. A stage is completed when all its quests are claimed.", "récompensent le nombre d’étapes accomplies : cartes de saison, paquets offerts, illustrations exclusives, titres.":"reward the number of stages completed: season cards, free packs, exclusive artwork, titles.", "ne s’obtiennent qu’en accomplissant les étapes de la saison ; elles rejoignent ensuite les paquets.":"can only be earned by completing the season’s stages; they then join the packs.", ", accomplissez ses étapes pour gagner des cartes exclusives et une illustration unique.":", complete its stages to earn exclusive cards and a unique artwork.", "Vitesse":"Speed", "Rapide":"Fast", "Normale":"Normal", "Cinématique":"Cinematic", "Vitesse des animations":"Animation speed", "« Réduites » garde les éclats et les chiffres, sans objets qui volent. « Rapide » accélère les combats ; les grands moments (VS, pouvoir divin, coup fatal) gardent leur ampleur. Pendant une animation, un clic sur le plateau l’accélère.":"“Reduced” keeps sparks and numbers, without flying objects. “Fast” speeds up fights; big moments (VS, divine power, final blow) keep their full scale. During an animation, click the board to speed it up.", "Pouvoir divin":"Divine power", "Cote":"Rating", "Ordinateur · Expert":"Computer · Expert", "Travail accompli !":"Labour complete!", "Top 10 !":"Top 10!", "Classement :":"Rating:", "Nouvelle carte !":"New card!", "Nouvelle illustration !":"New artwork!", "Génial !":"Awesome!", "Suivante":"Next", "paquet":"pack", "paquets":"packs", "1 contre 1 · saison":"1 vs 1 · season", "1 contre 1 · depuis toujours":"1 vs 1 · all time", "cote de la saison":"season rating", "au classement":"in the ranking", "pas encore classé":"not ranked yet", "jours avant la fin de la saison":"days until the season ends", "Aucune saison en cours.":"No season in progress.", "Jouer une partie classée":"Play a ranked game", "Jouer !":"Play!", "Cote":"Rating", "Rang":"Rank", "Joueur":"Player", "Classement de la saison":"Season ranking", "Récompenses de fin de saison":"End-of-season rewards", "Pour les joueurs ayant terminé au moins une partie classée pendant la saison. À la fin de la saison, toutes les cotes repartent à 1200.":"For players who finished at least one ranked game during the season. At the end of the season, all ratings go back to 1200.", "Place libre":"Free spot", "(vous)":"(you)", "La suite du classement":"The rest of the ranking", "Récompense":"Reward", "Fin de saison aujourd’hui":"Season ends today", "Fin de saison demain":"Season ends tomorrow", "Pas encore classé cette saison : jouez une partie en ligne.":"Not ranked yet this season: play an online game.", "Personne n’est encore classé cette saison. Soyez le premier sur le podium !":"Nobody is ranked yet this season. Be the first on the podium!", "Personne n’est encore classé en 2 contre 2 : soyez le premier sur le podium !":"Nobody is ranked in 2 vs 2 yet: be the first on the podium!", "Terminez au moins une partie classée cette saison pour recevoir une récompense.":"Finish at least one ranked game this season to earn a reward.", "Champions de la saison":"Champions of the season", "Actuellement :":"Currently:", "J’ai compris":"Got it", "Partie perdue pendant votre absence":"Game lost while you were away", "Cote :":"Rating:", "Vous n’êtes pas revenu à temps dans votre partie contre":"You did not come back in time to your game against", "Vous n’avez plus joué pendant plusieurs tours dans votre partie contre":"You stopped playing for several turns in your game against", "Défaite : vous n’êtes pas revenu à temps et votre adversaire a été déclaré vainqueur.":"Defeat: you did not come back in time and your opponent was declared the winner.", "Votre partie vous attend !":"Your game is waiting for you!", "C’est à vous de jouer.":"It’s your turn.", "Revenir dans la partie":"Back to the game", "Connexion…":"Connecting…", "Votre adversaire doit aussi être connecté pour reprendre.":"Your opponent must also be online to resume.", "Vous êtes l’hôte : la partie reprend dès que vous revenez.":"You are the host: the game resumes as soon as you return.", "Cette partie n’est plus disponible.":"This game is no longer available.", "Cette partie est terminée ou n’est plus disponible.":"This game is over or no longer available.", "Contre":"Against", "Affichée":"Displayed", "Pas encore obtenue.":"Not obtained yet.", "À trouver dans :":"Found in:", "Afficher cette illustration":"Display this artwork", "Illustration d’origine.":"Original artwork.", "Comment l’obtenir :":"How to get it:", "1 contre 1":"1 vs 1", "victoires contre l’ordinateur":"wins against the computer", "victoires contre un joueur":"wins against a player", "Vous avez déjà 9 decks : supprimez-en un pour en créer un nouveau.":"You already have 9 decks: delete one to create a new one.",
+  "Votre adversaire est toujours présent.":"Your opponent is still here.", "Changer ▾":"Change ▾", "Changer de deck":"Change deck", "Aucun deck complet :":"No complete deck:", "construire un deck":"build a deck", "Choisir votre deck":"Choose your deck", "Ce deck sert pour « Jouer », contre un joueur comme contre l’ordinateur en attendant.":"This deck is used for “Play”, against a player and against the computer while you wait.", "Avec :":"With:", "Parrainage":"Referrals", "Code de parrainage (facultatif)":"Referral code (optional)", "Code de parrainage":"Referral code",
+  "Copier le code":"Copy code", "Copier le lien d’invitation":"Copy invite link", "Partager":"Share", "Code copié.":"Code copied.", "Lien d’invitation copié.":"Invite link copied.",
+  "Votre parrain":"Your referrer", "Vous avez un parrain ?":"Were you invited?", "Aucun ami parrainé pour l’instant.":"No friends invited yet.",
+  "Indiquez le code de votre parrain.":"Enter your referrer’s code.", "Ce code de parrainage n’est pas valide.":"This referral code is not valid.",
+  "Ce code de parrainage n’existe pas.":"This referral code does not exist.", "Vous avez déjà un parrain.":"You already have a referrer.",
+  "Vous ne pouvez pas être votre propre parrain.":"You cannot refer yourself.", "Ce joueur est déjà votre filleul.":"This player is already your referral.",
+  "Ce parrain a atteint la limite de 50 filleuls.":"This referrer has reached the limit of 50 referrals.",
+  "Le code d’un parrain ne peut être saisi que dans les 72 heures après la création du compte.":"A referral code can only be entered within 72 hours of creating your account.",
+  "Inflige ce nombre de dégâts à une créature adverse choisie au hasard.":"Deals this much damage to a random enemy creature.", "Inflige ce nombre de dégâts à chaque créature adverse.":"Deals this much damage to each enemy creature.", "Vos créatures en jeu gagnent ce bonus d’attaque et de points de vie.":"Your creatures in play gain this attack and health bonus.", "Pose ce nombre de créatures sur votre plateau (des jetons : elles disparaissent à leur mort).":"Puts this many creatures on your board (tokens: they vanish when they die).", "Votre adversaire défausse ce nombre de cartes de sa main, de son choix.":"Your opponent discards this many cards of their choice from their hand.", "Équipe une de vos créatures : elle gagne ce bonus. Sans créature, votre héros gagne la puissance.":"Equips one of your creatures: it gains this bonus. Without a creature, your hero gains the power.", "Glossaire des symboles":"Symbol glossary", "Glossaire":"Glossary", "Tous les symboles des cartes":"Every symbol on the cards", "Ressources":"Resources", "Effets":"Effects", "Quand l’effet se déclenche":"When the effect triggers", "Capacités des créatures":"Creature abilities", "Sans symbole":"No symbol", "Effet immédiat quand vous jouez la carte.":"Immediate effect when you play the card.", "Bonus déclenché si une autre carte du panthéon indiqué par le symbole a été jouée ce tour.":"Bonus triggered if another card from the pantheon shown by the symbol was played this turn.", "Le chiffre à côté d’un symbole donne sa force :":"The number next to a symbol gives its strength:", "suivi du Courroux inflige 3 dégâts,":"followed by Wrath deals 3 damage,", "suivi du renfort donne +2 attaque et +1 PV.":"followed by reinforce gives +2 attack and +1 health.", "dure environ six semaines et propose une série d’étapes, ouvertes à intervalles réguliers (les travaux d’Héraclès, les mondes nordiques…). Elles s’enchaînent : une étape ne se débloque qu’une fois la précédente accomplie. Une étape ouverte le reste jusqu’à la fin de la saison : vous pouvez rattraper votre retard.":"lasts about six weeks and offers a series of stages, opening at regular intervals (the labours of Heracles, the Norse worlds…). They follow one another: a stage unlocks only once the previous one is completed. An opened stage stays open until the end of the season: you can catch up.", "Chaque étape compte plusieurs":"Each stage has several", ", qui rapportent un peu d’or ou d’encre. Elles comptent les parties jouées (contre l’ordinateur, en ligne ou en 2 contre 2) depuis le déblocage de l’étape. Une étape est accomplie quand toutes ses quêtes sont réclamées.":", which give a little gold or ink. They count games played (against the computer, online or in 2 vs 2) since the stage was unlocked. A stage is completed when all its quests are claimed.", "récompensent le nombre d’étapes accomplies : cartes de saison, paquets offerts, illustrations exclusives, titres.":"reward the number of stages completed: season cards, free packs, exclusive artwork, titles.", "ne s’obtiennent qu’en accomplissant les étapes de la saison ; elles rejoignent ensuite les paquets.":"can only be earned by completing the season’s stages; they then join the packs.", ", accomplissez ses étapes pour gagner des cartes exclusives et une illustration unique.":", complete its stages to earn exclusive cards and a unique artwork.", "Vitesse":"Speed", "Rapide":"Fast", "Normale":"Normal", "Cinématique":"Cinematic", "Vitesse des animations":"Animation speed", "« Réduites » garde les éclats et les chiffres, sans objets qui volent. « Rapide » accélère les combats ; les grands moments (VS, pouvoir divin, coup fatal) gardent leur ampleur. Pendant une animation, un clic sur le plateau l’accélère.":"“Reduced” keeps sparks and numbers, without flying objects. “Fast” speeds up fights; big moments (VS, divine power, final blow) keep their full scale. During an animation, click the board to speed it up.", "Pouvoir divin":"Divine power", "Cote":"Rating", "Ordinateur · Expert":"Computer · Expert", "Travail accompli !":"Labour complete!", "Top 10 !":"Top 10!", "Classement :":"Rating:", "Nouvelle carte !":"New card!", "Nouvelle illustration !":"New artwork!", "Génial !":"Awesome!", "Suivante":"Next", "paquet":"pack", "paquets":"packs", "1 contre 1 · saison":"1 vs 1 · season", "1 contre 1 · depuis toujours":"1 vs 1 · all time", "cote de la saison":"season rating", "au classement":"in the ranking", "pas encore classé":"not ranked yet", "jours avant la fin de la saison":"days until the season ends", "Aucune saison en cours.":"No season in progress.", "Jouer une partie classée":"Play a ranked game", "Jouer !":"Play!", "Cote":"Rating", "Rang":"Rank", "Joueur":"Player", "Classement de la saison":"Season ranking", "Récompenses de fin de saison":"End-of-season rewards", "Pour les joueurs ayant terminé au moins une partie classée pendant la saison. À la fin de la saison, toutes les cotes repartent à 1200.":"For players who finished at least one ranked game during the season. At the end of the season, all ratings go back to 1200.", "Place libre":"Free spot", "(vous)":"(you)", "La suite du classement":"The rest of the ranking", "Récompense":"Reward", "Fin de saison aujourd’hui":"Season ends today", "Fin de saison demain":"Season ends tomorrow", "Pas encore classé cette saison : jouez une partie en ligne.":"Not ranked yet this season: play an online game.", "Personne n’est encore classé cette saison. Soyez le premier sur le podium !":"Nobody is ranked yet this season. Be the first on the podium!", "Personne n’est encore classé en 2 contre 2 : soyez le premier sur le podium !":"Nobody is ranked in 2 vs 2 yet: be the first on the podium!", "Terminez au moins une partie classée cette saison pour recevoir une récompense.":"Finish at least one ranked game this season to earn a reward.", "Champions de la saison":"Champions of the season", "Actuellement :":"Currently:", "J’ai compris":"Got it", "Partie perdue pendant votre absence":"Game lost while you were away", "Cote :":"Rating:", "Vous n’êtes pas revenu à temps dans votre partie contre":"You did not come back in time to your game against", "Vous n’avez plus joué pendant plusieurs tours dans votre partie contre":"You stopped playing for several turns in your game against", "Défaite : vous n’êtes pas revenu à temps et votre adversaire a été déclaré vainqueur.":"Defeat: you did not come back in time and your opponent was declared the winner.", "Votre partie vous attend !":"Your game is waiting for you!", "C’est à vous de jouer.":"It’s your turn.", "Revenir dans la partie":"Back to the game", "Connexion…":"Connecting…", "Votre adversaire doit aussi être connecté pour reprendre.":"Your opponent must also be online to resume.", "Vous êtes l’hôte : la partie reprend dès que vous revenez.":"You are the host: the game resumes as soon as you return.", "Cette partie n’est plus disponible.":"This game is no longer available.", "Cette partie est terminée ou n’est plus disponible.":"This game is over or no longer available.", "Contre":"Against", "Affichée":"Displayed", "Pas encore obtenue.":"Not obtained yet.", "À trouver dans :":"Found in:", "Afficher cette illustration":"Display this artwork", "Illustration d’origine.":"Original artwork.", "Comment l’obtenir :":"How to get it:", "1 contre 1":"1 vs 1", "victoires contre l’ordinateur":"wins against the computer", "victoires contre un joueur":"wins against a player", "Vous avez déjà 9 decks : supprimez-en un pour en créer un nouveau.":"You already have 9 decks: delete one to create a new one.",
   "Vous avez déjà le nombre maximum d’exemplaires.":"You already have the maximum number of copies.", "Vous avez déjà remplacé une quête aujourd’hui.":"You have already replaced a quest today.",
   "Vous ne pouvez défier que vos amis.":"You can only challenge your friends.", "Vous ne pouvez inviter que vos amis.":"You can only invite your friends.",
   "Vous n’avez pas de paquet offert de ce type.":"You have no free pack of this type.", "Vous n’êtes pas dans ce salon.":"You are not in this lobby.",
@@ -5241,7 +5267,7 @@ function renderAdmin(){
     cle = actif.dataset.chemin ? `[data-chemin="${actif.dataset.chemin}"]` : actif.dataset.adm ? `[data-adm="${actif.dataset.adm}"]` : null;
     try { pos = actif.selectionStart; } catch(e) { pos = null; }
   }
-  const pages = {accueil:admAccueil, cartes:admCartes, regles:admRegles, heros:admHeros, factions:admFactions, donnees:admDonnees, serveur:admServeur, economie:admEconomie, stats:() => admStats("resume"), "stats-heros":() => admStats("heros"), "stats-cartes":() => admStats("cartes"), "stats-joueurs":() => PROG.fiche ? admFicheJoueur() : admStats("joueurs"), musiques:admMusiques, surveillance:admSurveillance, boosters:admBoosters, saisons:admSaisons, messages:admMessages, notes:admNotes, bruitages:admBruitages, "cadeaux-auto":admCadeauxAuto, traductions:admTraductions, animations:admAnimations, don:admDon, beta:admBeta, achats:admAchats};
+  const pages = {accueil:admAccueil, cartes:admCartes, regles:admRegles, heros:admHeros, factions:admFactions, donnees:admDonnees, serveur:admServeur, economie:admEconomie, stats:() => admStats("resume"), "stats-heros":() => admStats("heros"), "stats-cartes":() => admStats("cartes"), "stats-joueurs":() => PROG.fiche ? admFicheJoueur() : admStats("joueurs"), musiques:admMusiques, surveillance:admSurveillance, boosters:admBoosters, saisons:admSaisons, messages:admMessages, notes:admNotes, bruitages:admBruitages, "cadeaux-auto":admCadeauxAuto, parrainage:admParrainage, traductions:admTraductions, animations:admAnimations, don:admDon, beta:admBeta, achats:admAchats};
   // Mémoriser la position des listes et de la page avant de réafficher
   const defil = {}; app.querySelectorAll(".adm-items, .adm-menu, .grille-choix").forEach((el, k) => { defil[el.className + k] = el.scrollTop; });
   const yPage = window.scrollY;
@@ -5251,7 +5277,7 @@ function renderAdmin(){
     ["Accueil", [["accueil","Tableau de bord"]]],
     ["Contenu du jeu", [["cartes","Cartes"],["heros","Héros et divinités"],["factions","Panthéons"],["regles","Règles"]]],
     ["Économie et récompenses", [...(PROG.actif ? [["economie","Économie"]] : []), ["boosters","Boosters"],["saisons","Saisons"], ...(PROG.actif ? [["cadeaux-auto","Cadeaux automatiques"]] : [])]],
-    ...(PROG.actif ? [["Joueurs", [["stats-joueurs","Liste des joueurs"],["messages","Boîte aux lettres"],["surveillance","Surveillance", nbAlertes]]],
+    ...(PROG.actif ? [["Joueurs", [["stats-joueurs","Liste des joueurs"],["messages","Boîte aux lettres"],["surveillance","Surveillance", nbAlertes],["parrainage","Parrainage"]]],
                       ["Statistiques", [["stats","Vue d’ensemble"],["stats-heros","Par divinité"],["stats-cartes","Par carte"]]]] : []),
     ["Habillage", [["animations","Animations"],["musiques","Musiques"],["bruitages","Bruitages"],["traductions","Traductions"]]],
     ["Communication", [...(PROG.actif ? [["notes","Notes de mise à jour"]] : []), ["beta","Bêta test"]]],
@@ -5703,7 +5729,8 @@ function actionAdmin(act, id, el){
   switch(act){
     case "admin": ui.ecran = "admin"; planifierTraductionAuto(1500); break;
     case "admin-quitter": ui.ecran = "jeu"; S = null; break;
-    case "onglet": adm.onglet = id; adm.reset = false; break;
+    case "onglet": adm.onglet = id; adm.reset = false; if(id==="parrainage") adm.parrainage = null; break;
+    case "adm-parr-recharger": adm.parrainage = null; break;
     case "trad-filtre": adm.tradFiltre = id; break;
     case "trad-accepter-un": { const p = propositionTraduction(id); if(p){ fixerTraduction(id, p); sauver(); } break; }
     case "trad-suppr": fixerTraduction(id, ""); sauver(); break;
@@ -7378,7 +7405,25 @@ function actionProg(act, id){
     case "prog-boutique": ui.ecran = "boutique"; PROG.paquet = null; break;
     case "reglages-ouvrir": PROG.reglagesOuverts = true; break;
     case "reglages-fermer": PROG.reglagesOuverts = false; break;
-    case "prog-profil": ui.ecran = "profil"; PROG.formPseudo = null; chargerMesStats(false).then(() => { if(ui.ecran==="profil") renderProg(); }); break;
+    case "prog-profil": ui.ecran = "profil"; PROG.formPseudo = null; chargerParrainage(); chargerMesStats(false).then(() => { if(ui.ecran==="profil") renderProg(); }); break;
+    case "parr-copier-code": case "parr-copier-lien": {
+      const p = PROG.parrainage; if(!p) return true;
+      const t = act==="parr-copier-code" ? p.code : lienParrainage(p.code), ok = act==="parr-copier-code" ? "Code copié." : "Lien d’invitation copié.";
+      if(navigator.clipboard) navigator.clipboard.writeText(t).then(() => erreur(ok), () => erreur(t)); else erreur(t);
+      return true;
+    }
+    case "parr-partager": {
+      const p = PROG.parrainage; if(!p || !navigator.share) return true;
+      navigator.share({title:NOM_JEU, text:`Rejoins-moi sur ${NOM_JEU} ! Mon code de parrainage : ${p.code}`, url:lienParrainage(p.code)}).catch(() => {});
+      return true;
+    }
+    case "parr-saisir": {
+      const c = (PROG.formParrain || "").trim();
+      if(!c){ erreur("Indiquez le code de votre parrain."); return true; }
+      action(async () => { const r = await rpc("saisir_parrain", {p_code:c}); if(r && r.erreur) throw new Error(r.erreur); PROG.formParrain = ""; await chargerParrainage(); return r; },
+             r => `${r.parrain} est maintenant votre parrain.`);
+      return true;
+    }
     case "pseudo-sauver": {
       const v = (PROG.formPseudo ?? (PROG.profil && PROG.profil.pseudo) ?? "").trim();
       action(async () => { await rpc("definir_pseudo", {p:v}); PROG.formPseudo = null; }, "Pseudo enregistré.");
@@ -7527,6 +7572,7 @@ document.addEventListener("input", e => {
   if(k==="deckEnLigne"){ choisirDeckJouer(el.value); return; }
   if(k==="nomDeck"){ if(PROG.deckEdit) PROG.deckEdit.nom = el.value; return; }
   if(k==="pseudo"){ PROG.formPseudo = el.value; return; }
+  if(k==="codeParrain"){ PROG.formParrain = el.value; return; }
   if(k==="possedees") return;
   if(k in PROG.filtres){ PROG.filtres[k] = el.value; renderProg(); }
 });
@@ -7926,6 +7972,58 @@ function verifierTrophees(annoncer){
 // ----- Écran « Mon profil »
 const nf = n => (n || 0).toLocaleString(LOC());
 const pct = (v, n) => n ? Math.round(100*v/n) + " %" : "–";
+/* ----- Parrainage : code du joueur, ses filleuls, son parrain ----- */
+const lienParrainage = code => urlRetour() + "?parrain=" + encodeURIComponent(code);
+async function chargerParrainage(){
+  try { PROG.parrainage = await rpc("mon_parrainage"); PROG.parrainageErreur = null; }
+  catch(e) { PROG.parrainage = null; PROG.parrainageErreur = /function|does not exist|schema cache/i.test(e.message) ? "indisponible" : e.message; }
+  if(ui.ecran==="profil") renderProg();
+}
+function texteCadeauParrainage(c){
+  if(!c) return "";
+  const l = [];
+  if(c.paquets) l.push(c.paquets.length>1 ? `${c.paquets.length} boosters, un de chaque sorte` : "1 booster classique");
+  if(c.or) l.push(`${c.or} or`);
+  if(c.encre) l.push(`${c.encre} encres`);
+  return l.join(", ");
+}
+function htmlParrainage(){
+  const p = PROG.parrainage;
+  if(!p){
+    if(PROG.parrainageErreur==="indisponible") return "";
+    return `<section class="bloc-profil"><h2>Parrainage</h2>${PROG.parrainageErreur ? `<p class="aide">${esc(PROG.parrainageErreur)}</p>` : `<p class="attente">Chargement…</p>`}</section>`;
+  }
+  const progres = x => `<span class="parr-etapes"><span class="${x.parties_ia>=5 ? "fait" : ""}">${x.parties_ia} / 5 parties contre l’ordinateur</span><span class="${x.classees>=1 ? "fait" : ""}">${x.classees} / 1 partie classée</span></span>`;
+  const filleuls = p.filleuls || [];
+  const jusqua = p.saisie_jusqua ? new Date(p.saisie_jusqua).toLocaleString(LOC(), {weekday:"long", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit"}) : "";
+  return `<section class="bloc-profil bloc-parrainage">
+    <h2>Parrainage</h2>
+    <p class="aide">Invitez vos amis : ils indiquent votre code en créant leur compte (ou dans les 72 heures qui suivent). Dès qu’un ami a terminé <b>5 parties contre l’ordinateur</b> et <b>1 partie classée</b>, vous recevez une récompense dans votre boîte aux lettres.</p>
+    <div class="parr-code">
+      <span class="parr-code-val" data-sans-trad>${esc(p.code)}</span>
+      <div class="actions">
+        <button type="button" class="btn" data-act="parr-copier-code">Copier le code</button>
+        <button type="button" class="btn second" data-act="parr-copier-lien">Copier le lien d’invitation</button>
+        ${navigator.share ? `<button type="button" class="btn second" data-act="parr-partager">Partager</button>` : ""}
+      </div>
+    </div>
+    <ul class="parr-paliers">
+      <li><span class="ico-parr">🎁</span>1<sup>er</sup> ami, puis le 5<sup>e</sup>, le 10<sup>e</sup>, le 15<sup>e</sup>… : <b>1 booster classique</b></li>
+      <li><span class="ico-parr">🪙</span>2<sup>e</sup>, 4<sup>e</sup>, 6<sup>e</sup>… ami : <b>25 or</b></li>
+      <li><span class="ico-parr">💧</span>3<sup>e</sup>, 7<sup>e</sup>, 9<sup>e</sup>… ami : <b>10 encres</b></li>
+      <li><span class="ico-parr">👑</span>50<sup>e</sup> ami : <b>un booster de chaque sorte</b> (maximum : 50 amis)</li>
+    </ul>
+    <p class="parr-compte"><b>${p.valides} / ${p.max}</b> ami${p.valides>1 ? "s" : ""} validé${p.valides>1 ? "s" : ""}${p.prochain ? ` · prochaine récompense : <b>${esc(texteCadeauParrainage(p.prochain))}</b>` : " · maximum atteint, merci !"}</p>
+    ${filleuls.length ? `<ul class="parr-filleuls">${filleuls.map(x => `<li class="${x.valide ? "valide" : ""}"><b data-sans-trad>${esc(x.pseudo)}</b>
+      ${x.valide ? `<span class="parr-ok">✓ Validé${x.cadeau ? ` · ${esc(texteCadeauParrainage(x.cadeau))}` : ""}</span>` : progres(x)}</li>`).join("")}</ul>` : `<p class="aide">Aucun ami parrainé pour l’instant.</p>`}
+    ${p.mon_parrain ? `<h3>Votre parrain</h3>
+      <p><b data-sans-trad>${esc(p.mon_parrain.pseudo || "?")}</b> ${p.mon_parrain.valide ? `<span class="parr-ok">✓ Conditions remplies : votre parrain a reçu sa récompense.</span>` : `· pour qu’il reçoive sa récompense : ${progres(p.mon_parrain)}`}</p>`
+      : p.saisie_jusqua ? `<h3>Vous avez un parrain ?</h3>
+      <p class="aide">Indiquez son code jusqu’au ${esc(jusqua)}.</p>
+      <div class="ligne-pseudo"><input type="text" maxlength="20" data-prog="codeParrain" value="${esc(PROG.formParrain || "")}" placeholder="Code de parrainage" aria-label="Code de parrainage" spellcheck="false" style="text-transform:uppercase">
+        <button type="button" class="btn" data-act="parr-saisir" ${PROG.occupe ? "disabled" : ""}>Valider</button></div>` : ""}
+  </section>`;
+}
 function pageProfil(){
   const s = PROG.mesStats, pseudo = PROG.profil && PROG.profil.pseudo;
   const f = PROG.formPseudo ?? (pseudo || "");
@@ -7975,6 +8073,7 @@ function pageProfil(){
         <h2>Trophées</h2>
         <div class="trophees">${trophees}</div>
       </section>`}
+      ${htmlParrainage()}
     </div>`;
 }
 
@@ -8121,6 +8220,16 @@ document.addEventListener("change", e => {
    reconnecter tant qu’on ne s’est pas déconnecté.
    ============================================================ */
 PROG.porte = false; PROG.porteVue = "connexion"; PROG.emailNonConfirme = null;
+// Lien d’invitation d’un parrain (…?parrain=CODE) : le code est gardé et l’écran d’inscription s’ouvre
+(function(){
+  try {
+    const c = new URLSearchParams(location.search).get("parrain");
+    if(!c) return;
+    localStorage.setItem("parrain-code", c.trim().toUpperCase().slice(0, 20));
+    PROG.porteVue = "inscription";
+    history.replaceState(null, "", location.pathname + location.hash);
+  } catch(e) {}
+})();
 let presenceDemarree = false;
 function ouvrirPorte(){
   const e = compteEtat();
@@ -8128,6 +8237,21 @@ function ouvrirPorte(){
   PROG.porteVue = PROG.recuperation || e==="mdp" ? "mdp" : e==="attente" ? "attente" : e==="invite" ? "conversion"
     : ["inscription","oubli","info"].includes(PROG.porteVue) ? PROG.porteVue : "connexion";
   render();
+}
+// Code de parrain saisi à l’inscription (ou venu d’un lien) : envoyé au serveur une seule fois
+async function appliquerParrainEnAttente(){
+  const meta = (PROG.user && PROG.user.user_metadata) || {};
+  let code = ""; try { code = localStorage.getItem("parrain-code") || ""; } catch(e) {}
+  code = (code || meta.parrain || "").trim().toUpperCase();
+  if(!code || !PROG.user) return;
+  const cle = "parrain-essaye-" + PROG.user.id;
+  try { if(localStorage.getItem(cle)===code) return; } catch(e) {}
+  try {
+    const r = await rpc("saisir_parrain", {p_code:code});
+    try { localStorage.setItem(cle, code); localStorage.removeItem("parrain-code"); } catch(e) {}
+    if(r && r.ok) setTimeout(() => erreur(`Parrainage enregistré : ${r.parrain} est votre parrain.`), 1500);
+    else if(r && r.erreur && !/déjà un parrain/.test(r.erreur)) setTimeout(() => erreur(r.erreur), 1500);
+  } catch(e) {}   // serveur pas encore à jour : nouvel essai à la prochaine connexion
 }
 async function entrerJeu(){
   PROG.porte = false; PROG.erreur = ""; render();
@@ -8149,6 +8273,7 @@ async function entrerJeu(){
       try { await rpc("definir_pseudo", {p:ps}); await rafraichir(); }
       catch(e) { setTimeout(() => erreur(`Le pseudo « ${ps} » est déjà pris : choisissez-en un autre dans votre profil.`), 1500); }
     }
+    await appliquerParrainEnAttente();
     PROG.pret = true;
     if(!presenceDemarree){ presenceDemarree = true; demarrerPresence(); }
     chargerMesStats(false);
@@ -8161,6 +8286,7 @@ async function entrerJeu(){
 }
 function htmlPorte(){
   const v = PROG.porteVue, f = PROG.formCompte, occ = PROG.occupe ? "disabled" : "";
+  if(f.parrain===undefined) try { f.parrain = localStorage.getItem("parrain-code") || ""; } catch(e) { f.parrain = ""; }
   const champ = (cle, label, type, auto, extra) => `<label class="champ"><span>${label}</span><input type="${type}" data-compte="${cle}" autocomplete="${auto}" value="${type==="password" ? "" : esc(f[cle] || "")}" ${extra || ""}></label>`;
   const tete = `<div class="porte-tete"><h2 class="logo">${NOM_JEU}</h2><span class="sous-logo">Le choc des panthéons</span></div>`;
   const onglets = `<div class="onglets-porte" role="tablist">
@@ -8174,6 +8300,7 @@ function htmlPorte(){
       ${champ("email", "Adresse e-mail", "email", "email")}
       ${champ("mdp", "Mot de passe (8 caractères minimum, lettres et chiffres)", "password", "new-password")}
       ${champ("mdp2", "Confirmez le mot de passe", "password", "new-password")}
+      ${champ("parrain", "Code de parrainage (facultatif)", "text", "off", 'maxlength="20" spellcheck="false" style="text-transform:uppercase"')}
     </div>
     <div class="actions"><button type="button" class="btn" data-act="porte-inscrire" ${occ}>Créer mon compte</button></div>
     <p class="aide">Un e-mail de confirmation vous sera envoyé. Cliquez sur son lien pour activer votre compte.</p>`);
@@ -8240,8 +8367,11 @@ async function actionPorteAsync(act){
       if(!/^[\p{L}\p{N} _-]{3,20}$/u.test(pseudo)) return erreur("Le pseudo doit faire de 3 à 20 caractères : lettres, chiffres, espaces, tirets ou soulignés.");
       if(!emailValide(email)) return erreur("Cette adresse e-mail n’est pas valide.");
       if(!mdpValide()) return;
+      const parrain = (f.parrain || "").trim().toUpperCase();
+      if(parrain && !/^[A-Z0-9-]{4,20}$/.test(parrain)) return erreur("Ce code de parrainage n’est pas valide.");
+      try { if(parrain) localStorage.setItem("parrain-code", parrain); else localStorage.removeItem("parrain-code"); } catch(e) {}
       return tenter(async () => {
-        const { data, error } = await sb.auth.signUp({email, password:f.mdp, options:{emailRedirectTo:urlRetour(), data:{pseudo, mdp:true}}});
+        const { data, error } = await sb.auth.signUp({email, password:f.mdp, options:{emailRedirectTo:urlRetour(), data:{pseudo, mdp:true, ...(parrain ? {parrain} : {})}}});
         if(error) throw error;
         // Supabase ne signale pas toujours une adresse déjà inscrite : il renvoie alors un compte sans identité
         if(data && data.user && Array.isArray(data.user.identities) && data.user.identities.length===0)
@@ -9632,6 +9762,7 @@ const MOTIFS = {
   trop_de_parties:["Trop de parties en une heure", "Limite de parties par heure atteinte : programme automatique possible."],
   adversaire_invente:["Adversaire en ligne inventé", "Partie en ligne ouverte avec un adversaire inexistant ou soi-même."],
   mode_inconnu:["Mode de partie inconnu", "Appel au serveur avec un mode qui n’existe pas."],
+  parrainage_suspect:["Parrainage suspect", "Plus de 3 comptes créés le même jour avec le même code de parrain : faux comptes possibles. Détail dans la page Parrainage."],
   ancienne_version:["Ancienne version du jeu", "Page non rechargée depuis la mise à jour de sécurité. Généralement sans gravité."]
 };
 const LIBELLES_DETAILS = {ticket:"Ticket", ticket_d_un_autre_joueur:"Ticket d’un autre joueur", identifiant_envoye:"Identifiant envoyé", mode_du_ticket:"Mode réel",
@@ -10865,6 +10996,7 @@ function causeAlerte(a){
     case "deck_d_un_autre": return "Tentative de modifier un deck appartenant à un autre joueur.";
     case "trop_de_parties": return `${d.parties_en_une_heure} parties commencées en une heure (limite : ${d.limite}).`;
     case "paquet_offert_inexistant": return `Ouverture d’un paquet offert (« ${d.type} ») que le joueur ne possède pas.`;
+    case "parrainage_suspect": return `${d.filleuls_du_jour} comptes créés le ${d.jour} avec ce parrain : ${(d.pseudos || []).join(", ")}.`;
     case "variante_non_possedee": return `Affichage demandé d’une illustration non possédée (« ${d.variante} » pour la carte « ${nomCarteOuId(d.carte)} »).`;
     case "adversaire_invente": return "Partie en ligne ouverte avec un adversaire inexistant (ou avec soi-même).";
     case "mode_inconnu": return `Partie ouverte avec un mode inconnu (« ${d.mode} »).`;
@@ -12316,6 +12448,38 @@ function htmlReglageBruitages(){
 document.addEventListener("input", e => { if(e.target.hasAttribute && e.target.hasAttribute("data-bruitages-volume")){ const p = prefsBruitages(); p.volume = Number(e.target.value); sauverPrefsBruitages(p); } });
 document.addEventListener("change", e => { if(e.target.hasAttribute && e.target.hasAttribute("data-bruitages-volume")) lireSon("carte", {}); });
 
+/* ----- Administration : parrainage ----- */
+async function chargerAdmParrainage(){
+  adm.parrainage = {chargement:true};
+  try { adm.parrainage = (await rpc("admin_parrainages")) || {total:0, valides:0, parrains:[]}; adm.parrainageErreur = null; }
+  catch(e) { adm.parrainage = {total:0, valides:0, parrains:[]}; adm.parrainageErreur = /function|does not exist|schema cache/i.test(e.message) ? "Exécutez d’abord le script supabase-parrainage.sql dans Supabase." : e.message; }
+  if(adm.onglet==="parrainage") renderAdmin();
+}
+function admParrainage(){
+  if(!adm.parrainage || adm.parrainage.chargement){ if(!adm.parrainage && PROG.pret) chargerAdmParrainage(); return `<div class="adm-page"><h2>Parrainage</h2><p class="attente">Chargement…</p></div>`; }
+  const P = adm.parrainage, jour = d => d ? new Date(d).toLocaleDateString(LOC(), {day:"numeric", month:"short", year:"numeric"}) : "—";
+  const suspects = (P.parrains || []).filter(x => (x.max_jour || 0) > 3).length;
+  return `<div class="adm-page adm-parrainage">
+    <h2>Parrainage</h2>
+    <p class="aide">Un filleul est validé quand il a terminé 5 parties contre l’ordinateur et 1 partie classée. Le parrain reçoit alors sa récompense dans sa boîte aux lettres : 1<sup>er</sup> filleul et multiples de 5 → 1 booster classique, autres rangs pairs → 25 or, autres rangs impairs → 10 encres, 50<sup>e</sup> → un booster de chaque sorte. Maximum 50 filleuls validés par parrain. Une alerte apparaît dans la Surveillance quand plus de 3 comptes créés le même jour utilisent le même parrain.</p>
+    ${adm.parrainageErreur ? `<p style="color:var(--danger)">${esc(adm.parrainageErreur)}</p>` : ""}
+    <div class="tuiles">
+      <div class="tuile"><b>${nf(P.total || 0)}</b><span>filleuls inscrits</span></div>
+      <div class="tuile"><b>${nf(P.valides || 0)}</b><span>filleuls validés</span></div>
+      <div class="tuile"><b>${nf((P.parrains || []).length)}</b><span>parrains</span></div>
+      <div class="tuile"><b>${nf(suspects)}</b><span>parrain${suspects>1 ? "s" : ""} à surveiller</span></div>
+    </div>
+    <div class="adm-actions"><button type="button" class="btn second" data-act="adm-parr-recharger">Actualiser</button></div>
+    ${(P.parrains || []).length ? (P.parrains || []).map(x => `<details class="adm-parrain ${(x.max_jour || 0)>3 ? "suspect" : ""}">
+      <summary><b>${esc(x.pseudo)}</b> <code>${esc(x.code || "")}</code> · ${nf(x.valides)} validé${x.valides>1 ? "s" : ""} · ${nf(x.en_attente)} en attente
+        ${(x.max_jour || 0)>3 ? `<span class="adm-parr-alerte">⚠ ${x.max_jour} inscriptions le même jour</span>` : ""}</summary>
+      <div class="tableau-defile"><table class="tableau"><thead><tr><th>Filleul</th><th>Compte créé</th><th>Contre l’ordinateur</th><th>Classées</th><th>État</th></tr></thead><tbody>
+        ${(x.filleuls || []).map(f => `<tr><td>${esc(f.pseudo)}</td><td>${jour(f.inscrit)}</td><td>${nf(f.parties_ia)} / 5</td><td>${nf(f.classees)} / 1</td>
+          <td>${f.valide ? `Validé le ${jour(f.valide)} (n° ${f.rang})${f.cadeau ? ` · ${esc(texteCadeauParrainage(f.cadeau))}` : " · au-delà de 50, sans récompense"}` : "En attente"}</td></tr>`).join("")}
+      </tbody></table></div></details>`).join("") : `<p class="aide">Aucun parrainage pour l’instant.</p>`}
+  </div>`;
+}
+
 /* ----- Administration : cadeaux automatiques selon le nombre de parties jouées ----- */
 async function chargerPaliersAuto(){
   try { adm.paliersAuto = (await rpc("admin_paliers_parties")) || []; adm.paliersAutoErreur = null; }
@@ -13725,7 +13889,7 @@ async function recyclerToutSurplus(){
 }
 
 /* ----- Administration : tableau de bord ----- */
-const ICONES_ADMIN = {economie:"🪙", animations:"🎬", accueil:"🏠", achats:"💶", beta:"🧪", don:"❤", traductions:"🌐", cartes:"🃏", heros:"👑", factions:"🏛", regles:"📜", boosters:"🎁", saisons:"🗓", "cadeaux-auto":"🎀",
+const ICONES_ADMIN = {parrainage:"🤝", economie:"🪙", animations:"🎬", accueil:"🏠", achats:"💶", beta:"🧪", don:"❤", traductions:"🌐", cartes:"🃏", heros:"👑", factions:"🏛", regles:"📜", boosters:"🎁", saisons:"🗓", "cadeaux-auto":"🎀",
   "stats-joueurs":"👥", messages:"✉", surveillance:"🛡", stats:"📊", "stats-heros":"⚔", "stats-cartes":"📈", musiques:"🎵", bruitages:"🔊",
   notes:"📰", donnees:"💾", serveur:"🖥"};
 const marquerModifie = () => { try { localStorage.setItem("config-modifiee", String(Date.now())); } catch(e) {} };

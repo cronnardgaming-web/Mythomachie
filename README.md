@@ -544,3 +544,12 @@ Les cartes n'affichent plus de phrases : chaque effet a un symbole et un nom, su
 - Le gain de PV d’un équipement (ou d’un renfort +X/+X) n’est plus affiché comme un soin : un seul indicateur doré « +3/+3 ».
 - Indicateurs flottants mis en file par cible : jamais deux nombres l’un sur l’autre ; ils se suivent (≈0,3 s d’écart, accéléré par le clic) et s’empilent.
 - Héros : quand dégâts et soin arrivent dans le même enchaînement, chacun a son indicateur au moment de son effet, au lieu d’un seul total.
+
+## Parrainage
+Script : `supabase-parrainage.sql` (après supabase-social.sql, supabase-classement.sql et supabase-surveillance.sql ; relançable).
+- Chaque joueur a un code (Profil → Parrainage) avec boutons Copier le code / Copier le lien d’invitation (`…?parrain=CODE` ouvre directement « Créer un compte » avec le code rempli).
+- Le code se saisit à l’inscription ou dans le profil, dans les 72 h après la création du compte, une seule fois.
+- Filleul validé quand il a terminé 5 parties contre l’ordinateur et 1 partie classée 1v1 (toute partie en ligne qui compte pour le classement, avec un code ou par recherche d’adversaire). Vérifié automatiquement par le serveur à chaque partie.
+- Récompense du parrain dans sa boîte aux lettres : 1er et multiples de 5 → 1 booster classique ; autres pairs → 25 or ; autres impairs → 10 encres ; 50e → un booster de chaque sorte (classique + chaque panthéon sorti). Maximum 50 filleuls validés, ensuite le code est refusé.
+- Aucune restriction entre parrain et filleul qui jouent ensemble. Alerte « Parrainage suspect » dans la Surveillance quand plus de 3 comptes créés le même jour utilisent le même parrain.
+- Admin → Joueurs → Parrainage : tous les parrains, leurs filleuls, leur progression et les récompenses versées.
