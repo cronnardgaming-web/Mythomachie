@@ -566,7 +566,7 @@ Script : `supabase-moderation.sql` (après supabase-social.sql et supabase-secur
 
 ## Informations légales
 - Pages Mentions légales, Confidentialité, Conditions d’utilisation et Conditions de vente, ouvertes en fenêtre depuis : l’accueil (lien « Mentions légales »), les Réglages, l’écran de connexion/inscription (« En créant un compte, vous acceptez… ») et la boutique / la fenêtre d’achat.
-- Les champs d’identité se remplissent dans Admin → Communication → Informations légales (nom commercial, statut, responsable, SIRET, adresse, e-mail, mention TVA, médiateur de la consommation, région Supabase, date de mise à jour). Tant qu’un champ manque, il apparaît surligné « [… à compléter] » dans les pages, et les offres payantes ne peuvent pas être activées. Exporter config.json pour publier.
+- Les champs d’identité se remplissent dans Admin → Communication → Informations légales (nom commercial, statut, responsable, SIRET, adresse, e-mail, mention TVA, région Supabase, date de mise à jour). Tant qu’un champ manque, il apparaît surligné « [… à compléter] » dans les pages, et les offres payantes ne peuvent pas être activées. Exporter config.json pour publier.
 
 ## Boutique payante (PayPal)
 Fichiers : `supabase-boutique-payante.sql` et `supabase/functions/paypal/index.ts`.

@@ -8063,7 +8063,6 @@ const lg = k => { const v = String(legal()[k] || "").trim(); return v ? esc(v) :
 const CHAMPS_LEGAUX = [
   ["editeur", "Nom commercial"], ["statut", "Statut juridique"], ["responsable", "Nom et prénom du responsable"], ["siret", "Numéro SIRET"],
   ["adresse", "Adresse postale"], ["email", "Adresse e-mail de contact"], ["tva", "Mention TVA"],
-  ["mediateur", "Nom du médiateur de la consommation"], ["mediateur_site", "Site du médiateur"], ["mediateur_adresse", "Adresse du médiateur"],
   ["region", "Région d’hébergement des données Supabase"], ["maj", "Date de dernière mise à jour"]
 ];
 const champsLegauxManquants = () => CHAMPS_LEGAUX.filter(([k]) => !String(legal()[k] || "").trim()).map(([, l]) => l);
@@ -8136,7 +8135,7 @@ function texteLegal(k){
     <h3>6. Droit de rétractation</h3><p>Conformément à l’article L221-28 13° du Code de la consommation, le droit de rétractation de 14 jours ne s’applique pas aux contenus numériques fournis immédiatement, lorsque l’acheteur a donné son accord exprès à cette exécution immédiate et reconnu perdre ainsi son droit de rétractation. Cet accord est demandé avant chaque achat.</p>
     <h3>7. Garantie et problèmes</h3><p>Vous bénéficiez de la garantie légale de conformité des contenus numériques (articles L224-25-12 et suivants du Code de la consommation). Si un achat n’a pas été crédité ou ne fonctionne pas, contactez ${contact} en indiquant le numéro de transaction PayPal : le contenu sera crédité ou l’achat remboursé. Un paiement contesté ou remboursé auprès de PayPal entraîne le retrait du contenu correspondant.</p>
     <h3>8. Compte suspendu ou supprimé</h3><p>Les contenus achetés restent liés à votre compte. En cas de suspension ou de suppression du compte pour un manquement grave aux conditions d’utilisation, les contenus déjà utilisés ne sont pas remboursés.</p>
-    <h3>9. Médiation</h3><p>En cas de litige, vous pouvez d’abord écrire à ${lg("email")}. À défaut d’accord, vous pouvez recourir gratuitement au médiateur de la consommation : ${lg("mediateur")}, ${lg("mediateur_site")}, ${lg("mediateur_adresse")}.</p>
+    <h3>9. Réclamations</h3><p>En cas de litige, écrivez à ${contact} : nous chercherons ensemble une solution amiable.</p>
     <h3>10. Données personnelles et droit applicable</h3><p>Voir la page ${lienLegal("confidentialite", "Confidentialité")}. Les présentes conditions sont soumises au droit français.</p>`;
   return "";
 }
@@ -8169,7 +8168,7 @@ function admLegal(){
     <p class="aide">Ces informations remplissent automatiquement les pages Mentions légales, Confidentialité, Conditions d’utilisation et Conditions de vente, accessibles aux joueurs depuis l’accueil, les réglages, l’inscription et la boutique. Elles sont publiques (comme sur tout site professionnel).</p>
     ${manque.length ? `<p class="avertissement">À compléter avant d’ouvrir la boutique payante : ${manque.map(esc).join(", ")}.</p>` : `<p class="ok-legal">✓ Toutes les informations sont remplies.</p>`}
     <div class="champs">${CHAMPS_LEGAUX.map(([k, l]) => champTexte(l + (LEGAL_DEFAUT[k] ? " (par défaut : " + LEGAL_DEFAUT[k] + ")" : ""), "legal." + k, L[k] ?? "")).join("")}</div>
-    <p class="aide">Médiateur de la consommation : obligatoire pour vendre à des particuliers, même en micro-entreprise (adhésion de 30 à 80 € par an environ, liste officielle sur economie.gouv.fr/mediation-conso). Région Supabase : visible dans Supabase → Project Settings → General (ex. « Europe de l’Ouest (Irlande) »).</p>
+    <p class="aide">Région Supabase : visible dans Supabase → Project Settings → General (ex. « Europe de l’Ouest (Irlande) »).</p>
     <div class="actions actions-gauche">${PAGES_LEGALES.map(([k, t]) => `<button type="button" class="btn second" data-legal="${k}">Voir : ${t}</button>`).join("")}</div>
   </div>`;
 }
