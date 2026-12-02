@@ -224,6 +224,65 @@ fieldset.survol{border-color:var(--cible);border-style:dashed;border-width:2px}
 .adm-stats select{font:inherit;font-size:15px;color:var(--ink);background:var(--table);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
 .page-profil{display:flex;flex-direction:column;gap:16px;max-width:1000px}
 .bloc-profil{background:var(--zone);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.hall-icone.ico-texte{font-size:19px;line-height:1}
+.boite-legal{max-width:760px;width:100%;max-height:calc(100vh - 32px);display:flex;flex-direction:column}
+.onglets-legal{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.onglets-legal button{font:inherit;font-size:14px;padding:6px 12px;border-radius:16px;border:1px solid var(--line);background:var(--table-2);color:var(--ink);cursor:pointer}
+.onglets-legal button.actif{background:var(--bronze, #b08a4a);color:#fff;border-color:transparent}
+.texte-legal{overflow:auto;flex:1 1 auto;padding-right:6px;font-size:15px;line-height:1.5}
+.texte-legal h2{margin-top:0}
+.texte-legal h3{font-size:16px;margin:16px 0 6px}
+.texte-legal ul{padding-left:20px}
+.legal-manque{background:#ffe2a8;color:#7a3c00;padding:0 4px;border-radius:3px;font-weight:600}
+.liens-legaux{display:flex;flex-wrap:wrap;gap:4px 8px}
+.ok-legal{color:#3f8f55;font-weight:600}
+.ico-texte-hall{font-size:17px;width:22px;display:inline-block;text-align:center}
+.boutique-payante{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.offres-payantes{display:grid;grid-template-columns:repeat(auto-fill, minmax(170px, 1fr));gap:12px;margin-bottom:10px}
+.offre-payante{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--zone);border:1px solid var(--line);border-radius:12px;padding:14px 10px}
+.offre-payante .btn{width:100%}
+.visuel-offre{font-size:42px;line-height:1.1}
+.visuel-offre.carte-offre{width:110px;font-size:inherit}
+.visuel-offre.carte-offre .carte{width:110px}
+.etiquette-offre{position:absolute;top:8px;right:8px;background:var(--danger);color:#fff;font-size:12px;font-weight:700;padding:2px 7px;border-radius:10px}
+.nom-offre{font-size:16px}
+.boite-achat{max-width:480px;width:100%;max-height:calc(100vh - 32px);overflow:auto}
+.prix-achat{font-size:26px;font-weight:700;margin:4px 0 12px}
+.case-achat{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:15px;line-height:1.4}
+.case-achat input{margin-top:4px;flex:none;width:18px;height:18px}
+.zone-paypal{min-height:60px;margin:12px 0;background:#fff;border-radius:8px;padding:8px}
+.tableau-offres input[type=text]{width:130px}
+.tableau-offres input[type=number]{width:80px}
+.tableau-offres tr.inactive{opacity:.6}
+.adm-boutique-payante .champs input,.adm-legal .champs input{min-width:min(420px, 100%)}
+body.compact .hall-icone.ico-texte{font-size:16px}
+.hall-icone svg{width:22px;height:22px}
+.fond-signal{position:fixed;inset:0;z-index:9000;background:rgba(10,8,5,.55);display:grid;place-items:center;padding:16px}
+.boite-signal{max-width:560px;width:100%;max-height:calc(100vh - 32px);overflow:auto}
+.boite-signal textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;color:var(--ink);background:var(--table);border:1px solid var(--line);border-radius:6px;padding:8px}
+.boite-signal .champ{display:block;margin:10px 0}
+.boite-signal .champ input{width:100%;box-sizing:border-box}
+.sig-erreur{color:var(--danger);min-height:1.2em;margin:4px 0}
+.actions-gauche{justify-content:flex-start;flex-wrap:wrap}
+.sig-filtres{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.sig-filtres .btn{width:auto;padding:6px 14px;font-size:14px}
+.sig-item{border:1px solid var(--line);border-left:5px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;background:var(--table-2)}
+.sig-item.sig-nouveau{border-left-color:var(--danger)}
+.sig-item.sig-traite{opacity:.75;border-left-color:#3f8f55}
+.sig-item textarea{width:100%;box-sizing:border-box;font:inherit;margin-top:6px}
+.sig-badge{font-size:13px;padding:1px 8px;border-radius:10px;background:var(--zone);border:1px solid var(--line)}
+.sig-texte{white-space:pre-wrap;margin:8px 0}
+.sig-reponse{background:var(--zone);padding:6px 10px;border-radius:6px}
+.sig-contexte{font-size:13px;color:var(--ink-2)}
+.sig-journal{margin:2px 0 4px;padding-left:20px}
+.sig-err li{color:var(--danger)}
+.fiche-ips{list-style:none;padding:0;display:grid;gap:6px}
+.fiche-ips li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.ip-bloquee{color:var(--danger)}
+.zone-danger{margin-top:14px;border:1px solid var(--danger);border-radius:8px;padding:8px 12px}
+.zone-danger summary{cursor:pointer;color:var(--danger);font-weight:600}
+.btn.btn-danger{background:var(--danger);border-color:var(--danger);color:#fff}
+.champ-large{flex:1 1 260px}
 .parr-code{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0}
 .parr-code .actions{margin:0}
 .parr-code-val{font-family:Cinzel,"Times New Roman",serif;font-weight:700;font-size:24px;letter-spacing:.08em;padding:6px 14px;border:2px dashed var(--bronze, #b08a4a);border-radius:8px;background:var(--table-2);user-select:all}
@@ -4773,6 +4832,7 @@ function render(){
     <span class="tour-info">Tour ${tourAffiche()}</span><span class="pastille-tour ${finAnnoncee() ? "" : S.courant===me || S.mode==="duo" ? "a-moi" : "adverse"}">${finAnnoncee() ? "Partie terminée" : S.mode==="duo" ? `Au tour de ${esc(S.joueurs[S.courant].nom)}` : S.courant===me ? "À vous de jouer" : S.mode==="ia" ? "Tour de l’ordinateur" : "Tour de l’adversaire"}</span>
     ${htmlSon(false)}
     <button type="button" class="btn-discret bouton-glossaire-compact" data-act="glossaire" aria-label="Glossaire des symboles" title="Glossaire des symboles">📖</button>
+    ${PROG.actif && PROG.pret && !S.tuto ? `<button type="button" class="btn-discret bouton-signal-jeu" data-signal="bug" aria-label="Signaler un bug" title="Signaler un bug">🐞</button>` : ""}
     <button type="button" class="btn-discret" data-act="nouvelle">${enLigne() ? "Quitter la partie" : "Nouvelle partie"}</button>
   </header>
   <div class="table-jeu">
@@ -5267,7 +5327,7 @@ function renderAdmin(){
     cle = actif.dataset.chemin ? `[data-chemin="${actif.dataset.chemin}"]` : actif.dataset.adm ? `[data-adm="${actif.dataset.adm}"]` : null;
     try { pos = actif.selectionStart; } catch(e) { pos = null; }
   }
-  const pages = {accueil:admAccueil, cartes:admCartes, regles:admRegles, heros:admHeros, factions:admFactions, donnees:admDonnees, serveur:admServeur, economie:admEconomie, stats:() => admStats("resume"), "stats-heros":() => admStats("heros"), "stats-cartes":() => admStats("cartes"), "stats-joueurs":() => PROG.fiche ? admFicheJoueur() : admStats("joueurs"), musiques:admMusiques, surveillance:admSurveillance, boosters:admBoosters, saisons:admSaisons, messages:admMessages, notes:admNotes, bruitages:admBruitages, "cadeaux-auto":admCadeauxAuto, parrainage:admParrainage, traductions:admTraductions, animations:admAnimations, don:admDon, beta:admBeta, achats:admAchats};
+  const pages = {accueil:admAccueil, cartes:admCartes, regles:admRegles, heros:admHeros, factions:admFactions, donnees:admDonnees, serveur:admServeur, economie:admEconomie, stats:() => admStats("resume"), "stats-heros":() => admStats("heros"), "stats-cartes":() => admStats("cartes"), "stats-joueurs":() => PROG.fiche ? admFicheJoueur() : admStats("joueurs"), musiques:admMusiques, surveillance:admSurveillance, boosters:admBoosters, saisons:admSaisons, messages:admMessages, notes:admNotes, bruitages:admBruitages, "cadeaux-auto":admCadeauxAuto, parrainage:admParrainage, signalements:admSignalements, sanctions:admSanctions, legal:admLegal, "boutique-payante":admBoutiquePayante, traductions:admTraductions, animations:admAnimations, don:admDon, beta:admBeta, achats:admAchats};
   // Mémoriser la position des listes et de la page avant de réafficher
   const defil = {}; app.querySelectorAll(".adm-items, .adm-menu, .grille-choix").forEach((el, k) => { defil[el.className + k] = el.scrollTop; });
   const yPage = window.scrollY;
@@ -5277,11 +5337,11 @@ function renderAdmin(){
     ["Accueil", [["accueil","Tableau de bord"]]],
     ["Contenu du jeu", [["cartes","Cartes"],["heros","Héros et divinités"],["factions","Panthéons"],["regles","Règles"]]],
     ["Économie et récompenses", [...(PROG.actif ? [["economie","Économie"]] : []), ["boosters","Boosters"],["saisons","Saisons"], ...(PROG.actif ? [["cadeaux-auto","Cadeaux automatiques"]] : [])]],
-    ...(PROG.actif ? [["Joueurs", [["stats-joueurs","Liste des joueurs"],["messages","Boîte aux lettres"],["surveillance","Surveillance", nbAlertes],["parrainage","Parrainage"]]],
+    ...(PROG.actif ? [["Joueurs", [["stats-joueurs","Liste des joueurs"],["messages","Boîte aux lettres"],["surveillance","Surveillance", nbAlertes],["signalements","Signalements", adm.signalements ? adm.signalements.nouveaux : 0],["sanctions","Sanctions"],["parrainage","Parrainage"]]],
                       ["Statistiques", [["stats","Vue d’ensemble"],["stats-heros","Par divinité"],["stats-cartes","Par carte"]]]] : []),
     ["Habillage", [["animations","Animations"],["musiques","Musiques"],["bruitages","Bruitages"],["traductions","Traductions"]]],
-    ["Communication", [...(PROG.actif ? [["notes","Notes de mise à jour"]] : []), ["beta","Bêta test"]]],
-    ["Finances", [["don","Soutenir le jeu"], ...(PROG.actif ? [["achats","Achats et soutiens"]] : [])]],
+    ["Communication", [...(PROG.actif ? [["notes","Notes de mise à jour"]] : []), ["beta","Bêta test"], ["legal","Informations légales"]]],
+    ["Finances", [["don","Soutenir le jeu"], ...(PROG.actif ? [["boutique-payante","Boutique payante"], ["achats","Achats et soutiens"]] : [])]],
     ["Technique", [["donnees","Sauvegarde et publication"], ...(PROG.actif ? [["serveur","Serveur"]] : [])]]
   ];
   if(!groupes.some(([, l]) => l.some(([k]) => k===adm.onglet))) adm.onglet = "accueil";
@@ -5683,6 +5743,7 @@ function actionAdmin(act, id, el){
   if(act==="achats-csv" || act.startsWith("achat-")){ actionAchats(act, id); return; }
   if(act.startsWith("son-")){ actionBruitages(act, id); return; }
   if(act.startsWith("pauto-")){ actionCadeauxAuto(act, id); return; }
+  if(act.startsWith("offre-")){ actionBoutiquePayante(act, id); return; }
   if(act.startsWith("msg-") || act.startsWith("note-")){ actionCommunication(act, id); return; }
   if(act==="devotion-creer"){ const [b, f] = String(id).split("|"); creerVersionDevotion(b, f); return; }
   if(act==="son"){ basculerSon(); return renderAdmin(); }
@@ -5729,7 +5790,23 @@ function actionAdmin(act, id, el){
   switch(act){
     case "admin": ui.ecran = "admin"; planifierTraductionAuto(1500); break;
     case "admin-quitter": ui.ecran = "jeu"; S = null; break;
-    case "onglet": adm.onglet = id; adm.reset = false; if(id==="parrainage") adm.parrainage = null; break;
+    case "onglet": adm.onglet = id; adm.reset = false; if(id==="parrainage") adm.parrainage = null; if(id==="signalements") adm.signalements = null; if(id==="sanctions") adm.sanctions = null; if(id==="boutique-payante") adm.offres = null; break;
+    case "sig-filtre": adm.sigFiltre = id || null; adm.signalements = null; break;
+    case "sig-statut": case "sig-repondre": {
+      const [n, statut] = String(id).split(":"), ta = document.getElementById("sig-rep-" + n);
+      const rep = act==="sig-repondre" && ta ? ta.value.trim() : "";
+      if(act==="sig-repondre" && !rep) return erreur("Écrivez d’abord votre réponse.");
+      rpc("admin_maj_signalement", {p_id:Number(n), p_statut:act==="sig-repondre" ? "traite" : statut, p_reponse:rep})
+        .then(() => { if(rep) erreur("Réponse envoyée dans sa boîte aux lettres."); adm.signalements = null; renderAdmin(); }, e => erreur(e.message));
+      return;
+    }
+    case "sanc-lever": rpc("admin_lever_ban", {p_joueur:id}).then(() => { erreur("Bannissement levé."); adm.sanctions = null; renderAdmin(); }, e => erreur(e.message)); return;
+    case "sanc-debloquer-ip": rpc("admin_debloquer_ip", {p_ip:id}).then(() => { erreur("Adresse débloquée."); adm.sanctions = null; if(PROG.fiche && PROG.fiche.id) chargerFicheJoueur(PROG.fiche.id); else renderAdmin(); }, e => erreur(e.message)); return;
+    case "sanc-bloquer-ip-manuelle": {
+      const ip = (document.getElementById("sanc-ip") || {}).value || "", motif = (document.getElementById("sanc-ip-motif") || {}).value || "";
+      if(!ip.trim()) return erreur("Indiquez une adresse IP.");
+      rpc("admin_bloquer_ip", {p_ip:ip.trim(), p_motif:motif, p_joueur:null}).then(() => { erreur("Adresse bloquée."); adm.sanctions = null; renderAdmin(); }, e => erreur(e.message)); return;
+    }
     case "adm-parr-recharger": adm.parrainage = null; break;
     case "trad-filtre": adm.tradFiltre = id; break;
     case "trad-accepter-un": { const p = propositionTraduction(id); if(p){ fixerTraduction(id, p); sauver(); } break; }
@@ -7363,6 +7440,7 @@ function pageBoutique(){
         <div class="offre-texte"><h2>${esc(o.nom)}</h2><p class="aide">${esc(o.desc)}</p>
           <button type="button" class="btn" data-act="paquet-acheter" data-id="${o.id}" ${manque || PROG.occupe ? "disabled" : ""}>Acheter pour ${prix} or</button></div>
       </div>`).join("")}</div>
+      ${PROG.paquet ? "" : htmlBoutiquePayante()}
     </div>`;
 }
 
@@ -7402,10 +7480,10 @@ function actionProg(act, id){
     case "prog-accueil": ui.ecran = "jeu"; S = null; PROG.paquet = null; PROG.sel = null; PROG.zoom = false; break;
     case "prog-collection": ui.ecran = "collection"; PROG.sel = null; PROG.zoom = false; PROG.choixDeck = null; break;
     case "prog-decks": ui.ecran = "decks"; PROG.deckEdit = null; PROG.supprDeck = null; PROG.choixDeck = null; break;
-    case "prog-boutique": ui.ecran = "boutique"; PROG.paquet = null; break;
+    case "prog-boutique": ui.ecran = "boutique"; PROG.paquet = null; chargerBoutiquePayante(); break;
     case "reglages-ouvrir": PROG.reglagesOuverts = true; break;
     case "reglages-fermer": PROG.reglagesOuverts = false; break;
-    case "prog-profil": ui.ecran = "profil"; PROG.formPseudo = null; chargerParrainage(); chargerMesStats(false).then(() => { if(ui.ecran==="profil") renderProg(); }); break;
+    case "prog-profil": ui.ecran = "profil"; PROG.formPseudo = null; chargerParrainage(); chargerMesAchats(); chargerMesStats(false).then(() => { if(ui.ecran==="profil") renderProg(); }); break;
     case "parr-copier-code": case "parr-copier-lien": {
       const p = PROG.parrainage; if(!p) return true;
       const t = act==="parr-copier-code" ? p.code : lienParrainage(p.code), ok = act==="parr-copier-code" ? "Code copié." : "Lien d’invitation copié.";
@@ -7685,6 +7763,7 @@ function compteEtat(){
 function traduireErreur(m){
   const t = String(m || "");
   if(/invalid login credentials/i.test(t)) return "Adresse e-mail ou mot de passe incorrect.";
+  if(/user is banned|banned/i.test(t)) return "Ce compte est suspendu.";
   if(/already (been )?registered|already exists|email_exists|user_already_exists/i.test(t)) return "Un compte existe déjà avec cette adresse : connectez-vous, ou utilisez « Mot de passe oublié ».";
   if(/rate limit|too many/i.test(t)) return "Trop d’e-mails envoyés pour le moment : réessayez un peu plus tard.";
   if(/at least \d+ characters|weak|password should/i.test(t)) return "Mot de passe trop faible : utilisez au moins 8 caractères, avec des lettres et des chiffres.";
@@ -7972,6 +8051,394 @@ function verifierTrophees(annoncer){
 // ----- Écran « Mon profil »
 const nf = n => (n || 0).toLocaleString(LOC());
 const pct = (v, n) => n ? Math.round(100*v/n) + " %" : "–";
+/* ============================================================
+   INFORMATIONS LÉGALES : mentions légales, confidentialité, CGU, CGV
+   Les champs d’identité se remplissent dans Administration → Communication → Informations légales
+   ============================================================ */
+const LEGAL_DEFAUT = {editeur:"Cronnard Gaming", statut:"Entrepreneur individuel (micro-entreprise)", tva:"TVA non applicable, article 293 B du Code général des impôts."};
+const legal = () => ({...LEGAL_DEFAUT, ...(CONFIG.legal || {})});
+const PAGES_LEGALES = [["mentions", "Mentions légales"], ["confidentialite", "Confidentialité"], ["cgu", "Conditions d’utilisation"], ["cgv", "Conditions de vente"]];
+// Champ d’identité : la valeur, ou un repère bien visible tant qu’elle n’est pas remplie
+const lg = k => { const v = String(legal()[k] || "").trim(); return v ? esc(v) : `<span class="legal-manque">[${esc(CHAMPS_LEGAUX.find(c => c[0]===k)?.[1] || k)} à compléter]</span>`; };
+const CHAMPS_LEGAUX = [
+  ["editeur", "Nom commercial"], ["statut", "Statut juridique"], ["responsable", "Nom et prénom du responsable"], ["siret", "Numéro SIRET"],
+  ["adresse", "Adresse postale"], ["email", "Adresse e-mail de contact"], ["tva", "Mention TVA"],
+  ["mediateur", "Nom du médiateur de la consommation"], ["mediateur_site", "Site du médiateur"], ["mediateur_adresse", "Adresse du médiateur"],
+  ["region", "Région d’hébergement des données Supabase"], ["maj", "Date de dernière mise à jour"]
+];
+const champsLegauxManquants = () => CHAMPS_LEGAUX.filter(([k]) => !String(legal()[k] || "").trim()).map(([, l]) => l);
+const lienLegal = (k, txt) => `<button type="button" class="lien" data-legal="${k}">${txt}</button>`;
+
+function texteLegal(k){
+  const editeur = lg("editeur"), contact = `${lg("email")} ou le bouton 💬 « Me contacter » du jeu`;
+  if(k==="mentions") return `
+    <h3>Éditeur du jeu</h3>
+    <p>${NOM_JEU} est édité par <b>${editeur}</b>, ${lg("statut")}.<br>Responsable de la publication : ${lg("responsable")}.<br>
+      SIRET : ${lg("siret")}<br>Adresse : ${lg("adresse")}<br>Contact : ${lg("email")}<br>${lg("tva")}</p>
+    <h3>Hébergement</h3>
+    <p><b>Site du jeu</b> : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (GitHub Pages).<br>
+      <b>Comptes et données de jeu</b> : Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapour 049513. Données hébergées dans la région : ${lg("region")}.<br>
+      <b>Paiements</b> : PayPal (Europe) S.à r.l. et Cie, S.C.A., 22-24 Boulevard Royal, L-2449 Luxembourg.</p>
+    <h3>Propriété intellectuelle</h3>
+    <p>Le jeu, son nom, ses règles, ses textes, ses illustrations, ses musiques et ses sons appartiennent à ${editeur} ou à leurs auteurs (voir les Crédits). Toute reproduction ou réutilisation sans autorisation est interdite.</p>
+    <h3>Contact</h3><p>${contact}.</p>`;
+  if(k==="confidentialite") return `
+    <p>Cette page explique quelles données ${NOM_JEU} utilise, pourquoi, et comment exercer vos droits (Règlement général sur la protection des données, RGPD).</p>
+    <h3>Responsable du traitement</h3><p>${editeur}, ${lg("responsable")}, ${lg("adresse")} — ${lg("email")}.</p>
+    <h3>Données utilisées</h3>
+    <ul>
+      <li><b>Compte</b> : adresse e-mail, pseudo, mot de passe (chiffré, jamais lisible par l’éditeur), date de création.</li>
+      <li><b>Jeu</b> : collection, decks, or, encre, parties jouées et leurs statistiques, classement, quêtes, trophées, amis, défis, messages de la boîte aux lettres, parrainage.</li>
+      <li><b>Sécurité</b> : adresse IP (gardée 12 mois au plus), alertes anti-triche, sanctions éventuelles.</li>
+      <li><b>Signalements et messages</b> que vous m’envoyez, avec pour un bug des informations techniques (écran, navigateur, dernières actions de la partie).</li>
+      <li><b>Achats</b> : offre achetée, montant, date, numéro de transaction PayPal et pays du payeur, confirmation d’avoir 18 ans pour l’or. Vos coordonnées bancaires sont traitées uniquement par PayPal : je n’y ai jamais accès.</li>
+    </ul>
+    <h3>Pourquoi et sur quelle base</h3>
+    <ul>
+      <li>Faire fonctionner le jeu et votre compte : exécution du contrat (les conditions d’utilisation).</li>
+      <li>Sécurité, lutte contre la triche et modération : intérêt légitime à garder un jeu sain.</li>
+      <li>Ventes et comptabilité : exécution du contrat de vente et obligations légales.</li>
+      <li>Répondre à vos messages : intérêt légitime.</li>
+    </ul>
+    <p>Aucune donnée n’est vendue, ni utilisée pour de la publicité ou du profilage.</p>
+    <h3>Combien de temps</h3>
+    <ul>
+      <li>Compte et données de jeu : tant que le compte existe. Vous pouvez demander sa suppression à tout moment ; un compte inactif depuis 3 ans peut être supprimé.</li>
+      <li>Adresses IP : 12 mois au plus.</li>
+      <li>Pièces comptables liées aux achats : 10 ans (obligation légale), même après suppression du compte.</li>
+    </ul>
+    <h3>Qui reçoit les données</h3>
+    <p>Seul l’éditeur y a accès, ainsi que ses prestataires techniques, uniquement pour faire fonctionner le service : Supabase (hébergement des comptes et des données de jeu), GitHub (hébergement du site), PayPal (paiements, responsable de ses propres traitements). Certains de ces prestataires sont situés hors de l’Union européenne ; les transferts sont encadrés par les clauses contractuelles types de la Commission européenne.</p>
+    <h3>Stockage sur votre appareil (cookies)</h3>
+    <p>Le jeu enregistre dans votre navigateur uniquement ce qui est nécessaire à son fonctionnement : votre session de connexion et vos réglages (langue, son, animations). Ces éléments sont exemptés de consentement. Aucun traceur publicitaire ni outil de mesure d’audience n’est utilisé. Pour s’afficher, le jeu charge des polices de caractères et des bibliothèques depuis Google Fonts et jsDelivr : ces services reçoivent techniquement votre adresse IP.</p>
+    <h3>Mineurs</h3>
+    <p>Les joueurs de moins de 15 ans doivent avoir l’accord d’un parent pour créer un compte. L’achat d’or est réservé aux personnes majeures.</p>
+    <h3>Vos droits</h3>
+    <p>Vous pouvez demander l’accès à vos données, leur correction, leur suppression, leur portabilité, ou vous opposer à un traitement : écrivez à ${contact}. Une réponse vous sera apportée sous un mois. Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL (www.cnil.fr).</p>`;
+  if(k==="cgu") return `
+    <p>Ces conditions s’appliquent à toute utilisation de ${NOM_JEU}. Créer un compte ou jouer vaut acceptation.</p>
+    <h3>1. Le jeu</h3><p>${NOM_JEU} est un jeu de cartes en ligne gratuit, édité par ${editeur}. Il est en cours de développement : son contenu, ses règles et l’équilibre des cartes peuvent évoluer à tout moment.</p>
+    <h3>2. Votre compte</h3><p>Le compte est personnel. Vous êtes responsable de la confidentialité de votre mot de passe. Votre pseudo ne doit être ni injurieux, ni trompeur, ni porter atteinte aux droits d’autrui. Les moins de 15 ans doivent avoir l’accord d’un parent.</p>
+    <h3>3. Règles de conduite</h3><p>Sont interdits notamment : la triche, l’utilisation de programmes ou de failles du jeu, la création de comptes pour abuser du parrainage ou des récompenses, les propos injurieux, haineux ou harcelants, et la vente de comptes ou de contenus du jeu.</p>
+    <h3>4. Sanctions</h3><p>En cas de manquement, l’éditeur peut, selon la gravité : avertir, suspendre temporairement ou définitivement le compte, bloquer l’accès depuis une adresse IP, ou supprimer le compte. Le joueur concerné peut contester par message.</p>
+    <h3>5. Contenus virtuels</h3><p>L’or, l’encre, les cartes, les boosters et les illustrations sont des contenus virtuels. Ils vous sont concédés pour un usage personnel dans le jeu, ne sont ni cessibles ni échangeables, et n’ont aucune valeur monétaire : ils ne peuvent pas être convertis en argent. L’or permet d’acheter des boosters dont le contenu est tiré au hasard, selon les chances affichées dans la boutique.</p>
+    <h3>6. Disponibilité et responsabilité</h3><p>L’éditeur fait de son mieux pour que le jeu soit disponible et sans erreur, sans pouvoir le garantir. Il ne saurait être tenu responsable d’une interruption, d’une perte de données due à un problème technique indépendant de sa volonté, ou d’un usage non conforme.</p>
+    <h3>7. Données personnelles</h3><p>Voir la page ${lienLegal("confidentialite", "Confidentialité")}.</p>
+    <h3>8. Achats</h3><p>Les achats sont régis par les ${lienLegal("cgv", "conditions générales de vente")}.</p>
+    <h3>9. Modifications et droit applicable</h3><p>Ces conditions peuvent être modifiées ; la version en vigueur est celle publiée dans le jeu. Elles sont soumises au droit français.</p>
+    <h3>Contact</h3><p>${contact}.</p>`;
+  if(k==="cgv") return `
+    <h3>1. Vendeur</h3><p>${editeur}, ${lg("statut")}, ${lg("responsable")}, SIRET ${lg("siret")}, ${lg("adresse")}, ${lg("email")}.</p>
+    <h3>2. Produits</h3><p>La boutique propose des contenus numériques à utiliser dans ${NOM_JEU} : des packs d’or (monnaie du jeu, qui sert notamment à acheter des boosters au contenu aléatoire), des packs d’encre (pour fabriquer les cartes de son choix) et des illustrations alternatives de cartes. Leur description et leur prix figurent dans la boutique avant l’achat.</p>
+    <h3>3. Prix</h3><p>Les prix sont indiqués en euros, toutes taxes comprises. ${lg("tva")}</p>
+    <h3>4. Commande</h3><p>Pour acheter : choisir l’offre, accepter les présentes conditions et la renonciation au droit de rétractation (article 6), puis payer avec PayPal (compte PayPal ou carte bancaire). La commande est ferme une fois le paiement validé par PayPal. Les packs d’or sont réservés aux personnes majeures, qui le confirment avant leur premier achat.</p>
+    <h3>5. Paiement et livraison</h3><p>Le paiement est traité par PayPal, de manière sécurisée ; l’éditeur n’a jamais accès à vos coordonnées bancaires. Le contenu est crédité immédiatement sur votre compte de jeu, et l’achat apparaît dans votre profil (« Mes achats »). PayPal vous envoie un reçu par e-mail.</p>
+    <h3>6. Droit de rétractation</h3><p>Conformément à l’article L221-28 13° du Code de la consommation, le droit de rétractation de 14 jours ne s’applique pas aux contenus numériques fournis immédiatement, lorsque l’acheteur a donné son accord exprès à cette exécution immédiate et reconnu perdre ainsi son droit de rétractation. Cet accord est demandé avant chaque achat.</p>
+    <h3>7. Garantie et problèmes</h3><p>Vous bénéficiez de la garantie légale de conformité des contenus numériques (articles L224-25-12 et suivants du Code de la consommation). Si un achat n’a pas été crédité ou ne fonctionne pas, contactez ${contact} en indiquant le numéro de transaction PayPal : le contenu sera crédité ou l’achat remboursé. Un paiement contesté ou remboursé auprès de PayPal entraîne le retrait du contenu correspondant.</p>
+    <h3>8. Compte suspendu ou supprimé</h3><p>Les contenus achetés restent liés à votre compte. En cas de suspension ou de suppression du compte pour un manquement grave aux conditions d’utilisation, les contenus déjà utilisés ne sont pas remboursés.</p>
+    <h3>9. Médiation</h3><p>En cas de litige, vous pouvez d’abord écrire à ${lg("email")}. À défaut d’accord, vous pouvez recourir gratuitement au médiateur de la consommation : ${lg("mediateur")}, ${lg("mediateur_site")}, ${lg("mediateur_adresse")}.</p>
+    <h3>10. Données personnelles et droit applicable</h3><p>Voir la page ${lienLegal("confidentialite", "Confidentialité")}. Les présentes conditions sont soumises au droit français.</p>`;
+  return "";
+}
+function ouvrirLegal(k){
+  fermerLegal();
+  const d = document.createElement("div");
+  d.className = "fond-signal fond-legal"; d.id = "fond-legal";
+  const page = PAGES_LEGALES.some(([x]) => x===k) ? k : "mentions";
+  d.innerHTML = `<div class="boite boite-legal" role="dialog" aria-modal="true" aria-label="Informations légales">
+    <div class="onglets-legal" role="tablist">${PAGES_LEGALES.map(([x, t]) => `<button type="button" role="tab" aria-selected="${x===page}" class="${x===page ? "actif" : ""}" data-legal="${x}">${t}</button>`).join("")}</div>
+    <div class="texte-legal" lang="fr"><h2>${PAGES_LEGALES.find(([x]) => x===page)[1]}</h2>${texteLegal(page)}
+      <p class="aide">Dernière mise à jour : ${lg("maj")}.</p></div>
+    <div class="actions"><button type="button" class="btn" data-legal-fermer>Fermer</button></div>
+  </div>`;
+  document.body.appendChild(d);
+  d.querySelector(".texte-legal").scrollTop = 0;
+}
+function fermerLegal(){ const d = document.getElementById("fond-legal"); if(d) d.remove(); }
+document.addEventListener("click", e => {
+  const l = e.target.closest && e.target.closest("[data-legal]");
+  if(l){ e.preventDefault(); e.stopPropagation(); ouvrirLegal(l.dataset.legal); return; }
+  if(e.target.closest && e.target.closest("[data-legal-fermer]")){ e.preventDefault(); e.stopPropagation(); fermerLegal(); return; }
+  if(e.target.id==="fond-legal") fermerLegal();
+}, true);
+document.addEventListener("keydown", e => { if(e.key==="Escape" && document.getElementById("fond-legal")){ e.stopPropagation(); fermerLegal(); } }, true);
+
+function admLegal(){
+  const L = CONFIG.legal || {}, manque = champsLegauxManquants();
+  return `<div class="adm-page adm-legal"><h2>Informations légales</h2>
+    <p class="aide">Ces informations remplissent automatiquement les pages Mentions légales, Confidentialité, Conditions d’utilisation et Conditions de vente, accessibles aux joueurs depuis l’accueil, les réglages, l’inscription et la boutique. Elles sont publiques (comme sur tout site professionnel).</p>
+    ${manque.length ? `<p class="avertissement">À compléter avant d’ouvrir la boutique payante : ${manque.map(esc).join(", ")}.</p>` : `<p class="ok-legal">✓ Toutes les informations sont remplies.</p>`}
+    <div class="champs">${CHAMPS_LEGAUX.map(([k, l]) => champTexte(l + (LEGAL_DEFAUT[k] ? " (par défaut : " + LEGAL_DEFAUT[k] + ")" : ""), "legal." + k, L[k] ?? "")).join("")}</div>
+    <p class="aide">Médiateur de la consommation : obligatoire pour vendre à des particuliers, même en micro-entreprise (adhésion de 30 à 80 € par an environ, liste officielle sur economie.gouv.fr/mediation-conso). Région Supabase : visible dans Supabase → Project Settings → General (ex. « Europe de l’Ouest (Irlande) »).</p>
+    <div class="actions actions-gauche">${PAGES_LEGALES.map(([k, t]) => `<button type="button" class="btn second" data-legal="${k}">Voir : ${t}</button>`).join("")}</div>
+  </div>`;
+}
+
+/* ============================================================
+   BOUTIQUE PAYANTE (PayPal) : or, encre, illustrations alternatives
+   Le paiement passe par la fonction Edge « paypal » de Supabase, seule à pouvoir créditer.
+   ============================================================ */
+const prixEuros = p => Number(p || 0).toLocaleString(LOC(), {style:"currency", currency:"EUR"});
+const paypalClientId = () => String((CONFIG.paiement && CONFIG.paiement.paypalClientId) || "").trim();
+async function chargerBoutiquePayante(){
+  if(!PROG.actif || !paypalClientId()){ PROG.boutiquePayante = null; return; }
+  try { PROG.boutiquePayante = await rpc("boutique_payante"); } catch(e) { PROG.boutiquePayante = null; }
+  if(ui.ecran==="boutique") renderProg();
+}
+function htmlOffrePayante(o){
+  const v = o.type==="variante" && CONFIG.variantes ? CONFIG.variantes[o.variante] : null;
+  const visuel = o.type==="or" ? `<span class="visuel-offre or">🪙</span>` : o.type==="encre" ? `<span class="visuel-offre encre">💧</span>`
+    : v && CARTES[v.carte] ? `<span class="visuel-offre carte-offre">${htmlCarte({id:v.carte, v:o.variante, uid:"offre-" + o.id})}</span>` : `<span class="visuel-offre">🎨</span>`;
+  const titre = o.type==="variante" && v && CARTES[v.carte] ? `${esc(CARTES[v.carte].nom)} : ${esc(v.nom || o.nom)}` : esc(o.nom);
+  return `<div class="offre-payante type-${o.type}">
+    ${o.etiquette ? `<span class="etiquette-offre">${esc(o.etiquette)}</span>` : ""}
+    ${visuel}<b class="nom-offre">${titre}</b>
+    ${o.majeur ? `<span class="aide">Réservé aux 18 ans et plus</span>` : ""}
+    <button type="button" class="btn" data-achat="${esc(o.id)}" ${o.possede ? "disabled" : ""}>${o.possede ? "Déjà possédée" : prixEuros(o.prix)}</button>
+  </div>`;
+}
+function htmlBoutiquePayante(){
+  const B = PROG.boutiquePayante;
+  if(!B || !(B.offres || []).length) return "";
+  const groupes = [["or", "Packs d’or"], ["encre", "Packs d’encre"], ["variante", "Illustrations alternatives"]];
+  return `<section class="boutique-payante">
+    <h2>Soutenir ${NOM_JEU} <span class="aide">· achats en euros</span></h2>
+    <p class="aide">Chaque achat aide à faire vivre le jeu. Paiement sécurisé par PayPal (compte PayPal ou carte bancaire), crédité immédiatement. ${lienLegal("cgv", "Conditions de vente")}</p>
+    ${groupes.map(([t, titre]) => { const l = B.offres.filter(o => o.type===t); return l.length ? `<h3>${titre}</h3><div class="offres-payantes">${l.map(htmlOffrePayante).join("")}</div>` : ""; }).join("")}
+  </section>`;
+}
+// Fenêtre d’achat : majorité (pour l’or), accord sur les CGV et la renonciation, puis boutons PayPal
+function ouvrirAchat(idOffre){
+  const B = PROG.boutiquePayante, o = B && (B.offres || []).find(x => x.id===idOffre);
+  if(!o) return;
+  fermerAchat();
+  const d = document.createElement("div");
+  d.className = "fond-signal"; d.id = "fond-achat";
+  const besoinMajeur = o.majeur && !B.majeur;
+  d.innerHTML = `<div class="boite boite-achat" role="dialog" aria-modal="true" aria-label="Achat">
+    <h2>${esc(o.nom)}</h2>
+    <p class="prix-achat">${prixEuros(o.prix)} <span class="aide">TTC</span></p>
+    ${besoinMajeur ? `<label class="case-achat"><input type="checkbox" data-achat-case="majeur"><span>Je confirme avoir <b>18 ans ou plus</b>.</span></label>` : ""}
+    <label class="case-achat"><input type="checkbox" data-achat-case="cgv"><span>J’accepte les ${lienLegal("cgv", "conditions générales de vente")}. Je demande à recevoir ce contenu numérique immédiatement et je reconnais perdre ainsi mon droit de rétractation de 14 jours.</span></label>
+    <div class="zone-paypal" id="zone-paypal"><p class="aide">Cochez ${besoinMajeur ? "les cases" : "la case"} ci-dessus pour afficher le paiement.</p></div>
+    <p class="sig-erreur" role="alert"></p>
+    <div class="actions"><button type="button" class="btn second" data-achat-fermer>Annuler</button></div>
+  </div>`;
+  document.body.appendChild(d);
+  d.dataset.offre = o.id;
+}
+function fermerAchat(){ const d = document.getElementById("fond-achat"); if(d) d.remove(); }
+function chargerSdkPaypal(){
+  if(window.paypal && window.paypal.Buttons) return Promise.resolve();
+  if(chargerSdkPaypal.p) return chargerSdkPaypal.p;
+  return chargerSdkPaypal.p = new Promise((ok, ko) => {
+    const s = document.createElement("script");
+    s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(paypalClientId())}&currency=EUR&intent=capture&locale=${LANGUE==="en" ? "en_GB" : "fr_FR"}`;
+    s.onload = () => ok(); s.onerror = () => { chargerSdkPaypal.p = null; ko(new Error("PayPal n’a pas pu être chargé. Vérifiez votre connexion ou désactivez le bloqueur de publicités pour ce site.")); };
+    document.head.appendChild(s);
+  });
+}
+async function appelPaypal(corps){
+  const { data, error } = await sbc().functions.invoke("paypal", {body:corps});
+  if(error){
+    let msg = error.message;
+    try { const j = await error.context.json(); if(j && j.erreur) return j; } catch(e) {}
+    throw new Error(/Failed to send|fetch/i.test(msg) ? "Le paiement n’est pas encore disponible sur ce serveur." : msg);
+  }
+  return data;
+}
+async function afficherPaypal(){
+  const d = document.getElementById("fond-achat"); if(!d) return;
+  const zone = d.querySelector("#zone-paypal"), msg = d.querySelector(".sig-erreur"), idOffre = d.dataset.offre;
+  const cases = [...d.querySelectorAll("[data-achat-case]")];
+  if(!cases.every(c => c.checked)){ zone.innerHTML = `<p class="aide">Cochez ${cases.length>1 ? "les cases" : "la case"} ci-dessus pour afficher le paiement.</p>`; zone.dataset.pret = ""; return; }
+  if(zone.dataset.pret) return;
+  zone.dataset.pret = "1"; zone.innerHTML = `<p class="attente">Chargement de PayPal…</p>`; msg.textContent = "";
+  try {
+    if(d.querySelector('[data-achat-case="majeur"]')){ await rpc("confirmer_majorite"); if(PROG.boutiquePayante) PROG.boutiquePayante.majeur = true; }
+    await chargerSdkPaypal();
+    zone.innerHTML = "";
+    await window.paypal.Buttons({
+      style:{layout:"vertical", shape:"rect", label:"pay"},
+      createOrder: async () => {
+        msg.textContent = "";
+        const r = await appelPaypal({action:"creer", offre:idOffre, cgv:true});
+        if(!r || !r.id) throw new Error((r && r.erreur) || "Paiement impossible.");
+        return r.id;
+      },
+      onApprove: async (data, actions) => {
+        zone.innerHTML = `<p class="attente">Validation du paiement…</p>`;
+        const r = await appelPaypal({action:"capturer", commande:data.orderID});
+        if(r && r.reessayer && actions && actions.restart) return actions.restart();
+        if(!r || r.erreur){ msg.textContent = traduireErreur((r && r.erreur) || "Le paiement n’a pas abouti."); zone.dataset.pret = ""; return; }
+        await achatReussi(idOffre, r);
+      },
+      onCancel: () => { msg.textContent = T("Paiement annulé."); },
+      onError: err => { msg.textContent = traduireErreur((err && err.message) || "Le paiement n’a pas abouti."); zone.dataset.pret = ""; setTimeout(afficherPaypal, 50); }
+    }).render(zone);
+  } catch(e) {
+    zone.dataset.pret = ""; zone.innerHTML = ""; msg.textContent = traduireErreur(e.message);
+  }
+}
+async function achatReussi(idOffre, r){
+  fermerAchat();
+  const gain = r.type==="or" ? {or:r.quantite} : r.type==="encre" ? {encre:r.quantite} : {variantes:[r.variante]};
+  if(!r.deja) try { retenirBourse(gain); } catch(e) {}
+  try { await rafraichir(); } catch(e) {}
+  await chargerBoutiquePayante();
+  const texte = r.type==="or" ? `+${nf(r.quantite)} or` : r.type==="encre" ? `+${nf(r.quantite)} encres` : "Nouvelle illustration débloquée";
+  erreur(`Merci pour votre soutien ! ${texte}${r.deja ? " (déjà crédité)" : ""}.`);
+  render();
+  if(!r.deja) setTimeout(() => { try { celebrerGain(gain); } catch(e) {} }, 60);
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("[data-achat]");
+  if(a && !a.disabled){ e.preventDefault(); e.stopPropagation(); ouvrirAchat(a.dataset.achat); return; }
+  if(e.target.closest && e.target.closest("[data-achat-fermer]")){ e.preventDefault(); e.stopPropagation(); fermerAchat(); return; }
+  if(e.target.id==="fond-achat") fermerAchat();
+}, true);
+document.addEventListener("change", e => { if(e.target.dataset && e.target.dataset.achatCase) afficherPaypal(); });
+document.addEventListener("keydown", e => { if(e.key==="Escape" && document.getElementById("fond-achat") && !document.getElementById("fond-legal")){ e.stopPropagation(); fermerAchat(); } }, true);
+
+// Profil : historique des achats
+async function chargerMesAchats(){
+  try { PROG.mesAchats = await rpc("mes_achats"); } catch(e) { PROG.mesAchats = null; }
+  if(ui.ecran==="profil") renderProg();
+}
+function htmlMesAchats(){
+  const l = PROG.mesAchats;
+  if(!l || !l.length) return "";
+  const st = {creditee:"Crédité", remboursee:"Remboursé", refusee:"En vérification"};
+  return `<section class="bloc-profil"><h2>Mes achats</h2>
+    <div class="tableau-defile"><table class="tableau"><thead><tr><th>Date</th><th>Achat</th><th>Prix</th><th>État</th><th>N° de commande</th></tr></thead><tbody>
+    ${l.map(a => `<tr><td>${esc(new Date(a.date).toLocaleDateString(LOC()))}</td><td>${esc(a.nom)}</td><td>${prixEuros(a.prix)}</td><td>${st[a.statut] || esc(a.statut)}</td><td><code>${esc(a.id)}</code></td></tr>`).join("")}
+    </tbody></table></div>
+    <p class="aide">Un problème avec un achat ? ${`<button type="button" class="lien" data-signal="contact">Contactez-moi</button>`} en indiquant le numéro de commande.</p></section>`;
+}
+
+// Administration : offres et commandes
+async function chargerAdmOffres(){
+  adm.offres = {chargement:true};
+  try { adm.offres = (await rpc("admin_offres_payantes")) || {offres:[], commandes:[]}; adm.offresErreur = null; }
+  catch(e) { adm.offres = {offres:[], commandes:[]}; adm.offresErreur = /function|does not exist|schema cache/i.test(e.message) ? "Exécutez d’abord le script supabase-boutique-payante.sql dans Supabase." : e.message; }
+  if(adm.onglet==="boutique-payante") renderAdmin();
+}
+function admBoutiquePayante(){
+  if(!adm.offres || adm.offres.chargement){ if(!adm.offres && PROG.pret) chargerAdmOffres(); return `<div class="adm-page"><h2>Boutique payante</h2><p class="attente">Chargement…</p></div>`; }
+  const P = adm.offres, manque = champsLegauxManquants(), vars = Object.entries(CONFIG.variantes || {});
+  const st = {creee:"Commencée", creditee:"Créditée", remboursee:"Remboursée", refusee:"Refusée (montant)"};
+  const ligne = (o, n) => `<tr class="${o.actif ? "" : "inactive"}">
+    <td><input type="checkbox" data-offre="${n}.actif" ${o.actif ? "checked" : ""} aria-label="Active"></td>
+    <td><code>${esc(o.id)}</code></td>
+    <td><input type="text" data-offre="${n}.nom" value="${esc(o.nom)}"></td>
+    <td>${o.type==="or" ? "Or" : o.type==="encre" ? "Encre" : "Illustration"}</td>
+    <td>${o.type==="variante" ? `<select data-offre="${n}.variante">${vars.map(([k, v]) => `<option value="${esc(k)}" ${o.variante===k ? "selected" : ""}>${esc((CARTES[v.carte] || {}).nom || v.carte)} : ${esc(v.nom || k)}</option>`).join("")}</select>` : `<input type="number" min="1" step="1" data-offre="${n}.quantite" value="${o.quantite}">`}</td>
+    <td><input type="number" min="0.5" step="0.01" data-offre="${n}.prix" value="${Number(o.prix).toFixed(2)}"> €</td>
+    <td><input type="text" data-offre="${n}.etiquette" value="${esc(o.etiquette || "")}" placeholder="ex. -10 %"></td>
+    <td><input type="number" step="1" data-offre="${n}.ordre" value="${o.ordre || 0}" style="width:60px"></td>
+    <td>${o.type==="or" ? "18+ (obligatoire)" : `<input type="checkbox" data-offre="${n}.majeur" ${o.majeur ? "checked" : ""} aria-label="18 ans et plus">`}</td>
+    <td>${nf(o.ventes || 0)}</td>
+    <td><button type="button" class="btn" data-act="offre-sauver" data-id="${n}">Enregistrer</button> <button type="button" class="btn-discret" data-act="offre-suppr" data-id="${esc(o.id)}">Supprimer</button></td></tr>`;
+  return `<div class="adm-page adm-boutique-payante"><h2>Boutique payante</h2>
+    <p class="aide">Ventes en euros par PayPal : packs d’or (réservés aux 18 ans et plus), packs d’encre et illustrations alternatives. Le paiement et le crédit passent par la fonction Supabase « paypal » (voir le README pour l’installer). Chaque vente s’inscrit dans « Achats et soutiens ».</p>
+    ${manque.length ? `<p class="avertissement">Informations légales incomplètes (${manque.length}) : complétez-les dans Communication → Informations légales avant d’activer des offres.</p>` : ""}
+    ${adm.offresErreur ? `<p style="color:var(--danger)">${esc(adm.offresErreur)}</p>` : ""}
+    <h3>Connexion à PayPal</h3>
+    <div class="champs">${champTexte("Identifiant client PayPal (Client ID, public ; vide = boutique payante masquée)", "paiement.paypalClientId", (CONFIG.paiement || {}).paypalClientId || "")}</div>
+    <p class="aide">Utilisez d’abord l’identifiant <b>Sandbox</b> (faux paiements de test), avec PAYPAL_ENV = sandbox dans les secrets Supabase ; passez au <b>Live</b> une fois tout vérifié. Pensez à exporter config.json pour publier ce réglage.</p>
+    <h3>Offres</h3>
+    <div class="tableau-defile"><table class="tableau tableau-offres"><thead><tr><th>Active</th><th>Code</th><th>Nom affiché</th><th>Type</th><th>Quantité / illustration</th><th>Prix TTC</th><th>Étiquette</th><th>Ordre</th><th>18+</th><th>Ventes</th><th></th></tr></thead>
+      <tbody>${(P.offres || []).map(ligne).join("")}</tbody></table></div>
+    <h3>Nouvelle offre</h3>
+    <div class="ligne-fiche">
+      <label class="champ"><span>Code (unique)</span><input type="text" id="nouv-offre-id" placeholder="ex. ill_ra_or"></label>
+      <label class="champ"><span>Type</span><select id="nouv-offre-type"><option value="variante">Illustration</option><option value="or">Or</option><option value="encre">Encre</option></select></label>
+      <label class="champ"><span>Illustration</span><select id="nouv-offre-variante">${vars.map(([k, v]) => `<option value="${esc(k)}">${esc((CARTES[v.carte] || {}).nom || v.carte)} : ${esc(v.nom || k)}</option>`).join("")}</select></label>
+      <label class="champ"><span>Quantité (or, encre)</span><input type="number" min="1" id="nouv-offre-qte" value="100"></label>
+      <label class="champ"><span>Prix TTC (€)</span><input type="number" min="0.5" step="0.01" id="nouv-offre-prix" value="1.99"></label>
+      <button type="button" class="btn" data-act="offre-ajouter">Ajouter (inactive)</button>
+    </div>
+    <h3>Dernières commandes</h3>
+    ${(P.commandes || []).length ? `<div class="tableau-defile"><table class="tableau"><thead><tr><th>Date</th><th>Joueur</th><th>Offre</th><th>Prix</th><th>Frais</th><th>État</th><th>Transaction</th></tr></thead><tbody>
+      ${P.commandes.map(c => `<tr><td>${esc(new Date(c.cree).toLocaleString(LOC(), {dateStyle:"short", timeStyle:"short"}))}</td><td>${c.joueur ? `<button type="button" class="lien" data-act="fiche-joueur" data-id="${c.joueur}">${esc(c.pseudo || "?")}</button>` : "—"}</td><td>${esc(c.offre)}</td><td>${prixEuros(c.prix)}</td><td>${prixEuros(c.frais)}</td><td>${st[c.statut] || esc(c.statut)}</td><td><code>${esc(c.capture || c.id)}</code></td></tr>`).join("")}
+    </tbody></table></div>` : `<p class="aide">Aucune commande pour l’instant.</p>`}
+  </div>`;
+}
+function actionBoutiquePayante(act, id){
+  const P = adm.offres; if(!P) return;
+  if(act==="offre-sauver"){
+    const o = {...P.offres[Number(id)]};
+    document.querySelectorAll(`[data-offre^="${id}."]`).forEach(el => { const k = el.dataset.offre.split(".")[1]; o[k] = el.type==="checkbox" ? el.checked : el.value; });
+    if(o.actif && champsLegauxManquants().length) return erreur("Complétez d’abord les informations légales (Communication → Informations légales).");
+    rpc("admin_maj_offre", {p:o}).then(() => { erreur("Offre enregistrée."); adm.offres = null; renderAdmin(); }, e => erreur(e.message));
+  }
+  if(act==="offre-suppr"){
+    if(!confirm("Supprimer cette offre ? (Si elle a déjà été vendue, elle est seulement désactivée.)")) return;
+    rpc("admin_suppr_offre", {p_id:id}).then(() => { adm.offres = null; renderAdmin(); }, e => erreur(e.message));
+  }
+  if(act==="offre-ajouter"){
+    const v = k => document.getElementById(k).value, type = v("nouv-offre-type"), vr = (CONFIG.variantes || {})[v("nouv-offre-variante")];
+    const o = {id:v("nouv-offre-id").trim().toLowerCase(), type, prix:Number(v("nouv-offre-prix")), actif:false, ordre:type==="variante" ? 30 : 0,
+      quantite:type==="variante" ? 0 : Number(v("nouv-offre-qte")), variante:type==="variante" ? v("nouv-offre-variante") : null,
+      nom:type==="variante" ? (vr ? `${(CARTES[vr.carte] || {}).nom || vr.carte} : ${vr.nom || ""}` : "Illustration") : `${nf(Number(v("nouv-offre-qte")))} ${type==="or" ? "or" : "encres"}`};
+    rpc("admin_maj_offre", {p:o}).then(() => { erreur("Offre ajoutée (inactive) : vérifiez-la puis cochez « Active »."); adm.offres = null; renderAdmin(); }, e => erreur(e.message));
+  }
+}
+
+/* ----- Signaler un bug / contacter le créateur ----- */
+const ERREURS_JS = [];
+window.addEventListener("error", e => { ERREURS_JS.push(`${String(e.message || "").slice(0, 200)} (${String(e.filename || "").split("/").pop()}:${e.lineno || 0})`); if(ERREURS_JS.length>10) ERREURS_JS.shift(); });
+window.addEventListener("unhandledrejection", e => { ERREURS_JS.push("Promesse : " + String((e.reason && e.reason.message) || e.reason || "").slice(0, 200)); if(ERREURS_JS.length>10) ERREURS_JS.shift(); });
+function contexteSignalement(){
+  const c = {ecran:ui.ecran, langue:LANGUE, fenetre:`${innerWidth}×${innerHeight}`, navigateur:navigator.userAgent.slice(0, 250), heure:new Date().toISOString(), erreurs:ERREURS_JS.slice()};
+  if(S){
+    c.partie = {mode:S.mode, tour:S.tour, courant:S.courant, vainqueur:S.vainqueur, heros:(S.joueurs || []).map(j => j.heros),
+                journal:(S.journal || []).slice(-15)};
+    if(typeof EN!=="undefined" && EN.code) c.partie.code = EN.code;
+  }
+  return c;
+}
+function ouvrirSignalement(type){
+  fermerSignalement();
+  const bug = type==="bug";
+  const d = document.createElement("div");
+  d.className = "fond-signal"; d.id = "fond-signal";
+  d.innerHTML = `<div class="boite boite-signal" role="dialog" aria-modal="true" aria-label="${bug ? "Signaler un bug" : "Contacter le créateur"}">
+    <h2>${bug ? "🐞 Signaler un bug" : "💬 Contacter le créateur"}</h2>
+    <p class="aide">${bug ? "Décrivez ce qui s’est passé et ce que vous attendiez. L’écran en cours, la partie et les dernières actions sont joints automatiquement pour m’aider à corriger." : "Une idée, une question, un problème avec votre compte ? Écrivez-moi : la réponse arrivera dans votre boîte aux lettres."}</p>
+    <label class="champ"><span>Sujet</span><input type="text" maxlength="120" data-sig="sujet" placeholder="${bug ? "Ex. : la carte reste bloquée dans ma main" : "Ex. : idée de carte"}"></label>
+    <label class="champ"><span>Message</span><textarea rows="6" maxlength="4000" data-sig="texte"></textarea></label>
+    <p class="sig-erreur" role="alert"></p>
+    <div class="actions"><button type="button" class="btn" data-sig-act="envoyer" data-type="${bug ? "bug" : "contact"}">Envoyer</button><button type="button" class="btn second" data-sig-act="fermer">Annuler</button></div>
+  </div>`;
+  document.body.appendChild(d);
+  setTimeout(() => { const t = d.querySelector('[data-sig="sujet"]'); if(t) t.focus(); }, 30);
+}
+function fermerSignalement(){ const d = document.getElementById("fond-signal"); if(d) d.remove(); }
+async function envoyerSignalement(btn){
+  const d = document.getElementById("fond-signal"); if(!d) return;
+  const sujet = d.querySelector('[data-sig="sujet"]').value, texte = d.querySelector('[data-sig="texte"]').value.trim(), msg = d.querySelector(".sig-erreur");
+  if(texte.length < 5){ msg.textContent = T("Décrivez un peu plus votre message."); return; }
+  btn.disabled = true;
+  try {
+    const r = await rpc("envoyer_signalement", {p_type:btn.dataset.type, p_sujet:sujet, p_texte:texte, p_contexte:btn.dataset.type==="bug" ? contexteSignalement() : {ecran:ui.ecran, langue:LANGUE}});
+    if(r && r.erreur) throw new Error(r.erreur);
+    fermerSignalement();
+    erreur(btn.dataset.type==="bug" ? "Merci ! Votre signalement a bien été envoyé." : "Merci ! Votre message a bien été envoyé.");
+  } catch(e) {
+    msg.textContent = /function|does not exist|schema cache/i.test(e.message) ? T("L’envoi n’est pas encore disponible sur ce serveur.") : traduireErreur(e.message);
+    btn.disabled = false;
+  }
+}
+document.addEventListener("click", e => {
+  const s = e.target.closest && e.target.closest("[data-signal]");
+  if(s){ e.preventDefault(); e.stopPropagation(); PROG.reglagesOuverts && s.closest(".boite-reglages") && (PROG.reglagesOuverts = false, render()); ouvrirSignalement(s.dataset.signal); return; }
+  const a = e.target.closest && e.target.closest("[data-sig-act]");
+  if(a){ e.preventDefault(); e.stopPropagation(); if(a.dataset.sigAct==="envoyer") envoyerSignalement(a); else fermerSignalement(); return; }
+  if(e.target.id==="fond-signal") fermerSignalement();
+}, true);
+document.addEventListener("keydown", e => { if(e.key==="Escape" && document.getElementById("fond-signal")){ e.stopPropagation(); fermerSignalement(); } }, true);
+
 /* ----- Parrainage : code du joueur, ses filleuls, son parrain ----- */
 const lienParrainage = code => urlRetour() + "?parrain=" + encodeURIComponent(code);
 async function chargerParrainage(){
@@ -8074,6 +8541,7 @@ function pageProfil(){
         <div class="trophees">${trophees}</div>
       </section>`}
       ${htmlParrainage()}
+      ${htmlMesAchats()}
     </div>`;
 }
 
@@ -8260,6 +8728,8 @@ async function entrerJeu(){
     const s = data && data.session;
     if(s){ EN.db = "supabase"; EN.monId = s.user.id; }
     await chargerUtilisateur();
+    let acces = null; try { acces = await rpc("verifier_acces"); } catch(e) {}   // serveur sans modération : on continue
+    if(acces && acces.banni){ PROG.banni = acces; PROG.porte = true; PROG.porteVue = "banni"; render(); return; }
     const init = await rpc("initialiser_joueur");
     await rafraichir();
     if(init && init.nouveau){
@@ -8303,7 +8773,16 @@ function htmlPorte(){
       ${champ("parrain", "Code de parrainage (facultatif)", "text", "off", 'maxlength="20" spellcheck="false" style="text-transform:uppercase"')}
     </div>
     <div class="actions"><button type="button" class="btn" data-act="porte-inscrire" ${occ}>Créer mon compte</button></div>
-    <p class="aide">Un e-mail de confirmation vous sera envoyé. Cliquez sur son lien pour activer votre compte.</p>`);
+    <p class="aide">Un e-mail de confirmation vous sera envoyé. Cliquez sur son lien pour activer votre compte.</p>
+    <p class="aide">En créant un compte, vous acceptez les ${lienLegal("cgu", "conditions d’utilisation")} et la ${lienLegal("confidentialite", "politique de confidentialité")}. Moins de 15 ans : avec l’accord d’un parent.</p>`);
+  if(v==="banni"){
+    const b = PROG.banni || {};
+    return boite(`<h3>Compte suspendu</h3>
+      <p>${b.ip ? "L’accès au jeu est bloqué depuis cette connexion." : b.jusqua ? `Votre compte est suspendu jusqu’au <b>${esc(new Date(b.jusqua).toLocaleString(LOC(), {dateStyle:"long", timeStyle:"short"}))}</b>.` : "Votre compte est suspendu définitivement."}</p>
+      ${b.motif ? `<p>Motif : <b>${esc(b.motif)}</b></p>` : ""}
+      <p class="aide">Vous pensez qu’il s’agit d’une erreur ? Écrivez-moi, j’examinerai votre demande.</p>
+      <div class="actions"><button type="button" class="btn second" data-signal="contact">💬 Contester</button><button type="button" class="btn" data-act="porte-quitter-banni">Se déconnecter</button></div>`);
+  }
   if(v==="oubli") return boite(`<h3>Mot de passe oublié</h3>
     <p>Indiquez l’adresse de votre compte : vous recevrez un lien pour choisir un nouveau mot de passe.</p>
     <div class="formulaire">${champ("email", "Adresse e-mail", "email", "email")}</div>
@@ -8331,9 +8810,11 @@ function htmlPorte(){
     <div class="formulaire">${champ("email", "Adresse e-mail", "email", "email")}${champ("mdp", "Mot de passe", "password", "current-password")}</div>
     <div class="actions"><button type="button" class="btn" data-act="porte-login" ${occ}>Se connecter</button></div>
     ${PROG.emailNonConfirme ? `<p class="avertissement">Votre adresse n’est pas encore confirmée. <button type="button" class="lien" data-act="porte-renvoyer">Renvoyer l’e-mail de confirmation</button></p>` : ""}
-    <p class="aide"><button type="button" class="lien" data-act="porte-vue-oubli">Mot de passe oublié ?</button></p>`);
+    <p class="aide"><button type="button" class="lien" data-act="porte-vue-oubli">Mot de passe oublié ?</button></p>
+    <p class="aide liens-legaux">${PAGES_LEGALES.map(([k, t]) => lienLegal(k, t)).join(" · ")}</p>`);
 }
 function actionPorte(act){
+  if(act==="porte-quitter-banni"){ PROG.banni = null; PROG.porteVue = "connexion"; try { sbc().auth.signOut(); } catch(e) {} render(); return true; }
   const vues = {"porte-vue-connexion":"connexion", "porte-vue-inscription":"inscription", "porte-vue-oubli":"oubli"};
   if(vues[act]){ PROG.porteVue = vues[act]; PROG.emailNonConfirme = null; render(); return true; }
   actionPorteAsync(act);
@@ -9762,6 +10243,7 @@ const MOTIFS = {
   trop_de_parties:["Trop de parties en une heure", "Limite de parties par heure atteinte : programme automatique possible."],
   adversaire_invente:["Adversaire en ligne inventé", "Partie en ligne ouverte avec un adversaire inexistant ou soi-même."],
   mode_inconnu:["Mode de partie inconnu", "Appel au serveur avec un mode qui n’existe pas."],
+  paiement_incoherent:["Paiement incohérent", "Le montant payé à PayPal ne correspond pas au prix de l’offre : rien n’a été crédité. Vérifiez la transaction dans PayPal."],
   parrainage_suspect:["Parrainage suspect", "Plus de 3 comptes créés le même jour avec le même code de parrain : faux comptes possibles. Détail dans la page Parrainage."],
   ancienne_version:["Ancienne version du jeu", "Page non rechargée depuis la mise à jour de sécurité. Généralement sans gravité."]
 };
@@ -9888,6 +10370,9 @@ function htmlHall(){
         <button type="button" class="hall-profil" data-act="prog-profil" title="Mon profil"><span class="avatar" aria-hidden="true">${esc((pseudo || "?").charAt(0).toUpperCase())}</span><span class="nom-profil">${pseudo ? esc(pseudo) : "Choisir un pseudo"}${p.titre ? `<small class="titre-joueur">${esc(p.titre)}</small>` : ""}</span></button>
         ${PROG.actif && PROG.pret ? `<button type="button" class="hall-icone avec-pastille" data-act="prog-nouveautes" aria-label="Nouveautés${notesNonLues() ? ` (${notesNonLues()} non lue${notesNonLues()>1 ? "s" : ""})` : ""}" title="Nouveautés">${ico("nouveautes")}${notesNonLues() ? `<span class="pastille-compte">${notesNonLues()}</span>` : ""}</button>
         <button type="button" class="hall-icone avec-pastille" data-act="prog-boite" aria-label="Boîte aux lettres${SOC.boite && SOC.boite.non_lus ? ` (${SOC.boite.non_lus} message${SOC.boite.non_lus>1 ? "s" : ""} non lu${SOC.boite.non_lus>1 ? "s" : ""})` : ""}" title="Boîte aux lettres">${ico("lettre")}${SOC.boite && SOC.boite.non_lus ? `<span class="pastille-compte">${SOC.boite.non_lus}</span>` : ""}</button>` : ""}
+        ${aDesMusiques() ? `<button type="button" class="hall-icone" data-act="son" aria-pressed="${prefsMusique().actif}" aria-label="${prefsMusique().actif ? "Couper la musique" : "Activer la musique"}" title="${prefsMusique().actif ? "Couper la musique" : "Activer la musique"}">${SVG_SON(prefsMusique().actif)}</button>` : ""}
+        ${PROG.actif && PROG.pret ? `<button type="button" class="hall-icone ico-texte" data-signal="bug" aria-label="Signaler un bug" title="Signaler un bug">🐞</button>
+        <button type="button" class="hall-icone ico-texte" data-signal="contact" aria-label="Me contacter" title="Contacter le créateur du jeu">💬</button>` : ""}
         <button type="button" class="hall-icone" data-act="reglages-ouvrir" aria-label="Réglages" title="Réglages">${ico("reglages")}</button>
         ${accesAdmin() ? `<button type="button" class="hall-icone" data-act="admin" aria-label="Administration" title="Administration">${ico("admin")}</button>` : ""}
       </div>
@@ -9923,6 +10408,7 @@ function htmlHall(){
         <button type="button" class="lien-hall" data-act="tuto">${ico("tuto")} Tutoriel ${tutoFait ? "" : `<span class="pastille-nouveau">Nouveau</span>`}</button>
         <button type="button" class="lien-hall" data-act="regles">${ico("regles")} Règles du jeu</button>
         <button type="button" class="lien-hall" data-act="credits">${ico("credits")} Crédits</button>
+        <button type="button" class="lien-hall" data-legal="mentions"><span class="ico ico-texte-hall" aria-hidden="true">⚖</span> Mentions légales</button>
         ${lienDon() ? `<button type="button" class="lien-hall lien-don" data-act="don">${ico("don")} Soutenir le jeu</button>` : ""}
       </nav>
     </div>
@@ -9954,7 +10440,9 @@ function htmlReglages(){
     ${aDesMusiques() ? `<section><h3>Musique</h3>${htmlSon(true)}</section>` : ""}
     ${aDesBruitages() ? `<section><h3>Bruitages</h3>${htmlReglageBruitages()}</section>` : ""}
     <section><h3>Animations</h3>${htmlReglageAnimations(false)}<p class="aide">« Réduites » garde les éclats et les chiffres, sans objets qui volent. « Rapide » accélère les combats ; les grands moments (VS, pouvoir divin, coup fatal) gardent leur ampleur. Pendant une animation, un clic sur le plateau l’accélère.</p></section>
+    ${PROG.actif && PROG.pret ? `<section><h3>Aide</h3><div class="actions actions-gauche"><button type="button" class="btn second" data-signal="bug">🐞 Signaler un bug</button><button type="button" class="btn second" data-signal="contact">💬 Contacter le créateur</button></div></section>` : ""}
     ${PROG.actif ? `<section><h3>Compte</h3>${htmlCompte()}</section>` : ""}
+    <section><h3>Informations légales</h3><p class="liens-legaux">${PAGES_LEGALES.map(([k, t]) => lienLegal(k, t)).join(" · ")}</p></section>
     <div class="actions"><button type="button" class="btn" data-act="reglages-fermer">Fermer</button></div>
   </div>`;
 }
@@ -10996,6 +11484,7 @@ function causeAlerte(a){
     case "deck_d_un_autre": return "Tentative de modifier un deck appartenant à un autre joueur.";
     case "trop_de_parties": return `${d.parties_en_une_heure} parties commencées en une heure (limite : ${d.limite}).`;
     case "paquet_offert_inexistant": return `Ouverture d’un paquet offert (« ${d.type} ») que le joueur ne possède pas.`;
+    case "paiement_incoherent": return `Commande ${d.commande} : ${d.paye} ${d.devise || "EUR"} payés au lieu de ${d.attendu}.`;
     case "parrainage_suspect": return `${d.filleuls_du_jour} comptes créés le ${d.jour} avec ce parrain : ${(d.pseudos || []).join(", ")}.`;
     case "variante_non_possedee": return `Affichage demandé d’une illustration non possédée (« ${d.variante} » pour la carte « ${nomCarteOuId(d.carte)} »).`;
     case "adversaire_invente": return "Partie en ligne ouverte avec un adversaire inexistant (ou avec soi-même).";
@@ -11392,9 +11881,30 @@ function executerActionExpert(i, a){
 async function chargerFicheJoueur(id){
   PROG.fiche = {id, chargement:true};
   renderAdmin();
-  try { PROG.fiche = {id, ...(await rpc("admin_fiche_joueur", {p_joueur:id}))}; }
+  try { PROG.fiche = {id, ...(await rpc("admin_fiche_joueur", {p_joueur:id}))}; try { PROG.fiche.sanctions = await rpc("admin_sanctions_joueur", {p_joueur:id}); } catch(e) { PROG.fiche.sanctions = null; } }
   catch(e) { PROG.fiche = {id, erreur:/function|does not exist|schema cache/i.test(e.message) ? "Exécutez d’abord le script supabase-fiche-joueur.sql dans Supabase." : e.message}; }
   if(ui.ecran==="admin") renderAdmin();
+}
+function htmlSanctionsFiche(f){
+  const z = f.sanctions;
+  if(!z) return `<section class="fiche-sanctions"><h3>Sanctions</h3><p class="aide">Exécutez le script supabase-moderation.sql dans Supabase pour pouvoir bannir ou supprimer ce compte.</p></section>`;
+  return `<section class="fiche-sanctions"><h3>Sanctions</h3>
+    ${z.ban ? `<p class="avertissement">⛔ Banni ${esc(texteFinBan(z.ban))}${z.ban.motif ? ` · motif : ${esc(z.ban.motif)}` : ""} <button type="button" class="btn second" data-act="fiche-ban-lever">Lever le bannissement</button></p>` : ""}
+    <div class="ligne-fiche">
+      <label class="champ"><span>Durée</span><select id="fiche-ban-duree"><option value="1">1 jour</option><option value="7" selected>7 jours</option><option value="30">30 jours</option><option value="">Définitif</option></select></label>
+      <label class="champ champ-large"><span>Motif (vu par le joueur)</span><input type="text" maxlength="200" id="fiche-ban-motif" placeholder="ex. Insultes répétées dans les messages"></label>
+      <button type="button" class="btn btn-danger" data-act="fiche-bannir">${z.ban ? "Modifier le bannissement" : "Bannir"}</button>
+    </div>
+    <h4>Adresses IP <span class="aide">(gardées 12 mois)</span></h4>
+    ${(z.ips || []).length ? `<ul class="fiche-ips">${z.ips.map(i => `<li><code>${esc(i.ip)}</code> <span class="aide">dernière utilisation ${ilYa(i.derniere)}${(i.autres || []).length ? ` · aussi utilisée par : ${esc(i.autres.join(", "))}` : ""}</span>
+      ${i.bloquee ? `<b class="ip-bloquee">bloquée</b> <button type="button" class="btn second" data-act="sanc-debloquer-ip" data-id="${esc(i.ip)}">Débloquer</button>` : `<button type="button" class="btn second" data-act="fiche-bloquer-ip" data-id="${esc(i.ip)}">Bloquer</button>`}</li>`).join("")}</ul>` : `<p class="aide">Aucune adresse connue (le joueur ne s’est pas reconnecté depuis la mise en place).</p>`}
+    <details class="zone-danger"><summary>Supprimer définitivement le compte</summary>
+      <p>Le compte et toutes ses données (collection, decks, parties, messages) seront effacés. C’est irréversible.</p>
+      <label class="case"><input type="checkbox" id="fiche-suppr-ips" checked> Bloquer aussi ses adresses IP</label>
+      <label class="champ"><span>Tapez son pseudo pour confirmer : <b>${esc(f.pseudo || "SUPPRIMER")}</b></span><input type="text" id="fiche-suppr-conf" autocomplete="off"></label>
+      <button type="button" class="btn btn-danger" data-act="fiche-supprimer">Supprimer le compte</button>
+    </details>
+  </section>`;
 }
 function admFicheJoueur(){
   const f = PROG.fiche;
@@ -11438,6 +11948,7 @@ function admFicheJoueur(){
       </div>
       <div class="liste-fiche">${trierCartes(possedees).map(k => `<span class="puce-fiche f-${CARTES[k].faction || "neutre"}"><span class="pastille"></span>${esc(CARTES[k].nom)} <b>×${coll[k]}</b><button type="button" class="pm" data-act="fiche-carte-retirer" data-id="${k}" aria-label="Retirer un exemplaire de ${esc(CARTES[k].nom)}">−</button></span>`).join("") || `<span class="aide">Aucune carte.</span>`}</div>
     </section>
+    ${htmlSanctionsFiche(f)}
     <section><h3>Illustrations alternatives <span class="aide">${possV.size} / ${vars.length}</span></h3>
       ${vars.length ? `<div class="ligne-fiche">
         <label class="champ"><span>Illustration</span><select id="fiche-variante">${vars.filter(([k]) => !possV.has(k)).map(([k, v]) => `<option value="${k}">${esc((CARTES[v.carte] || {}).nom || v.carte)} : ${esc(v.nom || k)}</option>`).join("")}</select></label>
@@ -11450,7 +11961,7 @@ function actionFiche(act, id){
   const f = PROG.fiche, j = f && f.id;
   const faire = (promesse, message) => promesse.then(async () => { await chargerFicheJoueur(j); if(j===EN.monId) await rafraichir(); erreur(message); }, e => erreur(e.message));
   switch(act){
-    case "fiche-joueur": chargerFicheJoueur(id); return;
+    case "fiche-joueur": adm.onglet = "stats-joueurs"; chargerFicheJoueur(id); return;
     case "fiche-retour": PROG.fiche = null; renderAdmin(); return;
     case "fiche-ressources": {
       const o = Number(document.getElementById("fiche-or").value), e = Number(document.getElementById("fiche-encre").value);
@@ -11463,6 +11974,20 @@ function actionFiche(act, id){
     }
     case "fiche-carte-retirer": faire(rpc("admin_donner_carte", {p_joueur:j, p_carte:id, p_nb:-1}), `Un exemplaire de ${CARTES[id].nom} retiré.`); return;
     case "fiche-variante-ajouter": { const v = document.getElementById("fiche-variante").value; if(!v) return; faire(rpc("admin_donner_variante", {p_joueur:j, p_variante:v, p_donner:true}), "Illustration offerte."); return; }
+    case "fiche-bannir": {
+      const d = document.getElementById("fiche-ban-duree").value, motif = document.getElementById("fiche-ban-motif").value.trim();
+      faire(rpc("admin_bannir", {p_joueur:j, p_jours:d==="" ? null : Number(d), p_motif:motif}), d==="" ? "Joueur banni définitivement." : `Joueur banni ${d} jour${d==="1" ? "" : "s"}.`); return;
+    }
+    case "fiche-ban-lever": faire(rpc("admin_lever_ban", {p_joueur:j}), "Bannissement levé."); return;
+    case "fiche-bloquer-ip": faire(rpc("admin_bloquer_ip", {p_ip:id, p_motif:(document.getElementById("fiche-ban-motif") || {}).value || "", p_joueur:j}), "Adresse bloquée."); return;
+    case "fiche-supprimer": {
+      const attendu = f.pseudo || "SUPPRIMER", saisi = document.getElementById("fiche-suppr-conf").value.trim();
+      if(saisi!==attendu) return erreur(`Tapez exactement « ${attendu} » pour confirmer.`);
+      const ips = document.getElementById("fiche-suppr-ips").checked;
+      rpc("admin_supprimer_compte", {p_joueur:j, p_bloquer_ips:ips, p_motif:(document.getElementById("fiche-ban-motif") || {}).value || ""})
+        .then(n => { PROG.fiche = null; PROG.adminStats = null; erreur(`Compte supprimé${ips ? ` (${n} adresse${n>1 ? "s" : ""} IP bloquée${n>1 ? "s" : ""})` : ""}.`); renderAdmin(); }, e => erreur(e.message));
+      return;
+    }
     case "fiche-variante-retirer": faire(rpc("admin_donner_variante", {p_joueur:j, p_variante:id, p_donner:false}), "Illustration retirée."); return;
   }
 }
@@ -12447,6 +12972,80 @@ function htmlReglageBruitages(){
 }
 document.addEventListener("input", e => { if(e.target.hasAttribute && e.target.hasAttribute("data-bruitages-volume")){ const p = prefsBruitages(); p.volume = Number(e.target.value); sauverPrefsBruitages(p); } });
 document.addEventListener("change", e => { if(e.target.hasAttribute && e.target.hasAttribute("data-bruitages-volume")) lireSon("carte", {}); });
+
+/* ----- Administration : signalements et messages des joueurs ----- */
+async function chargerAdmSignalements(){
+  adm.signalements = {chargement:true};
+  try { adm.signalements = (await rpc("admin_signalements", {p_statut:adm.sigFiltre || null})) || {nouveaux:0, liste:[]}; adm.signalementsErreur = null; }
+  catch(e) { adm.signalements = {nouveaux:0, liste:[]}; adm.signalementsErreur = /function|does not exist|schema cache/i.test(e.message) ? "Exécutez d’abord le script supabase-moderation.sql dans Supabase." : e.message; }
+  if(ui.ecran==="admin") renderAdmin();
+}
+function admSignalements(){
+  if(!adm.signalements || adm.signalements.chargement){ if(!adm.signalements && PROG.pret) chargerAdmSignalements(); return `<div class="adm-page"><h2>Signalements</h2><p class="attente">Chargement…</p></div>`; }
+  const P = adm.signalements, f = adm.sigFiltre || "";
+  const statuts = {nouveau:"Nouveau", lu:"Lu", traite:"Traité"};
+  const ctx = c => {
+    if(!c || !Object.keys(c).length) return "";
+    const p = c.partie;
+    return `<details class="sig-contexte"><summary>Contexte joint</summary><ul>
+      <li>Écran : ${esc(c.ecran || "?")} · langue ${esc(c.langue || "?")} · fenêtre ${esc(c.fenetre || "?")}</li>
+      ${c.navigateur ? `<li>Navigateur : <small>${esc(c.navigateur)}</small></li>` : ""}
+      ${p ? `<li>Partie : ${esc(NOMS_MODES[p.mode] || p.mode || "?")}, tour ${esc(String(p.tour ?? "?"))}${p.code ? `, code ${esc(p.code)}` : ""}, héros ${esc((p.heros || []).join(" / "))}${p.vainqueur!=null ? ", terminée" : ""}</li>
+        ${(p.journal || []).length ? `<li>Dernières actions :<ol class="sig-journal">${p.journal.map(l => `<li>${esc(l)}</li>`).join("")}</ol></li>` : ""}` : ""}
+      ${(c.erreurs || []).length ? `<li>Erreurs du jeu :<ol class="sig-journal sig-err">${c.erreurs.map(l => `<li>${esc(l)}</li>`).join("")}</ol></li>` : ""}
+    </ul></details>`;
+  };
+  return `<div class="adm-page adm-signalements">
+    <h2>Signalements et messages</h2>
+    <p class="aide">Bugs signalés et messages envoyés par les joueurs (bouton 🐞 et 💬 de l’accueil, des réglages et de la partie). Votre réponse arrive dans la boîte aux lettres du joueur et marque le message comme traité.</p>
+    ${adm.signalementsErreur ? `<p style="color:var(--danger)">${esc(adm.signalementsErreur)}</p>` : ""}
+    <div class="sig-filtres">${[["", "Tous"], ["nouveau", "Nouveaux"], ["lu", "Lus"], ["traite", "Traités"]].map(([k, l]) => `<button type="button" class="btn ${f===k ? "" : "second"}" data-act="sig-filtre" data-id="${k}">${l}${k==="nouveau" && P.nouveaux ? ` (${P.nouveaux})` : ""}</button>`).join("")}</div>
+    ${(P.liste || []).length ? (P.liste || []).map(x => `<article class="sig-item sig-${x.statut} sig-type-${x.type}">
+      <header><span class="sig-badge">${x.type==="bug" ? "🐞 Bug" : "💬 Message"}</span> <b>${esc(x.sujet || "(sans sujet)")}</b>
+        <span class="aide">· ${x.joueur ? `<button type="button" class="lien" data-act="fiche-joueur" data-id="${x.joueur}">${esc(x.pseudo || "sans pseudo")}</button>` : "compte supprimé"} · ${esc(new Date(x.cree).toLocaleString(LOC(), {dateStyle:"short", timeStyle:"short"}))} · <i>${statuts[x.statut]}</i></span></header>
+      <p class="sig-texte">${esc(x.texte)}</p>
+      ${ctx(x.contexte)}
+      ${x.reponse ? `<p class="sig-reponse"><b>Votre réponse :</b> ${esc(x.reponse)}</p>` : ""}
+      ${x.joueur ? `<textarea id="sig-rep-${x.id}" rows="2" placeholder="Répondre au joueur (dans sa boîte aux lettres)"></textarea>` : ""}
+      <div class="adm-actions">
+        ${x.joueur ? `<button type="button" class="btn" data-act="sig-repondre" data-id="${x.id}">Répondre</button>` : ""}
+        ${x.statut!=="lu" ? `<button type="button" class="btn second" data-act="sig-statut" data-id="${x.id}:lu">Marquer lu</button>` : ""}
+        ${x.statut!=="traite" ? `<button type="button" class="btn second" data-act="sig-statut" data-id="${x.id}:traite">Marquer traité</button>` : `<button type="button" class="btn second" data-act="sig-statut" data-id="${x.id}:nouveau">Rouvrir</button>`}
+      </div></article>`).join("") : `<p class="aide">Aucun message${f ? " dans cette catégorie" : ""}.</p>`}
+  </div>`;
+}
+
+/* ----- Administration : sanctions (bannis, adresses IP bloquées) ----- */
+async function chargerAdmSanctions(){
+  adm.sanctions = {chargement:true};
+  try { adm.sanctions = (await rpc("admin_sanctions")) || {bannis:[], ips:[]}; adm.sanctionsErreur = null; }
+  catch(e) { adm.sanctions = {bannis:[], ips:[]}; adm.sanctionsErreur = /function|does not exist|schema cache/i.test(e.message) ? "Exécutez d’abord le script supabase-moderation.sql dans Supabase." : e.message; }
+  if(adm.onglet==="sanctions") renderAdmin();
+}
+const texteFinBan = b => b.jusqua ? `jusqu’au ${new Date(b.jusqua).toLocaleString(LOC(), {dateStyle:"medium", timeStyle:"short"})}` : "définitif";
+function admSanctions(){
+  if(!adm.sanctions || adm.sanctions.chargement){ if(!adm.sanctions && PROG.pret) chargerAdmSanctions(); return `<div class="adm-page"><h2>Sanctions</h2><p class="attente">Chargement…</p></div>`; }
+  const P = adm.sanctions;
+  return `<div class="adm-page adm-sanctions">
+    <h2>Sanctions</h2>
+    <p class="aide">Pour bannir un joueur ou supprimer son compte, ouvrez sa fiche (Liste des joueurs) : la section « Sanctions » est en bas. Un joueur banni ne peut plus se connecter ni lancer de partie ; il peut contester par message.</p>
+    ${adm.sanctionsErreur ? `<p style="color:var(--danger)">${esc(adm.sanctionsErreur)}</p>` : ""}
+    <h3>Joueurs bannis (${(P.bannis || []).length})</h3>
+    ${(P.bannis || []).length ? `<div class="tableau-defile"><table class="tableau"><thead><tr><th>Joueur</th><th>Fin</th><th>Motif</th><th>Depuis</th><th></th></tr></thead><tbody>
+      ${P.bannis.map(b => `<tr><td><button type="button" class="lien" data-act="fiche-joueur" data-id="${b.joueur}">${esc(b.pseudo || "?")}</button></td><td>${esc(texteFinBan(b))}</td><td>${esc(b.motif || "")}</td><td>${esc(new Date(b.cree).toLocaleDateString(LOC()))}</td>
+        <td><button type="button" class="btn second" data-act="sanc-lever" data-id="${b.joueur}">Lever</button></td></tr>`).join("")}
+    </tbody></table></div>` : `<p class="aide">Aucun joueur banni.</p>`}
+    <h3>Adresses IP bloquées (${(P.ips || []).length})</h3>
+    <p class="aide">Aucun compte ne peut être créé ni utilisé depuis ces adresses. Attention : une adresse peut être partagée (famille, école, opérateur mobile).</p>
+    ${(P.ips || []).length ? `<div class="tableau-defile"><table class="tableau"><thead><tr><th>Adresse</th><th>Joueur à l’origine</th><th>Motif</th><th>Depuis</th><th></th></tr></thead><tbody>
+      ${P.ips.map(i => `<tr><td><code>${esc(i.ip)}</code></td><td>${esc(i.joueur || "—")}</td><td>${esc(i.motif || "")}</td><td>${esc(new Date(i.cree).toLocaleDateString(LOC()))}</td>
+        <td><button type="button" class="btn second" data-act="sanc-debloquer-ip" data-id="${esc(i.ip)}">Débloquer</button></td></tr>`).join("")}
+    </tbody></table></div>` : ""}
+    <div class="ligne-fiche"><label class="champ"><span>Bloquer une adresse</span><input type="text" id="sanc-ip" placeholder="ex. 203.0.113.7"></label>
+      <label class="champ"><span>Motif</span><input type="text" id="sanc-ip-motif"></label>
+      <button type="button" class="btn" data-act="sanc-bloquer-ip-manuelle">Bloquer</button></div>
+  </div>`;
+}
 
 /* ----- Administration : parrainage ----- */
 async function chargerAdmParrainage(){
@@ -13889,7 +14488,7 @@ async function recyclerToutSurplus(){
 }
 
 /* ----- Administration : tableau de bord ----- */
-const ICONES_ADMIN = {parrainage:"🤝", economie:"🪙", animations:"🎬", accueil:"🏠", achats:"💶", beta:"🧪", don:"❤", traductions:"🌐", cartes:"🃏", heros:"👑", factions:"🏛", regles:"📜", boosters:"🎁", saisons:"🗓", "cadeaux-auto":"🎀",
+const ICONES_ADMIN = {parrainage:"🤝", signalements:"🐞", sanctions:"⛔", legal:"⚖", "boutique-payante":"💳", economie:"🪙", animations:"🎬", accueil:"🏠", achats:"💶", beta:"🧪", don:"❤", traductions:"🌐", cartes:"🃏", heros:"👑", factions:"🏛", regles:"📜", boosters:"🎁", saisons:"🗓", "cadeaux-auto":"🎀",
   "stats-joueurs":"👥", messages:"✉", surveillance:"🛡", stats:"📊", "stats-heros":"⚔", "stats-cartes":"📈", musiques:"🎵", bruitages:"🔊",
   notes:"📰", donnees:"💾", serveur:"🖥"};
 const marquerModifie = () => { try { localStorage.setItem("config-modifiee", String(Date.now())); } catch(e) {} };

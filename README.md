@@ -553,3 +553,35 @@ Script : `supabase-parrainage.sql` (après supabase-social.sql, supabase-classem
 - Récompense du parrain dans sa boîte aux lettres : 1er et multiples de 5 → 1 booster classique ; autres pairs → 25 or ; autres impairs → 10 encres ; 50e → un booster de chaque sorte (classique + chaque panthéon sorti). Maximum 50 filleuls validés, ensuite le code est refusé.
 - Aucune restriction entre parrain et filleul qui jouent ensemble. Alerte « Parrainage suspect » dans la Surveillance quand plus de 3 comptes créés le même jour utilisent le même parrain.
 - Admin → Joueurs → Parrainage : tous les parrains, leurs filleuls, leur progression et les récompenses versées.
+
+## Musique, signalements, contact et modération
+Script : `supabase-moderation.sql` (après supabase-social.sql et supabase-securite.sql ; relançable).
+- Accueil : bouton pour couper/rallumer la musique, bouton 🐞 « Signaler un bug » et 💬 « Me contacter » (aussi dans Réglages → Aide, et 🐞 dans la barre de partie).
+- Un signalement de bug joint automatiquement : écran, taille de fenêtre, navigateur, partie en cours (mode, tour, héros, 15 dernières actions du journal) et les dernières erreurs du jeu. Limite : 10 messages par 24 h et par joueur.
+- Admin → Joueurs → Signalements : filtres, contexte, « Répondre » (la réponse arrive dans la boîte aux lettres du joueur), marquer lu / traité.
+- Fiche joueur → Sanctions : bannir 1 / 7 / 30 jours ou définitivement avec un motif, lever le bannissement, voir ses adresses IP (et les autres comptes qui les utilisent), bloquer une adresse, supprimer définitivement le compte (confirmation par le pseudo, option « bloquer aussi ses adresses IP »).
+- Admin → Joueurs → Sanctions : liste des bannis en cours et des adresses bloquées, débloquer, bloquer une adresse à la main.
+- Effet d’un bannissement : Supabase refuse la connexion (auth.users.banned_until), ses sessions sont fermées, aucune partie ne peut être ouverte avec lui ; à l’ouverture du jeu il voit « Compte suspendu » (date, motif) et peut contester par message.
+- Adresse bloquée : impossible de créer un profil ou de lancer une partie depuis cette adresse. Les adresses IP sont gardées 12 mois au plus. Un administrateur ne peut être ni banni, ni supprimé, ni bloqué par adresse.
+
+## Informations légales
+- Pages Mentions légales, Confidentialité, Conditions d’utilisation et Conditions de vente, ouvertes en fenêtre depuis : l’accueil (lien « Mentions légales »), les Réglages, l’écran de connexion/inscription (« En créant un compte, vous acceptez… ») et la boutique / la fenêtre d’achat.
+- Les champs d’identité se remplissent dans Admin → Communication → Informations légales (nom commercial, statut, responsable, SIRET, adresse, e-mail, mention TVA, médiateur de la consommation, région Supabase, date de mise à jour). Tant qu’un champ manque, il apparaît surligné « [… à compléter] » dans les pages, et les offres payantes ne peuvent pas être activées. Exporter config.json pour publier.
+
+## Boutique payante (PayPal)
+Fichiers : `supabase-boutique-payante.sql` et `supabase/functions/paypal/index.ts`.
+- Offres en euros : packs d’or (toujours réservés aux 18 ans et plus : le joueur coche « J’ai 18 ans ou plus » à son premier achat d’or), packs d’encre, illustrations alternatives. 7 offres de départ créées **inactives** (or 100/500/1 200/2 600 à 0,99/4,49/9,99/19,99 € ; encre 400/1 000/2 000 à 2,99/6,99/12,99 €).
+- Avant chaque achat : case « J’accepte les CGV… je reconnais perdre mon droit de rétractation » (article L221-28 13° du Code de la consommation). Puis boutons PayPal (compte PayPal ou carte).
+- Le crédit est fait **uniquement par la fonction Supabase** après encaissement chez PayPal : montant vérifié, une seule fois par commande (double clic, page rechargée sans risque), commande d’un autre compte refusée, joueur banni refusé. Montant différent : rien n’est crédité et une alerte « Paiement incohérent » apparaît dans la Surveillance.
+- Chaque vente est inscrite automatiquement dans Finances → Achats et soutiens (montant, frais PayPal, n° de transaction). Remboursement fait dans PayPal → le contenu est retiré au joueur et une ligne « remboursement » est ajoutée (si le webhook est réglé).
+- Le joueur voit ses achats dans Profil → Mes achats. Admin → Finances → Boutique payante : Client ID PayPal, offres (prix, quantité, étiquette « -10 % », ordre, active), nouvelle offre (illustration, or, encre), dernières commandes.
+
+### Mise en place, dans l’ordre
+1. **Supabase, SQL Editor** : exécuter `supabase-boutique-payante.sql`.
+2. **PayPal Developer** (developer.paypal.com, connecté avec votre compte PayPal professionnel) → Apps & Credentials → onglet **Sandbox** → Create App (« Mythomachie », type Merchant). Copier le **Client ID** et le **Secret**.
+3. **Supabase → Edge Functions → Secrets** : ajouter `PAYPAL_CLIENT_ID` (le Client ID), `PAYPAL_SECRET` (le Secret), `PAYPAL_ENV` = `sandbox`.
+4. **Supabase → Edge Functions → Deploy a new function → Via Editor** : nom `paypal`, coller tout le contenu de `supabase/functions/paypal/index.ts`, **décocher « Enforce JWT verification »** (Verify JWT), puis Deploy. (Ou en ligne de commande : `supabase functions deploy paypal --no-verify-jwt`.)
+5. **Jeu → Admin → Finances → Boutique payante** : coller le Client ID Sandbox ; dans Communication → Informations légales, tout remplir ; activer les offres voulues ; exporter config.json et le publier sur GitHub.
+6. **Tester** avec un compte acheteur de test (PayPal Developer → Sandbox accounts, « Personal ») : acheter un pack, vérifier l’or crédité, la ligne dans Achats et soutiens, et la commande dans Boutique payante.
+7. **Remboursements automatiques (conseillé)** : PayPal Developer → votre app → Webhooks → Add Webhook, URL `https://<votre-projet>.supabase.co/functions/v1/paypal`, événements `Payment capture refunded` et `Payment capture reversed`. Copier le **Webhook ID** dans le secret `PAYPAL_WEBHOOK_ID`.
+8. **Passage en réel** : onglet **Live** de PayPal Developer → créer l’app Live → remplacer `PAYPAL_CLIENT_ID`, `PAYPAL_SECRET` par les valeurs Live, `PAYPAL_ENV` = `live`, refaire le webhook en Live ; mettre le Client ID Live dans l’admin et republier config.json.
