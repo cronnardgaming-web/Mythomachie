@@ -585,3 +585,10 @@ Fichiers : `supabase-boutique-payante.sql` et `supabase/functions/paypal/index.t
 6. **Tester** avec un compte acheteur de test (PayPal Developer → Sandbox accounts, « Personal ») : acheter un pack, vérifier l’or crédité, la ligne dans Achats et soutiens, et la commande dans Boutique payante.
 7. **Remboursements automatiques (conseillé)** : PayPal Developer → votre app → Webhooks → Add Webhook, URL `https://<votre-projet>.supabase.co/functions/v1/paypal`, événements `Payment capture refunded` et `Payment capture reversed`. Copier le **Webhook ID** dans le secret `PAYPAL_WEBHOOK_ID`.
 8. **Passage en réel** : onglet **Live** de PayPal Developer → créer l’app Live → remplacer `PAYPAL_CLIENT_ID`, `PAYPAL_SECRET` par les valeurs Live, `PAYPAL_ENV` = `live`, refaire le webhook en Live ; mettre le Client ID Live dans l’admin et republier config.json.
+
+## Planning de l’administrateur
+Script : `supabase-planning.sql` (relançable). Admin → Accueil → Planning, visible par les administrateurs seulement et enregistré dans Supabase (le même sur tous vos appareils).
+- Ajouter une tâche (nom, échéance, catégorie ; Entrée pour valider), la renommer, changer sa date, sa catégorie ou ses notes directement dans la liste (enregistré en quittant le champ), la cocher quand elle est finie, la supprimer (🗑).
+- Rangement automatique : En retard (rouge), Cette semaine (orange), Plus tard, Sans date, Terminées (repliées). Filtre par catégorie, barre d’avancement.
+- Le menu affiche le nombre de tâches en retard, et le Tableau de bord rappelle les tâches en retard et celles de la semaine.
+- 22 tâches de départ sont ajoutées à la première exécution (mise en ligne, boutique, légal, saison 2, panthéon japonais, saison 3…) : modifiez-les librement.

@@ -254,6 +254,39 @@ fieldset.survol{border-color:var(--cible);border-style:dashed;border-width:2px}
 .tableau-offres input[type=text]{width:130px}
 .tableau-offres input[type=number]{width:80px}
 .tableau-offres tr.inactive{opacity:.6}
+.plan-ajout{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;padding:10px;background:var(--zone);border:1px solid var(--line);border-radius:10px}
+.plan-ajout #plan-nouv-titre{flex:1 1 280px}
+.plan-ajout input{font:inherit;font-size:15px;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--table);color:var(--ink)}
+.plan-ajout .btn{width:auto}
+.plan-filtres{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.plan-filtres .btn{width:auto;padding:5px 12px;font-size:14px}
+.plan-bilan{display:flex;align-items:center;gap:10px;color:var(--ink-2);font-size:14px}
+.plan-barre{display:inline-block;width:160px;height:8px;border-radius:4px;background:var(--table-2);overflow:hidden;border:1px solid var(--line)}
+.plan-barre span{display:block;height:100%;background:#3f8f55}
+.plan-groupe{margin:18px 0 6px;font-size:16px}
+.plan-groupe.retard{color:var(--danger)}
+.plan-groupe .lien{font:inherit;font-weight:inherit}
+.taches{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.tache{display:flex;gap:10px;align-items:flex-start;background:var(--table-2);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:8px;padding:8px 10px;transition:opacity .35s, transform .35s}
+.tache.retard{border-left-color:var(--danger)}
+.tache.proche{border-left-color:#d9932b}
+.tache.faite{opacity:.6}
+.tache.faite .tache-titre{text-decoration:line-through}
+.tache.vient-finie{opacity:.35;transform:translateX(8px)}
+.tache-case{width:20px;height:20px;margin-top:6px;flex:none;cursor:pointer;accent-color:#3f8f55}
+.tache-corps{flex:1;min-width:0}
+.tache input[type=text],.tache input[type=date],.tache textarea{font:inherit;color:var(--ink);background:transparent;border:1px solid transparent;border-radius:5px;padding:3px 5px}
+.tache input:hover,.tache textarea:hover{border-color:var(--line)}
+.tache input:focus,.tache textarea:focus{border-color:var(--bronze, #b08a4a);background:var(--table);outline:none}
+.tache-titre{width:100%;box-sizing:border-box;font-size:16px !important;font-weight:600}
+.tache-infos{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:13px;color:var(--ink-2)}
+.tache-infos input{font-size:13px !important}
+.tache-cat{width:140px}
+.tache.retard .tache-delai{color:var(--danger);font-weight:600}
+.tache.proche .tache-delai{color:#b8741a;font-weight:600}
+.tache-suppr{margin-left:auto}
+.tache-notes{width:100%;box-sizing:border-box;font-size:14px !important;resize:vertical;margin-top:4px}
+.tache-notes.repliee{color:var(--ink-2)}
 .adm-boutique-payante .champs input,.adm-legal .champs input{min-width:min(420px, 100%)}
 body.compact .hall-icone.ico-texte{font-size:16px}
 .hall-icone svg{width:22px;height:22px}
@@ -5329,14 +5362,14 @@ function renderAdmin(){
     cle = actif.dataset.chemin ? `[data-chemin="${actif.dataset.chemin}"]` : actif.dataset.adm ? `[data-adm="${actif.dataset.adm}"]` : null;
     try { pos = actif.selectionStart; } catch(e) { pos = null; }
   }
-  const pages = {accueil:admAccueil, cartes:admCartes, regles:admRegles, heros:admHeros, factions:admFactions, donnees:admDonnees, serveur:admServeur, economie:admEconomie, stats:() => admStats("resume"), "stats-heros":() => admStats("heros"), "stats-cartes":() => admStats("cartes"), "stats-joueurs":() => PROG.fiche ? admFicheJoueur() : admStats("joueurs"), musiques:admMusiques, surveillance:admSurveillance, boosters:admBoosters, saisons:admSaisons, messages:admMessages, notes:admNotes, bruitages:admBruitages, "cadeaux-auto":admCadeauxAuto, parrainage:admParrainage, signalements:admSignalements, sanctions:admSanctions, legal:admLegal, "boutique-payante":admBoutiquePayante, traductions:admTraductions, animations:admAnimations, don:admDon, beta:admBeta, achats:admAchats};
+  const pages = {accueil:admAccueil, cartes:admCartes, regles:admRegles, heros:admHeros, factions:admFactions, donnees:admDonnees, serveur:admServeur, economie:admEconomie, stats:() => admStats("resume"), "stats-heros":() => admStats("heros"), "stats-cartes":() => admStats("cartes"), "stats-joueurs":() => PROG.fiche ? admFicheJoueur() : admStats("joueurs"), musiques:admMusiques, surveillance:admSurveillance, boosters:admBoosters, saisons:admSaisons, messages:admMessages, notes:admNotes, bruitages:admBruitages, "cadeaux-auto":admCadeauxAuto, parrainage:admParrainage, signalements:admSignalements, sanctions:admSanctions, legal:admLegal, "boutique-payante":admBoutiquePayante, planning:admPlanning, traductions:admTraductions, animations:admAnimations, don:admDon, beta:admBeta, achats:admAchats};
   // Mémoriser la position des listes et de la page avant de réafficher
   const defil = {}; app.querySelectorAll(".adm-items, .adm-menu, .grille-choix").forEach((el, k) => { defil[el.className + k] = el.scrollTop; });
   const yPage = window.scrollY;
   const nbAlertes = PROG.surv && PROG.surv.alertes ? PROG.surv.alertes.filter(a => !a.traite).length : 0;
   // Menu rangé par métier : le contenu du jeu, l’économie, les joueurs, les chiffres, l’habillage, la publication, la technique
   const groupes = [
-    ["Accueil", [["accueil","Tableau de bord"]]],
+    ["Accueil", [["accueil","Tableau de bord"], ...(PROG.actif ? [["planning","Planning", tachesEnRetard()]] : [])]],
     ["Contenu du jeu", [["cartes","Cartes"],["heros","Héros et divinités"],["factions","Panthéons"],["regles","Règles"]]],
     ["Économie et récompenses", [...(PROG.actif ? [["economie","Économie"]] : []), ["boosters","Boosters"],["saisons","Saisons"], ...(PROG.actif ? [["cadeaux-auto","Cadeaux automatiques"]] : [])]],
     ...(PROG.actif ? [["Joueurs", [["stats-joueurs","Liste des joueurs"],["messages","Boîte aux lettres"],["surveillance","Surveillance", nbAlertes],["signalements","Signalements", adm.signalements ? adm.signalements.nouveaux : 0],["sanctions","Sanctions"],["parrainage","Parrainage"]]],
@@ -5746,6 +5779,7 @@ function actionAdmin(act, id, el){
   if(act.startsWith("son-")){ actionBruitages(act, id); return; }
   if(act.startsWith("pauto-")){ actionCadeauxAuto(act, id); return; }
   if(act.startsWith("offre-")){ actionBoutiquePayante(act, id); return; }
+  if(act.startsWith("plan-")){ actionPlanning(act, id); return; }
   if(act.startsWith("msg-") || act.startsWith("note-")){ actionCommunication(act, id); return; }
   if(act==="devotion-creer"){ const [b, f] = String(id).split("|"); creerVersionDevotion(b, f); return; }
   if(act==="son"){ basculerSon(); return renderAdmin(); }
@@ -5792,7 +5826,7 @@ function actionAdmin(act, id, el){
   switch(act){
     case "admin": ui.ecran = "admin"; planifierTraductionAuto(1500); break;
     case "admin-quitter": ui.ecran = "jeu"; S = null; break;
-    case "onglet": adm.onglet = id; adm.reset = false; if(id==="parrainage") adm.parrainage = null; if(id==="signalements") adm.signalements = null; if(id==="sanctions") adm.sanctions = null; if(id==="boutique-payante") adm.offres = null; break;
+    case "onglet": adm.onglet = id; adm.reset = false; if(id==="parrainage") adm.parrainage = null; if(id==="signalements") adm.signalements = null; if(id==="sanctions") adm.sanctions = null; if(id==="boutique-payante") adm.offres = null; if(id==="planning") adm.planningCharge = false; break;
     case "sig-filtre": adm.sigFiltre = id || null; adm.signalements = null; break;
     case "sig-statut": case "sig-repondre": {
       const [n, statut] = String(id).split(":"), ta = document.getElementById("sig-rep-" + n);
@@ -12986,6 +13020,129 @@ function htmlReglageBruitages(){
 document.addEventListener("input", e => { if(e.target.hasAttribute && e.target.hasAttribute("data-bruitages-volume")){ const p = prefsBruitages(); p.volume = Number(e.target.value); sauverPrefsBruitages(p); } });
 document.addEventListener("change", e => { if(e.target.hasAttribute && e.target.hasAttribute("data-bruitages-volume")) lireSon("carte", {}); });
 
+/* ----- Administration : planning personnel (tâches, échéances) ----- */
+async function chargerPlanning(){
+  adm.planningCharge = true;
+  try { adm.planning = (await rpc("admin_planning")) || []; adm.planningErreur = null; }
+  catch(e) { adm.planning = []; adm.planningErreur = /function|does not exist|schema cache/i.test(e.message) ? "Exécutez d’abord le script supabase-planning.sql dans Supabase (SQL Editor, puis Run)." : e.message; }
+  if(ui.ecran==="admin") renderAdmin();
+}
+const joursAvant = d => { if(!d) return null; const a = new Date(); a.setHours(0, 0, 0, 0); return Math.round((new Date(d + "T00:00:00") - a)/864e5); };
+const tachesEnRetard = () => (adm.planning || []).filter(t => !t.fait && t.echeance && joursAvant(t.echeance) < 0).length;
+function texteEcheance(t){
+  const j = joursAvant(t.echeance);
+  if(j===null) return "";
+  if(t.fait) return new Date(t.echeance + "T00:00:00").toLocaleDateString(LOC(), {day:"numeric", month:"short"});
+  if(j<0) return `en retard de ${-j} jour${j<-1 ? "s" : ""}`;
+  if(j===0) return "aujourd’hui";
+  if(j===1) return "demain";
+  return `dans ${j} jours`;
+}
+function htmlTache(t){
+  const j = joursAvant(t.echeance), cls = t.fait ? "faite" : j===null ? "" : j<0 ? "retard" : j<=3 ? "proche" : "";
+  const ouverte = adm.planOuverte===t.id;
+  return `<li class="tache ${cls}" data-tache="${t.id}">
+    <input type="checkbox" class="tache-case" data-plan-fait="${t.id}" ${t.fait ? "checked" : ""} aria-label="Terminée">
+    <div class="tache-corps">
+      <input type="text" class="tache-titre" data-plan-champ="titre" data-id="${t.id}" value="${esc(t.titre)}" aria-label="Nom de la tâche" maxlength="300">
+      <div class="tache-infos">
+        <input type="date" class="tache-date" data-plan-champ="echeance" data-id="${t.id}" value="${esc(t.echeance || "")}" aria-label="Échéance">
+        ${t.echeance ? `<span class="tache-delai">${texteEcheance(t)}</span>` : ""}
+        <input type="text" class="tache-cat" data-plan-champ="categorie" data-id="${t.id}" value="${esc(t.categorie || "")}" placeholder="Catégorie" list="plan-categories" aria-label="Catégorie" maxlength="60">
+        <button type="button" class="btn-discret" data-act="plan-notes" data-id="${t.id}" aria-expanded="${ouverte}">${t.notes ? "📝 Notes" : "＋ Note"}</button>
+        <button type="button" class="btn-discret tache-suppr" data-act="plan-suppr" data-id="${t.id}" aria-label="Supprimer la tâche" title="Supprimer">🗑</button>
+      </div>
+      ${ouverte || t.notes ? `<textarea class="tache-notes ${ouverte ? "" : "repliee"}" data-plan-champ="notes" data-id="${t.id}" rows="${ouverte ? 3 : 1}" placeholder="Notes" maxlength="2000">${esc(t.notes || "")}</textarea>` : ""}
+    </div>
+  </li>`;
+}
+function admPlanning(){
+  if(!adm.planningCharge && PROG.pret) chargerPlanning();
+  if(!adm.planning) return `<div class="adm-page"><h2>Planning</h2><p class="attente">Chargement…</p></div>`;
+  const toutes = adm.planning, cats = [...new Set(toutes.map(t => t.categorie).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+  const filtre = adm.planCat || "", voirFaites = !!adm.planFaites;
+  const l = toutes.filter(t => !filtre || t.categorie===filtre);
+  const afaire = l.filter(t => !t.fait).sort((a, b) => (a.echeance || "9999").localeCompare(b.echeance || "9999") || a.id - b.id);
+  const faites = l.filter(t => t.fait).sort((a, b) => String(b.fait_le || "").localeCompare(String(a.fait_le || "")));
+  const groupe = (titre, liste, cls = "") => liste.length ? `<h3 class="plan-groupe ${cls}">${titre} <span class="aide">${liste.length}</span></h3><ul class="taches">${liste.map(htmlTache).join("")}</ul>` : "";
+  const j = t => joursAvant(t.echeance);
+  const total = toutes.length, nbFaites = toutes.filter(t => t.fait).length;
+  return `<div class="adm-page adm-planning">
+    <h2>Planning</h2>
+    <p class="aide">Votre liste de choses à faire, visible par vous seul. Cliquez sur un nom, une date ou une catégorie pour le modifier ; cochez quand c’est fini.</p>
+    ${adm.planningErreur ? `<p style="color:var(--danger)">${esc(adm.planningErreur)}</p>` : ""}
+    <div class="plan-ajout">
+      <input type="text" id="plan-nouv-titre" placeholder="Nouvelle tâche, ex. Créer les 3 cartes de la saison 3" maxlength="300" aria-label="Nouvelle tâche">
+      <input type="date" id="plan-nouv-date" aria-label="Échéance">
+      <input type="text" id="plan-nouv-cat" placeholder="Catégorie" list="plan-categories" maxlength="60" aria-label="Catégorie" value="${esc(filtre)}">
+      <button type="button" class="btn" data-act="plan-ajouter">Ajouter</button>
+    </div>
+    <datalist id="plan-categories">${cats.map(c => `<option value="${esc(c)}">`).join("")}</datalist>
+    <div class="plan-filtres">
+      ${["", ...cats].map(c => `<button type="button" class="btn ${filtre===c ? "" : "second"}" data-act="plan-filtre" data-id="${esc(c)}">${c ? esc(c) : "Toutes"}</button>`).join("")}
+    </div>
+    <p class="plan-bilan">${nbFaites} / ${total} tâche${total>1 ? "s" : ""} terminée${nbFaites>1 ? "s" : ""}${total ? `<span class="plan-barre"><span style="width:${Math.round(nbFaites/total*100)}%"></span></span>` : ""}</p>
+    ${groupe("En retard", afaire.filter(t => t.echeance && j(t)<0), "retard")}
+    ${groupe("Cette semaine", afaire.filter(t => t.echeance && j(t)>=0 && j(t)<=7))}
+    ${groupe("Plus tard", afaire.filter(t => t.echeance && j(t)>7))}
+    ${groupe("Sans date", afaire.filter(t => !t.echeance))}
+    ${!afaire.length ? `<p class="aide">${filtre ? "Rien à faire dans cette catégorie." : "Rien à faire pour l’instant !"}</p>` : ""}
+    ${faites.length ? `<h3 class="plan-groupe"><button type="button" class="lien" data-act="plan-voir-faites">${voirFaites ? "▾" : "▸"} Terminées</button> <span class="aide">${faites.length}</span></h3>
+      ${voirFaites ? `<ul class="taches">${faites.map(htmlTache).join("")}</ul>` : ""}` : ""}
+  </div>`;
+}
+async function enregistrerTache(t){
+  try { await rpc("admin_planning_maj", {p:t}); }
+  catch(e) { erreur(e.message); await chargerPlanning(); }
+}
+function actionPlanning(act, id){
+  const L = adm.planning || [], t = L.find(x => String(x.id)===String(id));
+  if(act==="plan-ajouter"){
+    const v = k => document.getElementById(k).value.trim();
+    const nouv = {titre:v("plan-nouv-titre"), echeance:v("plan-nouv-date") || null, categorie:v("plan-nouv-cat"), notes:""};
+    if(!nouv.titre){ erreur("Donnez un nom à la tâche."); document.getElementById("plan-nouv-titre").focus(); return; }
+    rpc("admin_planning_maj", {p:nouv}).then(n => {
+      adm.planning = [...L, {...nouv, id:n, fait:false}];
+      renderAdmin();
+      const c = document.getElementById("plan-nouv-titre"); if(c) c.focus();
+    }, e => erreur(e.message));
+    return;
+  }
+  if(act==="plan-filtre"){ adm.planCat = id || ""; renderAdmin(); return; }
+  if(act==="plan-voir-faites"){ adm.planFaites = !adm.planFaites; renderAdmin(); return; }
+  if(act==="plan-notes"){ adm.planOuverte = adm.planOuverte===t?.id ? null : t?.id; renderAdmin(); const z = document.querySelector(`[data-plan-champ="notes"][data-id="${id}"]`); if(z && adm.planOuverte) z.focus(); return; }
+  if(act==="plan-suppr" && t){
+    if(!confirm(`Supprimer la tâche « ${t.titre} » ?`)) return;
+    adm.planning = L.filter(x => x!==t); renderAdmin();
+    rpc("admin_planning_suppr", {p_id:t.id}).catch(e => { erreur(e.message); chargerPlanning(); });
+  }
+}
+// Modifications en place : enregistrées quand on quitte le champ (ou avec Entrée), sans réafficher pendant la frappe
+document.addEventListener("change", e => {
+  const el = e.target; if(!el.dataset) return;
+  if(el.dataset.planFait){
+    const t = (adm.planning || []).find(x => String(x.id)===el.dataset.planFait); if(!t) return;
+    t.fait = el.checked; t.fait_le = el.checked ? new Date().toISOString() : null;
+    const li = el.closest(".tache"); if(li) li.classList.add(el.checked ? "vient-finie" : "vient-rouverte");
+    setTimeout(() => renderAdmin(), el.checked ? 450 : 0);
+    enregistrerTache(t);
+    return;
+  }
+  if(el.dataset.planChamp){
+    const t = (adm.planning || []).find(x => String(x.id)===el.dataset.id); if(!t) return;
+    const k = el.dataset.planChamp, v = k==="echeance" ? (el.value || null) : el.value.trim();
+    if(k==="titre" && !v){ el.value = t.titre; return erreur("Une tâche doit avoir un nom."); }
+    if((t[k] || "")===(v || "")) return;
+    t[k] = v; enregistrerTache(t);
+    if(k!=="titre" && k!=="notes") renderAdmin();
+  }
+});
+document.addEventListener("keydown", e => {
+  if(e.key!=="Enter" || !e.target.closest) return;
+  if(e.target.closest(".plan-ajout")){ e.preventDefault(); actionPlanning("plan-ajouter"); return; }
+  if(e.target.matches && e.target.matches('input[data-plan-champ]')){ e.preventDefault(); e.target.blur(); }
+});
+
 /* ----- Administration : signalements et messages des joueurs ----- */
 async function chargerAdmSignalements(){
   adm.signalements = {chargement:true};
@@ -14501,7 +14658,7 @@ async function recyclerToutSurplus(){
 }
 
 /* ----- Administration : tableau de bord ----- */
-const ICONES_ADMIN = {parrainage:"🤝", signalements:"🐞", sanctions:"⛔", legal:"⚖", "boutique-payante":"💳", economie:"🪙", animations:"🎬", accueil:"🏠", achats:"💶", beta:"🧪", don:"❤", traductions:"🌐", cartes:"🃏", heros:"👑", factions:"🏛", regles:"📜", boosters:"🎁", saisons:"🗓", "cadeaux-auto":"🎀",
+const ICONES_ADMIN = {planning:"🗓", parrainage:"🤝", signalements:"🐞", sanctions:"⛔", legal:"⚖", "boutique-payante":"💳", economie:"🪙", animations:"🎬", accueil:"🏠", achats:"💶", beta:"🧪", don:"❤", traductions:"🌐", cartes:"🃏", heros:"👑", factions:"🏛", regles:"📜", boosters:"🎁", saisons:"🗓", "cadeaux-auto":"🎀",
   "stats-joueurs":"👥", messages:"✉", surveillance:"🛡", stats:"📊", "stats-heros":"⚔", "stats-cartes":"📈", musiques:"🎵", bruitages:"🔊",
   notes:"📰", donnees:"💾", serveur:"🖥"};
 const marquerModifie = () => { try { localStorage.setItem("config-modifiee", String(Date.now())); } catch(e) {} };
@@ -14510,6 +14667,8 @@ const nonExporte = () => { try { return Number(localStorage.getItem("config-modi
 function admAccueil(){
   const R = PROG.adminStats && PROG.adminStats.resume;
   if(PROG.actif && PROG.pret && !PROG.adminStats) chargerAdminStats().then(() => { if(adm.onglet==="accueil") renderAdmin(); }).catch(() => {});
+  if(PROG.actif && PROG.pret && !adm.planningCharge) chargerPlanning();
+  const retard = tachesEnRetard(), semaine = (adm.planning || []).filter(t => !t.fait && t.echeance && joursAvant(t.echeance)>=0 && joursAvant(t.echeance)<=7).length;
   const absentes = PROG.catalogueServeur ? Object.keys(CARTES).filter(k => !PROG.catalogueServeur.has(k)).length : 0;
   const alertes = PROG.surv && PROG.surv.alertes ? PROG.surv.alertes.filter(a => !a.traite).length : null;
   const sa = Object.entries(CONFIG.saisons || {}).filter(([, s]) => s.active).sort((a, b) => String(a[1].debut).localeCompare(String(b[1].debut)))
@@ -14520,6 +14679,7 @@ function admAccueil(){
     nonExporte() && !window.claude ? [`Des changements n’ont pas encore été exportés dans config.json : les joueurs ne les voient pas.`, "config-telecharger", "Exporter config.json"] : null,
     absentes ? [`${absentes} carte${absentes>1 ? "s" : ""} manque${absentes>1 ? "nt" : ""} au catalogue du serveur (absentes des paquets et des statistiques).`, "srv-catalogue", "Envoyer le catalogue"] : null,
     alertes ? [`${alertes} alerte${alertes>1 ? "s" : ""} de surveillance à examiner.`, "onglet:surveillance", "Voir les alertes"] : null,
+    retard || semaine ? [`Planning : ${retard ? `${retard} tâche${retard>1 ? "s" : ""} en retard` : ""}${retard && semaine ? ", " : ""}${semaine ? `${semaine} à faire cette semaine` : ""}.`, "onglet:planning", "Voir le planning"] : null,
     !TRAD_AUTO.encours && nbATraduire() ? [`${nbATraduire()} texte${nbATraduire()>1 ? "s" : ""} pas encore traduit${nbATraduire()>1 ? "s" : ""} en anglais${TRAD_AUTO.erreur ? ` (${TRAD_AUTO.erreur})` : ""}.`, "trad-auto", "Traduire maintenant"] : null
   ].filter(Boolean);
   const chiffre = (v, l) => `<div class="tuile"><b>${v}</b><span>${l}</span></div>`;
