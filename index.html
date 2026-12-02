@@ -3729,6 +3729,8 @@ function fusionner(obj){
           credits:{musiques:(obj.credits && Array.isArray(obj.credits.musiques)) ? copie(obj.credits.musiques) : copie(d.credits.musiques)},
           don:(obj.don && typeof obj.don==="object") ? copie(obj.don) : copie(d.don),
           beta:(obj.beta && typeof obj.beta==="object") ? copie(obj.beta) : {},
+          paiement:(obj.paiement && typeof obj.paiement==="object") ? copie(obj.paiement) : {},
+          legal:(obj.legal && typeof obj.legal==="object") ? copie(obj.legal) : {},
           regles:{...reglesObj, deckDepart:{...((obj.regles && obj.regles.deckDepart) || d.regles.deckDepart)}},
           mots:{...d.mots, ...(obj.mots||{})}, termes:renommerTermes({...d.termes, ...(obj.termes||{})})};
 }
@@ -8180,8 +8182,10 @@ function admLegal(){
 const prixEuros = p => Number(p || 0).toLocaleString(LOC(), {style:"currency", currency:"EUR"});
 const paypalClientId = () => String((CONFIG.paiement && CONFIG.paiement.paypalClientId) || "").trim();
 async function chargerBoutiquePayante(){
-  if(!PROG.actif || !paypalClientId()){ PROG.boutiquePayante = null; return; }
-  try { PROG.boutiquePayante = await rpc("boutique_payante"); } catch(e) { PROG.boutiquePayante = null; }
+  PROG.boutiquePayanteErreur = null;
+  if(!PROG.actif || !paypalClientId()){ PROG.boutiquePayante = null; if(ui.ecran==="boutique") renderProg(); return; }
+  try { PROG.boutiquePayante = await rpc("boutique_payante"); }
+  catch(e) { PROG.boutiquePayante = null; PROG.boutiquePayanteErreur = /function|does not exist|schema cache/i.test(e.message) ? "le script supabase-boutique-payante.sql n’a pas encore été exécuté dans Supabase" : e.message; }
   if(ui.ecran==="boutique") renderProg();
 }
 function htmlOffrePayante(o){
@@ -8198,7 +8202,17 @@ function htmlOffrePayante(o){
 }
 function htmlBoutiquePayante(){
   const B = PROG.boutiquePayante;
-  if(!B || !(B.offres || []).length) return "";
+  if(!B || !(B.offres || []).length){
+    // Pour l’administrateur seulement : pourquoi la boutique payante n’apparaît pas
+    if(!accesAdmin() || !PROG.actif) return "";
+    const id = paypalClientId();
+    const raison = !id ? "aucun identifiant client PayPal (Client ID) n’est renseigné dans Admin → Finances → Boutique payante"
+      : !/^[A-Za-z0-9_-]{40,}$/.test(id) ? `l’identifiant client PayPal renseigné (« ${esc(id.slice(0, 20))} ») ne ressemble pas à un Client ID : collez la longue suite de caractères donnée par PayPal (elle commence souvent par « A »)`
+      : PROG.boutiquePayanteErreur ? esc(PROG.boutiquePayanteErreur)
+      : !B ? "chargement en cours…"
+      : "aucune offre n’est active : cochez « Active » puis « Enregistrer » sur au moins une offre dans Admin → Finances → Boutique payante";
+    return `<section class="boutique-payante"><p class="avertissement">Visible par vous seul (administrateur) : la boutique payante est masquée aux joueurs car ${raison}.</p></section>`;
+  }
   const groupes = [["or", "Packs d’or"], ["encre", "Packs d’encre"], ["variante", "Illustrations alternatives"]];
   return `<section class="boutique-payante">
     <h2>Soutenir ${NOM_JEU} <span class="aide">· achats en euros</span></h2>
