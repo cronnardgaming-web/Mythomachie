@@ -2827,6 +2827,9 @@ body.compact .camp-adv > .ligne-heros{justify-content:flex-start}
 .ody-cartes tr.ody-edition td{white-space:normal}
 .ody-eff select{width:auto;max-width:300px}
 .ody-paliers td:last-child input{min-width:220px}
+.ody-image-vide{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:110px;min-width:180px;border:1.5px dashed var(--line);border-radius:8px;color:var(--ink-2);font-size:13px;padding:8px}
+.ody-image-vide small{font-size:11.5px}
+.ody-image{cursor:pointer}
 </style>
 </head>
 <body>
@@ -5596,7 +5599,7 @@ function cibleImageOdyssee(type, id){
 const estModifie = cle => !!(odyConf().fleaux && odyConf().fleaux[cle]);
 const imgMini = (src, alt) => src ? `<img class="ody-mini" src="${src}" alt="${esc(alt || "")}">` : `<span class="ody-mini vide" aria-hidden="true">?</span>`;
 function blocImage(cleImg, src, libelle){
-  return `<div class="ody-image">${src ? `<img src="${src}" alt="${esc(libelle)}">` : `<span class="aide">Aucune image</span>`}
+  return `<div class="ody-image" data-depot="${cleImg}" title="Cliquez ici puis Ctrl+V pour coller une image, ou glissez un fichier">${src ? `<img src="${src}" alt="${esc(libelle)}">` : `<span class="ody-image-vide">Aucune image<br><small>Cliquez ici puis Ctrl+V, ou glissez un fichier</small></span>`}
     <input type="file" accept="image/*" data-image="${cleImg}" hidden>
     <div class="adm-actions"><button type="button" class="btn second" data-act="image-choisir" data-id="${cleImg}">${src ? "Changer" : "Ajouter une image"}</button>
       <button type="button" class="btn second" data-act="image-coller" data-id="${cleImg}">Coller</button>
@@ -7402,7 +7405,7 @@ function actionAdmin(act, id, el){
     case "images-transfert": if(ASSETS) transfererImages(); return;
     case "image-coller": {
       viserCollage(id);
-      const nomCible = id.startsWith("variante:") ? `l’illustration alternative « ${((CONFIG.variantes || {})[id.slice(9)] || {}).nom || ""} »` : "l’illustration de la carte";
+      const nomCible = id.startsWith("ody") ? "cette image" : id.startsWith("variante:") ? `l’illustration alternative « ${((CONFIG.variantes || {})[id.slice(9)] || {}).nom || ""} »` : "l’illustration de la carte";
       const repli = () => erreur(`Appuyez maintenant sur Ctrl+V (Cmd+V sur Mac) : l’image ira dans ${nomCible}.`);
       if(!navigator.clipboard || !navigator.clipboard.read){ repli(); return; }
       navigator.clipboard.read().then(async items => {
@@ -7788,6 +7791,16 @@ document.addEventListener("pointerdown", e => {
   if(z) viserCollage(z.dataset.depot);
 }, true);
 document.addEventListener("paste", e => {
+  // Odyssées : l’image copiée va dans la zone visée (portrait, carte, décor, allié)
+  if(ui.ecran==="admin" && adm.onglet==="odyssees"){
+    const it3 = [...((e.clipboardData && e.clipboardData.items) || [])].find(i => i.kind==="file" && i.type.startsWith("image/"));
+    if(!it3 || !adm.cibleCollage || !/^ody/.test(adm.cibleCollage)){
+      const champ = e.target.closest && e.target.closest("input, textarea");
+      if(!champ) erreur(it3 ? "Cliquez d’abord sur la zone d’image à remplir (portrait, carte ou décor), puis collez." : "Le presse-papiers ne contient pas d’image : faites un clic droit sur l’image, puis « Copier l’image ».");
+      return;
+    }
+    e.preventDefault(); chargerImage(adm.cibleCollage, it3.getAsFile()); return;
+  }
   if(ui.ecran==="admin" && adm.onglet==="saisons" && adm.cibleCollage && /^(travail|accueil):/.test(adm.cibleCollage)){
     const it2 = [...((e.clipboardData && e.clipboardData.items) || [])].find(i => i.kind==="file" && i.type.startsWith("image/"));
     if(it2){ e.preventDefault(); if(adm.cibleCollage.startsWith("travail:")) adm.travailOuvert = Number(adm.cibleCollage.split("|")[1]); chargerImage(adm.cibleCollage, it2.getAsFile()); }
