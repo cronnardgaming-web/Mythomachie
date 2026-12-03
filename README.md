@@ -592,3 +592,11 @@ Script : `supabase-planning.sql` (relançable). Admin → Accueil → Planning, 
 - Rangement automatique : En retard (rouge), Cette semaine (orange), Plus tard, Sans date, Terminées (repliées). Filtre par catégorie, barre d’avancement.
 - Le menu affiche le nombre de tâches en retard, et le Tableau de bord rappelle les tâches en retard et celles de la semaine.
 - 22 tâches de départ sont ajoutées à la première exécution (mise en ligne, boutique, légal, saison 2, panthéon japonais, saison 3…) : modifiez-les librement.
+
+## Odyssées : prototype du combat contre un Fléau (admin seulement)
+- Administration › Contenu du jeu › **Odyssées (test)** : les 9 Fléaux de l’histoire égyptienne (Les Douze Heures de la nuit), chacun jouable avec un bouton « Jouer ».
+- Vous jouez Osiris avec le deck de départ, sans pouvoir de divinité. Options : progression simulée (+4, +8 ou +12 cartes égyptiennes au hasard), difficulté (Héroïque : vous commencez ; Divin : le Fléau commence), allié contre Apophis (Seth ou Sekhmet).
+- Le Fléau révèle 1 carte par tour (2 à partir du palier 2), applique son symbole (Frappe, Ruse, Essor, ★), attaque avec ses créatures selon le ciblage du document, puis inflige sa Fureur. Ses dangers s’affichent sous votre héros, avec un bouton pour les payer.
+- Seule la Provocation protège le Fléau. Objectifs gérés : vaincre, survivre, protéger Râ, détruire les nids, apaiser Sekhmet. Règles de lieu gérées : eaux, feu, sables, venin, serpents, chaos, colère, ténèbres.
+- Les cartes des Fléaux ne sont pas dans votre configuration : elles n’apparaissent ni dans la collection, ni dans les decks, ni dans config.json. La « Malédiction » est une carte provisoire, à remplacer par la vôtre.
+- Rien n’est enregistré : ni partie, ni récompense, ni ELO, ni quête. Aucune étape Supabase.

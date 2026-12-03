@@ -2690,6 +2690,52 @@ body.compact .emplacement-booster .booster{width:96px}
 .bandeau-surplus{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 12px;padding:10px 14px;border-radius:8px;
   border:1px solid color-mix(in srgb, #a98cff 50%, var(--line));background:color-mix(in srgb, #a98cff 10%, var(--table))}
 .bandeau-surplus .btn{margin:0}
+/* ----- Odyssées : le Fléau ----- */
+.fleau-medaillon .visage{font-size:30px;color:#f3e3b8;background:radial-gradient(circle at 50% 40%, #4a2a52, #1d1024)}
+.fleau-medaillon .anneau{background:conic-gradient(#7a1f2b calc(var(--p) * 360deg), rgba(0,0,0,.12) 0)}
+.fleau-plaque{min-width:200px;max-width:340px}
+.fl-chiffres{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2)}
+.fl-chiffres b{color:var(--ink);font-size:14px}
+.fl-caps{display:flex;gap:5px;flex-wrap:wrap;margin-top:3px}
+.fl-cap{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;padding:2px 7px;border-radius:10px;border:1px solid var(--filet);background:var(--parchemin);color:var(--ink);cursor:help}
+.fl-cap i{font-style:normal;font-size:12px;color:#7a1f2b}
+.fl-cap.fav{border-color:#7a1f2b;font-weight:600}
+.fl-cap.recente{box-shadow:0 0 0 2px color-mix(in srgb, #7a1f2b 45%, transparent)}
+.fleau-bandeau{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;font-size:12.5px}
+.fl-objectif{font-weight:700;color:#5b1520;background:color-mix(in srgb, #7a1f2b 10%, var(--parchemin));border:1px solid color-mix(in srgb, #7a1f2b 35%, transparent);border-radius:12px;padding:2px 10px}
+.fl-regle{color:var(--ink-2);text-decoration:underline dotted;cursor:help}
+.fl-annonce{font-weight:700;color:#fff;background:#7a1f2b;border-radius:12px;padding:2px 10px;animation:fl-pulse 1.4s ease-in-out 2}
+@keyframes fl-pulse{50%{transform:scale(1.08)}}
+.fl-replique{font-style:italic;color:var(--ink-2)}
+.fl-revelees{display:inline-flex;gap:4px;flex-wrap:wrap;align-items:center;color:var(--ink-2)}
+.fl-rev{padding:1px 7px;border-radius:8px;background:var(--parchemin);border:1px solid var(--filet);color:var(--ink);cursor:help}
+.fl-rev.t-danger{border-color:var(--danger);color:var(--danger)}
+.fl-rev.t-maitrise{border-color:#6a4fb3;color:#4b3590}
+.fl-dangers{flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.fl-dangers .danger{display:flex;flex-direction:column;gap:2px;max-width:220px;padding:5px 9px;border-radius:8px;border:1.5px solid var(--danger);background:color-mix(in srgb, var(--danger) 7%, var(--parchemin));font-size:12px;color:var(--ink)}
+.fl-dangers .danger b{color:var(--danger);font-size:12.5px}
+.btn-danger{margin-top:2px;align-self:flex-start;font-size:12px;padding:2px 9px;border-radius:9px;border:1px solid var(--danger);background:#fff;color:var(--danger);cursor:pointer}
+.btn-danger:disabled{opacity:.45;cursor:default}
+.fl-allie-final{align-self:center;padding:4px 10px;border-radius:12px;background:color-mix(in srgb, var(--egy) 22%, var(--parchemin));border:1px solid var(--egy);font-size:12.5px;font-weight:600;cursor:help}
+.carte.fl-cachee{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#1d1024,#1d1024 8px,#2c1834 8px,#2c1834 16px);color:#c8b6d6;font-size:34px;border-radius:10px;cursor:not-allowed}
+.ody-options{display:flex;flex-wrap:wrap;gap:10px 22px;margin:10px 0 14px}
+.ody-options label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--ink-2)}
+.ody-table td{vertical-align:middle}
+body.compact .fleau-plaque{min-width:0;max-width:130px}
+body.compact .fl-caps, body.compact .fl-replique, body.compact .fl-revelees, body.compact .fl-regle{display:none}
+body.compact .fl-chiffres{font-size:10px;gap:4px;justify-content:center}
+body.compact .fl-chiffres b{font-size:11px}
+.fl-obj-mini{display:none}
+body.compact .fleau-bandeau, body.compact .fleau-plaque > b{display:none}
+body.compact .fl-obj-mini{display:block;font-size:9.5px;line-height:1.2;font-weight:700;color:#5b1520;margin-top:1px}
+body.compact .fl-dangers{flex-direction:column;gap:3px;flex-basis:auto}
+body.compact .fl-dangers .danger{padding:2px 4px;font-size:9.5px;max-width:84px;line-height:1.15}
+body.compact .fl-dangers .danger > span{display:none}
+body.compact .btn-danger{font-size:9.5px;padding:1px 5px;white-space:nowrap}
+body.compact .fl-deck{display:none}
+body.compact .fleau-plaque{margin-top:6px}
+body.compact .camp-adv > .ligne-heros{justify-content:flex-start}
+body.compact .fl-dangers .danger b{font-size:10px}
 </style>
 </head>
 <body>
@@ -3865,6 +3911,7 @@ function texteArme(d, html){
 }
 function texteCarte(d){
   const l = [];
+  if(d.texteFleau) l.push(d.texteFleau);
   if(d.type==="creature" && d.mots && d.mots.length) l.push(d.mots.map(m=>MOTS[m] || m).join(", ") + ".");
   if(d.type==="sort" && d.effet) l.push(decrire(d.effet));
   if(d.type==="arme") l.push(texteArme(d, false));
@@ -3992,7 +4039,7 @@ function choisirHeros(ids){
   const egaux = Object.keys(n).filter(f => n[f]===max);
   return egaux.length ? egaux[Math.floor(Math.random()*egaux.length)] : Object.keys(FACTIONS)[0];
 }
-const pouvoirPret = j => est2v2() ? (!j.esprit && S.jauge[j.eq] >= S.r2.seuilJauge) : (j.morts || 0) >= (REGLES.seuilPouvoir || 10);
+const pouvoirPret = j => (S && S.fleau) ? false : est2v2() ? (!j.esprit && S.jauge[j.eq] >= S.r2.seuilJauge) : (j.morts || 0) >= (REGLES.seuilPouvoir || 10);
 function activerPouvoir(){
   const i = S.courant, j = S.joueurs[i], h = heroDe(j);
   if(!pouvoirPret(j)) return erreur(`Le pouvoir de ${h.nom} se charge : ${j.morts || 0} créatures ennemies détruites sur ${REGLES.seuilPouvoir}.`);
@@ -4012,6 +4059,7 @@ function piocher(j, n, silencieux){
       if(!j.defausse.length) return;
       if(idx>=0) fxEvt({t:"melange", j:idx, n:j.defausse.length});
       j.deck = melange(j.defausse); j.defausse = [];
+      if(S && S.fleau && idx===0 && FLEAUX[S.fleau.cle].regle && FLEAUX[S.fleau.cle].regle.sables) S.fleau.sablesMalus = true;
       if(!silencieux) log(`${j.nom} mélange sa défausse pour reformer son deck.`);
     }
     const c = j.deck.pop();
@@ -4026,9 +4074,9 @@ function creature(c){
           bouclier:mots.includes("resistance"), peutAttaquer:mots.includes("rapidite"),
           aAttaque:false, revele:false, arme:null};
 }
-const atkTotal = c => c.atk + (c.arme ? CARTES[c.arme.id].bonus : 0);
+const atkTotal = c => { const v = c.atk + (c.arme ? CARTES[c.arme.id].bonus : 0); return S && S.fleau ? Math.max(0, v + modAtkFleau(c)) : v; };
 const vieRestante = c => c.vieMax - c.deg;
-const aMot = (c,m) => (CARTES[c.id].mots || []).includes(m);
+const aMot = (c,m) => ((c.motsPlus && c.motsPlus.includes(m)) || (CARTES[c.id].mots || []).includes(m)) && !(c.motsMoins && c.motsMoins.includes(m));
 const adversaire = i => S.joueurs[1-i];
 
 // Qui peut-on viser ? Les créatures Ethérées non révélées sont intouchables.
@@ -4036,13 +4084,17 @@ const adversaire = i => S.joueurs[1-i];
 // Parmi les créatures, celles avec Provocation doivent être visées en premier.
 function cibles(i){
   const opp = adversaire(i);
+  if(S.fleau && i===0){
+    const vis = opp.plateau.filter(c => !(aMot(c,"ethere") && !c.revele)), prov = vis.filter(c => aMot(c,"provocation"));
+    return {face: prov.length===0, creatures: new Set((prov.length ? prov : vis).map(c => c.uid))};
+  }
   const visibles = opp.plateau.filter(c => !(aMot(c,"ethere") && !c.revele));
   const prov = visibles.filter(c => aMot(c,"provocation"));
   return {face: visibles.length===0, creatures: new Set((prov.length ? prov : visibles).map(c => c.uid))};
 }
 function raisonRefus(i, cible){
   const opp = adversaire(i);
-  if(cible==="face") return "Détruisez d’abord toutes les créatures adverses visibles.";
+  if(cible==="face") return S.fleau ? "Une créature avec Provocation protège le Fléau : détruisez-la d’abord." : "Détruisez d’abord toutes les créatures adverses visibles.";
   const c = opp.plateau.find(x => x.uid===cible);
   if(c && aMot(c,"ethere") && !c.revele) return "Cette créature est Ethérée : impossible de la viser tant qu’elle n’a pas attaqué.";
   return "Une créature avec Provocation doit être visée en premier.";
@@ -4080,7 +4132,7 @@ function appliquer(i, e, src){
   if(e.soin){
     const b = deux ? beneficiaire2v2(i, "soin") : j;
     const v = deux ? soinFinTemps(e.soin) : e.soin;
-    if(b && v){ b.pv += v; if(S.stats && S.stats[i]) S.stats[i].soins = (S.stats[i].soins || 0) + v; }
+    if(b && v){ b.pv += v; if(S.fleau && i===0) soinAllieFleau(v); if(S.stats && S.stats[i]) S.stats[i].soins = (S.stats[i].soins || 0) + v; }
   }
   if(e.pioche) piocher(j, e.pioche);
   if(e.degatsTous && plateauEnnemi().length){ const cr = plateauEnnemi(); fxEvt({t:"onde", j:i, cote:deux ? null : 1-i, src, uids:cr.map(c => c.uid)}); cr.forEach(c => blesser(c, e.degatsTous)); }
@@ -4192,6 +4244,7 @@ function nettoyer(){
 
 function verifierVictoire(){
   if(est2v2()) return verifierVictoire2v2();
+  if(S.fleau) return verifierVictoireFleau();
   const [a,b] = S.joueurs;
   const avant = S.vainqueur;
   if(a.pv<=0 && b.pv<=0) S.vainqueur = "egalite";
@@ -4342,15 +4395,17 @@ function acheter(k){
   }
   const c = S.marche[k];
   if(!c) return false;
-  const d = def(c);
-  if(j.or<d.prix) return erreur(`Il vous faut ${d.prix} or pour acheter ${d.nom}.`);
-  j.or -= d.prix;
+  const d = def(c), prix = S.fleau ? prixAchatFleau(c) : d.prix, refus = S.fleau ? refusAchatFleau(k) : null;
+  if(refus) return erreur(refus);
+  if(j.or<prix) return erreur(`Il vous faut ${prix} or pour acheter ${d.nom}.`);
+  j.or -= prix;
   if(j.prophetie>0){ j.prophetie--; surLeDeck(j, c); log(`Prophétie : ${d.nom} va sur le dessus du deck de ${j.nom}.`); } else j.defausse.push(c);
   fxEvt({t:"achat", j:S.courant, src:c.uid});
   if(S.stats && S.stats[S.courant]){ const st = S.stats[S.courant]; st.achats++; if(st.achetees) st.achetees[c.id] = (st.achetees[c.id] || 0) + 1; }
   S.marche.splice(k, 1, ...(S.marcheDeck.length ? [S.marcheDeck.pop()] : []));
   if(S.marche[k]) fxEvt({t:"marche", uid:S.marche[k].uid});
   log(`${j.nom} achète ${d.nom}.`);
+  if(S.fleau) apresAchatFleau(c);
   return true;
 }
 
@@ -4417,6 +4472,7 @@ function utiliserCombat(cible){
 
 function finTour(){
   if(est2v2()) return finTour2v2();
+  const finJoueurFleau = !!S.fleau && S.courant===0;
   const j = S.joueurs[S.courant];
   const aDefausser = [...j.main, ...j.joues].map(c => c.uid);
   if(aDefausser.length) fxEvt({t:"defausse", j:S.courant, uids:aDefausser});
@@ -4428,7 +4484,815 @@ function finTour(){
   const n = S.joueurs[S.courant];
   n.plateau.forEach(c => { c.peutAttaquer = true; c.aAttaque = false; });
   log(`Tour de ${n.nom}.`);
+  if(finJoueurFleau) apresTourJoueurFleau();
 }
+
+/* ============================================================
+   ODYSSÉES : LE FLÉAU, ADVERSAIRE AUTOMATIQUE (prototype réservé à l’administrateur)
+   Le Fléau n’a ni main ni or : il révèle des cartes de son deck et les exécute,
+   puis ses créatures attaquent selon des règles de ciblage fixes.
+   Ses cartes sont enregistrées dans CARTES sans être énumérables : elles n’apparaissent
+   ni dans la collection, ni dans les decks, ni dans la configuration exportée.
+   ============================================================ */
+// Capacités : e = un effet par palier (le dernier sert pour les paliers suivants)
+// Cartes : t = sbire | elite | danger | action | maitrise ; sym = frappe | ruse | essor | fav (★)
+const FLEAUX = {
+  ames: {nom:"Les âmes errantes", lieu:"Les portes de l’Occident", rang:"1", heure:"1re heure", pv:20, fureur:[1,2], maitrises:[2],
+    paliers:["Les âmes perdues", "La foule des morts"], fav:"essor",
+    cap:{essor:{nom:"Retour", e:[{pose:["ame",1]}, {pose:["ame",2]}]}, frappe:{nom:"Plainte", e:[{deg:1}, {deg:2}]}, ruse:{nom:"Égarement", e:[{orMoins:1}, {orMoins:2}]}},
+    cartes:{
+      ame:{nom:"Âme errante", t:"sbire", atk:1, vie:1, mots:["ethere"], n:4, sym:"frappe"},
+      ombre:{nom:"Ombre de l’Occident", t:"sbire", atk:2, vie:2, n:2, sym:"ruse"},
+      spectre:{nom:"Spectre du portier", t:"elite", atk:2, vie:5, mots:["provocation"], n:1, sym:"fav", chaqueTour:{soinFleau:1}},
+      brouillard:{nom:"Brouillard des morts", t:"danger", n:2, d:{orMoins:1}, prix:{or:2}},
+      lamentation:{nom:"Lamentation", t:"action", n:2, e:{deg:2, cible:"heros"}, sym:"frappe"},
+      appel:{nom:"Appel des morts", t:"action", n:2, e:{pose:["ame",1]}, sym:"fav"},
+      nuit:{nom:"La nuit tombe", t:"maitrise", n:2, m:{fureur:1}}},
+    repl:{debut:"Où est le chemin ? Personne ne nous guide…", palier:["Nous sommes trop nombreux à errer !"], defaite:"Enfin… la barque."}},
+  crocodile: {nom:"Le crocodile des profondeurs", lieu:"Les marais noirs", rang:"2A", heure:"3e heure", pv:30, fureur:[2,3], maitrises:[3],
+    paliers:["Le crocodile", "Le dévoreur"], fav:"frappe", objectif:{type:"survivre", tours:8},
+    regle:{eaux:1}, regleTexte:"Les eaux : à chaque tour du Fléau, 1 dégât à votre créature la plus faible.",
+    cap:{frappe:{nom:"Mâchoires", e:[{deg:3, cible:"plusChere"}, {deg:4, cible:"plusChere"}]}, ruse:{nom:"Remous", e:[{retourMain:"moinsChere"}, {retourMain:"plusChere"}]}, essor:{nom:"Plongée", e:[{soinFleau:3}, {soinFleau:5}]}},
+    cartes:{
+      crocodile:{nom:"Crocodile du Nil", t:"sbire", atk:2, vie:3, n:3, sym:"fav"},
+      jeune:{nom:"Jeune crocodile", t:"sbire", atk:1, vie:2, mots:["rapidite"], n:3, sym:"ruse"},
+      noye:{nom:"Mort noyé", t:"sbire", atk:1, vie:3, n:1, sym:"essor"},
+      hippo:{nom:"Hippopotame furieux", t:"elite", atk:3, vie:6, mots:["provocation"], n:1, sym:"essor", chaqueTour:{soinFleau:1}},
+      eaux:{nom:"Eaux montantes", t:"danger", n:2, d:{degHeros:1}, prix:{or:3}},
+      vase:{nom:"Vase du fleuve", t:"danger", n:1, d:{surcoutPremier:1}, prix:{puissance:2}},
+      lame:{nom:"Lame de fond", t:"action", n:2, e:{deg:2, cible:"plusFaible"}, sym:"ruse"},
+      sousleau:{nom:"Attaque sous l’eau", t:"action", n:1, e:{deg:4, cible:"heros"}, sym:"fav"},
+      maree:{nom:"Marée noire", t:"action", n:1, e:{pose:["jeune",2]}, sym:"essor"},
+      sombres:{nom:"Eaux plus sombres", t:"maitrise", n:3, m:{fureur:1}}},
+    repl:{debut:"La barque est lourde… elle coulera.", palier:["Les eaux montent !"], defaite:"Le jour revient toujours…"}},
+  gardien: {nom:"Le gardien de la 5e porte", lieu:"Le lac de feu", rang:"3A", heure:"5e heure", pv:32, fureur:[2,3], maitrises:[3],
+    paliers:["Le gardien", "La porte embrasée"], fav:"essor",
+    regle:{feu:1}, regleTexte:"Le feu : les sbires du Fléau ont Résistance.",
+    cap:{essor:{nom:"Herse de flammes", e:[{herse:{atk:0, vie:2}}, {herse:{atk:1, vie:2}}]}, frappe:{nom:"Langues de feu", e:[{deg:1, cible:"tous"}, [{deg:1, cible:"tous"}, {deg:2, cible:"heros"}]]}, ruse:{nom:"Question du gardien", e:[{defausseHasard:1}, {defausseHasard:1}]}},
+    cartes:{
+      flamme:{nom:"Flamme gardienne", t:"sbire", atk:1, vie:3, n:3, sym:"frappe"},
+      demon:{nom:"Démon du lac", t:"sbire", atk:2, vie:3, n:3, sym:"fav"},
+      babouin:{nom:"Babouin de feu", t:"sbire", atk:3, vie:2, n:2, sym:"ruse"},
+      porte:{nom:"Porte de feu", t:"elite", atk:0, vie:8, mots:["provocation"], n:1, sym:"fav", chaqueTour:{deg:1, cible:"heros"}},
+      chaleur:{nom:"Chaleur du lac", t:"danger", n:2, d:{orMoins:1}, prix:{puissance:2}},
+      nom:{nom:"Nom secret", t:"danger", n:1, d:{interditPlusChere:1}, prix:{or:3}},
+      jet:{nom:"Jet de flammes", t:"action", n:2, e:{deg:3, cible:"plusForte"}, sym:"frappe"},
+      brasier:{nom:"Brasier", t:"action", n:1, e:[{deg:2, cible:"heros"}, {deg:1, cible:"tous"}], sym:"frappe"},
+      reveil:{nom:"Réveil des gardiens", t:"action", n:1, e:{pose:["flamme",2]}, sym:"fav"},
+      purification:{nom:"Purification", t:"action", n:1, e:{soinFleau:4}, sym:"fav"},
+      cle:{nom:"Clé de la porte", t:"maitrise", n:3, m:{fureur:1}}},
+    repl:{debut:"Dis-moi mon nom, ou brûle.", palier:["Le lac s’embrase !"], defaite:"Passe, seigneur des morts. La porte est à toi."}},
+  scorpions: {nom:"La nuée de scorpions", lieu:"Les sables de Sokar", rang:"2B", heure:"3e heure", pv:30, fureur:[1,2], maitrises:[3],
+    paliers:["L’essaim", "La nuée"], fav:"frappe", objectif:{type:"detruire", carte:"nid", n:3},
+    regle:{sables:1}, regleTexte:"Les sables : -1 or au premier tour qui suit chaque mélange de votre deck.",
+    cap:{frappe:{nom:"Piqûres", e:[{degParScorpion:4}, {degParScorpion:6}]}, ruse:{nom:"Venin", e:[{atkTemp:{cible:"plusForte", v:2}}, {atkTemp:{cible:"plusForte", v:3}}]}, essor:{nom:"Éclosion", e:[{eclosion:0}, {eclosion:1}]}},
+    cartes:{
+      nid:{nom:"Nid de scorpions", t:"elite", atk:0, vie:6, mots:["provocation"], n:0},
+      scorpion:{nom:"Scorpion", t:"sbire", atk:1, vie:1, mots:["rapidite"], n:3, sym:"fav", scorpion:true},
+      desert:{nom:"Scorpion du désert", t:"sbire", atk:2, vie:2, n:3, sym:"ruse", scorpion:true},
+      geant:{nom:"Scorpion géant", t:"sbire", atk:3, vie:4, n:1, sym:"essor", scorpion:true},
+      sables:{nom:"Sables mouvants", t:"danger", n:2, d:{plusChereBloquee:1}, prix:{or:3}},
+      nuee:{nom:"Nuée", t:"action", n:2, e:{pose:["scorpion",2]}, sym:"essor"},
+      dard:{nom:"Dard empoisonné", t:"action", n:2, e:{deg:2, cible:"heros"}, sym:"fav"},
+      ponte:{nom:"Ponte", t:"action", n:1, e:{soinNid:3}, sym:"essor"},
+      engourdissement:{nom:"Engourdissement", t:"action", n:1, e:{epuise:{cible:"plusForte", tours:1}}, sym:"ruse"},
+      essaim:{nom:"Essaim grandissant", t:"maitrise", n:3, m:{fureur:1}}},
+    repl:{debut:"Le sable grouille…", palier:["Les nids s’agitent."], defaite:"Tu connais le chemin, maintenant. Je t’accompagne. (Anubis)"}},
+  serket: {nom:"Serket corrompue", lieu:"La caverne de Sokar", rang:"3B", heure:"5e heure", pv:32, fureur:[2,3], maitrises:[3],
+    paliers:["Serket", "Serket dévorée par le venin"], fav:"frappe",
+    regle:{venin:1}, regleTexte:"Le venin : au début de votre tour, chacune de vos créatures blessées perd 1 PV de plus.",
+    cap:{frappe:{nom:"Dard", e:[{deg:3, cible:"heros"}, {deg:4, cible:"heros"}]}, ruse:{nom:"Paralysie", e:[{epuise:{cible:"plusForte", tours:2}}, {epuise:{cible:"deuxPlusFortes", tours:2}}]}, essor:{nom:"Mue", e:[{soinFleau:3}, [{soinFleau:4}, {pose:["scorpion",1]}]]}},
+    cartes:{
+      scorpion:{nom:"Scorpion", t:"sbire", atk:1, vie:1, mots:["rapidite"], n:3, sym:"fav", scorpion:true},
+      desert:{nom:"Scorpion du désert", t:"sbire", atk:2, vie:2, n:3, sym:"essor", scorpion:true},
+      pretresse:{nom:"Prêtresse corrompue", t:"sbire", atk:2, vie:4, n:2, sym:"ruse"},
+      noir:{nom:"Scorpion noir", t:"elite", atk:4, vie:5, mots:["provocation"], n:1, sym:"fav", chaqueTour:{deg:1, cible:"heros"}},
+      poison:{nom:"Poison lent", t:"danger", n:2, d:{degHeros:1}, prix:{or:3}},
+      engourdissement:{nom:"Engourdissement", t:"danger", n:1, d:{atkMoins:1}, prix:{puissance:2}},
+      venin:{nom:"Venin", t:"action", n:2, e:{deg:2, cible:"plusForte"}, sym:"ruse"},
+      etreinte:{nom:"Étreinte de Serket", t:"action", n:1, e:{malediction:1}, sym:"fav"},
+      appel:{nom:"Appel de la nuée", t:"action", n:1, e:{pose:["scorpion",2]}, sym:"essor"},
+      sang:{nom:"Sang froid", t:"action", n:1, e:{soinFleau:4}, sym:"essor"},
+      venapo:{nom:"Venin d’Apophis", t:"maitrise", n:3, m:{fureur:1}}},
+    repl:{debut:"Je protégeais les morts… Maintenant je les dévore.", palier:["Le venin d’Apophis coule en moi !"], defaite:"Osiris… libère-moi."}},
+  enfants: {nom:"Les enfants d’Apophis", lieu:"Le passage des serpents", rang:"4", heure:"6e heure", pv:30, fureur:[1,2], maitrises:[3],
+    paliers:["Les serpents", "Le nœud de serpents"], fav:"frappe", objectif:{type:"proteger", tours:8, allie:{nom:"Râ", atk:0, vie:10, mots:["provocation"]}},
+    regle:{serpents:1}, regleTexte:"Les serpents : les sbires du Fléau ont Rapidité.",
+    cap:{frappe:{nom:"Étreinte", e:[{deg:2, cible:"allie"}, {deg:3, cible:"allie"}]}, ruse:{nom:"Venin noir", e:[{perdProvoc:"plusFaible"}, {perdProvoc:"toutes"}]}, essor:{nom:"Mue", e:[{pose:["nil",1]}, {pose:["nil",2]}]}},
+    cartes:{
+      nil:{nom:"Serpent du Nil", t:"sbire", atk:2, vie:1, n:3, sym:"fav"},
+      vipere:{nom:"Vipère des ténèbres", t:"sbire", atk:1, vie:3, n:3, sym:"ruse"},
+      geant:{nom:"Serpent géant", t:"sbire", atk:3, vie:4, n:1, sym:"essor"},
+      gueule:{nom:"Gueule d’Apophis", t:"elite", atk:3, vie:6, mots:["provocation"], n:1, sym:"fav", chaqueTour:{deg:1, cible:"allie"}},
+      ombre:{nom:"Ombre du serpent", t:"danger", n:2, d:{orMoins:1}, prix:{puissance:2}},
+      nuit:{nom:"Nuit sans étoiles", t:"danger", n:1, d:{soinAllieInterdit:1}, prix:{or:3}},
+      morsure:{nom:"Morsure sournoise", t:"action", n:2, e:{deg:2, cible:"allie"}, sym:"fav"},
+      noeud:{nom:"Nœud de serpents", t:"action", n:1, e:{pose:["nil",2]}, sym:"essor"},
+      sifflement:{nom:"Sifflement", t:"action", n:1, e:{epuise:{cible:"deuxPlusFortes", tours:1}}, sym:"ruse"},
+      eveil:{nom:"Le serpent s’éveille", t:"maitrise", n:3, m:{fureur:1}}},
+    repl:{debut:"Père a faim.", palier:["Il arrive !"], defaite:"Apophis m’attend à la dernière porte. Il nous faut un allié digne de ce combat. (Râ)"}},
+  seth: {nom:"Seth, seigneur du chaos", lieu:"La forteresse rouge", rang:"5A", heure:"9e heure", pv:40, fureur:[3,4], maitrises:[3],
+    paliers:["Seth", "Seth à la couronne rouge"], fav:"frappe",
+    regle:{chaos:1}, regleTexte:"Le chaos : à chaque changement de palier, le marché est renouvelé.",
+    cap:{frappe:{nom:"Lance rouge", e:[{deg:3, cible:"plusChere"}, [{deg:4, cible:"plusChere"}, {deg:1, cible:"heros"}]]}, ruse:{nom:"Tempête de sable", e:[{defausseHasard:1}, {defausseHasard:2}]}, essor:{nom:"Fils du désert", e:[{pose:["guerrier",1]}, {pose:["guerrier",2]}]}},
+    cartes:{
+      guerrier:{nom:"Guerrier de Seth", t:"sbire", atk:3, vie:3, n:3, sym:"fav"},
+      bete:{nom:"Bête de Seth", t:"sbire", atk:2, vie:2, mots:["rapidite"], n:3, sym:"ruse"},
+      hippo:{nom:"Hippopotame rouge", t:"sbire", atk:2, vie:5, n:2, sym:"essor"},
+      garde:{nom:"Garde rouge", t:"elite", atk:4, vie:7, mots:["provocation", "resistance"], n:1, sym:"fav", chaqueTour:{deg:1, cible:"heros"}},
+      vent:{nom:"Vent du désert", t:"danger", n:2, d:{piocheMoins:1}, prix:{or:3}},
+      jalousie:{nom:"Jalousie", t:"danger", n:1, d:{orMoins:1}, prix:{puissance:2}},
+      coup:{nom:"Coup de lance", t:"action", n:2, e:{deg:4, cible:"plusForte"}, sym:"fav"},
+      demembrement:{nom:"Démembrement", t:"action", n:1, e:{malediction:1}, sym:"ruse"},
+      chaos:{nom:"Chaos", t:"action", n:1, e:{renouveleMarche:1}, sym:"ruse"},
+      rage:{nom:"Rage du frère", t:"action", n:1, e:{soinFleau:4}, sym:"essor"},
+      couronne:{nom:"Couronne rouge", t:"maitrise", n:3, m:{fureur:1}}},
+    repl:{debut:"Frère. Tu es revenu d’entre les morts pour me supplier ?", palier:["Je t’ai déjà tué une fois !"], defaite:"Tu m’as battu. Alors je combattrai à tes côtés, une nuit. Une seule."}},
+  sekhmet: {nom:"Sekhmet déchaînée", lieu:"Le temple de la lionne", rang:"5B", heure:"9e heure", pv:40, pvMin:1, fureur:[1,1], maitrises:[3],
+    paliers:["La lionne", "L’Œil de Râ"], fav:"frappe", objectif:{type:"apaiser", tours:12, bieres:3},
+    regle:{colere:6}, regleTexte:"La colère : sa Fureur augmente de 1 à chaque tour (6 au plus). Chaque Bière rouge achetée la fait baisser de 2 ; la 3e l’apaise. Ses PV ne descendent pas sous 1.",
+    marche:[["biere", 3]],
+    cap:{frappe:{nom:"Griffes", e:[[{deg:2, cible:"plusForte"}, {deg:1, cible:"heros"}], [{deg:3, cible:"plusForte"}, {deg:2, cible:"heros"}]]}, ruse:{nom:"Soif", e:[{biereSurcout:1}, {biereSurcout:2}]}, essor:{nom:"Rugissement", e:[{fureur:1}, {fureur:2}]}},
+    cartes:{
+      lionne:{nom:"Lionne de Sekhmet", t:"sbire", atk:3, vie:2, mots:["rapidite"], n:3, sym:"fav"},
+      lionceau:{nom:"Lionceau", t:"sbire", atk:1, vie:2, n:3, sym:"essor"},
+      pretre:{nom:"Prêtre de la lionne", t:"sbire", atk:2, vie:4, n:2, sym:"ruse"},
+      alpha:{nom:"Lionne alpha", t:"elite", atk:4, vie:6, mots:["provocation"], n:1, sym:"fav", chaqueTour:{deg:1, cible:"heros"}},
+      chaleur:{nom:"Chaleur rouge", t:"danger", n:2, d:{degHeros:1}, prix:{or:3}},
+      sang:{nom:"Sang sur le Nil", t:"danger", n:1, d:{orMoins:1}, prix:{puissance:2}},
+      bond:{nom:"Bond de la lionne", t:"action", n:2, e:{deg:3, cible:"plusChere"}, sym:"fav"},
+      carnage:{nom:"Carnage", t:"action", n:1, e:{deg:2, cible:"tous"}, sym:"fav"},
+      ivresse:{nom:"Ivresse de sang", t:"action", n:1, e:{soinFleau:4}, sym:"essor"},
+      chasse:{nom:"Chasse", t:"action", n:1, e:{pose:["lionceau",2]}, sym:"essor"},
+      oeil:{nom:"Œil brûlant", t:"maitrise", n:3, m:{sbireAtk:1}},
+      biere:{nom:"Bière rouge", t:"marche", prix:4, effet:{soin:3}, n:0}},
+    repl:{debut:"Les hommes ont encore péché. Je les dévorerai tous.", palier:["Je suis l’Œil de Râ !"], defaite:"Ma colère dort… pour l’instant. Montre-moi ce serpent."}},
+  apophis: {nom:"Apophis, le serpent du chaos", lieu:"La dernière porte", rang:"6", heure:"12e heure", pv:55, fureur:[3,4,5], maitrises:[3,3],
+    paliers:["Le serpent", "Les ténèbres", "La fin du monde"], fav:"frappe", allieChoix:true,
+    regle:{tenebres:1}, regleTexte:"Les ténèbres : une carte du marché sur deux est cachée jusqu’au palier 2.",
+    cap:{frappe:{nom:"Engloutir", e:[{deg:4, cible:"plusChere"}, {deg:5, cible:"plusChere"}, {detruit:"plusChere"}]}, ruse:{nom:"Ténèbres", e:[{piocheMoins:1}, [{piocheMoins:1}, {defausseHasard:1}], {malediction:1}]}, essor:{nom:"Anneaux", e:[{soinFleau:4}, {soinFleau:5}, {pose:["enfant",2]}]}},
+    cartes:{
+      enfant:{nom:"Enfant d’Apophis", t:"sbire", atk:2, vie:2, mots:["rapidite"], n:3, sym:"fav"},
+      serpent:{nom:"Serpent des ténèbres", t:"sbire", atk:3, vie:3, n:3, sym:"ruse"},
+      demon:{nom:"Démon du chaos", t:"sbire", atk:4, vie:4, n:2, sym:"essor"},
+      anneau:{nom:"Anneau d’Apophis", t:"elite", atk:2, vie:8, mots:["provocation"], n:2, sym:"essor", chaqueTour:{soinFleau:1}},
+      nuit:{nom:"Nuit éternelle", t:"danger", n:2, d:{piocheMoins:1}, prix:{or:3}},
+      eclipse:{nom:"Éclipse", t:"danger", n:1, d:{orMoins:1}, prix:{puissance:2}},
+      chaos:{nom:"Chaos primordial", t:"danger", n:1, d:{atkMoins:1}, prix:{puissance:3}},
+      gueule:{nom:"Gueule béante", t:"action", n:2, e:{deg:5, cible:"heros"}, sym:"fav"},
+      avaler:{nom:"Avaler le soleil", t:"action", n:1, e:{bannitMarche:"plusChere"}, sym:"ruse"},
+      constriction:{nom:"Constriction", t:"action", n:1, e:{epuise:{cible:"deuxPlusFortes", tours:1}}, sym:"ruse"},
+      mue:{nom:"Mue des ténèbres", t:"action", n:1, e:{soinFleau:5}, sym:"essor"},
+      nuitfin:{nom:"Nuit sans fin", t:"maitrise", n:6, m:{fureur:1}}},
+    repl:{debut:"Chaque nuit, je l’attends. Chaque nuit, il passe. Pas celle-ci.", palier:["Les ténèbres n’ont pas de fin.", "Si je tombe, je reviendrai demain."], defaite:"Si je tombe, je reviendrai demain…"}}
+};
+const ALLIES_FINAUX = {seth:{nom:"Seth", texte:"Au début de votre tour, Seth inflige 2 dégâts à Apophis, même derrière une Provocation."},
+                       sekhmet:{nom:"Sekhmet", texte:"Au début de votre tour, Sekhmet inflige 1 dégât à chaque créature d’Apophis."}};
+const NOMS_SYM_FLEAU = {frappe:"Frappe", ruse:"Ruse", essor:"Essor"};
+const ICONES_SYM_FLEAU = {frappe:"⚔", ruse:"☾", essor:"▲", fav:"★"};
+
+// ----- Identifiants et textes
+const idFleau = (cle, k, jeton) => `fl_${cle}_${k}${jeton ? "_j" : ""}`;
+const estFleau = () => !!(S && S.fleau);
+const nomMin = n => /^(Le|La|Les) /.test(n) ? n.charAt(0).toLowerCase() + n.slice(1) : n;
+const FJ = () => S.joueurs[0], FF = () => S.joueurs[1];
+const defFleau = () => FLEAUX[S.fleau.cle];
+const CIBLES_TXT = {heros:"à votre héros", plusChere:"à votre créature la plus chère", plusForte:"à votre créature la plus forte", plusFaible:"à votre créature la plus faible", tous:"à chacune de vos créatures", allie:"à l’allié protégé"};
+function texteEffetFleau(e, cle){
+  if(!e) return "";
+  cle = cle || (S && S.fleau ? S.fleau.cle : null);
+  if(Array.isArray(e)) return e.map(x => texteEffetFleau(x, cle)).join(", puis ");
+  const l = [];
+  const nomPose = k => { const c = cle && FLEAUX[cle] && FLEAUX[cle].cartes[k]; return c ? c.nom : k; };
+  if(e.deg) l.push(`${e.deg} dégât${e.deg>1 ? "s" : ""} ${CIBLES_TXT[e.cible] || "selon le ciblage"}`);
+  if(e.soinFleau) l.push(`le Fléau rend ${e.soinFleau} PV`);
+  if(e.pose) l.push(`pose ${e.pose[1]} ${nomPose(e.pose[0])}${e.pose[1]>1 ? "s" : ""}`);
+  if(e.orMoins) l.push(`-${e.orMoins} or à votre prochain tour`);
+  if(e.piocheMoins) l.push(`vous piochez ${e.piocheMoins} carte${e.piocheMoins>1 ? "s" : ""} de moins`);
+  if(e.defausseHasard) l.push(`vous défaussez ${e.defausseHasard} carte${e.defausseHasard>1 ? "s" : ""} au hasard`);
+  if(e.retourMain) l.push(`votre créature la ${e.retourMain==="plusChere" ? "plus" : "moins"} chère retourne dans votre main`);
+  if(e.epuise) l.push(`${e.epuise.cible==="deuxPlusFortes" ? "vos 2 créatures les plus fortes sont épuisées" : "votre créature la plus forte est épuisée"}${e.epuise.tours>1 ? " et ne se réveillent pas à votre prochain tour" : ""}`);
+  if(e.atkTemp) l.push(`${e.atkTemp.cible==="tous" ? "vos créatures ont" : "votre créature la plus forte a"} -${e.atkTemp.v} attaque pendant votre prochain tour`);
+  if(e.perdProvoc) l.push(e.perdProvoc==="toutes" ? "vos créatures perdent Provocation pendant votre prochain tour (sauf l’allié)" : "votre créature avec Provocation la plus faible la perd pendant votre prochain tour (sauf l’allié)");
+  if(e.malediction) l.push(`ajoute ${e.malediction>1 ? e.malediction + " Malédictions" : "une Malédiction"} dans votre deck`);
+  if(e.fureur) l.push(`Fureur +${e.fureur}`);
+  if(e.biereSurcout) l.push(`les Bières rouges coûtent ${e.biereSurcout} or de plus pendant votre prochain tour`);
+  if(e.bannitMarche) l.push("bannit la carte la plus chère du marché");
+  if(e.renouveleMarche) l.push("renouvelle le marché");
+  if(e.eclosion!=null) l.push(`chaque nid pose 1 Scorpion${e.eclosion ? ", et les Scorpions gagnent +1 attaque" : ""}`);
+  if(e.degParScorpion) l.push(`1 dégât à votre héros par Scorpion en jeu (${e.degParScorpion} au plus)`);
+  if(e.soinNid) l.push(`le nid le plus abîmé rend ${e.soinNid} PV`);
+  if(e.detruit) l.push("détruit votre créature la plus chère");
+  if(e.herse) l.push(`son sbire le plus faible gagne Provocation et +${e.herse.atk}/+${e.herse.vie}`);
+  const t = l.join(", ");
+  return t ? t.charAt(0).toUpperCase() + t.slice(1) : "";
+}
+function texteDangerFleau(d){
+  const l = [];
+  if(d.orMoins) l.push(`-${d.orMoins} or à chacun de vos tours`);
+  if(d.piocheMoins) l.push(`vous piochez ${d.piocheMoins} carte de moins`);
+  if(d.degHeros) l.push(`${d.degHeros} dégât à votre héros à chaque tour du Fléau`);
+  if(d.atkMoins) l.push(`vos créatures ont -${d.atkMoins} attaque`);
+  if(d.plusChereBloquee) l.push("votre créature la plus chère ne peut pas attaquer");
+  if(d.surcoutPremier) l.push(`la première carte achetée chaque tour coûte ${d.surcoutPremier} de plus`);
+  if(d.interditPlusChere) l.push("vous ne pouvez pas acheter la carte la plus chère du marché");
+  if(d.soinAllieInterdit) l.push("l’allié protégé ne peut pas être soigné");
+  const t = l.join(", ");
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+const textePrixDanger = p => p.or ? `${p.or} or` : `${p.puissance} puissance`;
+function texteCarteFleau(c, cle){
+  const f = FLEAUX[cle], sym = c.sym ? (c.sym==="fav" ? `★ ${f.cap[f.fav].nom}` : `${NOMS_SYM_FLEAU[c.sym]} : ${f.cap[c.sym].nom}`) : "";
+  let t = "";
+  if(c.t==="danger") t = `Danger. ${texteDangerFleau(c.d)}. Payez ${textePrixDanger(c.prix)} pendant votre tour pour l’enlever.`;
+  else if(c.t==="action") t = `Action du Fléau : ${texteEffetFleau(c.e, cle)}.`;
+  else if(c.t==="maitrise") t = `Maîtrise : ${c.m.fureur ? `+${c.m.fureur} Fureur` : `ses sbires ont +${c.m.sbireAtk} attaque`} tant qu’elle est attachée ; compte vers le palier suivant.`;
+  else if(c.t==="elite") t = `Élite du Fléau.${c.chaqueTour ? ` À chaque tour du Fléau : ${texteEffetFleau(c.chaqueTour, cle).toLowerCase()}.` : ""}`;
+  else if(c.t==="sbire") t = "Sbire du Fléau.";
+  else if(c.t==="marche") t = "Apaise Sekhmet : à l’achat, sa Fureur baisse de 2. La 3e achetée l’apaise.";
+  return t + (sym ? ` Symbole : ${sym}.` : "");
+}
+
+// ----- Enregistrement des cartes (non énumérables : invisibles hors du combat)
+function definirCarteCachee(id, d){
+  if(CARTES[id]===d) return;
+  try { Object.defineProperty(CARTES, id, {value:d, enumerable:false, configurable:true, writable:true}); } catch(e) { CARTES[id] = d; }
+}
+function enregistrerCartesFleau(cle){
+  const f = FLEAUX[cle];
+  if(!f) return;
+  if(!f._defs){
+    const defs = {};
+    for(const [k, c] of Object.entries(f.cartes)){
+      const base = {nom:c.nom, fl:{cle, k, t:c.t}, texteFleau:texteCarteFleau(c, cle), typeAffiche:{sbire:"Sbire", elite:"Élite", danger:"Danger", action:"Action", maitrise:"Maîtrise", marche:"Sort"}[c.t]};
+      if(c.t==="sbire" || c.t==="elite"){
+        defs[idFleau(cle, k)] = {...base, type:"creature", attaque:c.atk, vie:c.vie, mots:c.mots || []};
+        defs[idFleau(cle, k, true)] = {...base, type:"creature", attaque:c.atk, vie:c.vie, mots:c.mots || [], jeton:true, typeAffiche:"Jeton"};
+      } else if(c.t==="marche"){
+        defs[idFleau(cle, k)] = {nom:c.nom, type:"sort", prix:c.prix, effet:c.effet, rarete:"commune", fleauBiere:true, fl:{cle, k, t:c.t}, texteFleau:texteCarteFleau(c, cle)};
+      } else defs[idFleau(cle, k)] = {...base, type:"sort"};
+    }
+    if(f.objectif && f.objectif.allie){
+      const a = f.objectif.allie;
+      defs[idFleau(cle, "allie")] = {nom:a.nom, type:"creature", attaque:a.atk, vie:a.vie, mots:a.mots || [], jeton:true, allieProtege:true, typeAffiche:"Allié", texteFleau:"Allié à protéger : s’il meurt, la rencontre est perdue. Vos soins le soignent aussi."};
+    }
+    f._defs = defs;
+  }
+  for(const [id, d] of Object.entries(f._defs)) definirCarteCachee(id, d);
+  definirCarteCachee("fl_malediction", DEF_MALEDICTION);
+}
+const DEF_MALEDICTION = {nom:"Malédiction", type:"sort", prix:0, effet:{}, typeAffiche:"Malédiction", texteFleau:"Ne fait rien. Bannissez-la pour vous en débarrasser. (Carte provisoire du prototype.)"};
+function assurerCartesFleau(){ if(estFleau()) enregistrerCartesFleau(S.fleau.cle); }
+
+// ----- Deck du Fléau : une Maîtrise par pile, les piles empilées sans être mélangées entre elles
+function construireDeckFleau(cle){
+  const f = FLEAUX[cle], maitrises = [], autres = [];
+  for(const [k, c] of Object.entries(f.cartes)){
+    if(c.t==="marche") continue;
+    for(let i=0;i<(c.n || 0);i++) (c.t==="maitrise" ? maitrises : autres).push(inst(idFleau(cle, k)));
+  }
+  const m = melange(maitrises), a = melange(autres), nb = Math.max(1, m.length), piles = Array.from({length:nb}, () => []);
+  a.forEach((c, i) => piles[i % nb].push(c));
+  m.forEach((c, i) => piles[i].push(c));
+  const ordre = piles.flatMap(p => melange(p));   // ordre[0] est révélée en premier
+  return ordre.reverse();                         // le deck se lit par la fin (pop)
+}
+
+// ----- Marché de rencontre : 20 cartes au hasard dans 4 panthéons au plus
+function deckMarcheFleau(cle){
+  const f = FLEAUX[cle], pool = [];
+  for(const [id, d] of Object.entries(CARTES)){
+    if(d.depart || d.base || d.jeton || !d.faction || !FACTIONS[d.faction] || !(d.prix>0)) continue;
+    if(typeof saisonVerrouillee==="function" && saisonVerrouillee(d)) continue;
+    if(typeof pasEncoreSortie==="function" && pasEncoreSortie(d)) continue;
+    const n = d.rarete==="legendaire" ? 1 : 2;
+    for(let i=0;i<n;i++) pool.push(id);
+  }
+  const ids = melange(pool).slice(0, REGLES.tailleDeck ? Math.min(20, REGLES.tailleDeck) : 20);
+  (f.marche || []).forEach(([k, n]) => { for(let i=0;i<n;i++) ids.push(idFleau(cle, k)); });
+  return melange(ids.map(inst));
+}
+
+// ----- Lancement d’un combat
+function lancerFleau(cle, opts = {}){
+  const f = FLEAUX[cle];
+  if(!f) return;
+  enregistrerCartesFleau(cle);
+  nouvellePartie("ia");
+  S.fleau = {cle, palier:0, colere:(f.regle && f.regle.colere) ? -1 : 0, tmp:{or:0, pioche:0, biere:0}, tours:0, bieres:0, achatsTour:0, sablesMalus:false,
+             revelees:[], replique:f.repl.debut, annonce:null, opts:{...opts}, allieFinal:f.allieChoix ? (opts.allie || "seth") : null};
+  S.niveauIA = "normal";
+  const j = FJ(), o = FF();
+  // Le héros : Osiris (divinité de palier 0 de l’Égypte), sans pouvoir de divinité
+  j.heros = "egy"; j.palier = 0; j.morts = 0; j.nbDevotion = 0;
+  j.deck = deckDepart();
+  const bonus = Number(opts.bonus) || 0;
+  if(bonus){
+    const egy = Object.entries(CARTES).filter(([, d]) => d.faction==="egy" && !d.depart && !d.base && !d.jeton && d.prix>0 && !(typeof saisonVerrouillee==="function" && saisonVerrouillee(d))).map(([id]) => id);
+    for(let i=0;i<bonus && egy.length;i++) j.deck.push(inst(egy[Math.floor(Math.random()*egy.length)]));
+    j.deck = melange(j.deck);
+  }
+  j.main = []; j.defausse = []; j.plateau = []; j.joues = []; j.bannies = []; j.or = 0; j.combat = 0; j.pv = REGLES.pvDepart;
+  // Le Fléau
+  Object.assign(o, {nom:f.nom, heros:null, palier:0, pv:f.pv, deck:construireDeckFleau(cle), main:[], defausse:[], plateau:[], joues:[], bannies:[], dangers:[], maitrises:[], or:0, combat:0, morts:0});
+  if(f.objectif && f.objectif.type==="detruire") for(let i=0;i<f.objectif.n;i++) o.plateau.push(creature(inst(idFleau(cle, f.objectif.carte, true))));
+  if(f.objectif && f.objectif.allie){ const a = creature(inst(idFleau(cle, "allie"))); a.allie = true; a.peutAttaquer = false; j.plateau.push(a); S.fleau.allieUid = a.uid; }
+  // Marché de rencontre
+  S.marcheDeck = deckMarcheFleau(cle); S.marche = [];
+  for(let i=0;i<REGLES.tailleMarche && S.marcheDeck.length;i++) S.marche.push(S.marcheDeck.pop());
+  // Premier tour : le joueur commence (Découverte, Héroïque) ; en Divin, le Fléau commence
+  const divin = opts.difficulte==="divin";
+  S.courant = divin ? 1 : 0; S.tour = 1;
+  piocher(j, divin ? REGLES.mainDepart : (REGLES.mainPremier ?? REGLES.mainDepart), true);
+  S.journal = [`Odyssée : ${f.lieu}, ${f.heure}. Le Fléau vous attend : ${nomMin(f.nom)}.`];
+  if(f.regleTexte) S.journal.push(f.regleTexte);
+  if(S.fleau.allieFinal) S.journal.push(`${ALLIES_FINAUX[S.fleau.allieFinal].nom} combat à vos côtés. ${ALLIES_FINAUX[S.fleau.allieFinal].texte}`);
+  S.stats = [0, 1].map(() => ({creatures:0, sorts:0, achats:0, degats:0, soins:0, pouvoirs:0, jouees:{}, achetees:{}}));
+  S.relance = null;
+  Object.assign(ui, {ecran:"jeu", attaquant:null, armeEnAttente:null, choixPierre:null, couvert:false, aiEnCours:false});
+  if(typeof PROG!=="undefined"){ PROG.choixDeck = null; PROG.accueilEtape = null; }
+  apresAction();   // en Divin, lance tout de suite le tour du Fléau
+}
+
+// ----- Sélection des cibles chez le joueur
+const prixCrea = c => (def(c) && def(c).prix) || 0;
+const creaturesJoueur = (avecAllie = true) => FJ().plateau.filter(c => !(aMot(c, "ethere") && !c.revele) && (avecAllie || !c.allie));
+function cibleFleau(dmg, attaquant){
+  const vis = creaturesJoueur();
+  const prov = vis.filter(c => aMot(c, "provocation"));
+  if(prov.length) return [...prov].sort((a, b) => vieRestante(a) - vieRestante(b))[0];
+  const tuables = vis.filter(c => !c.bouclier && vieRestante(c) <= dmg && (!attaquant || atkTotal(c) < vieRestante(attaquant)));
+  if(tuables.length) return [...tuables].sort((a, b) => prixCrea(b) - prixCrea(a) || atkTotal(b) - atkTotal(a))[0];
+  return "face";
+}
+function selection(cible){
+  const l = creaturesJoueur(false);
+  if(!l.length) return [];
+  if(cible==="plusChere") return [[...l].sort((a, b) => prixCrea(b) - prixCrea(a) || atkTotal(b) - atkTotal(a))[0]];
+  if(cible==="moinsChere") return [[...l].sort((a, b) => prixCrea(a) - prixCrea(b) || atkTotal(a) - atkTotal(b))[0]];
+  if(cible==="plusForte") return [[...l].sort((a, b) => atkTotal(b) - atkTotal(a) || prixCrea(b) - prixCrea(a))[0]];
+  if(cible==="deuxPlusFortes") return [...l].sort((a, b) => atkTotal(b) - atkTotal(a) || prixCrea(b) - prixCrea(a)).slice(0, 2);
+  if(cible==="plusFaible") return [[...l].sort((a, b) => vieRestante(a) - vieRestante(b))[0]];
+  if(cible==="tous") return l;
+  return [];
+}
+function degatsFleau(n, cible){
+  if(n<=0) return;
+  const j = FJ();
+  if(cible==="face"){
+    j.pv -= n;
+    fxEvt({t:"frappe", j:1, cible:"face"});
+    log(`Le Fléau inflige ${n} dégât${n>1 ? "s" : ""} à ${j.nom}.`);
+    return;
+  }
+  fxEvt({t:"eclair", j:1, cible:cible.uid});
+  blesser(cible, n);
+  log(`${def(cible).nom} subit ${n} dégât${n>1 ? "s" : ""}.`);
+}
+
+// ----- Les effets du Fléau
+function poserSbireFleau(k, n, jeton){
+  const o = FF(), cle = S.fleau.cle, f = defFleau();
+  for(let i=0;i<n;i++){
+    if(o.plateau.length>=REGLES.plateauMax){
+      const faible = [...o.plateau].sort((a, b) => (a.atk + a.vieMax) - (b.atk + b.vieMax))[0];
+      if(faible){ faible.atk += 1; faible.vieMax += 1; log(`Plateau du Fléau plein : ${def(faible).nom} gagne +1/+1.`); }
+      continue;
+    }
+    const c = creature(inst(idFleau(cle, k, jeton)));
+    preparerCreatureFleau(c, f.cartes[k]);
+    o.plateau.push(c);
+    fxEvt({t:"carte", j:1, uid:c.uid, type:"creature"});
+    log(`Le Fléau pose ${def(c).nom}.`);
+  }
+}
+function preparerCreatureFleau(c, src){
+  const f = defFleau();
+  if(f.regle && f.regle.feu && src && src.t==="sbire") c.bouclier = true;
+  if(f.regle && f.regle.serpents && src && src.t==="sbire") c.peutAttaquer = true;
+  if(src && src.scorpion) c.scorpion = true;
+  if(src && src.scorpion && S.fleau.scorpAtk) c.atk += S.fleau.scorpAtk;
+}
+function executerEffetFleau(e){
+  if(!e || S.vainqueur!==null) return;
+  if(Array.isArray(e)){ e.forEach(executerEffetFleau); return; }
+  const j = FJ(), o = FF(), f = defFleau();
+  if(e.deg){
+    if(e.cible==="heros") degatsFleau(e.deg, "face");
+    else if(e.cible==="allie"){ const a = j.plateau.find(c => c.allie); if(a) degatsFleau(e.deg, a); }
+    else if(e.cible==="tous"){ const l = selection("tous"); if(l.length) fxEvt({t:"onde", j:1, cote:0, uids:l.map(c => c.uid)}); l.forEach(c => blesser(c, e.deg)); if(l.length) log(`Chacune de vos créatures subit ${e.deg} dégât${e.deg>1 ? "s" : ""}.`); }
+    else if(e.cible){ const [c] = selection(e.cible); if(c) degatsFleau(e.deg, c); }
+    else degatsFleau(e.deg, cibleFleau(e.deg));
+  }
+  if(e.soinFleau){ const avant = o.pv; o.pv = Math.min(f.pv, o.pv + e.soinFleau); if(o.pv>avant){ fxEvt({t:"soin", j:1, v:o.pv - avant}); log(`Le Fléau rend ${o.pv - avant} PV.`); } }
+  if(e.pose) poserSbireFleau(e.pose[0], e.pose[1], true);
+  if(e.orMoins) S.fleau.tmp.or += e.orMoins;
+  if(e.piocheMoins) S.fleau.tmp.pioche += e.piocheMoins;
+  if(e.defausseHasard){
+    for(let i=0;i<e.defausseHasard && j.main.length;i++){
+      const k = Math.floor(Math.random()*j.main.length), [c] = j.main.splice(k, 1);
+      j.defausse.push(c); fxEvt({t:"defausse", j:0, uids:[c.uid]}); log(`Vous défaussez ${def(c).nom} au hasard.`);
+    }
+  }
+  if(e.retourMain){
+    const [c] = selection(e.retourMain);
+    if(c){
+      j.plateau = j.plateau.filter(x => x!==c);
+      if(c.arme) j.defausse.push({uid:c.arme.uid, id:c.arme.id, v:c.arme.v});
+      if(!def(c).jeton) j.main.push({uid:c.uid, id:c.id, v:c.v});
+      log(`${def(c).nom} est emportée par les remous et retourne dans votre main.`);
+    }
+  }
+  if(e.epuise) selection(e.epuise.cible).forEach(c => { c.gel = Math.max(c.gel || 0, e.epuise.tours); c.peutAttaquer = false; log(`${def(c).nom} est épuisée.`); });
+  if(e.atkTemp) selection(e.atkTemp.cible).forEach(c => { c.malusTemp = (c.malusTemp || 0) + e.atkTemp.v; log(`${def(c).nom} a -${e.atkTemp.v} attaque pendant votre prochain tour.`); });
+  if(e.perdProvoc){
+    const prov = creaturesJoueur(false).filter(c => aMot(c, "provocation"));
+    const l = e.perdProvoc==="toutes" ? prov : prov.sort((a, b) => vieRestante(a) - vieRestante(b)).slice(0, 1);
+    l.forEach(c => { c.motsMoins = ["provocation"]; log(`${def(c).nom} perd Provocation jusqu’au prochain tour du Fléau.`); });
+  }
+  if(e.malediction) for(let i=0;i<e.malediction;i++){ j.defausse.push(inst("fl_malediction")); log("Une Malédiction rejoint votre défausse."); }
+  if(e.fureur){ S.fleau.colere += e.fureur; log(`La Fureur du Fléau monte de ${e.fureur}.`); }
+  if(e.biereSurcout) S.fleau.tmp.biere += e.biereSurcout;
+  if(e.bannitMarche && S.marche.length){
+    const k = S.marche.reduce((m, c, i) => (def(c).prix || 0) > (def(S.marche[m]).prix || 0) ? i : m, 0);
+    const [c] = S.marche.splice(k, 1, ...(S.marcheDeck.length ? [S.marcheDeck.pop()] : []));
+    log(`Le Fléau avale ${def(c).nom} : la carte quitte le marché.`);
+  }
+  if(e.renouveleMarche) renouvelerMarcheFleau();
+  if(e.eclosion!=null){
+    const nids = o.plateau.filter(c => c.id===idFleau(S.fleau.cle, "nid", true));
+    if(e.eclosion){ S.fleau.scorpAtk = (S.fleau.scorpAtk || 0) + e.eclosion; o.plateau.filter(c => c.scorpion).forEach(c => { c.atk += e.eclosion; }); }
+    nids.forEach(() => poserSbireFleau("scorpion", 1, true));
+  }
+  if(e.degParScorpion){ const n = Math.min(e.degParScorpion, o.plateau.filter(c => c.scorpion).length); if(n) degatsFleau(n, "face"); }
+  if(e.soinNid){ const n = [...o.plateau].filter(c => c.id===idFleau(S.fleau.cle, "nid", true)).sort((a, b) => b.deg - a.deg)[0]; if(n && n.deg>0){ n.deg = Math.max(0, n.deg - e.soinNid); log(`Un nid se reforme.`); } }
+  if(e.detruit){ const [c] = selection(e.detruit); if(c){ fxEvt({t:"eclair", j:1, cible:c.uid}); c.bouclier = false; c.deg = c.vieMax; log(`Le Fléau engloutit ${def(c).nom} !`); } }
+  if(e.herse){
+    const s = o.plateau.filter(c => def(c).fl && def(c).fl.t==="sbire").sort((a, b) => vieRestante(a) - vieRestante(b))[0];
+    if(s){ s.motsPlus = [...new Set([...(s.motsPlus || []), "provocation"])]; s.atk += e.herse.atk; s.vieMax += e.herse.vie; log(`${def(s).nom} se dresse en herse de flammes.`); }
+  }
+  nettoyer();
+  verifierVictoire();
+}
+function renouvelerMarcheFleau(){
+  S.marcheDeck.unshift(...S.marche);
+  S.marche = [];
+  for(let i=0;i<REGLES.tailleMarche && S.marcheDeck.length;i++) S.marche.push(S.marcheDeck.pop());
+  S.marche.forEach(c => fxEvt({t:"marche", uid:c.uid}));
+  log("Le marché est renouvelé.");
+}
+
+// ----- Fureur, Maîtrises, paliers
+function fureurFleau(){
+  const f = defFleau(), o = FF();
+  let v = f.fureur[Math.min(S.fleau.palier, f.fureur.length - 1)] + S.fleau.colere;
+  v += (o.maitrises || []).reduce((s, c) => s + ((f.cartes[def(c).fl.k].m || {}).fureur || 0), 0);
+  if(f.regle && f.regle.colere) v = Math.min(f.regle.colere, v);
+  return Math.max(0, v);
+}
+const besoinPalier = () => { const m = defFleau().maitrises; return m[S.fleau.palier] || 0; };
+function bonusAtkSbires(){ const f = defFleau(); return (FF().maitrises || []).reduce((s, c) => s + ((f.cartes[def(c).fl.k].m || {}).sbireAtk || 0), 0); }
+// Modificateurs d’attaque (appelé par atkTotal)
+function modAtkFleau(c){
+  if(!estFleau()) return 0;
+  let m = -(c.malusTemp || 0);
+  const j = S.joueurs[0], o = S.joueurs[1];
+  if(j.plateau.includes(c)) m -= (o.dangers || []).reduce((s, d) => s + ((dangerDef(d).atkMoins) || 0), 0);
+  else if(o.plateau.includes(c) && def(c).fl && def(c).fl.t==="sbire") m += bonusAtkSbires();
+  return m;
+}
+const dangerDef = c => { const d = def(c); return (d && d.fl && FLEAUX[d.fl.cle].cartes[d.fl.k].d) || {}; };
+const sommeDangers = k => (FF().dangers || []).reduce((s, c) => s + (dangerDef(c)[k] || 0), 0);
+
+// ----- Révélation d’une carte
+function revelerFleau(){
+  const o = FF(), f = defFleau();
+  if(!o.deck.length){
+    if(!o.defausse.length) return;
+    o.deck = melange(o.defausse); o.defausse = [];
+    log(`Le Fléau mélange sa défausse.`);
+  }
+  const c = o.deck.pop(), d = def(c), src = f.cartes[d.fl.k];
+  S.fleau.revelees.push({uid:c.uid, id:c.id});
+  log(`Le Fléau révèle ${d.nom}.`);
+  if(src.t==="sbire" || src.t==="elite"){
+    if(o.plateau.length>=REGLES.plateauMax){ o.defausse.push(c); poserSbireFleau(d.fl.k, 1, true); }
+    else { const cr = creature(c); preparerCreatureFleau(cr, src); o.plateau.push(cr); fxEvt({t:"carte", j:1, uid:c.uid, type:"creature"}); }
+  } else if(src.t==="danger"){
+    o.dangers.push(c);
+    fxEvt({t:"carte", j:1, uid:c.uid, type:"sort"});
+    if(o.dangers.length>3){ const vieux = o.dangers.shift(); o.defausse.push(vieux); log(`${def(vieux).nom} est remplacé.`); }
+    log(`Danger : ${d.nom} (${texteDangerFleau(src.d)}).`);
+  } else if(src.t==="maitrise"){
+    o.maitrises.push(c);
+    fxEvt({t:"carte", j:1, uid:c.uid, type:"sort"});
+    log(`Maîtrise : ${d.nom} (${o.maitrises.length} / ${besoinPalier() || o.maitrises.length}).`);
+  } else {
+    o.joues.push(c);
+    fxEvt({t:"carte", j:1, uid:c.uid, type:"sort"});
+    executerEffetFleau(src.e);
+  }
+  if(src.sym && S.vainqueur===null){
+    const s = src.sym==="fav" ? f.fav : src.sym, cap = f.cap[s];
+    const e = cap.e[Math.min(S.fleau.palier, cap.e.length - 1)];
+    log(`${src.sym==="fav" ? "★ " : ""}${NOMS_SYM_FLEAU[s]} : ${cap.nom}.`);
+    S.fleau.derniereCap = {s, fav:src.sym==="fav", n:(S.fleau.derniereCap ? S.fleau.derniereCap.n : 0) + 1};
+    executerEffetFleau(e);
+  }
+  nettoyer(); verifierVictoire();
+}
+
+// ----- Attaques des créatures du Fléau
+function attaqueCreatureFleau(att){
+  const j = FJ(), a = atkTotal(att);
+  if(a<=0) return;
+  const cible = cibleFleau(a, att);
+  if(cible==="face"){
+    j.pv -= a;
+    if(S.stats && S.stats[1]) S.stats[1].degats += a;
+    log(`${def(att).nom} inflige ${a} dégât${a>1 ? "s" : ""} à ${j.nom}.`);
+  } else {
+    const r = atkTotal(cible);
+    blesser(cible, a); blesser(att, r);
+    log(`${def(att).nom} attaque ${def(cible).nom}.`);
+  }
+  att.aAttaque = true; att.revele = true;
+  fxEvt({t:"attaque", j:1, att:att.uid, cible:cible==="face" ? "face" : cible.uid});
+  nettoyer(); verifierVictoire();
+}
+
+// ----- Début et fin des tours
+function debutTourFleau(){
+  const j = FJ(), o = FF(), f = defFleau();
+  assurerCartesFleau();
+  S.fleau.revelees = []; S.fleau.annonce = null;
+  o.defausse.push(...o.joues); o.joues = [];
+  j.plateau.forEach(c => { c.malusTemp = 0; c.motsMoins = null; });
+  S.fleau.tmp.biere = 0;
+  o.plateau.forEach(c => { c.peutAttaquer = true; c.aAttaque = false; });
+  if(f.regle && f.regle.colere){ S.fleau.colere += 1; log(`La colère grandit : Fureur ${fureurFleau()}.`); }
+  if(f.regle && f.regle.eaux){ const [c] = selection("plusFaible"); if(c){ degatsFleau(f.regle.eaux, c); } }
+  const dh = sommeDangers("degHeros"); if(dh) degatsFleau(dh, "face");
+  o.plateau.forEach(c => { const src = def(c).fl && f.cartes[def(c).fl.k]; if(src && src.chaqueTour && S.vainqueur===null) executerEffetFleau(src.chaqueTour); });
+  nettoyer(); verifierVictoire();
+}
+function verifierPalierFleau(){
+  const f = defFleau(), o = FF(), b = besoinPalier();
+  if(!b || o.maitrises.length < b || S.fleau.palier >= f.paliers.length - 1) return;
+  S.fleau.palier++;
+  o.palier = S.fleau.palier;
+  o.defausse.push(...o.maitrises); o.maitrises = [];
+  S.fleau.annonce = `Palier ${S.fleau.palier + 1} : ${f.paliers[S.fleau.palier]}`;
+  S.fleau.replique = (f.repl.palier || [])[S.fleau.palier - 1] || S.fleau.replique;
+  log(`Le Fléau passe au palier ${S.fleau.palier + 1} : ${f.paliers[S.fleau.palier]}. « ${S.fleau.replique} »`);
+  fxEvt({t:"pouvoir", j:1});
+  if(f.regle && f.regle.chaos) renouvelerMarcheFleau();
+}
+function debutTourJoueurFleau(){
+  const j = FJ(), o = FF(), f = defFleau();
+  j.plateau.forEach(c => {
+    if(c.allie){ c.peutAttaquer = false; c.aAttaque = false; return; }
+    if((c.gel || 0)>0){ c.gel--; c.peutAttaquer = false; } else c.peutAttaquer = true;
+    c.aAttaque = false;
+  });
+  let malusOr = S.fleau.tmp.or + sommeDangers("orMoins");
+  if(S.fleau.sablesMalus){ malusOr += f.regle.sables; S.fleau.sablesMalus = false; log("Les sables : -1 or ce tour."); }
+  if(malusOr){ j.or -= malusOr; log(`Vous commencez avec -${malusOr} or.`); }
+  const moins = S.fleau.tmp.pioche + sommeDangers("piocheMoins");
+  for(let i=0;i<moins && j.main.length;i++){ const k = Math.floor(Math.random()*j.main.length), [c] = j.main.splice(k, 1); surLeDeck(j, c); }
+  if(moins) log(`Vous piochez ${moins} carte${moins>1 ? "s" : ""} de moins ce tour.`);
+  S.fleau.tmp.or = 0; S.fleau.tmp.pioche = 0; S.fleau.achatsTour = 0;
+  if(sommeDangers("plusChereBloquee")){ const [c] = selection("plusChere"); if(c){ c.peutAttaquer = false; log(`${def(c).nom} est prise dans les sables mouvants.`); } }
+  if(f.regle && f.regle.venin){
+    const l = j.plateau.filter(c => c.deg>0 && !c.allie);
+    l.forEach(c => { c.deg += 1; }); if(l.length) log(`Le venin : vos créatures blessées perdent 1 PV.`);
+  }
+  if(S.fleau.allieFinal==="seth"){ o.pv -= 2; fxEvt({t:"frappe", j:0, cible:"face"}); log("Seth frappe Apophis de sa lance : 2 dégâts."); }
+  if(S.fleau.allieFinal==="sekhmet" && o.plateau.length){ fxEvt({t:"onde", j:0, cote:1, uids:o.plateau.map(c => c.uid)}); o.plateau.forEach(c => blesser(c, 1)); log("Sekhmet brûle les créatures d’Apophis : 1 dégât chacune."); }
+  nettoyer(); verifierVictoire();
+}
+function finTourFleau(){
+  S.courant = 0; S.tour++;
+  debutTourJoueurFleau();
+  log(`Tour de ${FJ().nom}.`);
+}
+// Appelé à la fin du tour du joueur (après la pioche) : objectifs liés au nombre de tours
+function apresTourJoueurFleau(){
+  const f = defFleau(), ob = f.objectif;
+  S.fleau.tours++;
+  if(ob && ob.tours && (ob.type==="survivre" || ob.type==="proteger" || ob.type==="apaiser") && S.fleau.tours >= ob.tours && S.vainqueur===null)
+    gagnerFleau(ob.type==="survivre" ? `Vous avez tenu ${ob.tours} tours : la barque passe.` : ob.type==="proteger" ? `Râ a survécu ${ob.tours} tours.` : `Vous avez tenu ${ob.tours} tours : Sekhmet s’apaise.`);
+}
+function gagnerFleau(raison){
+  if(S.vainqueur!==null) return;
+  S.vainqueur = FJ().nom; S.fleau.raison = raison; S.fleau.replique = defFleau().repl.defaite;
+  log(raison);
+  fxEvt({t:"fin", perdant:1});
+}
+function perdreFleau(raison){
+  if(S.vainqueur!==null) return;
+  S.vainqueur = FF().nom; S.fleau.raison = raison;
+  log(raison);
+  fxEvt({t:"fin", perdant:0});
+}
+// Remplace verifierVictoire pendant un combat contre un Fléau
+function verifierVictoireFleau(){
+  const j = FJ(), o = FF(), f = defFleau(), ob = f.objectif || {type:"vaincre"};
+  if(f.pvMin && o.pv < f.pvMin) o.pv = f.pvMin;
+  if(S.vainqueur!==null) return;
+  if(j.pv<=0) return perdreFleau(`${heroDe(j).nom} tombe.`);
+  if(ob.allie && S.fleau.allieUid && !j.plateau.some(c => c.uid===S.fleau.allieUid)) return perdreFleau(`${ob.allie.nom} est tombé : la barque est perdue.`);
+  if(o.pv<=0) return gagnerFleau(`Victoire sur ${nomMin(f.nom)}.`);
+  if(ob.type==="detruire" && !o.plateau.some(c => c.id===idFleau(S.fleau.cle, ob.carte, true))) return gagnerFleau("Les nids sont détruits.");
+  if(ob.type==="apaiser" && S.fleau.bieres >= ob.bieres) return gagnerFleau("Trois Bières rouges : Sekhmet s’apaise.");
+}
+
+// ----- Le tour du Fléau (animé)
+async function tourFleau(){
+  const partie = S;
+  const p = async ms => { await pause(Math.min(ms, 180)); await attendreScene(); if(S!==partie) throw "partie-quittee"; };
+  ui.aiEnCours = true; render();
+  try {
+    await p(600);
+    debutTourFleau(); render(); await p(450);
+    const n = S.fleau.palier>=1 ? 2 : 1;
+    for(let k=0;k<n && S.vainqueur===null;k++){ revelerFleau(); render(); await p(650); }
+    for(const c of [...FF().plateau]){
+      if(S.vainqueur!==null) break;
+      if(!FF().plateau.includes(c) || !c.peutAttaquer || c.aAttaque || atkTotal(c)<=0) continue;
+      attaqueCreatureFleau(c); render(); await p(480);
+    }
+    if(S.vainqueur===null){
+      const v = fureurFleau();
+      if(v>0){ log(`Fureur du Fléau : ${v}.`); degatsFleau(v, cibleFleau(v)); nettoyer(); verifierVictoire(); render(); await p(500); }
+    }
+    if(S.vainqueur===null) verifierPalierFleau();
+    if(S.vainqueur===null) finTourFleau();
+  } catch(e) { if(e!=="partie-quittee") throw e; }
+  finally { if(S===partie || !S){ ui.aiEnCours = false; if(S) render(); } }
+}
+// Version instantanée, pour les simulations
+function tourFleauInstantane(){
+  debutTourFleau();
+  const n = S.fleau.palier>=1 ? 2 : 1;
+  for(let k=0;k<n && S.vainqueur===null;k++) revelerFleau();
+  for(const c of [...FF().plateau]){
+    if(S.vainqueur!==null) break;
+    if(!FF().plateau.includes(c) || !c.peutAttaquer || c.aAttaque || atkTotal(c)<=0) continue;
+    attaqueCreatureFleau(c);
+  }
+  if(S.vainqueur===null){ const v = fureurFleau(); if(v>0){ degatsFleau(v, cibleFleau(v)); nettoyer(); verifierVictoire(); } }
+  if(S.vainqueur===null) verifierPalierFleau();
+  if(S.vainqueur===null) finTourFleau();
+}
+
+// ----- Actions du joueur propres au Fléau
+function payerDanger(uid){
+  const j = FJ(), o = FF(), k = o.dangers.findIndex(c => c.uid===uid);
+  if(k<0) return false;
+  const c = o.dangers[k], d = def(c), p = FLEAUX[d.fl.cle].cartes[d.fl.k].prix;
+  if(p.or && j.or < p.or) return erreur(`Il vous faut ${p.or} or pour enlever ${d.nom}.`);
+  if(p.puissance && j.combat < p.puissance) return erreur(`Il vous faut ${p.puissance} puissance pour enlever ${d.nom}.`);
+  if(p.or) j.or -= p.or; else j.combat -= p.puissance;
+  o.dangers.splice(k, 1); o.defausse.push(c);
+  log(`Vous payez ${textePrixDanger(p)} : ${d.nom} disparaît.`);
+  return true;
+}
+// Prix d’achat au marché, avec les surcoûts du Fléau
+function prixAchatFleau(c){
+  const d = def(c);
+  let p = d.prix || 0;
+  if(!estFleau()) return p;
+  if(d.fleauBiere) p += S.fleau.tmp.biere;
+  if(S.fleau.achatsTour===0) p += sommeDangers("surcoutPremier");
+  return p;
+}
+function refusAchatFleau(k){
+  if(!estFleau()) return null;
+  if(marcheCacheFleau(k)) return "Cette carte est cachée par les ténèbres.";
+  if(sommeDangers("interditPlusChere")){
+    const max = Math.max(...S.marche.map(c => def(c).prix || 0));
+    if((def(S.marche[k]).prix || 0)===max) return "Nom secret : vous ne pouvez pas acheter la carte la plus chère du marché.";
+  }
+  return null;
+}
+const marcheCacheFleau = k => estFleau() && defFleau().regle && defFleau().regle.tenebres && S.fleau.palier < 1 && k % 2===1;
+function apresAchatFleau(c){
+  if(!estFleau()) return;
+  S.fleau.achatsTour++;
+  if(def(c).fleauBiere){
+    S.fleau.bieres++;
+    S.fleau.colere = Math.max(-(defFleau().fureur[0]), S.fleau.colere - 2);
+    log(`Bière rouge ${S.fleau.bieres} / ${defFleau().objectif.bieres} : la Fureur de Sekhmet baisse de 2.`);
+    verifierVictoire();
+  }
+}
+function soinAllieFleau(v){
+  if(!estFleau() || !v || sommeDangers("soinAllieInterdit")) return;
+  const a = FJ().plateau.find(c => c.allie);
+  if(a && a.deg>0){ const n = Math.min(a.deg, v); a.deg -= n; log(`${def(a).nom} récupère ${n} PV.`); }
+}
+
+// ----- Affichage
+function htmlCapFleau(s){
+  const f = defFleau(), cap = f.cap[s], e = cap.e[Math.min(S.fleau.palier, cap.e.length - 1)];
+  const fav = f.fav===s;
+  const recente = S.fleau.derniereCap && S.fleau.derniereCap.s===s && S.vainqueur===null && S.courant===0;
+  return `<span class="fl-cap ${fav ? "fav" : ""} ${recente ? "recente" : ""}" data-aide="carte" data-titre="${esc(`${NOMS_SYM_FLEAU[s]}${fav ? " ★" : ""} : ${cap.nom}`)}" data-texte="${esc(texteEffetFleau(e) + ".")}"><i aria-hidden="true">${ICONES_SYM_FLEAU[s]}</i>${esc(cap.nom)}${fav ? " ★" : ""}</span>`;
+}
+function objectifTexteFleau(){
+  const f = defFleau(), ob = f.objectif || {type:"vaincre"}, o = FF();
+  if(ob.type==="survivre") return `Survivre : tour ${Math.min(S.fleau.tours + 1, ob.tours)} / ${ob.tours}`;
+  if(ob.type==="proteger") return `Protéger ${ob.allie.nom} : tour ${Math.min(S.fleau.tours + 1, ob.tours)} / ${ob.tours}`;
+  if(ob.type==="detruire"){ const r = o.plateau.filter(c => c.id===idFleau(S.fleau.cle, ob.carte, true)).length; return `Détruire les nids : ${ob.n - r} / ${ob.n}`; }
+  if(ob.type==="apaiser") return `Apaiser : Bières ${S.fleau.bieres} / ${ob.bieres} · tour ${Math.min(S.fleau.tours + 1, ob.tours)} / ${ob.tours}`;
+  return "Vaincre le Fléau";
+}
+function htmlPanneauFleau(inter, cible){
+  assurerCartesFleau();
+  const f = defFleau(), o = FF(), b = besoinPalier();
+  const pct = Math.max(0, Math.min(1, o.pv / f.pv));
+  return `<div class="medaillon-bloc adv fleau-bloc">
+    <button type="button" data-act="face" aria-label="Viser ${esc(f.nom)}" class="medaillon f-neutre fleau-medaillon ${cible ? "cible" : ""}" data-joueur="1" style="--p:${pct.toFixed(3)}" data-aide="carte" data-titre="${esc(f.nom)}" data-texte="${esc(`${f.lieu}, ${f.heure}. ${f.regleTexte || ""}`)}">
+      <span class="anneau" aria-hidden="true"></span><span class="visage" aria-hidden="true">☥</span><span class="pv-ecu" title="Points de vie">${o.pv}</span>
+    </button>
+    <div class="plaque fleau-plaque"><b>${esc(f.nom)}</b><span class="qui">Palier ${S.fleau.palier + 1} / ${f.paliers.length} : ${esc(f.paliers[S.fleau.palier])}</span>
+      <span class="fl-chiffres"><span title="Dégâts infligés à la fin de son tour">Fureur <b>${fureurFleau()}</b></span>${b ? `<span title="Maîtrises avant le palier suivant">Maîtrises <b>${o.maitrises.length} / ${b}</b></span>` : ""}<span class="fl-deck" title="Cartes restantes dans le deck du Fléau, et dans sa défausse">Deck ${o.deck.length} · déf. ${o.defausse.length}</span></span>
+      <span class="fl-caps">${["frappe", "ruse", "essor"].map(htmlCapFleau).join("")}</span>
+      <span class="fl-obj-mini">${esc(objectifTexteFleau())}</span>
+    </div>
+  </div>`;
+}
+function htmlBandeauFleau(){
+  const f = defFleau(), rev = S.fleau.revelees.filter(r => CARTES[r.id]);
+  return `<div class="fleau-bandeau">
+    <span class="fl-objectif">${esc(objectifTexteFleau())}</span>
+    ${f.regleTexte ? `<span class="fl-regle" data-aide="carte" data-titre="Règle du lieu" data-texte="${esc(f.regleTexte)}">${esc(f.lieu)}</span>` : ""}
+    ${S.fleau.annonce ? `<span class="fl-annonce">${esc(S.fleau.annonce)}</span>` : ""}
+    ${S.fleau.replique ? `<span class="fl-replique">« ${esc(S.fleau.replique)} »</span>` : ""}
+    ${rev.length ? `<span class="fl-revelees">Révélé : ${rev.map(r => { const d = CARTES[r.id]; return `<span class="fl-rev t-${d.fl ? d.fl.t : ""}" data-aide="carte" data-titre="${esc(d.nom)}" data-texte="${esc(d.texteFleau || "")}">${esc(d.nom)}</span>`; }).join("")}</span>` : ""}
+  </div>`;
+}
+function htmlDangersFleau(inter){
+  const o = FF(), j = FJ();
+  const allie = S.fleau.allieFinal ? `<span class="fl-allie-final" data-aide="carte" data-titre="${esc(ALLIES_FINAUX[S.fleau.allieFinal].nom)}" data-texte="${esc(ALLIES_FINAUX[S.fleau.allieFinal].texte)}">Allié : ${esc(ALLIES_FINAUX[S.fleau.allieFinal].nom)}</span>` : "";
+  if(!o.dangers.length && !allie) return "";
+  return `<div class="fl-dangers" aria-label="Dangers">${allie}${o.dangers.map(c => {
+    const d = def(c), src = FLEAUX[d.fl.cle].cartes[d.fl.k], p = src.prix;
+    const ok = inter && (p.or ? j.or >= p.or : j.combat >= p.puissance);
+    return `<span class="danger" data-aide="carte" data-titre="${esc(d.nom)}" data-texte="${esc(d.texteFleau)}" data-uid="${c.uid}"><b>${esc(d.nom)}</b><span>${esc(texteDangerFleau(src.d))}</span><button type="button" class="btn-danger" data-act="danger" data-id="${c.uid}" ${ok ? "" : "disabled"}>Payer ${esc(textePrixDanger(p))}</button></span>`;
+  }).join("")}</div>`;
+}
+function htmlFinFleau(){
+  const f = defFleau(), gagne = S.vainqueur===FJ().nom;
+  return `<div class="boite" data-fin role="dialog" aria-label="Fin du combat">
+    <h2>${gagne ? "Victoire !" : "Défaite"}</h2>
+    <p>${esc(S.fleau.raison || "")}</p>
+    ${gagne && f.repl.defaite ? `<p class="fl-replique">« ${esc(f.repl.defaite)} »</p>` : ""}
+    <p class="aide">${esc(f.nom)} : ${Math.max(0, FF().pv)} / ${f.pv} PV, palier ${S.fleau.palier + 1}. Vous : ${Math.max(0, FJ().pv)} PV, en ${S.fleau.tours} tour${S.fleau.tours>1 ? "s" : ""}. Combat de test : rien n’est enregistré.</p>
+    <div class="actions"><button type="button" class="btn" data-act="ody-rejouer">Rejouer ce combat</button>
+      <button type="button" class="btn second" data-act="ody-admin">Retour à l’administration</button></div></div>`;
+}
+
+// ----- Page d’administration « Odyssées (test) »
+function admOdyssees(){
+  const o = adm.ody || (adm.ody = {bonus:"0", difficulte:"heroique", allie:"seth"});
+  const sel = (id, v, l) => `<select id="${id}" data-ody="${id}">${l.map(([k, t]) => `<option value="${k}" ${String(v)===k ? "selected" : ""}>${t}</option>`).join("")}</select>`;
+  const lignes = Object.entries(FLEAUX).map(([cle, f]) => {
+    const ob = f.objectif ? {survivre:`Survivre ${f.objectif.tours} tours`, proteger:`Protéger ${f.objectif.allie && f.objectif.allie.nom} ${f.objectif.tours} tours`, detruire:`Détruire ${f.objectif.n} nids`, apaiser:`Apaiser (${f.objectif.bieres} Bières ou ${f.objectif.tours} tours)`}[f.objectif.type] : "Vaincre";
+    const nb = Object.values(f.cartes).reduce((s, c) => s + (c.t==="marche" ? 0 : c.n || 0), 0);
+    return `<tr><td><b>${esc(f.rang)}</b></td><td><b>${esc(f.nom)}</b><br><span class="aide">${esc(f.lieu)}, ${esc(f.heure)}</span></td><td>${f.pv}</td><td>${f.paliers.length}</td><td>${f.fureur.join(" → ")}${f.regle && f.regle.colere ? " (+1 par tour)" : ""}</td><td>${nb}</td><td>${esc(ob)}</td>
+      <td><button type="button" class="btn" data-act="ody-jouer" data-id="${cle}">Jouer</button></td></tr>`;
+  }).join("");
+  return `<div class="adm-page adm-odyssees">
+    <h2>Odyssées : combats contre les Fléaux</h2>
+    <p class="aide">Prototype du mode solo, visible par vous seul. Vous jouez Osiris avec le deck de départ, sans pouvoir de divinité, contre un Fléau automatique. Les chiffres viennent du document de conception ; rien n’est enregistré (ni partie, ni récompense, ni classement).</p>
+    <div class="ody-options">
+      <label>Progression simulée ${sel("ody-bonus", o.bonus, [["0","Deck de départ seul"],["4","+4 cartes égyptiennes"],["8","+8 cartes égyptiennes"],["12","+12 cartes égyptiennes"]])}</label>
+      <label>Difficulté ${sel("ody-difficulte", o.difficulte, [["heroique","Héroïque : vous commencez"],["divin","Divin : le Fléau commence"]])}</label>
+      <label>Allié contre Apophis ${sel("ody-allie", o.allie, [["seth","Seth"],["sekhmet","Sekhmet"]])}</label>
+    </div>
+    <div class="adm-table-defil"><table class="adm-table ody-table"><thead><tr><th>#</th><th>Fléau</th><th>PV</th><th>Paliers</th><th>Fureur</th><th>Deck</th><th>Objectif</th><th></th></tr></thead><tbody>${lignes}</tbody></table></div>
+  </div>`;
+}
+function optionsOdyssee(){
+  const o = adm.ody || (adm.ody = {bonus:"0", difficulte:"heroique", allie:"seth"});
+  ["bonus", "difficulte", "allie"].forEach(k => { const el = document.getElementById("ody-" + k); if(el) o[k] = el.value; });
+  return o;
+}
+function actionOdyssee(act, id){
+  if(act==="ody-jouer"){
+    if(!accesAdmin()) return erreur("Les Odyssées sont encore réservées à l’administrateur.");
+    const o = optionsOdyssee();
+    return lancerFleau(id, {bonus:o.bonus, difficulte:o.difficulte, allie:o.allie});
+  }
+  if(act==="ody-rejouer" && S && S.fleau){ const {cle, opts} = S.fleau; return lancerFleau(cle, opts); }
+  if(act==="ody-admin"){ S = null; ui.ecran = "admin"; adm.onglet = "odyssees"; return render(); }
+}
+document.addEventListener("change", e => {
+  const k = e.target && e.target.dataset && e.target.dataset.ody;
+  if(k && typeof adm!=="undefined") (adm.ody || (adm.ody = {}))[k.replace("ody-", "")] = e.target.value;
+});
 
 /* ============================================================
    ADVERSAIRE ORDINATEUR (très simple)
@@ -4709,7 +5573,7 @@ function htmlCarte(c, o={}){
   return `<button type="button" class="carte f-${f} r-${d.rarete || "base"} ${classesVariante(c)} ${o.classes || ""}" ${act} ${o.style ? `style="${o.style}"` : ""}>
     <span class="cadre">
       <span class="art ${srcImg ? "" : "sans-image"}" data-sym="${sym}">${srcImg ? `<img class="illu" src="${srcImg}" alt="" ${o.hd ? "" : `loading="lazy" decoding="async"`}>` : ""}<span class="nom-bande ${tailleNom(d.nom)}"><span class="nom-texte">${d.nom}</span>${tamponEdition(c)}</span>${lignes.length ? `<span class="texte">${texte}</span>` : ""}</span>
-      <span class="pied" title="${typeLigne(d)}"><span aria-hidden="true">${sym}</span><span class="type">${d.depart ? "Départ" : d.base ? "Base" : d.jeton ? "Jeton" : {creature:"Créature", sort:"Sort", arme:"Arme"}[d.type]}</span>${NOMS_RARETE[d.rarete] && !d.depart && !d.base && !d.jeton ? `<span class="gemme" title="${NOMS_RARETE[d.rarete]}"></span>` : ""}</span>
+      <span class="pied" title="${typeLigne(d)}"><span aria-hidden="true">${sym}</span><span class="type">${d.typeAffiche || (d.depart ? "Départ" : d.base ? "Base" : d.jeton ? "Jeton" : {creature:"Créature", sort:"Sort", arme:"Arme"}[d.type])}</span>${NOMS_RARETE[d.rarete] && !d.depart && !d.base && !d.jeton ? `<span class="gemme" title="${NOMS_RARETE[d.rarete]}"></span>` : ""}</span>
       ${d.prix!=null && !d.depart ? `<span class="prix" title="Prix en or">${d.prix}</span>` : ""}
       ${stats}${o.extra || ""}
     </span></button>`;
@@ -4742,7 +5606,7 @@ function htmlJoue(c, inter){
 }
 function consigne(inter, moi){
   if(!S || S.vainqueur!==null) return "";
-  if(ui.aiEnCours) return "L’ordinateur joue son tour…";
+  if(ui.aiEnCours) return S.fleau ? "Le Fléau joue son tour…" : "L’ordinateur joue son tour…";
   if(!inter && enLigne()) return `<span class="attente">${EN.enAttente ? "Envoi de votre action…" : "Tour de votre adversaire…"}</span>`;
   if(!inter) return "";
   if(ui.armeEnAttente) return `Choisissez la créature à équiper. <button type="button" data-act="annuler">Annuler</button>`;
@@ -4823,7 +5687,7 @@ function htmlMedaillon(j, estMoi, inter, cible){
       <span class="anneau" aria-hidden="true"></span><span class="visage ${h.image ? "portrait-heros" : ""}" aria-hidden="true">${h.image ? `<img src="${h.image}" alt="">` : sym}</span><span class="pv-ecu" title="Points de vie">${j.pv}</span>
     </${balise}>
     <div class="plaque" title="${estMoi ? "" : `Deck : ${j.deck.length}, défausse : ${j.defausse.length}, main : ${j.main.length}`}"><b>${esc(h.nom)}</b>${j.palier ? `<span class="devotion-palier" title="Dévotion ${FACTIONS[j.heros] ? FACTIONS[j.heros].f : ""} : palier ${j.palier}">${"✦".repeat(j.palier)} Dévotion</span>` : ""}<span class="qui">${esc(nomAffiche(j))}</span>
-      <span class="charge ${pret ? "ok" : ""}">${pret ? `${esc(pv.nom)} est prêt` : `${esc(pv.nom)} : ${m} / ${seuil}`}</span>
+      ${S.fleau && estMoi ? `<span class="charge">Odyssée : pas de pouvoir de divinité</span>` : `<span class="charge ${pret ? "ok" : ""}">${pret ? `${esc(pv.nom)} est prêt` : `${esc(pv.nom)} : ${m} / ${seuil}`}</span>`}
       ${activable ? `<button type="button" class="btn btn-pouvoir" data-act="pouvoir">Activer</button>` : ""}
     </div></div>`;
 }
@@ -4863,8 +5727,8 @@ function render(){
   app.innerHTML = `
   <header class="barre-jeu">
     <span class="logo-mini">${NOM_JEU}</span>
-    <span class="mode">${S.mode==="ia" ? "Contre l’ordinateur" : enLigne() ? `En ligne, partie ${EN.code}` : "Deux joueurs sur cet écran"}</span>
-    <span class="tour-info">Tour ${tourAffiche()}</span><span class="pastille-tour ${finAnnoncee() ? "" : S.courant===me || S.mode==="duo" ? "a-moi" : "adverse"}">${finAnnoncee() ? "Partie terminée" : S.mode==="duo" ? `Au tour de ${esc(S.joueurs[S.courant].nom)}` : S.courant===me ? "À vous de jouer" : S.mode==="ia" ? "Tour de l’ordinateur" : "Tour de l’adversaire"}</span>
+    <span class="mode">${S.fleau ? "Odyssée (test)" : S.mode==="ia" ? "Contre l’ordinateur" : enLigne() ? `En ligne, partie ${EN.code}` : "Deux joueurs sur cet écran"}</span>
+    <span class="tour-info">Tour ${tourAffiche()}</span><span class="pastille-tour ${finAnnoncee() ? "" : S.courant===me || S.mode==="duo" ? "a-moi" : "adverse"}">${finAnnoncee() ? "Partie terminée" : S.mode==="duo" ? `Au tour de ${esc(S.joueurs[S.courant].nom)}` : S.courant===me ? "À vous de jouer" : S.fleau ? "Tour du Fléau" : S.mode==="ia" ? "Tour de l’ordinateur" : "Tour de l’adversaire"}</span>
     ${htmlSon(false)}
     <button type="button" class="btn-discret bouton-glossaire-compact" data-act="glossaire" aria-label="Glossaire des symboles" title="Glossaire des symboles">📖</button>
     ${PROG.actif && PROG.pret && !S.tuto ? `<button type="button" class="btn-discret bouton-signal-jeu" data-signal="bug" aria-label="Signaler un bug" title="Signaler un bug">🐞</button>` : ""}
@@ -4874,16 +5738,16 @@ function render(){
     <div class="plateau ${S.vainqueur!==null ? "" : S.courant===me || S.mode==="duo" ? "tour-moi" : "tour-adverse"}" style="--fa:${FACTIONS[lui.heros] ? FACTIONS[lui.heros].couleur : "#9a8b6c"};--fm:${FACTIONS[moi.heros] ? FACTIONS[moi.heros].couleur : "#9a8b6c"}">
       <section class="camp-adv f-${lui.heros || "neutre"}" aria-label="Camp adverse">
         <div class="ligne-heros">
-          ${htmlMedaillon(lui, false, inter, visee && t.face)}
-          ${htmlRessourcesAutre(lui)}
-          <div class="main-adverse" title="${lui.main.length} cartes en main" aria-label="${lui.main.length} cartes en main">${Array.from({length:Math.min(lui.main.length, 10)}, () => `<span class="dos-mini"></span>`).join("")}</div>
-          <div class="piles-adverses">${htmlPile(lui, "deck", true)}${htmlPile(lui, "defausse", true)}</div>
+          ${S.fleau ? htmlPanneauFleau(inter, visee && t.face) + htmlBandeauFleau() : `${htmlMedaillon(lui, false, inter, visee && t.face)}
+          ${htmlRessourcesAutre(lui)}`}
+          <div class="main-adverse" ${S.fleau ? "hidden" : ""} title="${lui.main.length} cartes en main" aria-label="${lui.main.length} cartes en main">${Array.from({length:Math.min(lui.main.length, 10)}, () => `<span class="dos-mini"></span>`).join("")}</div>
+          ${S.fleau ? "" : `<div class="piles-adverses">${htmlPile(lui, "deck", true)}${htmlPile(lui, "defausse", true)}</div>`}
         </div>
         <div class="rangee">${lui.plateau.map(c => htmlCrea(c, "enemy", visee && t.creatures.has(c.uid) ? "cible" : "")).join("") || vide("Aucune créature adverse")}</div>
       </section>
       <div class="axe"><span class="axe-ligne"></span>
         <button type="button" class="fin ${inter ? "attend" : ""}" data-act="fin" ${inter ? "" : "disabled"}>${inter || S.vainqueur!==null || S.mode==="duo" ? "Fin du tour" : "Tour adverse"}</button>
-        ${S.vainqueur===null && S.courant!==me && S.mode!=="duo" ? `<span class="adversaire-joue" role="status">${S.mode==="ia" ? "L’ordinateur joue" : "L’adversaire joue"}<span class="points" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></span>` : ""}
+        ${S.vainqueur===null && S.courant!==me && S.mode!=="duo" ? `<span class="adversaire-joue" role="status">${S.fleau ? "Le Fléau joue" : S.mode==="ia" ? "L’ordinateur joue" : "L’adversaire joue"}<span class="points" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></span>` : ""}
       </div>
       <section class="camp-moi f-${moi.heros || "neutre"}" aria-label="Votre camp">
         <div class="rangee">${moi.plateau.map(c => htmlCrea(c, "own", classesOwn(c))).join("") || vide("Vos créatures apparaîtront ici")}</div>
@@ -4895,6 +5759,7 @@ function render(){
           </div>
 
           <div class="joues">${moi.joues.map(c => htmlJoue(c, inter)).join("")}</div>
+          ${S.fleau ? htmlDangersFleau(inter) : ""}
         </div>
         <div class="consigne">${consigne(inter, moi)}</div>
       </section>
@@ -4904,7 +5769,7 @@ function render(){
       <section class="marche">
         <h2>Marché <span class="reste">${S.marcheDeck.length} en réserve</span></h2>
         <div class="marche-cartes">
-          ${S.marche.map((c,k) => htmlCarte(c, {act:"marche", id:k, classes: inter && moi.or>=def(c).prix ? "achetable" : ""})).join("")}
+          ${S.marche.map((c,k) => S.fleau && marcheCacheFleau(k) ? `<div class="carte fl-cachee" aria-label="Carte cachée par les ténèbres" title="Cachée par les ténèbres jusqu’au palier 2"><span>?</span></div>` : htmlCarte(c, {act:"marche", id:k, classes: inter && moi.or>=(S.fleau ? prixAchatFleau(c) : def(c).prix) ? "achetable" : "", extra: S.fleau && prixAchatFleau(c)!==(def(c).prix || 0) ? `<span class="illimite">Coûte ${prixAchatFleau(c)} or ce tour</span>` : ""})).join("")}
           ${base ? htmlCarte(base, {act:"base", classes: inter && moi.or>=(def(base).prix||0) ? "achetable" : "", extra:'<span class="illimite">Toujours disponible</span>'}) : ""}
         </div>
       </section>
@@ -5005,7 +5870,7 @@ function animerChangements(){
   const texteTour = S.mode==="duo" ? `Au tour de ${S.joueurs[S.courant].nom}` : "À vous de jouer";
   const sousTexte = `Tour ${est2v2() ? Math.ceil(S.tour/4) : S.tour}`;
   const tourAdverse = S.vainqueur===null && apres.courant!==vue() && S.mode!=="duo";
-  const qui = est2v2() ? (apres.courant===2 ? "Tour de votre allié" : `Tour de ${S.joueurs[apres.courant].nom}`) : S.mode==="ia" ? "Tour de l’ordinateur" : "Tour de l’adversaire";
+  const qui = est2v2() ? (apres.courant===2 ? "Tour de votre allié" : `Tour de ${S.joueurs[apres.courant].nom}`) : S.fleau ? "Tour du Fléau" : S.mode==="ia" ? "Tour de l’ordinateur" : "Tour de l’adversaire";
   if(!avant || avant.id!==apres.id){ if(monTour) banniereTour(texteTour, sousTexte, false, apres.courant); else if(tourAdverse) banniereTour(qui, sousTexte, true, apres.courant); return; }
   // Les nombres (PV, or, puissance, deck) ne changent qu’au moment où l’animation les atteint
   const lot = SCENE.plan && SCENE.plan.id===S.idPartie ? ++AFF_LOT : AFF_LOT;
@@ -5220,6 +6085,8 @@ function renderCouche(){
     if(!ui.finAttente){ ui.finAttente = true; const apresScene = Math.max(0, SCENE.fin - performance.now()); setTimeout(() => { ui.finAttente = false; ui.finVue = id; if(S && S.idPartie===id) renderCouche(); }, Math.max((niveauAnim()>=2 ? 1900 : 1300)*FX_GRAND, apresScene + 700)); }
   } else if(S.vainqueur!==null && est2v2()){
     h = htmlFin2v2();
+  } else if(S.vainqueur!==null && S.fleau){
+    h = htmlFinFleau();
   } else if(S.vainqueur!==null && S.tuto){
     h = htmlFinTuto();
   } else if(S.vainqueur!==null){
@@ -5285,7 +6152,7 @@ function apresAction(){
     if(S.vainqueur===null && !S.joueurs[S.courant].humain && !ui.aiEnCours && hote2v2()) tourIA2v2Anime();
     return;
   }
-  if(S && S.vainqueur===null && S.mode==="ia" && S.courant===1 && !ui.aiEnCours) (tutoActif() ? tutoTourAdverse() : tourIA());
+  if(S && S.vainqueur===null && S.mode==="ia" && S.courant===1 && !ui.aiEnCours) (tutoActif() ? tutoTourAdverse() : S.fleau ? tourFleau() : tourIA());
 }
 
 /* ============================================================
@@ -5362,7 +6229,7 @@ function renderAdmin(){
     cle = actif.dataset.chemin ? `[data-chemin="${actif.dataset.chemin}"]` : actif.dataset.adm ? `[data-adm="${actif.dataset.adm}"]` : null;
     try { pos = actif.selectionStart; } catch(e) { pos = null; }
   }
-  const pages = {accueil:admAccueil, cartes:admCartes, regles:admRegles, heros:admHeros, factions:admFactions, donnees:admDonnees, serveur:admServeur, economie:admEconomie, stats:() => admStats("resume"), "stats-heros":() => admStats("heros"), "stats-cartes":() => admStats("cartes"), "stats-joueurs":() => PROG.fiche ? admFicheJoueur() : admStats("joueurs"), musiques:admMusiques, surveillance:admSurveillance, boosters:admBoosters, saisons:admSaisons, messages:admMessages, notes:admNotes, bruitages:admBruitages, "cadeaux-auto":admCadeauxAuto, parrainage:admParrainage, signalements:admSignalements, sanctions:admSanctions, legal:admLegal, "boutique-payante":admBoutiquePayante, planning:admPlanning, traductions:admTraductions, animations:admAnimations, don:admDon, beta:admBeta, achats:admAchats};
+  const pages = {odyssees:admOdyssees, accueil:admAccueil, cartes:admCartes, regles:admRegles, heros:admHeros, factions:admFactions, donnees:admDonnees, serveur:admServeur, economie:admEconomie, stats:() => admStats("resume"), "stats-heros":() => admStats("heros"), "stats-cartes":() => admStats("cartes"), "stats-joueurs":() => PROG.fiche ? admFicheJoueur() : admStats("joueurs"), musiques:admMusiques, surveillance:admSurveillance, boosters:admBoosters, saisons:admSaisons, messages:admMessages, notes:admNotes, bruitages:admBruitages, "cadeaux-auto":admCadeauxAuto, parrainage:admParrainage, signalements:admSignalements, sanctions:admSanctions, legal:admLegal, "boutique-payante":admBoutiquePayante, planning:admPlanning, traductions:admTraductions, animations:admAnimations, don:admDon, beta:admBeta, achats:admAchats};
   // Mémoriser la position des listes et de la page avant de réafficher
   const defil = {}; app.querySelectorAll(".adm-items, .adm-menu, .grille-choix").forEach((el, k) => { defil[el.className + k] = el.scrollTop; });
   const yPage = window.scrollY;
@@ -5370,7 +6237,7 @@ function renderAdmin(){
   // Menu rangé par métier : le contenu du jeu, l’économie, les joueurs, les chiffres, l’habillage, la publication, la technique
   const groupes = [
     ["Accueil", [["accueil","Tableau de bord"], ...(PROG.actif ? [["planning","Planning", tachesEnRetard()]] : [])]],
-    ["Contenu du jeu", [["cartes","Cartes"],["heros","Héros et divinités"],["factions","Panthéons"],["regles","Règles"]]],
+    ["Contenu du jeu", [["cartes","Cartes"],["heros","Héros et divinités"],["factions","Panthéons"],["regles","Règles"],["odyssees","Odyssées (test)"]]],
     ["Économie et récompenses", [...(PROG.actif ? [["economie","Économie"]] : []), ["boosters","Boosters"],["saisons","Saisons"], ...(PROG.actif ? [["cadeaux-auto","Cadeaux automatiques"]] : [])]],
     ...(PROG.actif ? [["Joueurs", [["stats-joueurs","Liste des joueurs"],["messages","Boîte aux lettres"],["surveillance","Surveillance", nbAlertes],["signalements","Signalements", adm.signalements ? adm.signalements.nouveaux : 0],["sanctions","Sanctions"],["parrainage","Parrainage"]]],
                       ["Statistiques", [["stats","Vue d’ensemble"],["stats-heros","Par divinité"],["stats-cartes","Par carte"]]]] : []),
@@ -6675,6 +7542,7 @@ document.addEventListener("click", e => {
   if(act==="tuto-quitter"){ S = null; ui.ecran = "jeu"; const p = document.getElementById("tuto-panneau"); if(p) p.remove(); return render(); }
   if(act==="tuto-suivant"){ TUTO.etape++; return render(); }
   if(act==="tuto-page"){ TUTO.finPage = Number(id) || 0; return renderCouche(); }
+  if(act.startsWith("ody-")) return actionOdyssee(act, id);
   if(act==="admin" && !accesAdmin()) return erreur("L’administration est réservée à l’administrateur du jeu.");
   if(ui.ecran==="admin" && !accesAdmin()){ ui.ecran = "jeu"; return render(); }
   if(ui.ecran==="admin" || act==="admin"){ return actionAdmin(act, id, el); }
@@ -6750,7 +7618,7 @@ document.addEventListener("click", e => {
     }
     case "marche": {
       const c = S.marche[Number(id)];
-      if(c && j.or < def(c).prix) erreur(`Il vous faut ${def(c).prix} or pour acheter ${def(c).nom}.`);
+      if(c && j.or < prixAchatFleau(c)) erreur(`Il vous faut ${prixAchatFleau(c)} or pour acheter ${def(c).nom}.`);
       else M().acheter(Number(id));
       break;
     }
@@ -6761,6 +7629,7 @@ document.addEventListener("click", e => {
       break;
     }
     case "sac": M().sacrifier(id); break;
+    case "danger": if(S.fleau) payerDanger(id); break;
     case "pouvoir": M().activerPouvoir(); break;
     case "fin":
       ui.attaquant = null; ui.armeEnAttente = null;
@@ -7166,7 +8035,7 @@ async function action(fn, succes, fete){
 async function verifierRecompense(){
   if(S && S.test) return;   // partie de test de l’admin : rien n’est enregistré
   if(S && est2v2()) return verifierRecompense2v2();
-  if(!PROG.pret || !S || S.vainqueur===null || !S.idPartie || S.tuto || est2v2()) return;
+  if(!PROG.pret || !S || S.vainqueur===null || !S.idPartie || S.tuto || S.fleau || est2v2()) return;
   if(PROG.recompensees.has(S.idPartie)) return;
   const cle = S.idPartie;
   PROG.recompensees.add(cle);
@@ -7997,7 +8866,7 @@ function demarrerPresence(){
 // ----- Enregistrement d’une partie terminée
 // ----- Sécurité : chaque partie est ouverte par le serveur, qui lui donne un ticket
 function assurerTicket(){
-  if(!PROG.pret || !S || est2v2() || S.tuto || S.ticket || S.ticketDemande || S.vainqueur!==null) return;
+  if(!PROG.pret || !S || est2v2() || S.tuto || S.fleau || S.ticket || S.ticketDemande || S.vainqueur!==null) return;
   if(S.mode==="enligne" && EN.role!=="hote") return;   // l’hôte demande le ticket pour les deux joueurs
   S.ticketDemande = true;
   const id = S.idPartie;
