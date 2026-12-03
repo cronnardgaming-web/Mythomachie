@@ -2690,57 +2690,60 @@ body.compact .emplacement-booster .booster{width:96px}
 .bandeau-surplus{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 12px;padding:10px 14px;border-radius:8px;
   border:1px solid color-mix(in srgb, #a98cff 50%, var(--line));background:color-mix(in srgb, #a98cff 10%, var(--table))}
 .bandeau-surplus .btn{margin:0}
+:root{--fl-fond2:color-mix(in srgb, var(--zone) 70%, #ffffff 30%);--fl-rouge:#7a1f2b;--fl-rouge-texte:#5b1520;--fl-violet:#6a4fb3;--fl-vert:#2e6b3a;--fl-sur-rouge:#ffffff}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--fl-fond2:var(--table-2);--fl-rouge:#e2777f;--fl-rouge-texte:#f3a9ae;--fl-violet:#b9a2f0;--fl-vert:#7fd08f;--fl-sur-rouge:#1c1015} }
+:root[data-theme="dark"]{--fl-fond2:var(--table-2);--fl-rouge:#e2777f;--fl-rouge-texte:#f3a9ae;--fl-violet:#b9a2f0;--fl-vert:#7fd08f;--fl-sur-rouge:#1c1015}
 /* ----- Odyssées : le Fléau en jeu ----- */
 .fleau-medaillon .visage{font-size:30px;color:#f3e3b8;background:radial-gradient(circle at 50% 40%, #4a2a52, #1d1024)}
-.fleau-medaillon .anneau{background:conic-gradient(#7a1f2b calc(var(--p) * 360deg), rgba(0,0,0,.12) 0)}
+.fleau-medaillon .anneau{background:conic-gradient(var(--fl-rouge) calc(var(--p) * 360deg), rgba(0,0,0,.12) 0)}
 .fleau-plaque{min-width:200px;max-width:300px;gap:4px}
 .fl-paliers{display:flex;align-items:center;gap:0;font-size:12px;color:var(--ink-2);flex-wrap:wrap}
-.fl-paliers em{font-style:normal;margin-left:8px;font-weight:600;color:#5b1520}
-.fl-etape{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;border:1.5px solid #7a1f2b;color:#7a1f2b;background:var(--parchemin)}
-.fl-etape.passe{background:color-mix(in srgb, #7a1f2b 35%, var(--parchemin))}
-.fl-etape.actuel{background:#7a1f2b;color:#fff;box-shadow:0 0 0 3px color-mix(in srgb, #7a1f2b 25%, transparent)}
-.fl-trait{width:12px;height:2px;background:#7a1f2b;opacity:.5}
+.fl-paliers em{font-style:normal;margin-left:8px;font-weight:600;color:var(--fl-rouge-texte)}
+.fl-etape{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;border:1.5px solid var(--fl-rouge);color:var(--fl-rouge);background:var(--fl-fond2)}
+.fl-etape.passe{background:color-mix(in srgb, var(--fl-rouge) 35%, var(--fl-fond2))}
+.fl-etape.actuel{background:var(--fl-rouge);color:var(--fl-sur-rouge);box-shadow:0 0 0 3px color-mix(in srgb, var(--fl-rouge) 25%, transparent)}
+.fl-trait{width:12px;height:2px;background:var(--fl-rouge);opacity:.5}
 .fl-jetons{display:flex;gap:8px;flex-wrap:wrap}
-.fl-jeton{display:inline-flex;flex-direction:column;align-items:center;min-width:54px;padding:3px 6px;border-radius:9px;border:1px solid var(--filet);background:var(--parchemin);font-size:10.5px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.03em;cursor:help}
+.fl-jeton{display:inline-flex;flex-direction:column;align-items:center;min-width:54px;padding:3px 6px;border-radius:9px;border:1px solid var(--filet);background:var(--fl-fond2);font-size:10.5px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.03em;cursor:help}
 .fl-jeton b{font-size:19px;line-height:1.1;color:var(--ink);letter-spacing:0}
-.fl-jeton.fureur{border-color:#b3261e;background:color-mix(in srgb, #b3261e 9%, var(--parchemin))}
+.fl-jeton.fureur{border-color:#b3261e;background:color-mix(in srgb, #b3261e 9%, var(--fl-fond2))}
 .fl-jeton.fureur b{color:#b3261e}
-.fl-jeton.maitrises{border-color:#6a4fb3}
+.fl-jeton.maitrises{border-color:var(--fl-violet)}
 .fl-pips{display:flex;gap:3px;height:21px;align-items:center}
-.fl-pips span{width:11px;height:11px;transform:rotate(45deg);border:1.5px solid #6a4fb3;background:var(--parchemin)}
-.fl-pips span.plein{background:#6a4fb3}
+.fl-pips span{width:11px;height:11px;transform:rotate(45deg);border:1.5px solid var(--fl-violet);background:var(--fl-fond2)}
+.fl-pips span.plein{background:var(--fl-violet)}
 .fl-caps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;max-width:330px}
-.fl-cap{display:grid;grid-template-columns:18px 1fr;column-gap:5px;font-size:12px;line-height:1.3;padding:4px 8px;border-radius:8px;border:1px solid var(--filet);background:var(--parchemin);color:var(--ink)}
-.fl-cap i{grid-row:span 2;font-style:normal;color:#7a1f2b;font-size:14px;text-align:center}
+.fl-cap{display:grid;grid-template-columns:18px 1fr;column-gap:5px;font-size:12px;line-height:1.3;padding:4px 8px;border-radius:8px;border:1px solid var(--filet);background:var(--fl-fond2);color:var(--ink)}
+.fl-cap i{grid-row:span 2;font-style:normal;color:var(--fl-rouge);font-size:14px;text-align:center}
 .fl-cap b{font-size:12px}
 .fl-cap span{color:var(--ink-2)}
-.fl-cap.fav{border-color:#7a1f2b}
+.fl-cap.fav{border-color:var(--fl-rouge)}
 .cote > .fl-recit{margin-bottom:10px}
-.fl-recit{font-size:12px;border:1px solid color-mix(in srgb, #7a1f2b 35%, var(--line));border-radius:9px;background:color-mix(in srgb, #7a1f2b 5%, var(--parchemin));padding:6px 9px}
-.fl-recit > b{display:block;font-size:12.5px;color:#5b1520;margin-bottom:3px}
+.fl-recit{font-size:12px;border:1px solid color-mix(in srgb, var(--fl-rouge) 35%, var(--line));border-radius:9px;background:color-mix(in srgb, var(--fl-rouge) 5%, var(--fl-fond2));padding:6px 9px}
+.fl-recit > b{display:block;font-size:12.5px;color:var(--fl-rouge-texte);margin-bottom:3px}
 .fl-recit ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;max-height:260px;overflow-y:auto}
 .fl-recit li{display:grid;grid-template-columns:16px 1fr;gap:4px;line-height:1.3;color:var(--ink)}
-.fl-recit li i{font-style:normal;text-align:center;color:#7a1f2b}
+.fl-recit li i{font-style:normal;text-align:center;color:var(--fl-rouge)}
 .fl-recit li.r-fureur, .fl-recit li.r-attaque{font-weight:600}
-.fl-recit li.r-palier{font-weight:700;color:#7a1f2b}
+.fl-recit li.r-palier{font-weight:700;color:var(--fl-rouge)}
 .fl-recit li.r-malus, .fl-recit li.r-danger{color:var(--danger)}
-.fl-recit li.r-allie{color:#2e6b3a}
+.fl-recit li.r-allie{color:var(--fl-vert)}
 .fl-recit li.nouveau{animation:fl-nouveau 1.6s ease-out}
 @keyframes fl-nouveau{0%{background:color-mix(in srgb, #e8b34a 55%, transparent)}100%{background:transparent}}
 .fleau-bandeau{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;font-size:12.5px}
-.fl-objectif{font-weight:700;color:#5b1520;background:color-mix(in srgb, #7a1f2b 10%, var(--parchemin));border:1px solid color-mix(in srgb, #7a1f2b 35%, transparent);border-radius:12px;padding:2px 10px}
+.fl-objectif{font-weight:700;color:var(--fl-rouge-texte);background:color-mix(in srgb, var(--fl-rouge) 10%, var(--fl-fond2));border:1px solid color-mix(in srgb, var(--fl-rouge) 35%, transparent);border-radius:12px;padding:2px 10px}
 .fl-regle{color:var(--ink-2);cursor:help}
-.fl-intention{font-weight:600;color:#7a1f2b;background:var(--parchemin);border:1px dashed #7a1f2b;border-radius:12px;padding:2px 10px}
-.fl-annonce{font-weight:700;color:#fff;background:#7a1f2b;border-radius:12px;padding:2px 10px;animation:fl-pulse 1.4s ease-in-out 2}
+.fl-intention{font-weight:600;color:var(--fl-rouge);background:var(--fl-fond2);border:1px dashed var(--fl-rouge);border-radius:12px;padding:2px 10px}
+.fl-annonce{font-weight:700;color:var(--fl-sur-rouge);background:var(--fl-rouge);border-radius:12px;padding:2px 10px;animation:fl-pulse 1.4s ease-in-out 2}
 @keyframes fl-pulse{50%{transform:scale(1.08)}}
 .fl-replique{font-style:italic;color:var(--ink-2)}
 .fl-dangers{flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.fl-dangers .danger{display:flex;flex-direction:column;gap:2px;max-width:220px;padding:5px 9px;border-radius:8px;border:1.5px solid var(--danger);background:color-mix(in srgb, var(--danger) 7%, var(--parchemin));font-size:12px;color:var(--ink)}
+.fl-dangers .danger{display:flex;flex-direction:column;gap:2px;max-width:220px;padding:5px 9px;border-radius:8px;border:1.5px solid var(--danger);background:color-mix(in srgb, var(--danger) 7%, var(--fl-fond2));font-size:12px;color:var(--ink)}
 .fl-dangers .danger b{color:var(--danger);font-size:12.5px}
 .fl-dangers .danger b::before{content:"⚠ "}
-.btn-danger{margin-top:2px;align-self:flex-start;font-size:12px;padding:2px 9px;border-radius:9px;border:1px solid var(--danger);background:#fff;color:var(--danger);cursor:pointer}
+.btn-danger{margin-top:2px;align-self:flex-start;font-size:12px;padding:2px 9px;border-radius:9px;border:1px solid var(--danger);background:var(--fl-fond2);color:var(--danger);cursor:pointer}
 .btn-danger:disabled{opacity:.45;cursor:default}
-.fl-allie-final{align-self:center;padding:4px 10px;border-radius:12px;background:color-mix(in srgb, var(--egy) 22%, var(--parchemin));border:1px solid var(--egy);font-size:12.5px;font-weight:600;cursor:help}
+.fl-allie-final{align-self:center;padding:4px 10px;border-radius:12px;background:color-mix(in srgb, var(--egy) 22%, var(--fl-fond2));border:1px solid var(--egy);font-size:12.5px;font-weight:600;cursor:help}
 .carte.fl-cachee{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#1d1024,#1d1024 8px,#2c1834 8px,#2c1834 16px);color:#c8b6d6;font-size:34px;border-radius:10px;cursor:not-allowed}
 .ody-options{display:flex;flex-wrap:wrap;gap:10px 22px;margin:10px 0 14px}
 .ody-options label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--ink-2)}
@@ -2757,7 +2760,7 @@ body.compact .fl-jeton{min-width:0;padding:1px 4px;font-size:7.5px}
 body.compact .fl-jeton b{font-size:12px}
 body.compact .fl-pips{height:13px;gap:2px}
 body.compact .fl-pips span{width:7px;height:7px}
-body.compact .fl-obj-mini{display:block;font-size:9.5px;line-height:1.2;font-weight:700;color:#5b1520}
+body.compact .fl-obj-mini{display:block;font-size:9.5px;line-height:1.2;font-weight:700;color:var(--fl-rouge-texte)}
 body.compact .fl-recit{position:fixed;left:50%;top:40px;transform:translateX(-50%);z-index:30;max-width:min(520px, 70vw);min-width:0;padding:3px 8px;font-size:11px;pointer-events:none;box-shadow:0 2px 8px var(--ombre)}
 body.compact .fl-recit > b{display:none}
 body.compact .fl-recit ol{max-height:none;overflow:visible}
@@ -2771,8 +2774,8 @@ body.compact .btn-danger{font-size:9.5px;padding:1px 5px;white-space:nowrap}
 body.compact .camp-adv > .ligne-heros{justify-content:flex-start}
 /* ----- Admin Odyssées ----- */
 .ody-onglets{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px;border-bottom:1px solid var(--line);padding-bottom:8px}
-.ody-onglets button{border:1px solid var(--line);background:var(--parchemin);border-radius:16px;padding:5px 14px;font-size:14px;cursor:pointer;color:var(--ink)}
-.ody-onglets button.actif{background:var(--bronze);border-color:var(--bronze);color:#fff8e6}
+.ody-onglets button{border:1px solid var(--line);background:var(--fl-fond2);border-radius:16px;padding:5px 14px;font-size:14px;cursor:pointer;color:var(--ink)}
+.ody-onglets button.actif{background:var(--bronze);border-color:var(--bronze);color:var(--fl-sur-rouge)}
 .ody-mini{width:38px;height:38px;border-radius:6px;object-fit:cover;display:inline-flex;align-items:center;justify-content:center;background:var(--table-2);color:var(--ink-2);font-size:14px;vertical-align:middle}
 .ody-image{display:flex;flex-direction:column;gap:6px;max-width:230px}
 .ody-image img{max-width:220px;max-height:220px;border-radius:8px;object-fit:cover;border:1px solid var(--line)}
@@ -2782,7 +2785,7 @@ body.compact .camp-adv > .ligne-heros{justify-content:flex-start}
 .ody-champs{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end;flex:1;min-width:260px}
 .ody-champs .champ.large{flex-basis:100%}
 .ody-champs .champ.large input{width:100%}
-.ody-fiche section, .ody-pantheon, .ody-decor{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 14px;background:color-mix(in srgb, var(--parchemin) 70%, transparent)}
+.ody-fiche section, .ody-pantheon, .ody-decor{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 14px;background:color-mix(in srgb, var(--fl-fond2) 70%, transparent)}
 .ody-fiche h3, .ody-pantheon h3{margin:0 0 10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .ody-paliers input[type=text]{width:100%;min-width:140px}
 .ody-paliers input[type=number]{width:64px}
@@ -4752,6 +4755,7 @@ const ICONES_SYM_FLEAU = {frappe:"⚔", ruse:"☾", essor:"▲", fav:"★"};
 // ----- Identifiants et textes
 const idFleau = (cle, k, jeton) => `fl_${cle}_${k}${jeton ? "_j" : ""}`;
 const estFleau = () => !!(S && S.fleau);
+const min1 = t => String(t || "").charAt(0).toLowerCase() + String(t || "").slice(1);
 const nomMin = n => /^(Le|La|Les) /.test(n) ? n.charAt(0).toLowerCase() + n.slice(1) : n;
 const FJ = () => S.joueurs[0], FF = () => S.joueurs[1];
 const defFleau = () => FLEAUX[S.fleau.cle];
@@ -4805,7 +4809,7 @@ function texteCarteFleau(c, cle){
   if(c.t==="danger") t = `Danger. ${texteDangerFleau(c.d)}. Payez ${textePrixDanger(c.prix)} pendant votre tour pour l’enlever.`;
   else if(c.t==="action") t = `Action du Fléau : ${texteEffetFleau(c.e, cle)}.`;
   else if(c.t==="maitrise") t = `Maîtrise : ${c.m.fureur ? `+${c.m.fureur} Fureur` : `ses sbires ont +${c.m.sbireAtk} attaque`} tant qu’elle est attachée ; compte vers le palier suivant.`;
-  else if(c.t==="elite") t = `Élite du Fléau.${c.chaqueTour ? ` À chaque tour du Fléau : ${(t => t.charAt(0).toLowerCase() + t.slice(1))(texteEffetFleau(c.chaqueTour, cle))}.` : ""}`;
+  else if(c.t==="elite") t = `Élite du Fléau.${c.chaqueTour ? ` À chaque tour du Fléau : ${min1(texteEffetFleau(c.chaqueTour, cle))}.` : ""}`;
   else if(c.t==="sbire") t = "Sbire du Fléau.";
   else if(c.t==="marche") t = "Apaise Sekhmet : à l’achat, sa Fureur baisse de 2. La 3e achetée l’apaise.";
   return t + (sym ? ` Symbole : ${sym}.` : "");
@@ -5131,9 +5135,9 @@ function revelerFleau(){
   }
   {
     const quoi = src.t==="sbire" || src.t==="elite" ? `pose ${d.nom} (${src.atk || 0}/${src.vie || 1}${(src.mots || []).length ? ", " + src.mots.map(m => MOTS[m] || m).join(", ") : ""})`
-      : src.t==="danger" ? `pose le danger ${d.nom} chez vous : ${texteDangerFleau(src.d).toLowerCase()} (payez ${textePrixDanger(src.prix)} pour l’enlever)`
+      : src.t==="danger" ? `pose le danger ${d.nom} chez vous : ${min1(texteDangerFleau(src.d))} (payez ${textePrixDanger(src.prix)} pour l’enlever)`
       : src.t==="maitrise" ? `gagne la Maîtrise ${d.nom} (${o.maitrises.length} / ${besoinPalier() || o.maitrises.length})`
-      : `joue ${d.nom} : ${texteEffetFleau(src.e).toLowerCase()}`;
+      : `joue ${d.nom} : ${min1(texteEffetFleau(src.e))}`;
     recit(src.t==="maitrise" ? "maitrise" : src.t==="danger" ? "danger" : "revele", `Révèle une carte et ${quoi}.`);
   }
   if(src.sym && S.vainqueur===null){
@@ -5180,7 +5184,7 @@ function debutTourFleau(){
   if(f.regle && f.regle.colere){ S.fleau.colere += 1; log(`La colère grandit : Fureur ${fureurFleau()}.`); recit("lieu", `La colère grandit : Fureur ${fureurFleau()}.`); }
   if(f.regle && f.regle.eaux){ const [c] = selection("plusFaible"); if(c){ recit("lieu", `Les eaux : ${f.regle.eaux} dégât à ${def(c).nom}.`); degatsFleau(f.regle.eaux, c); } }
   const dh = sommeDangers("degHeros"); if(dh){ recit("danger", `Vos dangers : ${dh} dégât${dh>1 ? "s" : ""} à votre héros.`); S.fleau.source = "dangers"; degatsFleau(dh, "face"); S.fleau.source = null; }
-  o.plateau.forEach(c => { const src = def(c).fl && f.cartes[def(c).fl.k]; if(src && src.chaqueTour && S.vainqueur===null){ recit("elite", `${def(c).nom} : ${texteEffetFleau(src.chaqueTour).toLowerCase()}.`); executerEffetFleau(src.chaqueTour); } });
+  o.plateau.forEach(c => { const src = def(c).fl && f.cartes[def(c).fl.k]; if(src && src.chaqueTour && S.vainqueur===null){ recit("elite", `${def(c).nom} : ${min1(texteEffetFleau(src.chaqueTour))}.`); executerEffetFleau(src.chaqueTour); } });
   nettoyer(); verifierVictoire();
 }
 function monterPalierFleau(cause){
