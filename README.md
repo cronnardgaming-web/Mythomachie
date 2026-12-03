@@ -600,8 +600,10 @@ Administration › Contenu du jeu › **Odyssées**, en six sections :
 - **Personnages** : chaque Fléau (portrait, PV, paliers avec Fureur, Maîtrises et seuil de PV, capacités Frappe/Ruse/Essor par palier, objectif, répliques) et les alliés du combat final.
 - **Cartes** : toutes les cartes des Fléaux, modifiables (type, stats, mots-clés, symbole, effets, prix des dangers, image), avec ajout et suppression.
 - **Décors** : lieu, heure, règle du lieu et image de fond du plateau pour chaque rencontre.
-- **Simulation** : un joueur automatique affronte chaque Fléau et donne le taux de victoire, la durée et la part des combats finis au dernier palier.
+- **Simulation** : un joueur automatique affronte chaque Fléau (progression selon sa place dans l’histoire) et compare le taux de victoire au taux visé, avec la durée et la part des combats finis au dernier palier.
 
-Paliers : le Fléau monte de palier dès que ses Maîtrises sont révélées (elles sont placées dans la première partie de son deck) ou dès que ses PV, ou l’avancement de l’objectif, passent un seuil (50 % pour 2 paliers, 67 % et 33 % pour 3). Il finit donc ses combats à son dernier palier, sauf énorme coup qui le tue d’un seul tour.
+Paliers : le Fléau ne monte de palier que par ses Maîtrises (placées dans les premiers 75 % de son deck, réglable). En jeu, un panneau montre sa Fureur, ses Maîtrises, ses paliers et ses capacités en clair ; le récit de son tour s’affiche au-dessus du marché, et une ligne annonce ce qu’il fera au tour suivant.
+
+Équilibrage (simulations) : combats de 30 à 40 tours, héros à 60 PV en Odyssée (réglable dans Panthéons), plateau du Fléau limité par palier (un sbire en trop est défaussé). Victoires simulées : 92 % au premier combat, puis 70 à 88 %, 62 % contre Apophis.
 
 Tout est enregistré dans la configuration (clé `odyssees` de config.json) : exportez config.json pour publier. Un Fléau n’est copié dans la configuration qu’à sa première modification (bouton « Revenir aux valeurs proposées » pour l’annuler). Les cartes des Fléaux n’apparaissent ni dans la collection ni dans les decks. La « Malédiction » est une carte provisoire. Aucune étape Supabase.
