@@ -2736,6 +2736,61 @@ body.compact .fl-deck{display:none}
 body.compact .fleau-plaque{margin-top:6px}
 body.compact .camp-adv > .ligne-heros{justify-content:flex-start}
 body.compact .fl-dangers .danger b{font-size:10px}
+/* ----- Admin Odyssées ----- */
+.ody-onglets{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.ody-onglets button{border:1px solid var(--line);background:var(--parchemin);border-radius:16px;padding:5px 14px;font-size:14px;cursor:pointer;color:var(--ink)}
+.ody-onglets button.actif{background:var(--bronze);border-color:var(--bronze);color:#fff8e6}
+.ody-mini{width:38px;height:38px;border-radius:6px;object-fit:cover;display:inline-flex;align-items:center;justify-content:center;background:var(--table-2);color:var(--ink-2);font-size:14px;vertical-align:middle}
+.ody-image{display:flex;flex-direction:column;gap:6px;max-width:230px}
+.ody-image img{max-width:220px;max-height:220px;border-radius:8px;object-fit:cover;border:1px solid var(--line)}
+.ody-image .adm-actions{flex-wrap:wrap;gap:4px}
+.ody-image .btn{padding:4px 10px;font-size:12.5px}
+.ody-identite{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.ody-champs{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end;flex:1;min-width:260px}
+.ody-champs .champ.large{flex-basis:100%}
+.ody-champs .champ.large input{width:100%}
+.ody-fiche section, .ody-pantheon, .ody-decor{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 14px;background:color-mix(in srgb, var(--parchemin) 70%, transparent)}
+.ody-fiche h3, .ody-pantheon h3{margin:0 0 10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ody-paliers input[type=text]{width:100%;min-width:140px}
+.ody-paliers input[type=number]{width:64px}
+.ody-caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.ody-cap{border:1px dashed var(--line);border-radius:8px;padding:8px 10px}
+.ody-cap h4{margin:0 0 6px}
+.ody-cap-palier{margin-top:8px}
+.ody-effets{display:flex;flex-direction:column;gap:5px;margin-top:4px}
+.ody-eff{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.ody-eff input[type=number]{width:56px}
+.ody-eff-ajout{align-self:flex-start;padding:3px 10px;font-size:12.5px}
+.ody-resume{margin:2px 0 0;font-style:italic}
+.ody-barre{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin-bottom:10px}
+.ody-cartes td{vertical-align:middle}
+.ody-cartes .ody-texte{font-size:12.5px;max-width:360px}
+.ody-cartes tr.ouvert td{background:color-mix(in srgb, var(--bronze) 8%, transparent)}
+.ody-carte-ed{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:14px 20px;padding:6px 0}
+.ody-carte-ed > :not(.ody-apercu){grid-column:2}
+.ody-apercu{grid-row:1 / span 6;display:flex;flex-direction:column;gap:10px;align-items:center}
+.ody-apercu > .carte{width:170px;pointer-events:none}
+.ody-mots{display:flex;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px}
+.ody-prix{display:flex;gap:6px}
+.ody-prix input{width:60px}
+.ody-deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-top:10px}
+.ody-liste ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:4px}
+.ody-liste li{display:flex;align-items:center;gap:8px}
+.ody-liste .ody-nom{flex:1}
+.ody-compte{display:inline-flex;align-items:center;gap:6px}
+.ody-compte b{min-width:16px;text-align:center}
+.ody-total{font-size:13px;font-weight:400;color:var(--ink-2)}
+.ody-total.ecart{color:var(--danger);font-weight:700}
+.ody-heros{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ody-allies{display:flex;gap:18px;flex-wrap:wrap}
+.ody-allie{display:flex;flex-direction:column;gap:6px;max-width:280px}
+.ody-alerte{color:var(--danger);font-weight:700}
+.ody-choix-fleau select{min-width:280px}
+@media (max-width:760px){ .ody-carte-ed{grid-template-columns:1fr} .ody-carte-ed > :not(.ody-apercu){grid-column:1} .ody-apercu{grid-row:auto} }
+.ody-cartes td.ody-texte, .ody-sim td:last-child, .ody-table td:nth-child(3), .ody-paliers td{white-space:normal}
+.ody-cartes tr.ody-edition td{white-space:normal}
+.ody-eff select{width:auto;max-width:300px}
+.ody-paliers td:last-child input{min-width:220px}
 </style>
 </head>
 <body>
@@ -3810,6 +3865,7 @@ function fusionner(obj){
           beta:(obj.beta && typeof obj.beta==="object") ? copie(obj.beta) : {},
           paiement:(obj.paiement && typeof obj.paiement==="object") ? copie(obj.paiement) : {},
           legal:(obj.legal && typeof obj.legal==="object") ? copie(obj.legal) : {},
+          odyssees:(obj.odyssees && typeof obj.odyssees==="object") ? copie(obj.odyssees) : {},
           regles:{...reglesObj, deckDepart:{...((obj.regles && obj.regles.deckDepart) || d.regles.deckDepart)}},
           mots:{...d.mots, ...(obj.mots||{})}, termes:renommerTermes({...d.termes, ...(obj.termes||{})})};
 }
@@ -4496,8 +4552,8 @@ function finTour(){
    ============================================================ */
 // Capacités : e = un effet par palier (le dernier sert pour les paliers suivants)
 // Cartes : t = sbire | elite | danger | action | maitrise ; sym = frappe | ruse | essor | fav (★)
-const FLEAUX = {
-  ames: {nom:"Les âmes errantes", lieu:"Les portes de l’Occident", rang:"1", heure:"1re heure", pv:20, fureur:[1,2], maitrises:[2],
+const FLEAUX_DEFAUT = {
+  ames: {nom:"Les âmes errantes", lieu:"Les portes de l’Occident", pantheon:"egy", rang:"1", heure:"1re heure", pv:20, fureur:[1,2], maitrises:[2],
     paliers:["Les âmes perdues", "La foule des morts"], fav:"essor",
     cap:{essor:{nom:"Retour", e:[{pose:["ame",1]}, {pose:["ame",2]}]}, frappe:{nom:"Plainte", e:[{deg:1}, {deg:2}]}, ruse:{nom:"Égarement", e:[{orMoins:1}, {orMoins:2}]}},
     cartes:{
@@ -4509,7 +4565,7 @@ const FLEAUX = {
       appel:{nom:"Appel des morts", t:"action", n:2, e:{pose:["ame",1]}, sym:"fav"},
       nuit:{nom:"La nuit tombe", t:"maitrise", n:2, m:{fureur:1}}},
     repl:{debut:"Où est le chemin ? Personne ne nous guide…", palier:["Nous sommes trop nombreux à errer !"], defaite:"Enfin… la barque."}},
-  crocodile: {nom:"Le crocodile des profondeurs", lieu:"Les marais noirs", rang:"2A", heure:"3e heure", pv:30, fureur:[2,3], maitrises:[3],
+  crocodile: {nom:"Le crocodile des profondeurs", zoneMaitrises:35, lieu:"Les marais noirs", pantheon:"egy", rang:"2A", heure:"3e heure", pv:30, fureur:[2,3], maitrises:[2],
     paliers:["Le crocodile", "Le dévoreur"], fav:"frappe", objectif:{type:"survivre", tours:8},
     regle:{eaux:1}, regleTexte:"Les eaux : à chaque tour du Fléau, 1 dégât à votre créature la plus faible.",
     cap:{frappe:{nom:"Mâchoires", e:[{deg:3, cible:"plusChere"}, {deg:4, cible:"plusChere"}]}, ruse:{nom:"Remous", e:[{retourMain:"moinsChere"}, {retourMain:"plusChere"}]}, essor:{nom:"Plongée", e:[{soinFleau:3}, {soinFleau:5}]}},
@@ -4523,9 +4579,9 @@ const FLEAUX = {
       lame:{nom:"Lame de fond", t:"action", n:2, e:{deg:2, cible:"plusFaible"}, sym:"ruse"},
       sousleau:{nom:"Attaque sous l’eau", t:"action", n:1, e:{deg:4, cible:"heros"}, sym:"fav"},
       maree:{nom:"Marée noire", t:"action", n:1, e:{pose:["jeune",2]}, sym:"essor"},
-      sombres:{nom:"Eaux plus sombres", t:"maitrise", n:3, m:{fureur:1}}},
+      sombres:{nom:"Eaux plus sombres", t:"maitrise", n:2, m:{fureur:1}}},
     repl:{debut:"La barque est lourde… elle coulera.", palier:["Les eaux montent !"], defaite:"Le jour revient toujours…"}},
-  gardien: {nom:"Le gardien de la 5e porte", lieu:"Le lac de feu", rang:"3A", heure:"5e heure", pv:32, fureur:[2,3], maitrises:[3],
+  gardien: {nom:"Le gardien de la 5e porte", lieu:"Le lac de feu", pantheon:"egy", rang:"3A", heure:"5e heure", pv:32, fureur:[2,3], maitrises:[2],
     paliers:["Le gardien", "La porte embrasée"], fav:"essor",
     regle:{feu:1}, regleTexte:"Le feu : les sbires du Fléau ont Résistance.",
     cap:{essor:{nom:"Herse de flammes", e:[{herse:{atk:0, vie:2}}, {herse:{atk:1, vie:2}}]}, frappe:{nom:"Langues de feu", e:[{deg:1, cible:"tous"}, [{deg:1, cible:"tous"}, {deg:2, cible:"heros"}]]}, ruse:{nom:"Question du gardien", e:[{defausseHasard:1}, {defausseHasard:1}]}},
@@ -4540,9 +4596,9 @@ const FLEAUX = {
       brasier:{nom:"Brasier", t:"action", n:1, e:[{deg:2, cible:"heros"}, {deg:1, cible:"tous"}], sym:"frappe"},
       reveil:{nom:"Réveil des gardiens", t:"action", n:1, e:{pose:["flamme",2]}, sym:"fav"},
       purification:{nom:"Purification", t:"action", n:1, e:{soinFleau:4}, sym:"fav"},
-      cle:{nom:"Clé de la porte", t:"maitrise", n:3, m:{fureur:1}}},
+      cle:{nom:"Clé de la porte", t:"maitrise", n:2, m:{fureur:1}}},
     repl:{debut:"Dis-moi mon nom, ou brûle.", palier:["Le lac s’embrase !"], defaite:"Passe, seigneur des morts. La porte est à toi."}},
-  scorpions: {nom:"La nuée de scorpions", lieu:"Les sables de Sokar", rang:"2B", heure:"3e heure", pv:30, fureur:[1,2], maitrises:[3],
+  scorpions: {nom:"La nuée de scorpions", zoneMaitrises:40, lieu:"Les sables de Sokar", pantheon:"egy", rang:"2B", heure:"3e heure", pv:30, fureur:[1,2], maitrises:[2],
     paliers:["L’essaim", "La nuée"], fav:"frappe", objectif:{type:"detruire", carte:"nid", n:3},
     regle:{sables:1}, regleTexte:"Les sables : -1 or au premier tour qui suit chaque mélange de votre deck.",
     cap:{frappe:{nom:"Piqûres", e:[{degParScorpion:4}, {degParScorpion:6}]}, ruse:{nom:"Venin", e:[{atkTemp:{cible:"plusForte", v:2}}, {atkTemp:{cible:"plusForte", v:3}}]}, essor:{nom:"Éclosion", e:[{eclosion:0}, {eclosion:1}]}},
@@ -4556,9 +4612,9 @@ const FLEAUX = {
       dard:{nom:"Dard empoisonné", t:"action", n:2, e:{deg:2, cible:"heros"}, sym:"fav"},
       ponte:{nom:"Ponte", t:"action", n:1, e:{soinNid:3}, sym:"essor"},
       engourdissement:{nom:"Engourdissement", t:"action", n:1, e:{epuise:{cible:"plusForte", tours:1}}, sym:"ruse"},
-      essaim:{nom:"Essaim grandissant", t:"maitrise", n:3, m:{fureur:1}}},
+      essaim:{nom:"Essaim grandissant", t:"maitrise", n:2, m:{fureur:1}}},
     repl:{debut:"Le sable grouille…", palier:["Les nids s’agitent."], defaite:"Tu connais le chemin, maintenant. Je t’accompagne. (Anubis)"}},
-  serket: {nom:"Serket corrompue", lieu:"La caverne de Sokar", rang:"3B", heure:"5e heure", pv:32, fureur:[2,3], maitrises:[3],
+  serket: {nom:"Serket corrompue", lieu:"La caverne de Sokar", pantheon:"egy", rang:"3B", heure:"5e heure", pv:32, fureur:[2,3], maitrises:[2],
     paliers:["Serket", "Serket dévorée par le venin"], fav:"frappe",
     regle:{venin:1}, regleTexte:"Le venin : au début de votre tour, chacune de vos créatures blessées perd 1 PV de plus.",
     cap:{frappe:{nom:"Dard", e:[{deg:3, cible:"heros"}, {deg:4, cible:"heros"}]}, ruse:{nom:"Paralysie", e:[{epuise:{cible:"plusForte", tours:2}}, {epuise:{cible:"deuxPlusFortes", tours:2}}]}, essor:{nom:"Mue", e:[{soinFleau:3}, [{soinFleau:4}, {pose:["scorpion",1]}]]}},
@@ -4573,12 +4629,12 @@ const FLEAUX = {
       etreinte:{nom:"Étreinte de Serket", t:"action", n:1, e:{malediction:1}, sym:"fav"},
       appel:{nom:"Appel de la nuée", t:"action", n:1, e:{pose:["scorpion",2]}, sym:"essor"},
       sang:{nom:"Sang froid", t:"action", n:1, e:{soinFleau:4}, sym:"essor"},
-      venapo:{nom:"Venin d’Apophis", t:"maitrise", n:3, m:{fureur:1}}},
+      venapo:{nom:"Venin d’Apophis", t:"maitrise", n:2, m:{fureur:1}}},
     repl:{debut:"Je protégeais les morts… Maintenant je les dévore.", palier:["Le venin d’Apophis coule en moi !"], defaite:"Osiris… libère-moi."}},
-  enfants: {nom:"Les enfants d’Apophis", lieu:"Le passage des serpents", rang:"4", heure:"6e heure", pv:30, fureur:[1,2], maitrises:[3],
-    paliers:["Les serpents", "Le nœud de serpents"], fav:"frappe", objectif:{type:"proteger", tours:8, allie:{nom:"Râ", atk:0, vie:10, mots:["provocation"]}},
+  enfants: {nom:"Les enfants d’Apophis", zoneMaitrises:35, lieu:"Le passage des serpents", pantheon:"egy", rang:"4", heure:"6e heure", pv:30, fureur:[1,2], maitrises:[2],
+    paliers:["Les serpents", "Le nœud de serpents"], fav:"frappe", objectif:{type:"proteger", tours:8, allie:{nom:"Râ", atk:0, vie:12, mots:["provocation"]}},
     regle:{serpents:1}, regleTexte:"Les serpents : les sbires du Fléau ont Rapidité.",
-    cap:{frappe:{nom:"Étreinte", e:[{deg:2, cible:"allie"}, {deg:3, cible:"allie"}]}, ruse:{nom:"Venin noir", e:[{perdProvoc:"plusFaible"}, {perdProvoc:"toutes"}]}, essor:{nom:"Mue", e:[{pose:["nil",1]}, {pose:["nil",2]}]}},
+    cap:{frappe:{nom:"Étreinte", e:[{deg:1, cible:"allie"}, {deg:2, cible:"allie"}]}, ruse:{nom:"Venin noir", e:[{perdProvoc:"plusFaible"}, {perdProvoc:"toutes"}]}, essor:{nom:"Mue", e:[{pose:["nil",1]}, {pose:["nil",2]}]}},
     cartes:{
       nil:{nom:"Serpent du Nil", t:"sbire", atk:2, vie:1, n:3, sym:"fav"},
       vipere:{nom:"Vipère des ténèbres", t:"sbire", atk:1, vie:3, n:3, sym:"ruse"},
@@ -4586,12 +4642,12 @@ const FLEAUX = {
       gueule:{nom:"Gueule d’Apophis", t:"elite", atk:3, vie:6, mots:["provocation"], n:1, sym:"fav", chaqueTour:{deg:1, cible:"allie"}},
       ombre:{nom:"Ombre du serpent", t:"danger", n:2, d:{orMoins:1}, prix:{puissance:2}},
       nuit:{nom:"Nuit sans étoiles", t:"danger", n:1, d:{soinAllieInterdit:1}, prix:{or:3}},
-      morsure:{nom:"Morsure sournoise", t:"action", n:2, e:{deg:2, cible:"allie"}, sym:"fav"},
+      morsure:{nom:"Morsure sournoise", t:"action", n:2, e:{deg:1, cible:"allie"}, sym:"fav"},
       noeud:{nom:"Nœud de serpents", t:"action", n:1, e:{pose:["nil",2]}, sym:"essor"},
       sifflement:{nom:"Sifflement", t:"action", n:1, e:{epuise:{cible:"deuxPlusFortes", tours:1}}, sym:"ruse"},
-      eveil:{nom:"Le serpent s’éveille", t:"maitrise", n:3, m:{fureur:1}}},
+      eveil:{nom:"Le serpent s’éveille", t:"maitrise", n:2, m:{fureur:1}}},
     repl:{debut:"Père a faim.", palier:["Il arrive !"], defaite:"Apophis m’attend à la dernière porte. Il nous faut un allié digne de ce combat. (Râ)"}},
-  seth: {nom:"Seth, seigneur du chaos", lieu:"La forteresse rouge", rang:"5A", heure:"9e heure", pv:40, fureur:[3,4], maitrises:[3],
+  seth: {nom:"Seth, seigneur du chaos", lieu:"La forteresse rouge", pantheon:"egy", rang:"5A", heure:"9e heure", pv:40, fureur:[3,4], maitrises:[2],
     paliers:["Seth", "Seth à la couronne rouge"], fav:"frappe",
     regle:{chaos:1}, regleTexte:"Le chaos : à chaque changement de palier, le marché est renouvelé.",
     cap:{frappe:{nom:"Lance rouge", e:[{deg:3, cible:"plusChere"}, [{deg:4, cible:"plusChere"}, {deg:1, cible:"heros"}]]}, ruse:{nom:"Tempête de sable", e:[{defausseHasard:1}, {defausseHasard:2}]}, essor:{nom:"Fils du désert", e:[{pose:["guerrier",1]}, {pose:["guerrier",2]}]}},
@@ -4606,9 +4662,9 @@ const FLEAUX = {
       demembrement:{nom:"Démembrement", t:"action", n:1, e:{malediction:1}, sym:"ruse"},
       chaos:{nom:"Chaos", t:"action", n:1, e:{renouveleMarche:1}, sym:"ruse"},
       rage:{nom:"Rage du frère", t:"action", n:1, e:{soinFleau:4}, sym:"essor"},
-      couronne:{nom:"Couronne rouge", t:"maitrise", n:3, m:{fureur:1}}},
+      couronne:{nom:"Couronne rouge", t:"maitrise", n:2, m:{fureur:1}}},
     repl:{debut:"Frère. Tu es revenu d’entre les morts pour me supplier ?", palier:["Je t’ai déjà tué une fois !"], defaite:"Tu m’as battu. Alors je combattrai à tes côtés, une nuit. Une seule."}},
-  sekhmet: {nom:"Sekhmet déchaînée", lieu:"Le temple de la lionne", rang:"5B", heure:"9e heure", pv:40, pvMin:1, fureur:[1,1], maitrises:[3],
+  sekhmet: {nom:"Sekhmet déchaînée", zoneMaitrises:40, lieu:"Le temple de la lionne", pantheon:"egy", rang:"5B", heure:"9e heure", pv:40, pvMin:1, fureur:[1,1], maitrises:[2],
     paliers:["La lionne", "L’Œil de Râ"], fav:"frappe", objectif:{type:"apaiser", tours:12, bieres:3},
     regle:{colere:6}, regleTexte:"La colère : sa Fureur augmente de 1 à chaque tour (6 au plus). Chaque Bière rouge achetée la fait baisser de 2 ; la 3e l’apaise. Ses PV ne descendent pas sous 1.",
     marche:[["biere", 3]],
@@ -4624,10 +4680,10 @@ const FLEAUX = {
       carnage:{nom:"Carnage", t:"action", n:1, e:{deg:2, cible:"tous"}, sym:"fav"},
       ivresse:{nom:"Ivresse de sang", t:"action", n:1, e:{soinFleau:4}, sym:"essor"},
       chasse:{nom:"Chasse", t:"action", n:1, e:{pose:["lionceau",2]}, sym:"essor"},
-      oeil:{nom:"Œil brûlant", t:"maitrise", n:3, m:{sbireAtk:1}},
+      oeil:{nom:"Œil brûlant", t:"maitrise", n:2, m:{sbireAtk:1}},
       biere:{nom:"Bière rouge", t:"marche", prix:4, effet:{soin:3}, n:0}},
     repl:{debut:"Les hommes ont encore péché. Je les dévorerai tous.", palier:["Je suis l’Œil de Râ !"], defaite:"Ma colère dort… pour l’instant. Montre-moi ce serpent."}},
-  apophis: {nom:"Apophis, le serpent du chaos", lieu:"La dernière porte", rang:"6", heure:"12e heure", pv:55, fureur:[3,4,5], maitrises:[3,3],
+  apophis: {nom:"Apophis, le serpent du chaos", lieu:"La dernière porte", pantheon:"egy", rang:"6", heure:"12e heure", pv:55, fureur:[3,4,5], maitrises:[2,2],
     paliers:["Le serpent", "Les ténèbres", "La fin du monde"], fav:"frappe", allieChoix:true,
     regle:{tenebres:1}, regleTexte:"Les ténèbres : une carte du marché sur deux est cachée jusqu’au palier 2.",
     cap:{frappe:{nom:"Engloutir", e:[{deg:4, cible:"plusChere"}, {deg:5, cible:"plusChere"}, {detruit:"plusChere"}]}, ruse:{nom:"Ténèbres", e:[{piocheMoins:1}, [{piocheMoins:1}, {defausseHasard:1}], {malediction:1}]}, essor:{nom:"Anneaux", e:[{soinFleau:4}, {soinFleau:5}, {pose:["enfant",2]}]}},
@@ -4643,11 +4699,42 @@ const FLEAUX = {
       avaler:{nom:"Avaler le soleil", t:"action", n:1, e:{bannitMarche:"plusChere"}, sym:"ruse"},
       constriction:{nom:"Constriction", t:"action", n:1, e:{epuise:{cible:"deuxPlusFortes", tours:1}}, sym:"ruse"},
       mue:{nom:"Mue des ténèbres", t:"action", n:1, e:{soinFleau:5}, sym:"essor"},
-      nuitfin:{nom:"Nuit sans fin", t:"maitrise", n:6, m:{fureur:1}}},
+      nuitfin:{nom:"Nuit sans fin", t:"maitrise", n:4, m:{fureur:1}}},
     repl:{debut:"Chaque nuit, je l’attends. Chaque nuit, il passe. Pas celle-ci.", palier:["Les ténèbres n’ont pas de fin.", "Si je tombe, je reviendrai demain."], defaite:"Si je tombe, je reviendrai demain…"}}
 };
-const ALLIES_FINAUX = {seth:{nom:"Seth", texte:"Au début de votre tour, Seth inflige 2 dégâts à Apophis, même derrière une Provocation."},
-                       sekhmet:{nom:"Sekhmet", texte:"Au début de votre tour, Sekhmet inflige 1 dégât à chaque créature d’Apophis."}};
+const odyConf = () => (typeof CONFIG!=="undefined" && CONFIG && CONFIG.odyssees && typeof CONFIG.odyssees==="object") ? CONFIG.odyssees : {};
+const FLEAUX = new Proxy({}, {
+  get:(t, k) => (odyConf().fleaux && odyConf().fleaux[k]) || FLEAUX_DEFAUT[k],
+  has:(t, k) => !!((odyConf().fleaux || {})[k] || FLEAUX_DEFAUT[k]),
+  ownKeys:() => [...new Set([...Object.keys(FLEAUX_DEFAUT), ...Object.keys(odyConf().fleaux || {})])],
+  getOwnPropertyDescriptor:(t, k) => (((odyConf().fleaux || {})[k] || FLEAUX_DEFAUT[k]) ? {enumerable:true, configurable:true, value:(odyConf().fleaux || {})[k] || FLEAUX_DEFAUT[k]} : undefined)
+});
+const ALLIES_DEFAUT = {seth:{nom:"Seth", degFleau:2, degSbires:0}, sekhmet:{nom:"Sekhmet", degFleau:0, degSbires:1}};
+const ALLIES_FINAUX = new Proxy({}, {get:(t, k) => {
+  const a = {...(ALLIES_DEFAUT[k] || {}), ...((odyConf().allies || {})[k] || {})};
+  if(!a.nom) return undefined;
+  const l = [];
+  if(a.degFleau) l.push(`${a.nom} inflige ${a.degFleau} dégât${a.degFleau>1 ? "s" : ""} au Fléau, même derrière une Provocation`);
+  if(a.degSbires) l.push(`${a.nom} inflige ${a.degSbires} dégât${a.degSbires>1 ? "s" : ""} à chaque créature du Fléau`);
+  return {...a, texte:`Au début de votre tour : ${l.join(", et ") || "aucun effet"}.`};
+}});
+// Panthéons : héros, deck de départ et deck de marché personnel (15 cartes choisies)
+const ODY_PANTHEONS_DEFAUT = {
+  egy:{heros:"egy-0", marche:{scribe:2, pain_nil:1, gardien_temple:2, hathor:1, sekhmet:1, carte_mvu0pmhz1:1, garde_anubis:1, pretresse:1, papyrus:1, carte_mworyto11:1, chameau:1, archer_nubie:1, sphinx:1}},
+  hin:{heros:"hin-0", marche:{}}, nor:{heros:"nor-0", marche:{}}, gre:{heros:"gre-1", marche:{}}
+};
+const ODY_REGLES_DEFAUT = {aleatoire:20, nbPantheons:3};
+const odyRegles = () => ({...ODY_REGLES_DEFAUT, ...(odyConf().regles || {})});
+function odyPantheon(f){
+  const d = ODY_PANTHEONS_DEFAUT[f] || {heros:f + "-0", marche:{}}, c = (odyConf().pantheons || {})[f] || {};
+  return {heros:c.heros || d.heros, deckDepart:c.deckDepart || {...(REGLES.deckDepart || {})}, marche:c.marche || {...d.marche}};
+}
+const listeDepuisCompte = o => Object.entries(o || {}).flatMap(([id, n]) => CARTES[id] ? Array.from({length:Math.max(0, Number(n) || 0)}, () => id) : []);
+function seuilsFleau(f){
+  if(Array.isArray(f.seuils) && f.seuils.length) return f.seuils.map(Number);
+  const n = f.paliers.length;
+  return Array.from({length:Math.max(0, n - 1)}, (_, k) => Math.round(100 * (1 - (k + 1) / n)));
+}
 const NOMS_SYM_FLEAU = {frappe:"Frappe", ruse:"Ruse", essor:"Essor"};
 const ICONES_SYM_FLEAU = {frappe:"⚔", ruse:"☾", essor:"▲", fav:"★"};
 
@@ -4707,7 +4794,7 @@ function texteCarteFleau(c, cle){
   if(c.t==="danger") t = `Danger. ${texteDangerFleau(c.d)}. Payez ${textePrixDanger(c.prix)} pendant votre tour pour l’enlever.`;
   else if(c.t==="action") t = `Action du Fléau : ${texteEffetFleau(c.e, cle)}.`;
   else if(c.t==="maitrise") t = `Maîtrise : ${c.m.fureur ? `+${c.m.fureur} Fureur` : `ses sbires ont +${c.m.sbireAtk} attaque`} tant qu’elle est attachée ; compte vers le palier suivant.`;
-  else if(c.t==="elite") t = `Élite du Fléau.${c.chaqueTour ? ` À chaque tour du Fléau : ${texteEffetFleau(c.chaqueTour, cle).toLowerCase()}.` : ""}`;
+  else if(c.t==="elite") t = `Élite du Fléau.${c.chaqueTour ? ` À chaque tour du Fléau : ${(t => t.charAt(0).toLowerCase() + t.slice(1))(texteEffetFleau(c.chaqueTour, cle))}.` : ""}`;
   else if(c.t==="sbire") t = "Sbire du Fléau.";
   else if(c.t==="marche") t = "Apaise Sekhmet : à l’achat, sa Fureur baisse de 2. La 3e achetée l’apaise.";
   return t + (sym ? ` Symbole : ${sym}.` : "");
@@ -4721,24 +4808,24 @@ function definirCarteCachee(id, d){
 function enregistrerCartesFleau(cle){
   const f = FLEAUX[cle];
   if(!f) return;
-  if(!f._defs){
+  {
     const defs = {};
     for(const [k, c] of Object.entries(f.cartes)){
-      const base = {nom:c.nom, fl:{cle, k, t:c.t}, texteFleau:texteCarteFleau(c, cle), typeAffiche:{sbire:"Sbire", elite:"Élite", danger:"Danger", action:"Action", maitrise:"Maîtrise", marche:"Sort"}[c.t]};
+      const img = c.image ? {image:c.image, imageHD:c.imageHD || c.image} : {};
+      const base = {nom:c.nom, ...img, fl:{cle, k, t:c.t}, texteFleau:texteCarteFleau(c, cle), typeAffiche:{sbire:"Sbire", elite:"Élite", danger:"Danger", action:"Action", maitrise:"Maîtrise", marche:"Sort"}[c.t]};
       if(c.t==="sbire" || c.t==="elite"){
-        defs[idFleau(cle, k)] = {...base, type:"creature", attaque:c.atk, vie:c.vie, mots:c.mots || []};
-        defs[idFleau(cle, k, true)] = {...base, type:"creature", attaque:c.atk, vie:c.vie, mots:c.mots || [], jeton:true, typeAffiche:"Jeton"};
+        defs[idFleau(cle, k)] = {...base, type:"creature", attaque:c.atk || 0, vie:c.vie || 1, mots:c.mots || []};
+        defs[idFleau(cle, k, true)] = {...base, type:"creature", attaque:c.atk || 0, vie:c.vie || 1, mots:c.mots || [], jeton:true, typeAffiche:"Jeton"};
       } else if(c.t==="marche"){
-        defs[idFleau(cle, k)] = {nom:c.nom, type:"sort", prix:c.prix, effet:c.effet, rarete:"commune", fleauBiere:true, fl:{cle, k, t:c.t}, texteFleau:texteCarteFleau(c, cle)};
+        defs[idFleau(cle, k)] = {nom:c.nom, ...img, type:"sort", prix:c.prix || 0, effet:c.effet || {}, rarete:"commune", fleauBiere:true, fl:{cle, k, t:c.t}, texteFleau:texteCarteFleau(c, cle)};
       } else defs[idFleau(cle, k)] = {...base, type:"sort"};
     }
     if(f.objectif && f.objectif.allie){
       const a = f.objectif.allie;
-      defs[idFleau(cle, "allie")] = {nom:a.nom, type:"creature", attaque:a.atk, vie:a.vie, mots:a.mots || [], jeton:true, allieProtege:true, typeAffiche:"Allié", texteFleau:"Allié à protéger : s’il meurt, la rencontre est perdue. Vos soins le soignent aussi."};
+      defs[idFleau(cle, "allie")] = {nom:a.nom, ...(a.image ? {image:a.image, imageHD:a.imageHD || a.image} : {}), type:"creature", attaque:a.atk, vie:a.vie, mots:a.mots || [], jeton:true, allieProtege:true, typeAffiche:"Allié", texteFleau:"Allié à protéger : s’il meurt, la rencontre est perdue. Vos soins le soignent aussi."};
     }
-    f._defs = defs;
+    for(const [id, d] of Object.entries(defs)) definirCarteCachee(id, d);
   }
-  for(const [id, d] of Object.entries(f._defs)) definirCarteCachee(id, d);
   definirCarteCachee("fl_malediction", DEF_MALEDICTION);
 }
 const DEF_MALEDICTION = {nom:"Malédiction", type:"sort", prix:0, effet:{}, typeAffiche:"Malédiction", texteFleau:"Ne fait rien. Bannissez-la pour vous en débarrasser. (Carte provisoire du prototype.)"};
@@ -4749,28 +4836,40 @@ function construireDeckFleau(cle){
   const f = FLEAUX[cle], maitrises = [], autres = [];
   for(const [k, c] of Object.entries(f.cartes)){
     if(c.t==="marche") continue;
-    for(let i=0;i<(c.n || 0);i++) (c.t==="maitrise" ? maitrises : autres).push(inst(idFleau(cle, k)));
+    for(let i=0;i<(Number(c.n) || 0);i++) (c.t==="maitrise" ? maitrises : autres).push(inst(idFleau(cle, k)));
   }
-  const m = melange(maitrises), a = melange(autres), nb = Math.max(1, m.length), piles = Array.from({length:nb}, () => []);
-  a.forEach((c, i) => piles[i % nb].push(c));
+  // Les Maîtrises sont réparties dans la première partie du deck (zoneMaitrises, en %), une par pile :
+  // le Fléau atteint ses paliers pendant le combat, pas après
+  const m = melange(maitrises), a = melange(autres), total = m.length + a.length;
+  const zone = Math.max(0.1, Math.min(1, (Number(f.zoneMaitrises) || 50) / 100));
+  const tete = Math.min(total, Math.max(m.length, Math.round(total * zone)));
+  const devant = a.slice(0, tete - m.length), reste = a.slice(tete - m.length);
+  const nb = Math.max(1, m.length), piles = Array.from({length:nb}, () => []);
+  devant.forEach((c, i) => piles[i % nb].push(c));
   m.forEach((c, i) => piles[i].push(c));
-  const ordre = piles.flatMap(p => melange(p));   // ordre[0] est révélée en premier
-  return ordre.reverse();                         // le deck se lit par la fin (pop)
+  const ordre = [...piles.flatMap(p => melange(p)), ...melange(reste)];   // ordre[0] est révélée en premier
+  return ordre.reverse();                                                 // le deck se lit par la fin (pop)
 }
 
 // ----- Marché de rencontre : 20 cartes au hasard dans 4 panthéons au plus
-function deckMarcheFleau(cle){
-  const f = FLEAUX[cle], pool = [];
+function deckMarcheFleau(cle, pantheon){
+  const f = FLEAUX[cle], r = odyRegles();
+  const perso = listeDepuisCompte(odyPantheon(pantheon).marche);
+  const autres = melange(Object.keys(FACTIONS).filter(x => x!==pantheon)).slice(0, Math.max(0, Number(r.nbPantheons) || 3));
+  const pool = [];
   for(const [id, d] of Object.entries(CARTES)){
-    if(d.depart || d.base || d.jeton || !d.faction || !FACTIONS[d.faction] || !(d.prix>0)) continue;
+    if(d.depart || d.base || d.jeton || !autres.includes(d.faction) || !(d.prix>0)) continue;
     if(typeof saisonVerrouillee==="function" && saisonVerrouillee(d)) continue;
     if(typeof pasEncoreSortie==="function" && pasEncoreSortie(d)) continue;
     const n = d.rarete==="legendaire" ? 1 : 2;
     for(let i=0;i<n;i++) pool.push(id);
   }
-  const ids = melange(pool).slice(0, REGLES.tailleDeck ? Math.min(20, REGLES.tailleDeck) : 20);
-  (f.marche || []).forEach(([k, n]) => { for(let i=0;i<n;i++) ids.push(idFleau(cle, k)); });
-  return melange(ids.map(inst));
+  const hasard = melange(pool).slice(0, Math.max(0, Number(r.aleatoire) || 0));
+  const extra = [];
+  Object.entries(f.cartes).forEach(([k, c]) => { if(c.t==="marche") for(let i=0;i<(Number(c.n) || 0);i++) extra.push(idFleau(cle, k)); });
+  (f.marche || []).forEach(([k, n]) => { if(!f.cartes[k] || !(Number(f.cartes[k].n) > 0)) for(let i=0;i<n;i++) extra.push(idFleau(cle, k)); });
+  S.fleau.marcheInfo = {perso:perso.length, hasard:hasard.length, pantheons:autres};
+  return melange([...perso, ...hasard, ...extra].map(inst));
 }
 
 // ----- Lancement d’un combat
@@ -4780,15 +4879,17 @@ function lancerFleau(cle, opts = {}){
   enregistrerCartesFleau(cle);
   nouvellePartie("ia");
   S.fleau = {cle, palier:0, colere:(f.regle && f.regle.colere) ? -1 : 0, tmp:{or:0, pioche:0, biere:0}, tours:0, bieres:0, achatsTour:0, sablesMalus:false,
-             revelees:[], replique:f.repl.debut, annonce:null, opts:{...opts}, allieFinal:f.allieChoix ? (opts.allie || "seth") : null};
+             revelees:[], replique:(f.repl || {}).debut || "", annonce:null, opts:{...opts}, allieFinal:f.allieChoix ? (opts.allie || "seth") : null};
   S.niveauIA = "normal";
   const j = FJ(), o = FF();
-  // Le héros : Osiris (divinité de palier 0 de l’Égypte), sans pouvoir de divinité
-  j.heros = "egy"; j.palier = 0; j.morts = 0; j.nbDevotion = 0;
-  j.deck = deckDepart();
+  // Le héros du panthéon de l’histoire (Osiris pour l’Égypte), sans pouvoir de divinité
+  const pan = f.pantheon || "egy", conf = odyPantheon(pan), hk = String(conf.heros || pan + "-0"), mh = hk.match(/-(\d)$/);
+  j.heros = pan; j.palier = mh ? Number(mh[1]) : 2; j.morts = 0; j.nbDevotion = 0;
+  j.deck = melange(listeDepuisCompte(conf.deckDepart).map(inst));
+  if(!j.deck.length) j.deck = deckDepart();
   const bonus = Number(opts.bonus) || 0;
   if(bonus){
-    const egy = Object.entries(CARTES).filter(([, d]) => d.faction==="egy" && !d.depart && !d.base && !d.jeton && d.prix>0 && !(typeof saisonVerrouillee==="function" && saisonVerrouillee(d))).map(([id]) => id);
+    const egy = Object.entries(CARTES).filter(([, d]) => d.faction===pan && !d.depart && !d.base && !d.jeton && d.prix>0 && !(typeof saisonVerrouillee==="function" && saisonVerrouillee(d))).map(([id]) => id);
     for(let i=0;i<bonus && egy.length;i++) j.deck.push(inst(egy[Math.floor(Math.random()*egy.length)]));
     j.deck = melange(j.deck);
   }
@@ -4798,7 +4899,7 @@ function lancerFleau(cle, opts = {}){
   if(f.objectif && f.objectif.type==="detruire") for(let i=0;i<f.objectif.n;i++) o.plateau.push(creature(inst(idFleau(cle, f.objectif.carte, true))));
   if(f.objectif && f.objectif.allie){ const a = creature(inst(idFleau(cle, "allie"))); a.allie = true; a.peutAttaquer = false; j.plateau.push(a); S.fleau.allieUid = a.uid; }
   // Marché de rencontre
-  S.marcheDeck = deckMarcheFleau(cle); S.marche = [];
+  S.marcheDeck = deckMarcheFleau(cle, pan); S.marche = [];
   for(let i=0;i<REGLES.tailleMarche && S.marcheDeck.length;i++) S.marche.push(S.marcheDeck.pop());
   // Premier tour : le joueur commence (Découverte, Héroïque) ; en Divin, le Fléau commence
   const divin = opts.difficulte==="divin";
@@ -4809,6 +4910,7 @@ function lancerFleau(cle, opts = {}){
   if(S.fleau.allieFinal) S.journal.push(`${ALLIES_FINAUX[S.fleau.allieFinal].nom} combat à vos côtés. ${ALLIES_FINAUX[S.fleau.allieFinal].texte}`);
   S.stats = [0, 1].map(() => ({creatures:0, sorts:0, achats:0, degats:0, soins:0, pouvoirs:0, jouees:{}, achetees:{}}));
   S.relance = null;
+  if(opts.sim){ S.simulation = true; return; }
   Object.assign(ui, {ecran:"jeu", attaquant:null, armeEnAttente:null, choixPierre:null, couvert:false, aiEnCours:false});
   if(typeof PROG!=="undefined"){ PROG.choixDeck = null; PROG.accueilEtape = null; }
   apresAction();   // en Divin, lance tout de suite le tour du Fléau
@@ -5036,17 +5138,37 @@ function debutTourFleau(){
   o.plateau.forEach(c => { const src = def(c).fl && f.cartes[def(c).fl.k]; if(src && src.chaqueTour && S.vainqueur===null) executerEffetFleau(src.chaqueTour); });
   nettoyer(); verifierVictoire();
 }
-function verifierPalierFleau(){
-  const f = defFleau(), o = FF(), b = besoinPalier();
-  if(!b || o.maitrises.length < b || S.fleau.palier >= f.paliers.length - 1) return;
+function monterPalierFleau(cause){
+  const f = defFleau(), o = FF();
   S.fleau.palier++;
   o.palier = S.fleau.palier;
   o.defausse.push(...o.maitrises); o.maitrises = [];
   S.fleau.annonce = `Palier ${S.fleau.palier + 1} : ${f.paliers[S.fleau.palier]}`;
-  S.fleau.replique = (f.repl.palier || [])[S.fleau.palier - 1] || S.fleau.replique;
-  log(`Le Fléau passe au palier ${S.fleau.palier + 1} : ${f.paliers[S.fleau.palier]}. « ${S.fleau.replique} »`);
+  S.fleau.replique = ((f.repl || {}).palier || [])[S.fleau.palier - 1] || S.fleau.replique;
+  S.fleau.palierTour = S.fleau.tours; S.fleau.causePalier = cause;
+  log(`${cause==="pv" ? "Blessé, l" : "L"}e Fléau passe au palier ${S.fleau.palier + 1} : ${f.paliers[S.fleau.palier]}. « ${S.fleau.replique} »`);
   fxEvt({t:"pouvoir", j:1});
   if(f.regle && f.regle.chaos) renouvelerMarcheFleau();
+}
+// Avancement du combat, de 0 à 1 : PV perdus du Fléau, ou avancement de l’objectif de la rencontre
+function avancementFleau(){
+  const f = defFleau(), o = FF(), ob = f.objectif || {type:"vaincre"};
+  const pv = Math.max(0, 1 - Math.max(0, o.pv) / f.pv);
+  if(ob.type==="detruire"){ const reste = o.plateau.filter(c => c.id===idFleau(S.fleau.cle, ob.carte, true)).length; return Math.max(pv, (ob.n - reste) / Math.max(1, ob.n)); }
+  if(ob.tours){ const t = S.fleau.tours / ob.tours, b = ob.bieres ? S.fleau.bieres / ob.bieres : 0; return Math.max(pv, t, b); }
+  return pv;
+}
+// parPV : seulement le seuil de PV (pendant le tour du joueur) ; sinon aussi les Maîtrises (fin du tour du Fléau)
+function verifierPalierFleau(parPV){
+  const f = defFleau(), o = FF();
+  let garde = 6;
+  while(garde-->0 && S.fleau.palier < f.paliers.length - 1 && o.pv > 0){
+    const b = besoinPalier(), seuil = seuilsFleau(f)[S.fleau.palier];
+    const parM = !parPV && b>0 && o.maitrises.length >= b;
+    const parP = seuil!=null && avancementFleau() >= 1 - seuil / 100;
+    if(!parM && !parP) break;
+    monterPalierFleau(parM ? "maitrises" : "pv");
+  }
 }
 function debutTourJoueurFleau(){
   const j = FJ(), o = FF(), f = defFleau();
@@ -5067,8 +5189,9 @@ function debutTourJoueurFleau(){
     const l = j.plateau.filter(c => c.deg>0 && !c.allie);
     l.forEach(c => { c.deg += 1; }); if(l.length) log(`Le venin : vos créatures blessées perdent 1 PV.`);
   }
-  if(S.fleau.allieFinal==="seth"){ o.pv -= 2; fxEvt({t:"frappe", j:0, cible:"face"}); log("Seth frappe Apophis de sa lance : 2 dégâts."); }
-  if(S.fleau.allieFinal==="sekhmet" && o.plateau.length){ fxEvt({t:"onde", j:0, cote:1, uids:o.plateau.map(c => c.uid)}); o.plateau.forEach(c => blesser(c, 1)); log("Sekhmet brûle les créatures d’Apophis : 1 dégât chacune."); }
+  const al = S.fleau.allieFinal ? ALLIES_FINAUX[S.fleau.allieFinal] : null;
+  if(al && al.degFleau){ o.pv -= al.degFleau; fxEvt({t:"frappe", j:0, cible:"face"}); log(`${al.nom} frappe le Fléau : ${al.degFleau} dégât${al.degFleau>1 ? "s" : ""}.`); }
+  if(al && al.degSbires && o.plateau.length){ fxEvt({t:"onde", j:0, cote:1, uids:o.plateau.map(c => c.uid)}); o.plateau.forEach(c => blesser(c, al.degSbires)); log(`${al.nom} frappe les créatures du Fléau : ${al.degSbires} dégât${al.degSbires>1 ? "s" : ""} chacune.`); }
   nettoyer(); verifierVictoire();
 }
 function finTourFleau(){
@@ -5081,11 +5204,12 @@ function apresTourJoueurFleau(){
   const f = defFleau(), ob = f.objectif;
   S.fleau.tours++;
   if(ob && ob.tours && (ob.type==="survivre" || ob.type==="proteger" || ob.type==="apaiser") && S.fleau.tours >= ob.tours && S.vainqueur===null)
-    gagnerFleau(ob.type==="survivre" ? `Vous avez tenu ${ob.tours} tours : la barque passe.` : ob.type==="proteger" ? `Râ a survécu ${ob.tours} tours.` : `Vous avez tenu ${ob.tours} tours : Sekhmet s’apaise.`);
+    gagnerFleau(ob.type==="survivre" ? `Vous avez tenu ${ob.tours} tours.` : ob.type==="proteger" ? `${(ob.allie || {}).nom || "L’allié"} a survécu ${ob.tours} tours.` : `Vous avez tenu ${ob.tours} tours : ${f.nom} s’apaise.`);
+  else if(S.vainqueur===null) verifierPalierFleau(true);
 }
 function gagnerFleau(raison){
   if(S.vainqueur!==null) return;
-  S.vainqueur = FJ().nom; S.fleau.raison = raison; S.fleau.replique = defFleau().repl.defaite;
+  S.vainqueur = FJ().nom; S.fleau.raison = raison; S.fleau.replique = (defFleau().repl || {}).defaite || "";
   log(raison);
   fxEvt({t:"fin", perdant:1});
 }
@@ -5101,10 +5225,11 @@ function verifierVictoireFleau(){
   if(f.pvMin && o.pv < f.pvMin) o.pv = f.pvMin;
   if(S.vainqueur!==null) return;
   if(j.pv<=0) return perdreFleau(`${heroDe(j).nom} tombe.`);
-  if(ob.allie && S.fleau.allieUid && !j.plateau.some(c => c.uid===S.fleau.allieUid)) return perdreFleau(`${ob.allie.nom} est tombé : la barque est perdue.`);
+  if(ob.allie && S.fleau.allieUid && !j.plateau.some(c => c.uid===S.fleau.allieUid)) return perdreFleau(`${ob.allie.nom} est tombé : la rencontre est perdue.`);
   if(o.pv<=0) return gagnerFleau(`Victoire sur ${nomMin(f.nom)}.`);
+  verifierPalierFleau(true);
   if(ob.type==="detruire" && !o.plateau.some(c => c.id===idFleau(S.fleau.cle, ob.carte, true))) return gagnerFleau("Les nids sont détruits.");
-  if(ob.type==="apaiser" && S.fleau.bieres >= ob.bieres) return gagnerFleau("Trois Bières rouges : Sekhmet s’apaise.");
+  if(ob.type==="apaiser" && S.fleau.bieres >= ob.bieres) return gagnerFleau(`${ob.bieres} Bières rouges : ${f.nom} s’apaise.`);
 }
 
 // ----- Le tour du Fléau (animé)
@@ -5194,6 +5319,10 @@ function soinAllieFleau(v){
 }
 
 // ----- Affichage
+function styleDecorFleau(){
+  const f = estFleau() && defFleau();
+  return f && f.decor ? `;background-image:linear-gradient(color-mix(in srgb, var(--zone) 72%, transparent), color-mix(in srgb, var(--zone) 72%, transparent)), url('${f.decor}');background-size:cover;background-position:center` : "";
+}
 function htmlCapFleau(s){
   const f = defFleau(), cap = f.cap[s], e = cap.e[Math.min(S.fleau.palier, cap.e.length - 1)];
   const fav = f.fav===s;
@@ -5214,7 +5343,7 @@ function htmlPanneauFleau(inter, cible){
   const pct = Math.max(0, Math.min(1, o.pv / f.pv));
   return `<div class="medaillon-bloc adv fleau-bloc">
     <button type="button" data-act="face" aria-label="Viser ${esc(f.nom)}" class="medaillon f-neutre fleau-medaillon ${cible ? "cible" : ""}" data-joueur="1" style="--p:${pct.toFixed(3)}" data-aide="carte" data-titre="${esc(f.nom)}" data-texte="${esc(`${f.lieu}, ${f.heure}. ${f.regleTexte || ""}`)}">
-      <span class="anneau" aria-hidden="true"></span><span class="visage" aria-hidden="true">☥</span><span class="pv-ecu" title="Points de vie">${o.pv}</span>
+      <span class="anneau" aria-hidden="true"></span><span class="visage ${f.image ? "portrait-heros" : ""}" aria-hidden="true">${f.image ? `<img src="${f.image}" alt="">` : "☥"}</span><span class="pv-ecu" title="Points de vie">${o.pv}</span>
     </button>
     <div class="plaque fleau-plaque"><b>${esc(f.nom)}</b><span class="qui">Palier ${S.fleau.palier + 1} / ${f.paliers.length} : ${esc(f.paliers[S.fleau.palier])}</span>
       <span class="fl-chiffres"><span title="Dégâts infligés à la fin de son tour">Fureur <b>${fureurFleau()}</b></span>${b ? `<span title="Maîtrises avant le palier suivant">Maîtrises <b>${o.maitrises.length} / ${b}</b></span>` : ""}<span class="fl-deck" title="Cartes restantes dans le deck du Fléau, et dans sa défausse">Deck ${o.deck.length} · déf. ${o.defausse.length}</span></span>
@@ -5248,33 +5377,431 @@ function htmlFinFleau(){
   return `<div class="boite" data-fin role="dialog" aria-label="Fin du combat">
     <h2>${gagne ? "Victoire !" : "Défaite"}</h2>
     <p>${esc(S.fleau.raison || "")}</p>
-    ${gagne && f.repl.defaite ? `<p class="fl-replique">« ${esc(f.repl.defaite)} »</p>` : ""}
+    ${gagne && (f.repl || {}).defaite ? `<p class="fl-replique">« ${esc(f.repl.defaite)} »</p>` : ""}
     <p class="aide">${esc(f.nom)} : ${Math.max(0, FF().pv)} / ${f.pv} PV, palier ${S.fleau.palier + 1}. Vous : ${Math.max(0, FJ().pv)} PV, en ${S.fleau.tours} tour${S.fleau.tours>1 ? "s" : ""}. Combat de test : rien n’est enregistré.</p>
     <div class="actions"><button type="button" class="btn" data-act="ody-rejouer">Rejouer ce combat</button>
       <button type="button" class="btn second" data-act="ody-admin">Retour à l’administration</button></div></div>`;
 }
 
-// ----- Page d’administration « Odyssées (test) »
-function admOdyssees(){
-  const o = adm.ody || (adm.ody = {bonus:"0", difficulte:"heroique", allie:"seth"});
-  const sel = (id, v, l) => `<select id="${id}" data-ody="${id}">${l.map(([k, t]) => `<option value="${k}" ${String(v)===k ? "selected" : ""}>${t}</option>`).join("")}</select>`;
-  const lignes = Object.entries(FLEAUX).map(([cle, f]) => {
-    const ob = f.objectif ? {survivre:`Survivre ${f.objectif.tours} tours`, proteger:`Protéger ${f.objectif.allie && f.objectif.allie.nom} ${f.objectif.tours} tours`, detruire:`Détruire ${f.objectif.n} nids`, apaiser:`Apaiser (${f.objectif.bieres} Bières ou ${f.objectif.tours} tours)`}[f.objectif.type] : "Vaincre";
-    const nb = Object.values(f.cartes).reduce((s, c) => s + (c.t==="marche" ? 0 : c.n || 0), 0);
-    return `<tr><td><b>${esc(f.rang)}</b></td><td><b>${esc(f.nom)}</b><br><span class="aide">${esc(f.lieu)}, ${esc(f.heure)}</span></td><td>${f.pv}</td><td>${f.paliers.length}</td><td>${f.fureur.join(" → ")}${f.regle && f.regle.colere ? " (+1 par tour)" : ""}</td><td>${nb}</td><td>${esc(ob)}</td>
-      <td><button type="button" class="btn" data-act="ody-jouer" data-id="${cle}">Jouer</button></td></tr>`;
+
+// ----- Administration « Odyssées » : combats, panthéons, personnages, cartes, décors, simulation
+// Tout ce qui est modifié ici est rangé dans CONFIG.odyssees (exporté avec config.json).
+// Un Fléau n’est copié dans la configuration qu’à sa première modification : sinon, il suit les valeurs proposées.
+const ODY_VUES = [["combats", "Combats"], ["pantheons", "Panthéons"], ["personnages", "Personnages"], ["cartes", "Cartes"], ["decors", "Décors"], ["simulation", "Simulation"]];
+const ODY_TYPES_CARTE = [["sbire", "Sbire"], ["elite", "Élite"], ["danger", "Danger"], ["action", "Action"], ["maitrise", "Maîtrise"], ["marche", "Carte de marché"]];
+const ODY_SYMBOLES = [["", "Aucun"], ["frappe", "Frappe"], ["ruse", "Ruse"], ["essor", "Essor"], ["fav", "★ Favorite"]];
+const ODY_MOTS = [["provocation", "Provocation"], ["rapidite", "Rapidité"], ["resistance", "Résistance"], ["ethere", "Éthéré"]];
+const ODY_OBJECTIFS = [["vaincre", "Vaincre le Fléau"], ["survivre", "Survivre N tours"], ["proteger", "Protéger un allié N tours"], ["detruire", "Détruire des élites"], ["apaiser", "Apaiser (Bières ou N tours)"]];
+const ODY_REGLES_LIEU = [["", "Aucune"], ["eaux", "Les eaux : dégâts à votre créature la plus faible"], ["feu", "Le feu : sbires avec Résistance"], ["sables", "Les sables : or en moins après un mélange"], ["venin", "Le venin : créatures blessées -1 PV"], ["serpents", "Les serpents : sbires avec Rapidité"], ["chaos", "Le chaos : marché renouvelé à chaque palier"], ["colere", "La colère : Fureur +1 par tour (maximum)"], ["tenebres", "Les ténèbres : marché à moitié caché"]];
+const CIB_DEG = [["", "selon le ciblage"], ["heros", "au héros"], ["plusChere", "créature la plus chère"], ["plusForte", "créature la plus forte"], ["plusFaible", "créature la plus faible"], ["tous", "toutes les créatures"], ["allie", "l’allié protégé"]];
+// Catalogue des effets : v = valeur, c = cible, carte = sbire posé, v2 = second nombre
+const ODY_EFFETS = {
+  effet:{
+    deg:{nom:"Dégâts", v:"dégâts", c:CIB_DEG},
+    soinFleau:{nom:"Le Fléau se soigne", v:"PV"},
+    pose:{nom:"Pose des sbires", v:"nombre", carte:true},
+    orMoins:{nom:"Or en moins au prochain tour", v:"or"},
+    piocheMoins:{nom:"Pioche en moins au prochain tour", v:"cartes"},
+    defausseHasard:{nom:"Défausse au hasard", v:"cartes"},
+    retourMain:{nom:"Créature renvoyée en main", c:[["moinsChere", "la moins chère"], ["plusChere", "la plus chère"]]},
+    epuise:{nom:"Épuise", v:"tours", c:[["plusForte", "la plus forte"], ["deuxPlusFortes", "les 2 plus fortes"]]},
+    atkTemp:{nom:"Attaque en moins au prochain tour", v:"attaque", c:[["plusForte", "la plus forte"], ["tous", "toutes"]]},
+    perdProvoc:{nom:"Retire la Provocation", c:[["plusFaible", "la plus faible"], ["toutes", "toutes"]]},
+    malediction:{nom:"Malédictions dans le deck", v:"nombre"},
+    fureur:{nom:"Fureur en plus", v:"Fureur"},
+    biereSurcout:{nom:"Surcoût des Bières rouges", v:"or"},
+    bannitMarche:{nom:"Bannit la carte la plus chère du marché"},
+    renouveleMarche:{nom:"Renouvelle le marché"},
+    eclosion:{nom:"Éclosion : chaque nid pose un Scorpion", v:"bonus d’attaque"},
+    degParScorpion:{nom:"1 dégât au héros par Scorpion", v:"maximum"},
+    soinNid:{nom:"Soigne le nid le plus abîmé", v:"PV"},
+    detruit:{nom:"Détruit la créature la plus chère"},
+    herse:{nom:"Herse : Provocation et bonus au sbire le plus faible", v:"+attaque", v2:"+PV"}},
+  danger:{
+    orMoins:{nom:"Or en moins à chaque tour", v:"or"},
+    piocheMoins:{nom:"Pioche en moins", v:"cartes"},
+    degHeros:{nom:"Dégâts au héros à chaque tour du Fléau", v:"dégâts"},
+    atkMoins:{nom:"Attaque en moins pour vos créatures", v:"attaque"},
+    plusChereBloquee:{nom:"Votre créature la plus chère ne peut pas attaquer"},
+    surcoutPremier:{nom:"Première carte achetée plus chère", v:"or"},
+    interditPlusChere:{nom:"Carte la plus chère du marché interdite"},
+    soinAllieInterdit:{nom:"L’allié protégé ne peut pas être soigné"}},
+  maitrise:{
+    fureur:{nom:"Fureur en plus", v:"Fureur"},
+    sbireAtk:{nom:"Attaque en plus pour ses sbires", v:"attaque"}}
+};
+const SANS_VALEUR = new Set(["plusChereBloquee", "interditPlusChere", "soinAllieInterdit", "renouveleMarche", "bannitMarche", "detruit", "retourMain", "perdProvoc"]);
+function atomesDepuis(e, genre){
+  if(!e) return [];
+  if(Array.isArray(e)) return e.flatMap(x => atomesDepuis(x, genre));
+  const l = [];
+  for(const [k, v] of Object.entries(e)){
+    if(k==="cible") continue;
+    if(k==="deg") l.push({k, v, c:e.cible || ""});
+    else if(k==="pose") l.push({k, v:v[1], carte:v[0]});
+    else if(k==="epuise") l.push({k, v:v.tours, c:v.cible});
+    else if(k==="atkTemp") l.push({k, v:v.v, c:v.cible});
+    else if(k==="herse") l.push({k, v:v.atk, v2:v.vie});
+    else if(k==="retourMain" || k==="perdProvoc") l.push({k, c:v});
+    else l.push({k, v:typeof v==="number" ? v : 1});
+  }
+  return l;
+}
+function objetAtome(a){
+  switch(a.k){
+    case "deg": return a.c ? {deg:a.v || 1, cible:a.c} : {deg:a.v || 1};
+    case "pose": return {pose:[a.carte, a.v || 1]};
+    case "epuise": return {epuise:{cible:a.c || "plusForte", tours:a.v || 1}};
+    case "atkTemp": return {atkTemp:{cible:a.c || "plusForte", v:a.v || 1}};
+    case "herse": return {herse:{atk:a.v || 0, vie:a.v2 || 0}};
+    case "retourMain": return {retourMain:a.c || "moinsChere"};
+    case "perdProvoc": return {perdProvoc:a.c || "plusFaible"};
+    case "bannitMarche": case "detruit": return {[a.k]:"plusChere"};
+    case "eclosion": return {eclosion:a.v || 0};
+    default: return {[a.k]:SANS_VALEUR.has(a.k) ? 1 : (a.v ?? 1)};
+  }
+}
+function effetDepuisAtomes(l, genre){
+  if(!l.length) return genre==="effet" ? null : {};
+  if(genre!=="effet") return Object.assign({}, ...l.map(objetAtome));
+  const o = l.map(objetAtome);
+  return o.length===1 ? o[0] : o;
+}
+const lireChemin = (o, ch) => ch.split(".").reduce((x, k) => x==null ? undefined : x[k], o);
+function ecrireChemin(o, ch, v){
+  const p = ch.split(".");
+  for(let i=0;i<p.length-1;i++){ if(o[p[i]]==null || typeof o[p[i]]!=="object") o[p[i]] = /^\d+$/.test(p[i + 1]) ? [] : {}; o = o[p[i]]; }
+  if(v==null) delete o[p.at(-1)]; else o[p.at(-1)] = v;
+}
+
+// ----- Copie dans la configuration, à la première modification
+function confOdy(){
+  if(!CONFIG.odyssees || typeof CONFIG.odyssees!=="object") CONFIG.odyssees = {};
+  return CONFIG.odyssees;
+}
+function fleauModifiable(cle){
+  const o = confOdy();
+  if(!o.fleaux) o.fleaux = {};
+  if(!o.fleaux[cle]){
+    const d = copie(FLEAUX_DEFAUT[cle]);
+    if(!d) return null;
+    o.fleaux[cle] = d;
+  }
+  const f = o.fleaux[cle];
+  if(!Array.isArray(f.seuils)) f.seuils = seuilsFleau(f);
+  if(!f.repl) f.repl = {};
+  if(!Array.isArray(f.repl.palier)) f.repl.palier = [];
+  if(!Array.isArray(f.maitrises)) f.maitrises = [];
+  return f;
+}
+function pantheonModifiable(p){
+  const o = confOdy();
+  if(!o.pantheons) o.pantheons = {};
+  if(!o.pantheons[p]) o.pantheons[p] = copie(odyPantheon(p));
+  return o.pantheons[p];
+}
+function allieModifiable(k){
+  const o = confOdy();
+  if(!o.allies) o.allies = {};
+  if(!o.allies[k]) o.allies[k] = copie(ALLIES_DEFAUT[k] || {nom:k});
+  return o.allies[k];
+}
+// Appelé par majChemin avant d’écrire un chemin « odyssees.… »
+function materialiserOdyssee(chemin){
+  const p = chemin.split(".");
+  if(p[1]==="fleaux" && p[2]) fleauModifiable(p[2]);
+  else if(p[1]==="pantheons" && p[2]) pantheonModifiable(p[2]);
+  else if(p[1]==="allies" && p[2]) allieModifiable(p[2]);
+  else confOdy();
+}
+// Images : portrait du Fléau, carte, décor, allié protégé, allié final
+function cibleImageOdyssee(type, id){
+  const portrait = obj => ({obj, focusY:0.3, formats:[{cle:"image", L:600, H:600, q:0.88, hd:true}]});
+  if(type==="odyfleau") return portrait(fleauModifiable(id));
+  if(type==="odyprotege"){ const f = fleauModifiable(id); return {obj:f && f.objectif && f.objectif.allie, focusY:0.5, formats:[{cle:"imageHD", L:896, H:1152, q:0.9, hd:true}, {cle:"image", L:448, H:576, q:0.85}]}; }
+  if(type==="odyallie") return portrait(allieModifiable(id));
+  if(type==="odydecor"){ const f = fleauModifiable(id); return {obj:f, focusY:0.5, formats:[{cle:"decor", L:1600, H:900, q:0.82, hd:true}]}; }
+  if(type==="odycarte"){ const [cle, k] = id.split("|"), f = fleauModifiable(cle); return {obj:f && f.cartes[k], focusY:0.5, formats:[{cle:"imageHD", L:896, H:1152, q:0.9, hd:true}, {cle:"image", L:448, H:576, q:0.85}]}; }
+  return null;
+}
+const estModifie = cle => !!(odyConf().fleaux && odyConf().fleaux[cle]);
+const imgMini = (src, alt) => src ? `<img class="ody-mini" src="${src}" alt="${esc(alt || "")}">` : `<span class="ody-mini vide" aria-hidden="true">?</span>`;
+function blocImage(cleImg, src, libelle){
+  return `<div class="ody-image">${src ? `<img src="${src}" alt="${esc(libelle)}">` : `<span class="aide">Aucune image</span>`}
+    <input type="file" accept="image/*" data-image="${cleImg}" hidden>
+    <div class="adm-actions"><button type="button" class="btn second" data-act="image-choisir" data-id="${cleImg}">${src ? "Changer" : "Ajouter une image"}</button>
+      <button type="button" class="btn second" data-act="image-coller" data-id="${cleImg}">Coller</button>
+      ${src ? `<button type="button" class="btn second" data-act="image-suppr" data-id="${cleImg}">Retirer</button>` : ""}</div></div>`;
+}
+const champNombreLibre = (l, ch, v) => `<label class="champ"><span>${l}</span><input type="number" min="0" step="1" data-chemin="${ch}" value="${v ?? ""}"></label>`;
+
+// ----- Éditeur d’effets (en lignes)
+function htmlEffets(cle, chemin, genre, f){
+  f = f || FLEAUX[cle];
+  const cat = ODY_EFFETS[genre], l = atomesDepuis(lireChemin(f, chemin), genre);
+  const sbires = Object.entries(f.cartes).filter(([, c]) => c.t==="sbire" || c.t==="elite");
+  const id = (i, ch) => `${cle}|${chemin}|${genre}|${i}|${ch}`;
+  const lignes = l.map((a, i) => {
+    const d = cat[a.k] || {nom:a.k};
+    return `<div class="ody-eff">
+      <select data-ody-eff="${id(i, "k")}" aria-label="Effet">${Object.entries(cat).map(([k, x]) => `<option value="${k}" ${k===a.k ? "selected" : ""}>${esc(x.nom)}</option>`).join("")}</select>
+      ${d.v ? `<label>${esc(d.v)} <input type="number" min="0" step="1" value="${a.v ?? 1}" data-ody-eff="${id(i, "v")}"></label>` : ""}
+      ${d.v2 ? `<label>${esc(d.v2)} <input type="number" min="0" step="1" value="${a.v2 ?? 0}" data-ody-eff="${id(i, "v2")}"></label>` : ""}
+      ${d.c ? `<select data-ody-eff="${id(i, "c")}" aria-label="Cible">${d.c.map(([k, t]) => `<option value="${k}" ${String(a.c || "")===k ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>` : ""}
+      ${d.carte ? `<select data-ody-eff="${id(i, "carte")}" aria-label="Sbire posé">${sbires.map(([k, c]) => `<option value="${k}" ${a.carte===k ? "selected" : ""}>${esc(c.nom)}</option>`).join("")}</select>` : ""}
+      <button type="button" class="btn-discret" data-act="ody-eff-suppr" data-id="${cle}|${chemin}|${genre}|${i}" aria-label="Retirer cet effet">✕</button></div>`;
   }).join("");
+  const v = lireChemin(f, chemin);
+  const resume = genre==="effet" ? texteEffetFleau(v, cle) : genre==="danger" ? (v && Object.keys(v).length ? texteDangerFleau(v) : "") : "";
+  return `<div class="ody-effets">${lignes || `<span class="aide">Aucun effet.</span>`}
+    <button type="button" class="btn second ody-eff-ajout" data-act="ody-eff-ajout" data-id="${cle}|${chemin}|${genre}">+ Effet</button>
+    ${resume ? `<p class="aide ody-resume">${esc(resume)}.</p>` : ""}</div>`;
+}
+
+// ----- Pages
+function admOdyssees(){
+  const vue = adm.odyVue || "combats";
+  Object.keys(FLEAUX).forEach(enregistrerCartesFleau);
+  const pages = {combats:odyCombats, pantheons:odyPantheons, personnages:odyPersonnages, cartes:odyCartes, decors:odyDecors, simulation:odySimulation};
   return `<div class="adm-page adm-odyssees">
-    <h2>Odyssées : combats contre les Fléaux</h2>
-    <p class="aide">Prototype du mode solo, visible par vous seul. Vous jouez Osiris avec le deck de départ, sans pouvoir de divinité, contre un Fléau automatique. Les chiffres viennent du document de conception ; rien n’est enregistré (ni partie, ni récompense, ni classement).</p>
-    <div class="ody-options">
-      <label>Progression simulée ${sel("ody-bonus", o.bonus, [["0","Deck de départ seul"],["4","+4 cartes égyptiennes"],["8","+8 cartes égyptiennes"],["12","+12 cartes égyptiennes"]])}</label>
-      <label>Difficulté ${sel("ody-difficulte", o.difficulte, [["heroique","Héroïque : vous commencez"],["divin","Divin : le Fléau commence"]])}</label>
-      <label>Allié contre Apophis ${sel("ody-allie", o.allie, [["seth","Seth"],["sekhmet","Sekhmet"]])}</label>
-    </div>
-    <div class="adm-table-defil"><table class="adm-table ody-table"><thead><tr><th>#</th><th>Fléau</th><th>PV</th><th>Paliers</th><th>Fureur</th><th>Deck</th><th>Objectif</th><th></th></tr></thead><tbody>${lignes}</tbody></table></div>
+    <h2>Odyssées</h2>
+    <p class="aide">Mode solo en préparation, visible par vous seul. Ce que vous modifiez ici est enregistré dans la configuration (exportez config.json pour le publier). Les combats de test n’enregistrent rien côté serveur.</p>
+    <nav class="ody-onglets" aria-label="Sections des Odyssées">${ODY_VUES.map(([k, t]) => `<button type="button" class="${k===vue ? "actif" : ""}" data-act="ody-vue" data-id="${k}" ${k===vue ? 'aria-current="page"' : ""}>${t}</button>`).join("")}</nav>
+    ${(pages[vue] || odyCombats)()}
   </div>`;
 }
+function selectFleau(act){
+  const cur = adm.odyFleau || Object.keys(FLEAUX)[0];
+  return `<label class="champ ody-choix-fleau"><span>Fléau</span><select data-ody-sel="${act}">${Object.entries(FLEAUX).map(([k, f]) => `<option value="${k}" ${k===cur ? "selected" : ""}>${esc(f.rang || "")} · ${esc(f.nom)}${estModifie(k) ? " (modifié)" : ""}</option>`).join("")}</select></label>`;
+}
+function odyCombats(){
+  const o = adm.ody || (adm.ody = {bonus:"0", difficulte:"heroique", allie:"seth"});
+  const sel = (id, v, l) => `<select id="${id}" data-ody="${id}">${l.map(([k, t]) => `<option value="${k}" ${String(v)===k ? "selected" : ""}>${t}</option>`).join("")}</select>`;
+  const r = odyRegles();
+  const lignes = Object.entries(FLEAUX).map(([cle, f]) => {
+    const ob = f.objectif ? {survivre:`Survivre ${f.objectif.tours} tours`, proteger:`Protéger ${f.objectif.allie && f.objectif.allie.nom} ${f.objectif.tours} tours`, detruire:`Détruire ${f.objectif.n} élites`, apaiser:`Apaiser (${f.objectif.bieres} Bières ou ${f.objectif.tours} tours)`}[f.objectif.type] || "Vaincre" : "Vaincre";
+    const nb = Object.values(f.cartes).reduce((s, c) => s + (c.t==="marche" ? 0 : Number(c.n) || 0), 0);
+    return `<tr><td>${imgMini(f.image, f.nom)}</td><td><b>${esc(f.rang || "")}</b></td><td><b>${esc(f.nom)}</b><br><span class="aide">${esc(f.lieu || "")}, ${esc(f.heure || "")}</span></td><td>${f.pv}</td><td>${f.paliers.length}</td><td>${f.fureur.join(" → ")}</td><td>${nb}</td><td>${esc(ob)}</td>
+      <td><button type="button" class="btn" data-act="ody-jouer" data-id="${cle}">Jouer</button></td></tr>`;
+  }).join("");
+  return `<p class="aide">Vous jouez le héros du panthéon de l’histoire, avec son deck de départ, sans pouvoir de divinité. Le marché de chaque combat : votre deck de marché du panthéon, plus ${r.aleatoire} cartes tirées dans ${r.nbPantheons} autres panthéons, renouvelées à chaque combat.</p>
+    <div class="ody-options">
+      <label>Progression simulée ${sel("ody-bonus", o.bonus, [["0","Deck de départ seul"],["4","+4 cartes du panthéon"],["8","+8 cartes du panthéon"],["12","+12 cartes du panthéon"]])}</label>
+      <label>Difficulté ${sel("ody-difficulte", o.difficulte, [["heroique","Héroïque : vous commencez"],["divin","Divin : le Fléau commence"]])}</label>
+      <label>Allié contre Apophis ${sel("ody-allie", o.allie, Object.keys(ALLIES_DEFAUT).map(k => [k, ALLIES_FINAUX[k].nom]))}</label>
+    </div>
+    <div class="tableau-defile"><table class="tableau ody-table"><thead><tr><th></th><th>#</th><th>Fléau</th><th>PV</th><th>Paliers</th><th>Fureur</th><th>Deck</th><th>Objectif</th><th></th></tr></thead><tbody>${lignes}</tbody></table></div>`;
+}
+function odyListeComptes(p, zone, conf, filtre, titre, cible){
+  const ent = Object.entries(conf[zone] || {}).filter(([id, n]) => CARTES[id] && Number(n) > 0);
+  const total = ent.reduce((s, [, n]) => s + Number(n), 0);
+  const choix = Object.entries(CARTES).filter(([id, d]) => filtre(d) && !(conf[zone] || {})[id]).sort((a, b) => (a[1].prix || 0) - (b[1].prix || 0) || a[1].nom.localeCompare(b[1].nom, "fr"));
+  return `<div class="ody-liste"><h4>${titre} <span class="ody-total ${cible && total!==cible ? "ecart" : ""}">${total}${cible ? ` / ${cible}` : ""} cartes</span></h4>
+    <ul>${ent.map(([id, n]) => { const d = CARTES[id]; return `<li>${imgMini(d.image, d.nom)}<span class="ody-nom">${esc(d.nom)}</span><span class="aide">${d.prix ?? 0} or</span>
+      <span class="ody-compte"><button type="button" class="btn-discret" data-act="ody-pan-moins" data-id="${p}|${zone}|${id}" aria-label="Une de moins">−</button><b>${n}</b><button type="button" class="btn-discret" data-act="ody-pan-plus" data-id="${p}|${zone}|${id}" aria-label="Une de plus">+</button></span></li>`; }).join("")}</ul>
+    <select data-ody-pan-ajout="${p}|${zone}" aria-label="Ajouter une carte"><option value="">+ Ajouter une carte…</option>${choix.map(([id, d]) => `<option value="${id}">${esc(d.nom)} (${d.prix ?? 0} or${d.faction && FACTIONS[d.faction] ? ", " + esc(FACTIONS[d.faction].nom) : ""})</option>`).join("")}</select></div>`;
+}
+function odyPantheons(){
+  const r = odyRegles();
+  const blocs = Object.entries(FACTIONS).map(([p, fa]) => {
+    const conf = odyPantheon(p), herosCles = Object.keys(HEROS).filter(k => k===p || k.startsWith(p + "-"));
+    const h = HEROS[conf.heros] || {};
+    return `<section class="ody-pantheon f-${p}"><h3>${esc(fa.nom)}</h3>
+      <div class="ody-heros">${imgMini(h.image, h.nom)}<label class="champ"><span>Héros des Odyssées</span><select data-chemin="odyssees.pantheons.${p}.heros">${herosCles.map(k => `<option value="${k}" ${k===conf.heros ? "selected" : ""}>${esc(HEROS[k].nom)}</option>`).join("")}</select></label>
+        <span class="aide">Son portrait se règle dans « Héros et divinités ».</span></div>
+      <div class="ody-deux">
+        ${odyListeComptes(p, "deckDepart", conf, d => !d.jeton && (d.depart || d.base || d.versionDe || d.faction===p), "Deck de départ", 0)}
+        ${odyListeComptes(p, "marche", conf, d => !d.jeton && !d.depart && !d.base && d.faction===p && d.prix>0, "Deck de marché personnel", 15)}
+      </div></section>`;
+  }).join("");
+  return `<p class="aide">Chaque panthéon a son deck de départ et son deck de marché personnel (15 cartes choisies), présent à chaque combat. Les cartes proposées pour l’Égypte sont une base : changez-les librement. L’histoire pourra en ajouter ou en retirer.</p>
+    <div class="ody-options">${champNombreLibre("Cartes aléatoires ajoutées au marché", "odyssees.regles.aleatoire", r.aleatoire)}${champNombreLibre("Nombre de panthéons tirés au hasard", "odyssees.regles.nbPantheons", r.nbPantheons)}</div>
+    ${blocs}`;
+}
+function odyPersonnages(){
+  const cle = adm.odyFleau && FLEAUX[adm.odyFleau] ? adm.odyFleau : (adm.odyFleau = Object.keys(FLEAUX)[0]);
+  const f = FLEAUX[cle], P = `odyssees.fleaux.${cle}`, n = f.paliers.length, seuils = seuilsFleau(f), ob = f.objectif || {type:"vaincre"};
+  const elites = Object.entries(f.cartes).filter(([, c]) => c.t==="elite");
+  const lignesPaliers = f.paliers.map((nom, i) => `<tr><td><b>${i + 1}</b></td><td><input type="text" data-chemin="${P}.paliers.${i}" value="${esc(nom)}" aria-label="Nom du palier ${i + 1}"></td>
+    <td><input type="number" min="0" step="1" data-chemin="${P}.fureur.${i}" value="${f.fureur[i] ?? 0}" aria-label="Fureur au palier ${i + 1}"></td>
+    <td>${i < n - 1 ? `<input type="number" min="0" step="1" data-chemin="${P}.maitrises.${i}" value="${f.maitrises[i] ?? 0}" aria-label="Maîtrises pour passer au palier ${i + 2}">` : "—"}</td>
+    <td>${i < n - 1 ? `<input type="number" min="0" max="100" step="1" data-chemin="${P}.seuils.${i}" value="${seuils[i] ?? 0}" aria-label="Seuil de PV pour passer au palier ${i + 2}"> %` : "—"}</td>
+    <td>${i > 0 ? `<input type="text" data-chemin="${P}.repl.palier.${i - 1}" value="${esc(((f.repl || {}).palier || [])[i - 1] || "")}" aria-label="Réplique au palier ${i + 1}">` : "—"}</td></tr>`).join("");
+  const caps = ["frappe", "ruse", "essor"].map(s => `<div class="ody-cap"><h4>${NOMS_SYM_FLEAU[s]}${f.fav===s ? " ★" : ""}</h4>
+    ${champTexte("Nom", `${P}.cap.${s}.nom`, f.cap[s].nom)}
+    ${f.paliers.map((_, i) => `<div class="ody-cap-palier"><span class="aide">Palier ${i + 1}</span>${htmlEffets(cle, `cap.${s}.e.${i}`, "effet", f)}</div>`).join("")}</div>`).join("");
+  const allies = Object.keys(ALLIES_DEFAUT).map(k => { const a = ALLIES_FINAUX[k]; return `<div class="ody-allie">${blocImage(`odyallie:${k}`, a.image, a.nom)}
+    ${champTexte("Nom", `odyssees.allies.${k}.nom`, a.nom)}${champNombreLibre("Dégâts au Fléau", `odyssees.allies.${k}.degFleau`, a.degFleau)}${champNombreLibre("Dégâts à chaque créature", `odyssees.allies.${k}.degSbires`, a.degSbires)}<p class="aide">${esc(a.texte)}</p></div>`; }).join("");
+  return `${selectFleau("personnages")}
+    <div class="ody-fiche">
+      <section><h3>Identité ${estModifie(cle) ? `<button type="button" class="btn-discret" data-act="ody-reinit" data-id="${cle}">Revenir aux valeurs proposées</button>` : ""}</h3>
+        <div class="ody-identite">${blocImage(`odyfleau:${cle}`, f.image, f.nom)}
+        <div class="ody-champs">${champTexte("Nom", `${P}.nom`, f.nom)}${champSelect("Panthéon de l’histoire", `${P}.pantheon`, f.pantheon || "egy", Object.entries(FACTIONS).map(([k, x]) => [k, x.nom]))}
+          ${champNombre("Points de vie", `${P}.pv`, f.pv)}${champNombreLibre("PV minimum (0 : peut mourir)", `${P}.pvMin`, f.pvMin || 0)}
+          ${champNombreLibre("Maîtrises dans les premiers % du deck", `${P}.zoneMaitrises`, f.zoneMaitrises || 50)}
+          ${champSelect("Capacité favorite (★)", `${P}.fav`, f.fav, [["frappe","Frappe"],["ruse","Ruse"],["essor","Essor"]])}</div></div></section>
+      <section><h3>Paliers</h3>
+        <p class="aide">Le Fléau change de palier dès que l’une des deux conditions est remplie : assez de Maîtrises révélées (vérifié à la fin de son tour), ou ses PV sous le seuil (aussitôt). Le seuil garantit qu’il finit le combat à son dernier palier.</p>
+        <div class="tableau-defile"><table class="tableau ody-paliers"><thead><tr><th>#</th><th>Nom</th><th>Fureur</th><th>Maîtrises pour passer</th><th>Seuil de PV</th><th>Réplique en y entrant</th></tr></thead><tbody>${lignesPaliers}</tbody></table></div>
+        <div class="adm-actions"><button type="button" class="btn second" data-act="ody-palier-ajout" data-id="${cle}">+ Palier</button>${n > 1 ? `<button type="button" class="btn second" data-act="ody-palier-suppr" data-id="${cle}">Retirer le dernier palier</button>` : ""}</div></section>
+      <section><h3>Capacités</h3><div class="ody-caps">${caps}</div></section>
+      <section><h3>Objectif de la rencontre</h3><div class="ody-champs">
+        <label class="champ"><span>Type</span><select data-ody-obj="${cle}">${ODY_OBJECTIFS.map(([k, t]) => `<option value="${k}" ${ob.type===k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+        ${["survivre", "proteger", "apaiser"].includes(ob.type) ? champNombre("Tours", `${P}.objectif.tours`, ob.tours || 8) : ""}
+        ${ob.type==="detruire" ? champNombre("Nombre d’élites en jeu au début", `${P}.objectif.n`, ob.n || 3) + champSelect("Élite à détruire", `${P}.objectif.carte`, ob.carte || "", elites.map(([k, c]) => [k, c.nom])) : ""}
+        ${ob.type==="apaiser" ? champNombre("Bières rouges à acheter", `${P}.objectif.bieres`, ob.bieres || 3) : ""}</div>
+        ${ob.type==="proteger" ? `<div class="ody-identite">${blocImage(`odyprotege:${cle}`, ob.allie && ob.allie.image, "Allié protégé")}<div class="ody-champs">${champTexte("Allié protégé", `${P}.objectif.allie.nom`, (ob.allie || {}).nom || "")}${champNombre("Attaque", `${P}.objectif.allie.atk`, (ob.allie || {}).atk || 0)}${champNombre("Points de vie", `${P}.objectif.allie.vie`, (ob.allie || {}).vie || 10)}</div></div>` : ""}</section>
+      <section><h3>Répliques</h3><div class="ody-champs">${champTexte("Au début du combat", `${P}.repl.debut`, (f.repl || {}).debut || "")}${champTexte("Quand il est vaincu", `${P}.repl.defaite`, (f.repl || {}).defaite || "")}</div></section>
+      ${f.allieChoix ? `<section><h3>Alliés du combat final</h3><div class="ody-allies">${allies}</div></section>` : ""}
+    </div>`;
+}
+function odyCartes(){
+  const filtre = adm.odyFiltre || "";
+  const sel = adm.odyCarte || "";
+  const lignes = Object.entries(FLEAUX).filter(([cle]) => !filtre || cle===filtre).flatMap(([cle, f]) => Object.entries(f.cartes).map(([k, c]) => {
+    const stats = c.t==="sbire" || c.t==="elite" ? `${c.atk || 0}/${c.vie || 1}` : c.t==="danger" && c.prix ? `payer ${textePrixDanger(c.prix)}` : c.t==="marche" ? `${c.prix || 0} or` : "";
+    const ouvert = sel===`${cle}|${k}`;
+    return `<tr class="${ouvert ? "ouvert" : ""}"><td>${imgMini(c.image, c.nom)}</td><td><b>${esc(c.nom)}</b><br><span class="aide">${esc(f.nom)}</span></td><td>${esc((ODY_TYPES_CARTE.find(([t]) => t===c.t) || [0, c.t])[1])}</td><td>${stats}</td><td>${Number(c.n) || 0}</td>
+      <td>${c.sym ? esc((ODY_SYMBOLES.find(([s]) => s===c.sym) || [0, c.sym])[1]) : ""}</td><td class="ody-texte">${esc(texteCarteFleau(c, cle))}</td>
+      <td><button type="button" class="btn second" data-act="ody-carte" data-id="${cle}|${k}">${ouvert ? "Fermer" : "Modifier"}</button></td></tr>
+      ${ouvert ? `<tr class="ody-edition"><td colspan="8">${odyEditeurCarte(cle, k)}</td></tr>` : ""}`;
+  })).join("");
+  return `<div class="ody-barre">
+      <label class="champ"><span>Afficher</span><select data-ody-sel="filtre"><option value="">Tous les Fléaux</option>${Object.entries(FLEAUX).map(([k, f]) => `<option value="${k}" ${k===filtre ? "selected" : ""}>${esc(f.rang || "")} · ${esc(f.nom)}</option>`).join("")}</select></label>
+      ${filtre ? `<button type="button" class="btn second" data-act="ody-carte-ajout" data-id="${filtre}">+ Nouvelle carte pour ce Fléau</button>` : `<span class="aide">Choisissez un Fléau pour lui ajouter une carte.</span>`}
+    </div>
+    <div class="tableau-defile"><table class="tableau ody-cartes"><thead><tr><th></th><th>Carte</th><th>Type</th><th>Stats</th><th>Nb</th><th>Symbole</th><th>Texte</th><th></th></tr></thead><tbody>${lignes}</tbody></table></div>`;
+}
+function odyEditeurCarte(cle, k){
+  const f = FLEAUX[cle], c = f.cartes[k], P = `odyssees.fleaux.${cle}.cartes.${k}`;
+  if(!c) return "";
+  enregistrerCartesFleau(cle);
+  const creatureT = c.t==="sbire" || c.t==="elite";
+  const apercu = CARTES[idFleau(cle, k)] ? htmlCarte({id:idFleau(cle, k)}) : "";
+  return `<div class="ody-carte-ed">
+    <div class="ody-apercu">${apercu}${blocImage(`odycarte:${cle}|${k}`, c.image, c.nom)}</div>
+    <div class="ody-champs">
+      ${champTexte("Nom", `${P}.nom`, c.nom)}
+      ${champSelect("Type", `${P}.t`, c.t, ODY_TYPES_CARTE)}
+      ${c.t==="marche" ? champNombre("Exemplaires dans le marché", `${P}.n`, c.n || 0) : champNombre("Exemplaires dans le deck", `${P}.n`, c.n || 0)}
+      ${c.t!=="maitrise" && c.t!=="marche" && c.t!=="danger" ? champSelect("Symbole", `${P}.sym`, c.sym || "", ODY_SYMBOLES) : ""}
+      ${creatureT ? champNombre("Attaque", `${P}.atk`, c.atk || 0) + champNombre("Points de vie", `${P}.vie`, c.vie || 1) : ""}
+      ${c.t==="marche" ? champNombre("Prix en or", `${P}.prix`, c.prix || 0) + champNombre("Soin quand on la joue", `${P}.effet.soin`, (c.effet || {}).soin || 0) : ""}
+      ${c.t==="danger" ? `<label class="champ"><span>Prix pour l’enlever</span><span class="ody-prix"><input type="number" min="0" step="1" value="${(c.prix || {}).or ?? (c.prix || {}).puissance ?? 2}" data-ody-prix="${cle}|${k}|v"><select data-ody-prix="${cle}|${k}|m"><option value="or" ${(c.prix || {}).puissance ? "" : "selected"}>or</option><option value="puissance" ${(c.prix || {}).puissance ? "selected" : ""}>puissance</option></select></span></label>` : ""}
+    </div>
+    ${creatureT ? `<fieldset class="ody-mots"><legend>Mots-clés</legend>${ODY_MOTS.map(([m, t]) => `<label><input type="checkbox" data-ody-mot="${cle}|${k}|${m}" ${(c.mots || []).includes(m) ? "checked" : ""}> ${t}</label>`).join("")}</fieldset>` : ""}
+    ${c.t==="elite" ? `<div><h4>À chaque tour du Fléau</h4>${htmlEffets(cle, `cartes.${k}.chaqueTour`, "effet", f)}</div>` : ""}
+    ${c.t==="action" ? `<div><h4>Effet</h4>${htmlEffets(cle, `cartes.${k}.e`, "effet", f)}</div>` : ""}
+    ${c.t==="danger" ? `<div><h4>Effet tant qu’il reste en jeu</h4>${htmlEffets(cle, `cartes.${k}.d`, "danger", f)}</div>` : ""}
+    ${c.t==="maitrise" ? `<div><h4>Bonus tant qu’elle est attachée</h4>${htmlEffets(cle, `cartes.${k}.m`, "maitrise", f)}</div>` : ""}
+    <div class="adm-actions"><button type="button" class="btn second danger" data-act="ody-carte-suppr" data-id="${cle}|${k}">Supprimer cette carte</button></div>
+  </div>`;
+}
+function odyDecors(){
+  const lignes = Object.entries(FLEAUX).map(([cle, f]) => {
+    const P = `odyssees.fleaux.${cle}`, rk = Object.keys(f.regle || {})[0] || "", rv = rk ? f.regle[rk] : 1;
+    return `<section class="ody-decor"><div class="ody-identite">${blocImage(`odydecor:${cle}`, f.decor, f.lieu)}
+      <div class="ody-champs"><p><b>${esc(f.nom)}</b></p>${champTexte("Rang", `${P}.rang`, f.rang || "")}${champTexte("Lieu", `${P}.lieu`, f.lieu || "")}${champTexte("Heure", `${P}.heure`, f.heure || "")}
+        <label class="champ"><span>Règle du lieu</span><select data-ody-regle="${cle}|k">${ODY_REGLES_LIEU.map(([k, t]) => `<option value="${k}" ${k===rk ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
+        ${["eaux", "sables", "colere"].includes(rk) ? `<label class="champ"><span>${rk==="colere" ? "Fureur maximum" : rk==="eaux" ? "Dégâts" : "Or en moins"}</span><input type="number" min="0" step="1" value="${rv}" data-ody-regle="${cle}|v"></label>` : ""}
+        <label class="champ large"><span>Texte de la règle (affiché en combat)</span><input type="text" data-chemin="${P}.regleTexte" value="${esc(f.regleTexte || "")}"></label></div></div></section>`;
+  }).join("");
+  return `<p class="aide">Chaque rencontre a un décor : son lieu, son heure, sa règle et une image affichée en fond du plateau pendant le combat (format paysage, 16:9).</p>${lignes}`;
+}
+function odySimulation(){
+  const sim = adm.odySim || {};
+  const o = adm.odySimOpts || (adm.odySimOpts = {n:"30", bonus:"0"});
+  const res = sim.res || {};
+  const pct = (a, b) => b ? Math.round(100 * a / b) + " %" : "—";
+  const moy = l => l && l.length ? (l.reduce((s, x) => s + x, 0) / l.length).toFixed(1) : "—";
+  const lignes = Object.entries(FLEAUX).map(([cle, f]) => {
+    const r = res[cle];
+    if(!r) return `<tr><td><b>${esc(f.rang || "")}</b> ${esc(f.nom)}</td><td colspan="6" class="aide">${sim.enCours && sim.cle===cle ? `En cours… ${sim.fait || 0} / ${sim.n}` : "—"}</td></tr>`;
+    const v = r.v, pm = r.finMax, ok = v ? pm / v : 0;
+    return `<tr><td><b>${esc(f.rang || "")}</b> ${esc(f.nom)}</td><td>${pct(v, r.n)}</td><td>${moy(r.tours)}</td>
+      <td class="${v && ok < 0.9 ? "ody-alerte" : ""}">${v ? pct(pm, v) : "—"}</td><td>${moy(r.toursMax)}</td><td>${moy(r.pvJ)}</td><td class="aide">${esc(Object.entries(r.raisons).map(([k, n]) => `${k} (${n})`).join(" · "))}</td></tr>`;
+  }).join("");
+  return `<p class="aide">Un joueur automatique simple affronte chaque Fléau : il joue toutes ses cartes, paie les dangers quand il peut, achète la carte la plus chère, puis attaque. C’est une indication pour équilibrer, pas un vrai joueur. Objectif : le Fléau est vaincu à son dernier palier dans au moins 9 victoires sur 10.</p>
+    <div class="ody-options">
+      <label>Combats par Fléau <select data-ody-simopt="n">${["10", "30", "60", "100"].map(x => `<option ${o.n===x ? "selected" : ""}>${x}</option>`).join("")}</select></label>
+      <label>Progression simulée <select data-ody-simopt="bonus">${[["0", "Deck de départ seul"], ["4", "+4 cartes"], ["8", "+8 cartes"]].map(([k, t]) => `<option value="${k}" ${o.bonus===k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+      <button type="button" class="btn" data-act="ody-sim" ${sim.enCours ? "disabled" : ""}>${sim.enCours ? "Simulation en cours…" : "Lancer la simulation"}</button>
+    </div>
+    <div class="tableau-defile"><table class="tableau ody-sim"><thead><tr><th>Fléau</th><th>Victoires</th><th>Tours</th><th>Vaincu au dernier palier</th><th>Tours au dernier palier</th><th>PV restants</th><th>Fins</th></tr></thead><tbody>${lignes}</tbody></table></div>`;
+}
+
+// ----- Joueur automatique (simulations)
+function botJoueurFleau(){
+  const j = S.joueurs[0], o = S.joueurs[1];
+  let g = 60;
+  while(g-->0 && S.vainqueur===null){
+    const c = j.main.find(x => { const d = def(x); return !(d.type==="creature" && j.plateau.length>=REGLES.plateauMax); });
+    if(!c) break;
+    const d = def(c);
+    if(d.type==="arme"){ const t = j.plateau.filter(x => !x.allie).sort((a, b) => atkTotal(b) - atkTotal(a))[0]; jouer(c.uid, t ? {cible:t.uid} : {}); }
+    else jouer(c.uid);
+    if(choixEnAttente()) iaBannir(j);
+  }
+  for(const dz of [...o.dangers]){ const dd = def(dz), p = FLEAUX[dd.fl.cle].cartes[dd.fl.k].prix || {or:99}; if(p.or ? j.or >= p.or : j.combat >= p.puissance) payerDanger(dz.uid); }
+  let g3 = 10;
+  while(g3-->0 && S.vainqueur===null){
+    const op = S.marche.map((c, k) => ({k, p:prixAchatFleau(c), r:refusAchatFleau(k)})).filter(x => !x.r && x.p <= j.or).sort((a, b) => b.p - a.p);
+    if(!op.length) break;
+    acheter(op[0].k);
+  }
+  for(const c of [...j.plateau]){
+    if(S.vainqueur!==null) break;
+    if(!j.plateau.includes(c) || !c.peutAttaquer || c.aAttaque || atkTotal(c)<=0) continue;
+    const t = cibles(0);
+    if(t.face) attaquer(c.uid, "face");
+    else { const v = o.plateau.filter(x => t.creatures.has(x.uid)).sort((a, b) => vieRestante(a) - vieRestante(b))[0]; if(v) attaquer(c.uid, v.uid); }
+  }
+  let g2 = 20;
+  while(j.combat>0 && g2-->0 && S.vainqueur===null){
+    const t = cibles(0);
+    if(t.face) utiliserCombat("face");
+    else { const v = o.plateau.filter(x => t.creatures.has(x.uid)).sort((a, b) => vieRestante(a) - vieRestante(b))[0]; if(!v) break; utiliserCombat(v.uid); }
+  }
+  if(S.vainqueur===null) finTour();
+}
+// Un combat complet, sans affichage ni son ; renvoie le résumé
+function simulerCombatFleau(cle, opts){
+  const sons = {jouerSon:window.jouerSon, sonsDirects:window.sonsDirects, prechargerBruitages:window.prechargerBruitages, erreur:window.erreur};
+  window.jouerSon = () => {}; window.sonsDirects = () => {}; window.prechargerBruitages = () => {}; window.erreur = () => false;
+  try {
+    lancerFleau(cle, {...opts, sim:true});
+    let g = 200;
+    while(S.vainqueur===null && g-->0){ if(S.courant===0) botJoueurFleau(); else tourFleauInstantane(); }
+    const f = FLEAUX[cle];
+    return {gagne:S.vainqueur===S.joueurs[0].nom, tours:S.fleau.tours, palier:S.fleau.palier, max:f.paliers.length - 1,
+            toursMax:S.fleau.palier===f.paliers.length - 1 ? S.fleau.tours - (S.fleau.palierTour || 0) : 0, pvJ:S.joueurs[0].pv, raison:S.fleau.raison || "?"};
+  } finally { Object.assign(window, sons); S = null; }
+}
+async function lancerSimulationOdyssees(){
+  if(S) return erreur("Terminez d’abord la partie en cours.");
+  const o = adm.odySimOpts || {n:"30", bonus:"0"}, n = Number(o.n) || 30;
+  const sim = adm.odySim = {enCours:true, res:{}, n};
+  renderAdmin();
+  for(const cle of Object.keys(FLEAUX)){
+    sim.cle = cle; sim.fait = 0;
+    const r = {n, v:0, finMax:0, tours:[], toursMax:[], pvJ:[], raisons:{}};
+    for(let i=0;i<n;i++){
+      let x;
+      try { x = simulerCombatFleau(cle, {bonus:o.bonus, difficulte:"heroique", allie:"seth"}); }
+      catch(e) { console.error(e); x = {gagne:false, tours:0, palier:0, max:0, toursMax:0, pvJ:0, raison:"Erreur : " + (e.message || e)}; }
+      if(x.gagne){ r.v++; if(x.palier===x.max) r.finMax++; r.toursMax.push(x.toursMax); }
+      r.tours.push(x.tours); r.pvJ.push(Math.max(0, x.pvJ)); r.raisons[x.raison] = (r.raisons[x.raison] || 0) + 1;
+      sim.fait = i + 1;
+      if(i % 5===4){ if(ui.ecran==="admin" && adm.onglet==="odyssees" && adm.odyVue==="simulation") renderAdmin(); await new Promise(ok => setTimeout(ok, 0)); }
+    }
+    sim.res[cle] = r;
+  }
+  sim.enCours = false;
+  if(ui.ecran==="admin") renderAdmin();
+  return sim.res;
+}
+
+// ----- Actions
 function optionsOdyssee(){
   const o = adm.ody || (adm.ody = {bonus:"0", difficulte:"heroique", allie:"seth"});
   ["bonus", "difficulte", "allie"].forEach(k => { const el = document.getElementById("ody-" + k); if(el) o[k] = el.value; });
@@ -5288,10 +5815,65 @@ function actionOdyssee(act, id){
   }
   if(act==="ody-rejouer" && S && S.fleau){ const {cle, opts} = S.fleau; return lancerFleau(cle, opts); }
   if(act==="ody-admin"){ S = null; ui.ecran = "admin"; adm.onglet = "odyssees"; return render(); }
+  if(!accesAdmin()) return;
+  const [a, b, c] = String(id || "").split("|");
+  switch(act){
+    case "ody-vue": adm.odyVue = id; break;
+    case "ody-reinit": if(confirm("Revenir aux valeurs proposées pour ce Fléau ? Vos modifications et ses images seront perdues.")){ delete confOdy().fleaux[id]; sauver(); } break;
+    case "ody-carte": adm.odyCarte = adm.odyCarte===id ? "" : id; break;
+    case "ody-carte-ajout": { const f = fleauModifiable(id), k = "c" + Date.now().toString(36); f.cartes[k] = {nom:"Nouvelle carte", t:"sbire", atk:1, vie:1, n:1, sym:"frappe"}; adm.odyCarte = `${id}|${k}`; sauver(); break; }
+    case "ody-carte-suppr": if(confirm("Supprimer cette carte du Fléau ?")){ const f = fleauModifiable(a); delete f.cartes[b]; adm.odyCarte = ""; sauver(); } break;
+    case "ody-eff-ajout": { const f = fleauModifiable(a), l = atomesDepuis(lireChemin(f, b), c); const k0 = Object.keys(ODY_EFFETS[c])[0]; l.push({k:k0, v:1, c:"", carte:Object.keys(f.cartes).find(x => f.cartes[x].t==="sbire")}); ecrireChemin(f, b, effetDepuisAtomes(l, c)); sauver(); break; }
+    case "ody-eff-suppr": { const [cle, ch, genre, i] = String(id).split("|"); const f = fleauModifiable(cle), l = atomesDepuis(lireChemin(f, ch), genre); l.splice(Number(i), 1); ecrireChemin(f, ch, effetDepuisAtomes(l, genre)); sauver(); break; }
+    case "ody-palier-ajout": { const f = fleauModifiable(id), n = f.paliers.length; f.paliers.push(`Palier ${n + 1}`); f.fureur.push(f.fureur[n - 1] || 1); f.maitrises[n - 1] = f.maitrises[n - 1] || 2; f.seuils = Array.from({length:n}, (_, k) => Math.round(100 * (1 - (k + 1) / (n + 1)))); ["frappe", "ruse", "essor"].forEach(s => { const e = f.cap[s].e; e.push(copie(e[e.length - 1] || {})); }); sauver(); break; }
+    case "ody-palier-suppr": { const f = fleauModifiable(id), n = f.paliers.length; if(n<=1) break; f.paliers.pop(); f.fureur.length = n - 1; f.maitrises.length = n - 2; f.seuils = Array.from({length:n - 2}, (_, k) => Math.round(100 * (1 - (k + 1) / (n - 1)))); ["frappe", "ruse", "essor"].forEach(s => { f.cap[s].e.length = Math.min(f.cap[s].e.length, n - 1); }); sauver(); break; }
+    case "ody-pan-plus": case "ody-pan-moins": { const p = pantheonModifiable(a); if(!p[b]) p[b] = {}; p[b][c] = Math.max(0, (Number(p[b][c]) || 0) + (act==="ody-pan-plus" ? 1 : -1)); if(!p[b][c]) delete p[b][c]; sauver(); break; }
+    case "ody-sim": lancerSimulationOdyssees(); return;
+  }
+  renderAdmin();
 }
+// Champs propres aux Odyssées (sélecteurs, effets, mots-clés, prix, objectif, règle du lieu)
 document.addEventListener("change", e => {
-  const k = e.target && e.target.dataset && e.target.dataset.ody;
-  if(k && typeof adm!=="undefined") (adm.ody || (adm.ody = {}))[k.replace("ody-", "")] = e.target.value;
+  const el = e.target;
+  if(!el || !el.dataset || typeof adm==="undefined") return;
+  const d = el.dataset;
+  if(d.ody){ (adm.ody || (adm.ody = {}))[d.ody.replace("ody-", "")] = el.value; return; }
+  if(d.odySimopt){ (adm.odySimOpts || (adm.odySimOpts = {}))[d.odySimopt] = el.value; return; }
+  if(!(d.odySel || d.odyEff || d.odyMot || d.odyPrix || d.odyObj || d.odyRegle || d.odyPanAjout)) return;
+  if(ui.ecran!=="admin" || !accesAdmin()) return;
+  if(d.odySel==="filtre"){ adm.odyFiltre = el.value; adm.odyCarte = ""; return renderAdmin(); }
+  if(d.odySel){ adm.odyFleau = el.value; return renderAdmin(); }
+  if(d.odyEff){
+    const [cle, ch, genre, i, champ] = d.odyEff.split("|"), f = fleauModifiable(cle), l = atomesDepuis(lireChemin(f, ch), genre), a = l[Number(i)];
+    if(!a) return;
+    if(champ==="k"){ l[Number(i)] = {k:el.value, v:1, c:(ODY_EFFETS[genre][el.value].c || [[""]])[0][0], carte:a.carte || Object.keys(f.cartes).find(x => f.cartes[x].t==="sbire")}; }
+    else if(champ==="v" || champ==="v2") a[champ] = Math.max(0, Math.floor(Number(el.value) || 0));
+    else a[champ] = el.value;
+    ecrireChemin(f, ch, effetDepuisAtomes(l, genre));
+  } else if(d.odyMot){
+    const [cle, k, m] = d.odyMot.split("|"), c = fleauModifiable(cle).cartes[k];
+    c.mots = (c.mots || []).filter(x => x!==m); if(el.checked) c.mots.push(m);
+  } else if(d.odyPrix){
+    const [cle, k, champ] = d.odyPrix.split("|"), c = fleauModifiable(cle).cartes[k], p = c.prix || {};
+    const mode = champ==="m" ? el.value : (p.puissance ? "puissance" : "or"), v = champ==="v" ? Math.max(0, Math.floor(Number(el.value) || 0)) : (p.or ?? p.puissance ?? 2);
+    c.prix = {[mode]:v};
+  } else if(d.odyObj){
+    const f = fleauModifiable(d.odyObj), t = el.value, ancien = f.objectif || {};
+    if(t==="vaincre") delete f.objectif;
+    else f.objectif = {type:t, tours:ancien.tours || 8, ...(t==="detruire" ? {n:ancien.n || 3, carte:ancien.carte || (Object.entries(f.cartes).find(([, c]) => c.t==="elite") || [""])[0]} : {}),
+                       ...(t==="proteger" ? {allie:ancien.allie || {nom:"Râ", atk:0, vie:10, mots:["provocation"]}} : {}), ...(t==="apaiser" ? {bieres:ancien.bieres || 3} : {})};
+  } else if(d.odyRegle){
+    const [cle, champ] = d.odyRegle.split("|"), f = fleauModifiable(cle), rk = Object.keys(f.regle || {})[0];
+    if(champ==="k"){ if(el.value) f.regle = {[el.value]:el.value==="colere" ? 6 : 1}; else delete f.regle; }
+    else if(rk) f.regle[rk] = Math.max(0, Math.floor(Number(el.value) || 0));
+  } else if(d.odyPanAjout){
+    if(!el.value) return;
+    const [p, zone] = d.odyPanAjout.split("|"), conf = pantheonModifiable(p);
+    if(!conf[zone]) conf[zone] = {};
+    conf[zone][el.value] = (Number(conf[zone][el.value]) || 0) + 1;
+  }
+  sauver();
+  renderAdmin();
 });
 
 /* ============================================================
@@ -5735,7 +6317,7 @@ function render(){
     <button type="button" class="btn-discret" data-act="nouvelle">${enLigne() ? "Quitter la partie" : "Nouvelle partie"}</button>
   </header>
   <div class="table-jeu">
-    <div class="plateau ${S.vainqueur!==null ? "" : S.courant===me || S.mode==="duo" ? "tour-moi" : "tour-adverse"}" style="--fa:${FACTIONS[lui.heros] ? FACTIONS[lui.heros].couleur : "#9a8b6c"};--fm:${FACTIONS[moi.heros] ? FACTIONS[moi.heros].couleur : "#9a8b6c"}">
+    <div class="plateau ${S.vainqueur!==null ? "" : S.courant===me || S.mode==="duo" ? "tour-moi" : "tour-adverse"}" style="--fa:${FACTIONS[lui.heros] ? FACTIONS[lui.heros].couleur : "#9a8b6c"};--fm:${FACTIONS[moi.heros] ? FACTIONS[moi.heros].couleur : "#9a8b6c"}${S.fleau ? styleDecorFleau() : ""}">
       <section class="camp-adv f-${lui.heros || "neutre"}" aria-label="Camp adverse">
         <div class="ligne-heros">
           ${S.fleau ? htmlPanneauFleau(inter, visee && t.face) + htmlBandeauFleau() : `${htmlMedaillon(lui, false, inter, visee && t.face)}
@@ -6237,7 +6819,7 @@ function renderAdmin(){
   // Menu rangé par métier : le contenu du jeu, l’économie, les joueurs, les chiffres, l’habillage, la publication, la technique
   const groupes = [
     ["Accueil", [["accueil","Tableau de bord"], ...(PROG.actif ? [["planning","Planning", tachesEnRetard()]] : [])]],
-    ["Contenu du jeu", [["cartes","Cartes"],["heros","Héros et divinités"],["factions","Panthéons"],["regles","Règles"],["odyssees","Odyssées (test)"]]],
+    ["Contenu du jeu", [["cartes","Cartes"],["heros","Héros et divinités"],["factions","Panthéons"],["regles","Règles"],["odyssees","Odyssées"]]],
     ["Économie et récompenses", [...(PROG.actif ? [["economie","Économie"]] : []), ["boosters","Boosters"],["saisons","Saisons"], ...(PROG.actif ? [["cadeaux-auto","Cadeaux automatiques"]] : [])]],
     ...(PROG.actif ? [["Joueurs", [["stats-joueurs","Liste des joueurs"],["messages","Boîte aux lettres"],["surveillance","Surveillance", nbAlertes],["signalements","Signalements", adm.signalements ? adm.signalements.nouveaux : 0],["sanctions","Sanctions"],["parrainage","Parrainage"]]],
                       ["Statistiques", [["stats","Vue d’ensemble"],["stats-heros","Par divinité"],["stats-cartes","Par carte"]]]] : []),
@@ -6529,6 +7111,7 @@ function nettoyerCarte(c){
 }
 
 function majChemin(chemin, brut, nombre){
+  if(chemin.startsWith("odyssees.")) materialiserOdyssee(chemin);
   if(chemin.startsWith("cat:")){
     const c = CARTES[chemin.slice(4)];
     delete c.depart; delete c.base; delete c.jeton;
@@ -6736,7 +7319,7 @@ function actionAdmin(act, id, el){
     case "image-choisir": { const f = document.querySelector(`[data-image="${id}"]`); if(f) f.click(); return; }
     case "image-suppr": {
       const cib = cibleImage(id), anciens = [cib.obj.image, cib.obj.imageHD];
-      delete cib.obj.image; delete cib.obj.imageHD; sauver(); anciens.forEach(liberer); erreur("Image retirée."); break;
+      delete cib.obj.image; delete cib.obj.imageHD; (cib.formats || []).forEach(x => { if(cib.obj[x.cle]) anciens.push(cib.obj[x.cle]); delete cib.obj[x.cle]; }); sauver(); anciens.forEach(liberer); erreur("Image retirée."); break;
     }
     case "images-transfert": if(ASSETS) transfererImages(); return;
     case "image-coller": {
@@ -7019,6 +7602,7 @@ async function telechargerConfig(){
 function cibleImage(cle){
   const i = String(cle).indexOf(":");
   const type = i>0 ? cle.slice(0, i) : "carte", id = i>0 ? cle.slice(i+1) : cle;
+  if(type.startsWith("ody")){ const r = cibleImageOdyssee(type, id); if(r) return r; }
   if(type==="variante"){
     const v = CONFIG.variantes && CONFIG.variantes[id];
     return {obj:v, focusY:0.5, formats:[{cle:"imageHD", L:896, H:1152, q:0.9, hd:true}, {cle:"image", L:448, H:576, q:0.85}]};
