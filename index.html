@@ -1509,6 +1509,25 @@ button.ligne-deck{cursor:pointer} button.ligne-deck:hover{filter:brightness(1.08
 .bonus-2v2.obtenu{border:1px solid #2f9e63;color:#4fd18b}
 .pastille-bonus-2v2{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:99px;color:#2b1a06;background:linear-gradient(180deg,#ffe28a,#e0b13d);font-family:"Alegreya Sans",system-ui,sans-serif;letter-spacing:0;text-transform:none;font-variant:normal}
 .pastille-bonus-2v2.obtenu{color:#e8ffe9;background:#2f9e63}
+.hd-bandeau{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 12px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--table);font-size:14px;color:var(--ink)}
+.hd-bandeau .hd-titre{font-family:"Cinzel",serif;font-weight:700;font-size:15px;letter-spacing:.02em}
+.hd-bandeau .hd-texte{flex:1 1 260px;color:var(--ink-2)}
+.hd-bandeau .hd-suivi{display:inline-flex;align-items:center;gap:8px;font-size:13.5px}
+.hd-bandeau.hd-ouverte{border-color:#d9a93a;background:linear-gradient(135deg,rgba(255,214,110,.28),rgba(224,177,61,.12));box-shadow:0 0 0 1px rgba(224,177,61,.35),0 4px 18px rgba(224,177,61,.22)}
+.hd-bandeau.hd-ouverte .hd-titre{color:#9a6a08}
+.hd-bandeau.hd-ouverte .hd-texte{color:var(--ink)}
+.hd-bandeau.hd-obtenu .hd-titre{color:#2f9e63}
+.hd-pips{display:inline-flex;gap:4px}
+.hd-pips span{width:12px;height:12px;border-radius:50%;border:2px solid #d9a93a;background:transparent}
+.hd-pips span.plein{background:linear-gradient(180deg,#ffe28a,#e0b13d)}
+.hd-btn{width:auto !important;padding:5px 14px !important;font-size:14px !important}
+.hd-fin{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.hd-fin.hd-obtenu{color:#2f9e63}
+.quete span.recompense-encre{color:#4a6fd1;font-weight:600}
+[data-theme="dark"] .quete span.recompense-encre{color:#8fb0ff}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .hd-bandeau.hd-ouverte .hd-titre{color:#f2c75c} }
+[data-theme="dark"] .hd-bandeau.hd-ouverte .hd-titre{color:#f2c75c}
+
 .bonus-fin{color:#f3d791}
 
 /* 2 contre 2 en ligne : salons */
@@ -3022,7 +3041,7 @@ ajouterTraductions("en", {
   "Rejoindre":"Join", "Inviter":"Invite", "Inviter un ami":"Invite a friend", "dans le salon":"in the lobby", "invité":"invited",
   // ----- Boutique
   "Booster classique":"Classic booster", "Booster grec":"Greek booster", "Booster hindou":"Hindu booster", "Booster nordique":"Norse booster", "Booster égyptien":"Egyptian booster",
-  "Cartes de toutes les factions.":"Cards from every faction.", "Gagnés avec vos trophées. Ils s’ouvrent gratuitement, avec les mêmes chances qu’un paquet acheté.":"Earned with your trophies. They open for free, with the same odds as a bought pack.",
+  "Cartes de toutes les factions.":"Cards from every faction.", "Gagnés avec vos trophées ou l’Heure des dieux. Ils s’ouvrent gratuitement, avec les mêmes chances qu’un paquet acheté.":"Earned with your trophies or the Hour of the Gods. They open for free, with the same odds as a bought pack.",
   "Ouvrir":"Open", "Paquet classique":"Classic pack", "Paquet grec":"Greek pack", "Paquet hindou":"Hindu pack", "Paquet nordique":"Norse pack", "Paquet égyptien":"Egyptian pack",
   "Paquets offerts":"Free packs", "Uniquement des cartes grecques.":"Greek cards only.", "Uniquement des cartes hindoues.":"Hindu cards only.",
   "Uniquement des cartes nordiques.":"Norse cards only.", "Uniquement des cartes égyptiennes.":"Egyptian cards only.",
@@ -3708,8 +3727,10 @@ ajouterTraductions("en", {
   [/^Contre l’ordinateur, pour apprendre \((\d+) \/ (\d+) parties\)$/, (a, b) => `Against the computer, to learn (${a} / ${b} games)`],
   [/^\+(\d+) or : première victoire du jour contre un joueur !$/, n => `+${n} gold: first win of the day against a player!`],
   [/^⏸ Votre partie contre l’ordinateur est en pause \(tour (\d+)\)\.$/, n => `⏸ Your game against the computer is paused (turn ${n}).`],
-  [/^contre un joueur, une victoire rapporte (\d+) or et une défaite (\d+) ; contre l’ordinateur, (\d+) et (\d+) \(au maximum (\d+) or par jour\)\. Votre première victoire du jour contre un joueur rapporte en plus (\d+) or\. Chaque jour, (\d+) quêtes rapportent (\d+) or chacune \(une quête peut être changée une fois par jour\)\.$/,
-    (a, b, c, d, e, f, g, k) => `against a player, a win earns ${a} gold and a defeat ${b}; against the computer, ${c} and ${d} (at most ${e} gold per day). Your first win of the day against a player earns an extra ${f} gold. Every day, ${g} quests earn ${k} gold each (a quest can be changed once a day).`]
+  [/^contre un joueur, une victoire rapporte (\d+) or et une défaite (\d+) ; contre l’ordinateur, (\d+) et (\d+) \(au maximum (\d+) or par jour\)\. Chaque jour, 3 quêtes : les deux premières rapportent (\d+) or chacune, la troisième (\d+) encre \(une quête peut être changée une fois par jour\)\.$/,
+    (a, b, c, d, e, f, g) => `against a player, a win earns ${a} gold and a defeat ${b}; against the computer, ${c} and ${d} (at most ${e} gold per day). Every day, 3 quests: the first two earn ${f} gold each, the third ${g} ink (a quest can be changed once a day).`],
+  [/^tous les jours de (\d+) h à (\d+) h \(heure de Paris\), (\d+) parties en ligne contre de vrais joueurs rapportent un booster offert, une fois par jour\. Victoires, défaites et abandons comptent, si la partie est valide \(au moins 75 secondes\)\. En 2 contre 2, il faut au moins un joueur humain dans chaque équipe\.$/,
+    (a, b, c) => `every day from ${a}:00 to ${b}:00 (Paris time), ${c} online games against real players earn a free booster, once a day. Wins, defeats and forfeits count, if the game is valid (at least 75 seconds). In 2 vs 2, each team needs at least one human player.`]
 ]);
 
 
@@ -8829,7 +8850,7 @@ function htmlGainFin(){
   const st = S.stats ? S.stats[vue()] : null;
   const pl = (n, un, plusieurs) => `${nf(n)} ${(n || 0) > 1 ? plusieurs : un}`;
   const resume = st ? `<p class="aide">Dans cette partie : ${pl(st.degats, "dégât infligé", "dégâts infligés")}, ${pl(st.soins || 0, "point de vie soigné", "points de vie soignés")}, ${pl(st.creatures, "créature jouée", "créatures jouées")}, ${pl(st.achats, "carte achetée", "cartes achetées")}.</p>` : "";
-  return `<p class="gain">${g.gain ? `+${g.gain} or` : "Plafond d’or du jour atteint : revenez demain pour gagner plus d’or."}</p>${g.bonus ? `<p class="gain bonus-jour">+${g.bonus} or : première victoire du jour contre un joueur !</p>` : ""}${lElo}${resume}`;
+  return `<p class="gain">${g.gain ? `+${g.gain} or` : "Plafond d’or du jour atteint : revenez demain pour gagner plus d’or."}</p>${g.bonus ? `<p class="gain bonus-jour">+${g.bonus} or : première victoire du jour contre un joueur !</p>` : ""}${htmlHeureDieuxFin()}${lElo}${resume}`;
 }
 
 // ----- Affichage commun
@@ -9245,7 +9266,7 @@ function actionProg(act, id){
     case "prog-saison": ui.ecran = "saison"; chargerSaison().then(() => { if(ui.ecran==="saison") renderProg(); }); break;
     case "saison-quete": action(async () => { const r = await rpc("reclamer_quete_saison", {p_quete:id}); if(r && r.erreur) throw new Error(r.erreur); await Promise.all([chargerSaison(), rafraichir()]); return r; }, r => `+${texteRecompenseSaison(r)} !`, true); return true;
     case "saison-palier": action(async () => { const r = await rpc("reclamer_palier_saison", {p_index:Number(id)}); if(r && r.erreur) throw new Error(r.erreur); await Promise.all([chargerSaison(), chargerPaquetsOfferts(), rafraichir()]); return r; }, r => `Récompense obtenue : ${texteRecompenseSaison(r)} !`, true); return true;
-    case "quete-jour-reclamer": action(async () => { const r = await rpc("reclamer_quete_jour", {p_id:id}); if(r && r.erreur) throw new Error(r.erreur); await chargerQuete(); await rafraichir(); return r.gain; }, g => `+${g} or : quête réussie !`, true); return true;
+    case "quete-jour-reclamer": action(async () => { const r = await rpc("reclamer_quete_jour", {p_id:id}); if(r && r.erreur) throw new Error(r.erreur); await chargerQuete(); await rafraichir(); return r.encre ? {encre:r.encre} : r.gain; }, g => g && g.encre ? `+${g.encre} encre : quête réussie !` : `+${g} or : quête réussie !`, true); return true;
     case "quete-remplacer": action(async () => { const r = await rpc("remplacer_quete", {p_id:id}); if(r && r.erreur) throw new Error(r.erreur); await chargerQuete(); }, "Quête remplacée."); return true;
     case "trophee-reclamer": {
       const [t, p] = String(id).split("|");
@@ -9339,7 +9360,10 @@ function admEconomie(){
         <h2>Économie</h2>
     <p class="aide">Or gagné, prix et contenu des paquets, encre. Ces valeurs sont lues par le serveur : enregistrez-les pour qu’elles s’appliquent.</p>
     <h3>Or</h3>
-    <div class="champs">${n("Or offert au départ","or_depart")}${n("Or par victoire contre l’ordinateur","or_victoire_ordi")}${n("Or par défaite contre l’ordinateur","or_defaite_ordi")}${n("Or par victoire contre un joueur","or_victoire_joueur")}${n("Or par défaite contre un joueur","or_defaite_joueur")}${n("Bonus : 1re victoire du jour contre un joueur","bonus_victoire_en_ligne")}${n("Plafond d’or par jour","plafond_or_jour")}${n("Or par quête du jour","or_quete")}${n("Prix d’un paquet","prix_paquet")}${n("Cartes par paquet","cartes_paquet")}</div>
+    <div class="champs">${n("Or offert au départ","or_depart")}${n("Or par victoire contre l’ordinateur","or_victoire_ordi")}${n("Or par défaite contre l’ordinateur","or_defaite_ordi")}${n("Or par victoire contre un joueur","or_victoire_joueur")}${n("Or par défaite contre un joueur","or_defaite_joueur")}${n("Plafond d’or par jour","plafond_or_jour")}${n("Or par quête du jour (2 premières quêtes)","or_quete")}${n("Encre de la 3e quête du jour (0 = de l’or)","encre_quete")}${n("Prix d’un paquet","prix_paquet")}${n("Cartes par paquet","cartes_paquet")}</div>
+    <h3>Heure des dieux</h3>
+    <p class="aide">Chaque jour, pendant cette plage (heure de Paris), le nombre de parties valides indiqué contre de vrais joueurs (1 contre 1 en ligne, ou 2 contre 2 avec un humain dans chaque équipe) offre un paquet classique, une fois par jour. 0 partie = désactivée.</p>
+    <div class="champs">${n("Début (heure, 0 à 23)","heure_dieux_debut")}${n("Fin (heure, 1 à 24)","heure_dieux_fin")}${n("Parties pour le booster","heure_dieux_parties")}</div>
     <h3>Chances par carte dans un paquet</h3>
     <p class="aide">Entre 0 et 1, le total doit faire 1. Exemple : 0.72 pour 72 %.</p>
     <div class="champs">${rar.map(([k,l]) => n(l.charAt(0).toUpperCase()+l.slice(1), "probabilites."+k)).join("")}</div>
@@ -9642,6 +9666,7 @@ async function enregistrerDuel(){
 }
 async function chargerQuete(){
   PROG.quetesQuand = Date.now();
+  chargerHeureDieux();
   try { PROG.quetes = await rpc("mes_quetes"); PROG.quete = null; }
   catch(e) { PROG.quetes = null; try { PROG.quete = await rpc("mes_quete"); } catch(e2) { PROG.quete = null; } }
 }
@@ -10663,7 +10688,8 @@ function pageRegles(){
     ["collection", "Collection et progression", `<ul>
       <li><b>Cartes offertes :</b> à votre arrivée, vous recevez ${eco.depart ? Object.values(eco.depart).reduce((a,b) => a+b, 0) : 30} cartes pour former votre premier deck, et ${eco.or_depart} or afin d’ouvrir un booster.</li>
       <li><b>Decks :</b> ${R.tailleDeck} cartes, ${R.copiesMax} exemplaires au maximum par carte et ${R.copiesLegendaire} pour une légendaire. Vous pouvez en enregistrer jusqu’à 9.</li>
-      <li><b>Or :</b> contre un joueur, une victoire rapporte ${eco.or_victoire_joueur ?? 15} or et une défaite ${eco.or_defaite_joueur ?? 5} ; contre l’ordinateur, ${eco.or_victoire_ordi ?? 6} et ${eco.or_defaite_ordi ?? 2} (au maximum ${eco.plafond_or_jour} or par jour). Votre première victoire du jour contre un joueur rapporte en plus ${eco.bonus_victoire_en_ligne ?? 30} or. Chaque jour, 3 quêtes rapportent ${eco.or_quete} or chacune (une quête peut être changée une fois par jour).</li>
+      <li><b>Or :</b> contre un joueur, une victoire rapporte ${eco.or_victoire_joueur ?? 15} or et une défaite ${eco.or_defaite_joueur ?? 5} ; contre l’ordinateur, ${eco.or_victoire_ordi ?? 6} et ${eco.or_defaite_ordi ?? 2} (au maximum ${eco.plafond_or_jour} or par jour). Chaque jour, 3 quêtes : les deux premières rapportent ${eco.or_quete} or chacune, la troisième ${eco.encre_quete ?? 10} encre (une quête peut être changée une fois par jour).</li>
+      ${(eco.heure_dieux_parties ?? 3) ? `<li><b>Heure des dieux :</b> tous les jours de ${eco.heure_dieux_debut ?? 19} h à ${eco.heure_dieux_fin ?? 22} h (heure de Paris), ${eco.heure_dieux_parties ?? 3} parties en ligne contre de vrais joueurs rapportent un booster offert, une fois par jour. Victoires, défaites et abandons comptent, si la partie est valide (au moins 75 secondes). En 2 contre 2, il faut au moins un joueur humain dans chaque équipe.</li>` : ""}
       <li><b>Trophées :</b> chaque trophée a 4 rangs (bronze, argent, or, platine). Les rangs bronze, argent et or rapportent 15, 30 puis 60 or, et le rang platine un paquet classique. Les trophées de panthéon (Champion d’Égypte, d’Inde, du Nord, de l’Olympe) rapportent un paquet de leur panthéon aux rangs or et platine. Réclamez vos récompenses dans votre profil.</li>
       <li><b>Paquets offerts :</b> ils s’ouvrent gratuitement dans la boutique, avec les mêmes chances qu’un paquet acheté.</li>
       <li><b>Boutique :</b> un paquet coûte ${eco.prix_paquet} or et contient ${eco.cartes_paquet} cartes, dont au moins une rare. Le paquet classique mélange toutes les factions ; chaque faction a aussi son paquet, qui ne contient que ses cartes. Des boosters spéciaux peuvent proposer des cartes promotionnelles (absentes des autres paquets et non fabricables) et des illustrations alternatives (même carte, apparence différente, à choisir dans votre collection). Chances par carte : commune ${pct(eco.probabilites.commune)}, rare ${pct(eco.probabilites.rare)}, épique ${pct(eco.probabilites.epique)}, légendaire ${pct(eco.probabilites.legendaire)}.</li>
@@ -11886,6 +11912,7 @@ const MOTIFS = {
   ticket_invente:["Ticket de partie inventé", "Enregistrement d’une partie avec un ticket inconnu ou celui d’un autre joueur."],
   mode_falsifie:["Mode de partie falsifié", "Le mode envoyé (contre l’ordinateur, en ligne…) ne correspond pas à celui de la partie ouverte."],
   statistiques_impossibles:["Statistiques impossibles", "Valeurs hors limites ou cartes inexistantes dans les statistiques envoyées."],
+  heure_dieux_parties_courtes:["Heure des dieux : parties très courtes", "Booster de l’Heure des dieux obtenu avec des parties de moins de 2 minutes. Possible arrangement entre deux comptes qui abandonnent à tour de rôle."],
   partie_trop_courte:["Partie trop courte", "Partie terminée avant la durée minimale. Peut arriver à un joueur qui abandonne vite ; suspect si répété."],
   quete_non_terminee:["Quête réclamée sans être terminée", "Le jeu n’affiche le bouton qu’une fois la quête finie : appel manuel probable."],
   quete_deja_recompensee:["Quête réclamée deux fois", "Souvent un double clic ; suspect seulement si répété."],
@@ -12037,6 +12064,7 @@ function htmlHall(){
     <div class="hall-grille ${PROG.saison ? "avec-saison" : ""}">
       <section class="hall-jouer" aria-labelledby="titre-jouer">
         <h2 id="titre-jouer">Jouer</h2>
+        ${htmlHeureDieux()}
         ${htmlBoutonJouer()}
         <div class="hall-modes">
           <button type="button" class="btn second" data-act="en-ligne">${ico("enligne")} ${rechercheActive() ? "Entre amis" : "En ligne"}</button>
@@ -13037,14 +13065,14 @@ function htmlQuetesJour(){
   return `<div class="quete quetes-jour">
     <b class="titre-quetes">Quêtes du jour ${toutes ? `<span class="aide">toutes réussies, à demain !</span>` : `<span class="aide">parties contre l’ordinateur ou en ligne</span>`}</b>
     ${Q.quetes.map(q => {
-      const fini = q.progres >= q.but;
+      const fini = q.progres >= q.but, rq = q.recompense || {or:Q.gain}, txt = rq.encre ? `${rq.encre} encre` : `${rq.or ?? Q.gain} or`;
       return `<div class="ligne-quete ${q.faite ? "faite" : fini ? "finie" : ""}">
         <span class="texte-quete">${esc(q.texte)}</span>
         <span class="barre"><span style="width:${Math.min(100, 100*q.progres/q.but)}%"></span></span>
         <span class="progres-quete">${q.faite ? "✓" : `${q.progres} / ${q.but}`}</span>
-        ${q.faite ? `<span class="aide">+${Q.gain} or reçus</span>`
-          : fini ? `<button type="button" class="btn btn-quete" data-act="quete-jour-reclamer" data-id="${q.id}">+${Q.gain} or</button>`
-          : Q.remplacee ? `<span class="aide">${Q.gain} or</span>` : `<button type="button" class="btn-discret" data-act="quete-remplacer" data-id="${q.id}" title="Remplacer cette quête (une fois par jour)">Changer</button>`}
+        ${q.faite ? `<span class="aide">+${txt} reçu${rq.encre ? "e" : "s"}</span>`
+          : fini ? `<button type="button" class="btn btn-quete ${rq.encre ? "recompense-encre" : ""}" data-act="quete-jour-reclamer" data-id="${q.id}">+${txt}</button>`
+          : Q.remplacee ? `<span class="aide ${rq.encre ? "recompense-encre" : ""}">${txt}</span>` : `<button type="button" class="btn-discret" data-act="quete-remplacer" data-id="${q.id}" title="Remplacer cette quête (une fois par jour)">Changer</button>`}
       </div>`;
     }).join("")}
   </div>`;
@@ -13074,7 +13102,7 @@ function htmlPaquetsOfferts(){
   const P = PROG.paquetsOfferts || {}, types = Object.keys(P).filter(k => P[k]>0);
   if(!types.length) return "";
   return `<section class="paquets-offerts"><h2>Paquets offerts</h2>
-    <p class="aide">Gagnés avec vos trophées. Ils s’ouvrent gratuitement, avec les mêmes chances qu’un paquet acheté.</p>
+    <p class="aide">Gagnés avec vos trophées ou l’Heure des dieux. Ils s’ouvrent gratuitement, avec les mêmes chances qu’un paquet acheté.</p>
     <div class="liste-offerts">${types.map(k => `<div class="offert ${k!=="classique" ? "f-" + k : ""}">
       <span class="sym-offert">${k==="classique" ? "✦" : FACTIONS[k] ? FACTIONS[k].sym : "✦"}</span><b>${esc(NOM_PAQUET(k))}</b><span class="aide">× ${P[k]}</span>
       <button type="button" class="btn" data-act="paquet-offert" data-id="${k}">Ouvrir</button></div>`).join("")}</div></section>`;
@@ -14625,6 +14653,70 @@ function htmlReglageBruitages(){
 }
 document.addEventListener("input", e => { if(e.target.hasAttribute && e.target.hasAttribute("data-bruitages-volume")){ const p = prefsBruitages(); p.volume = Number(e.target.value); sauverPrefsBruitages(p); } });
 document.addEventListener("change", e => { if(e.target.hasAttribute && e.target.hasAttribute("data-bruitages-volume")) lireSon("carte", {}); });
+
+/* ----- L’Heure des dieux : plage horaire où 3 parties en ligne contre de vrais joueurs offrent un booster ----- */
+async function chargerHeureDieux(){
+  if(!PROG.actif || !PROG.pret) return;
+  try { PROG.hd = await rpc("mon_heure_dieux"); PROG.hdQuand = Date.now(); } catch(e) { PROG.hd = null; }
+  // Fin de partie affichée : mettre à jour la ligne de l’Heure des dieux
+  if(typeof S!=="undefined" && S && S.vainqueur!==undefined && S.vainqueur!==null && ui.ecran==="jeu") renderCouche();
+}
+// Heure de Paris, en minutes depuis minuit
+function minutesParis(){
+  const p = new Intl.DateTimeFormat("fr-FR", {timeZone:"Europe/Paris", hour:"numeric", minute:"numeric", hour12:false}).formatToParts(new Date());
+  const v = t => Number((p.find(x => x.type===t) || {}).value || 0);
+  return (v("hour") % 24)*60 + v("minute");
+}
+const texteHeure = h => { const hh = Math.floor(h), mm = Math.round((h - hh)*60); return `${hh % 24} h${mm ? " " + String(mm).padStart(2, "0") : ""}`; };
+const dureeTexte = m => m>=60 ? `${Math.floor(m/60)} h ${String(m % 60).padStart(2, "0")}` : `${Math.max(1, m)} min`;
+// État calculé : plage, minutes avant l’ouverture ou avant la fermeture
+function etatHeureDieux(){
+  const eco = PROG.eco || {}, hd = PROG.hd || {};
+  const but = hd.but ?? eco.heure_dieux_parties ?? 3;
+  if(!but) return null;
+  const d = Number(hd.debut ?? eco.heure_dieux_debut ?? 19), f = Number(hd.fin ?? eco.heure_dieux_fin ?? 22);
+  if(d===f) return null;
+  const m = minutesParis(), dm = Math.round(d*60), fm = Math.round(f*60) % 1440;
+  const ouverte = fm > dm ? (m>=dm && m<fm) : (m>=dm || m<fm);
+  const avantFin = ((fm - m) % 1440 + 1440) % 1440, avantDebut = ((dm - m) % 1440 + 1440) % 1440;
+  return {but, d, f, ouverte, avantFin, avantDebut, parties:Math.min(hd.parties || 0, but), booster:!!hd.booster};
+}
+const plageTexte = e => `de ${texteHeure(e.d)} à ${texteHeure(e.f)}${(Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Paris")!=="Europe/Paris" ? " (heure de Paris)" : ""}`;
+const pipsHd = e => `<span class="hd-pips" aria-label="${e.parties} partie${e.parties>1 ? "s" : ""} sur ${e.but}">${Array.from({length:e.but}, (_, i) => `<span class="${i<e.parties ? "plein" : ""}"></span>`).join("")}</span>`;
+function htmlHeureDieux(){
+  if(!PROG.actif || !PROG.pret) return "";
+  if(!PROG.hd && !PROG.hdCharge){ PROG.hdCharge = true; chargerHeureDieux().then(() => { if(!S && ui.ecran==="jeu") renderCouche(); }); }
+  const e = etatHeureDieux(); if(!e) return "";
+  const offert = (PROG.paquetsOfferts || {}).classique > 0;
+  let corps;
+  if(e.booster) corps = `<span class="hd-titre">✓ Heure des dieux</span><span class="hd-texte">Booster du jour obtenu. Prochaine Heure des dieux ${e.ouverte ? "demain" : e.avantDebut<=e.avantFin ? `dans ${dureeTexte(e.avantDebut)}` : "demain"}.</span>
+      ${offert ? `<button type="button" class="btn hd-btn" data-act="paquet-offert" data-id="classique">Ouvrir le booster</button>` : ""}`;
+  else if(e.ouverte) corps = `<span class="hd-titre">✨ L’Heure des dieux</span>
+      <span class="hd-texte">${e.but} parties en ligne contre de vrais joueurs = <b>1 booster offert</b>. Victoire ou défaite, tout compte !</span>
+      <span class="hd-suivi">${pipsHd(e)} <b>${e.parties} / ${e.but}</b> · <span class="hd-compte">encore ${dureeTexte(e.avantFin)}</span></span>`;
+  else corps = `<span class="hd-titre">L’Heure des dieux</span>
+      <span class="hd-texte">Tous les jours ${plageTexte(e)} : ${e.but} parties en ligne contre de vrais joueurs = 1 booster offert.</span>
+      <span class="hd-suivi"><span class="hd-compte">Commence dans ${dureeTexte(e.avantDebut)}</span></span>`;
+  return `<div class="hd-bandeau ${e.booster ? "hd-obtenu" : e.ouverte ? "hd-ouverte" : "hd-attente"}" role="status">${corps}</div>`;
+}
+// Ligne de fin de partie
+function htmlHeureDieuxFin(){
+  if(!PROG.actif || !S || !["enligne", "2v2"].includes(S.mode)) return "";
+  const e = etatHeureDieux(), hd = PROG.hd; if(!e || !hd) return "";
+  const recent = hd.booster && Date.now() - new Date(hd.booster).getTime() < 10*60*1000;
+  const offert = (PROG.paquetsOfferts || {}).classique > 0;
+  if(recent) return `<p class="gain hd-fin hd-obtenu">🎁 Heure des dieux : booster offert !${offert ? ` <button type="button" class="btn hd-btn" data-act="paquet-offert" data-id="classique">Ouvrir</button>` : ""}</p>`;
+  if(e.ouverte && !e.booster) return `<p class="gain hd-fin">✨ Heure des dieux : ${pipsHd(e)} ${e.parties} / ${e.but} parties</p>`;
+  return "";
+}
+// Compte à rebours de l’accueil, mis à jour chaque minute sans tout réafficher
+setInterval(() => {
+  const b = document.querySelector(".hd-bandeau"); if(!b) return;
+  const avant = etatHeureDieux(), etat = avant ? (avant.booster ? "hd-obtenu" : avant.ouverte ? "hd-ouverte" : "hd-attente") : "hd-aucun";
+  // Changement d’état (ouverture, fermeture) : recharger depuis le serveur
+  if(!b.classList.contains(etat) || Date.now() - (PROG.hdQuand || 0) > 5*60*1000) chargerHeureDieux().then(() => { const n = document.querySelector(".hd-bandeau"); if(n) n.outerHTML = htmlHeureDieux(); });
+  else b.outerHTML = htmlHeureDieux();
+}, 30000);
 
 /* ----- Administration : planning personnel (tâches principales, sous-tâches, échéances) ----- */
 async function chargerPlanning(){
@@ -16489,7 +16581,7 @@ function htmlGain2v2(){
   if(!g || g.id!==S.idPartie) return `<p class="aide">Enregistrement de la partie…</p>`;
   if(g.erreur) return `<p class="avertissement">Partie non comptée : ${esc(String(g.erreur).replace(/\.+$/, ""))}.</p>`;
   if(g.forfait && S.vainqueur!==null) return `<p class="gain">🏆 Victoire par forfait de l’équipe adverse, déjà enregistrée.</p>`;
-  return `<p class="gain">${g.gain ? `+${g.gain} or` : "Plafond d’or du jour atteint."}</p>${g.bonus ? `<p class="gain bonus-fin">🏆 Victoire du jour : +${g.bonus} or</p>` : ""}${g.elo!=null ? `<p class="gain">Cote du 2 contre 2 : ${g.elo>0 ? "+" : ""}${g.elo}</p>` : ""}<p class="aide">La partie compte pour vos quêtes et statistiques de 2 contre 2.</p>`;
+  return `<p class="gain">${g.gain ? `+${g.gain} or` : "Plafond d’or du jour atteint."}</p>${g.bonus ? `<p class="gain bonus-fin">🏆 Victoire du jour : +${g.bonus} or</p>` : ""}${g.elo!=null ? `<p class="gain">Cote du 2 contre 2 : ${g.elo>0 ? "+" : ""}${g.elo}</p>` : ""}${htmlHeureDieuxFin()}<p class="aide">La partie compte pour vos quêtes et statistiques de 2 contre 2.</p>`;
 }
 function htmlStats2v2(s){
   if(!s) return `<p class="aide">Aucune statistique pour le moment.</p>`;
@@ -17541,7 +17633,7 @@ const estDebutant = () => rechercheActive() && (PROG.etatLigne.parties || 0) < P
 function htmlBoutonJouer(){
   if(!rechercheActive()) return `<button type="button" class="btn-geant" data-act="jouer-ia">${ico("jouer", "ico-geant")}<span><b>Contre l’ordinateur</b><small>Une partie avec l’un de vos decks</small></span></button>`;
   const b = PROG.etatLigne.bonus || {};
-  const pastille = b.disponible ? `<span class="pastille-bonus-2v2 bonus-ligne" title="Votre première victoire du jour contre un joueur rapporte un bonus">1re victoire du jour contre un joueur : +${b.montant} or</span>` : "";
+  const pastille = b.disponible && b.montant ? `<span class="pastille-bonus-2v2 bonus-ligne" title="Votre première victoire du jour contre un joueur rapporte un bonus">1re victoire du jour contre un joueur : +${b.montant} or</span>` : "";
   if(estDebutant()) return `<button type="button" class="btn-geant" data-act="jouer-ia">${ico("jouer", "ico-geant")}<span><b>Jouer</b><small>Contre l’ordinateur, pour apprendre (${PROG.etatLigne.parties || 0} / ${PARTIES_DEBUTANT} parties)</small></span></button>
     <button type="button" class="lien-recherche" data-act="jouer-recherche">ou chercher un adversaire</button>`;
   return `<button type="button" class="btn-geant" data-act="jouer-recherche">${ico("jouer", "ico-geant")}<span><b>Jouer</b><small>Contre un joueur de votre niveau · partie classée</small></span></button>${htmlLigneDeck()}${pastille}`;
