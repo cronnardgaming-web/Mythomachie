@@ -1518,6 +1518,7 @@ button.ligne-deck{cursor:pointer} button.ligne-deck:hover{filter:brightness(1.08
 .hd-bandeau.hd-ouverte .hd-texte{color:var(--ink)}
 .hd-bandeau.hd-obtenu .hd-titre{color:#2f9e63}
 .hd-pips{display:inline-flex;gap:4px}
+.hd-bandeau .hd-note{flex-basis:100%;font-size:12.5px;color:var(--ink-2)}
 .hd-pips span{width:12px;height:12px;border-radius:50%;border:2px solid #d9a93a;background:transparent}
 .hd-pips span.plein{background:linear-gradient(180deg,#ffe28a,#e0b13d)}
 .hd-btn{width:auto !important;padding:5px 14px !important;font-size:14px !important}
@@ -3729,8 +3730,8 @@ ajouterTraductions("en", {
   [/^⏸ Votre partie contre l’ordinateur est en pause \(tour (\d+)\)\.$/, n => `⏸ Your game against the computer is paused (turn ${n}).`],
   [/^contre un joueur, une victoire rapporte (\d+) or et une défaite (\d+) ; contre l’ordinateur, (\d+) et (\d+) \(au maximum (\d+) or par jour\)\. Chaque jour, 3 quêtes : les deux premières rapportent (\d+) or chacune, la troisième (\d+) encre \(une quête peut être changée une fois par jour\)\.$/,
     (a, b, c, d, e, f, g) => `against a player, a win earns ${a} gold and a defeat ${b}; against the computer, ${c} and ${d} (at most ${e} gold per day). Every day, 3 quests: the first two earn ${f} gold each, the third ${g} ink (a quest can be changed once a day).`],
-  [/^tous les jours de (\d+) h à (\d+) h \(heure de Paris\), (\d+) parties en ligne contre de vrais joueurs rapportent un booster offert, une fois par jour\. Victoires, défaites et abandons comptent, si la partie est valide \(au moins 75 secondes\)\. En 2 contre 2, il faut au moins un joueur humain dans chaque équipe\.$/,
-    (a, b, c) => `every day from ${a}:00 to ${b}:00 (Paris time), ${c} online games against real players earn a free booster, once a day. Wins, defeats and forfeits count, if the game is valid (at least 75 seconds). In 2 vs 2, each team needs at least one human player.`]
+  [/^tous les jours de (\d+) h à (\d+) h \(heure de Paris\), (\d+) parties en ligne contre de vrais joueurs, commencées pendant cette plage, rapportent un booster offert, une fois par jour\. Victoires, défaites et abandons comptent, si la partie est valide \(au moins 75 secondes\)\. En 2 contre 2, il faut au moins un joueur humain dans chaque équipe\.$/,
+    (a, b, c) => `every day from ${a}:00 to ${b}:00 (Paris time), ${c} online games against real players, started during this window, earn a free booster, once a day. Wins, defeats and forfeits count, if the game is valid (at least 75 seconds). In 2 vs 2, each team needs at least one human player.`]
 ]);
 
 
@@ -9362,7 +9363,7 @@ function admEconomie(){
     <h3>Or</h3>
     <div class="champs">${n("Or offert au départ","or_depart")}${n("Or par victoire contre l’ordinateur","or_victoire_ordi")}${n("Or par défaite contre l’ordinateur","or_defaite_ordi")}${n("Or par victoire contre un joueur","or_victoire_joueur")}${n("Or par défaite contre un joueur","or_defaite_joueur")}${n("Plafond d’or par jour","plafond_or_jour")}${n("Or par quête du jour (2 premières quêtes)","or_quete")}${n("Encre de la 3e quête du jour (0 = de l’or)","encre_quete")}${n("Prix d’un paquet","prix_paquet")}${n("Cartes par paquet","cartes_paquet")}</div>
     <h3>Heure des dieux</h3>
-    <p class="aide">Chaque jour, pendant cette plage (heure de Paris), le nombre de parties valides indiqué contre de vrais joueurs (1 contre 1 en ligne, ou 2 contre 2 avec un humain dans chaque équipe) offre un paquet classique, une fois par jour. 0 partie = désactivée.</p>
+    <p class="aide">Chaque jour, le nombre de parties valides indiqué, commencées pendant cette plage (heure de Paris), contre de vrais joueurs (1 contre 1 en ligne, ou 2 contre 2 avec un humain dans chaque équipe) offre un paquet classique, une fois par jour. 0 partie = désactivée.</p>
     <div class="champs">${n("Début (heure, 0 à 23)","heure_dieux_debut")}${n("Fin (heure, 1 à 24)","heure_dieux_fin")}${n("Parties pour le booster","heure_dieux_parties")}</div>
     <h3>Chances par carte dans un paquet</h3>
     <p class="aide">Entre 0 et 1, le total doit faire 1. Exemple : 0.72 pour 72 %.</p>
@@ -10689,7 +10690,7 @@ function pageRegles(){
       <li><b>Cartes offertes :</b> à votre arrivée, vous recevez ${eco.depart ? Object.values(eco.depart).reduce((a,b) => a+b, 0) : 30} cartes pour former votre premier deck, et ${eco.or_depart} or afin d’ouvrir un booster.</li>
       <li><b>Decks :</b> ${R.tailleDeck} cartes, ${R.copiesMax} exemplaires au maximum par carte et ${R.copiesLegendaire} pour une légendaire. Vous pouvez en enregistrer jusqu’à 9.</li>
       <li><b>Or :</b> contre un joueur, une victoire rapporte ${eco.or_victoire_joueur ?? 15} or et une défaite ${eco.or_defaite_joueur ?? 5} ; contre l’ordinateur, ${eco.or_victoire_ordi ?? 6} et ${eco.or_defaite_ordi ?? 2} (au maximum ${eco.plafond_or_jour} or par jour). Chaque jour, 3 quêtes : les deux premières rapportent ${eco.or_quete} or chacune, la troisième ${eco.encre_quete ?? 10} encre (une quête peut être changée une fois par jour).</li>
-      ${(eco.heure_dieux_parties ?? 3) ? `<li><b>Heure des dieux :</b> tous les jours de ${eco.heure_dieux_debut ?? 19} h à ${eco.heure_dieux_fin ?? 22} h (heure de Paris), ${eco.heure_dieux_parties ?? 3} parties en ligne contre de vrais joueurs rapportent un booster offert, une fois par jour. Victoires, défaites et abandons comptent, si la partie est valide (au moins 75 secondes). En 2 contre 2, il faut au moins un joueur humain dans chaque équipe.</li>` : ""}
+      ${(eco.heure_dieux_parties ?? 3) ? `<li><b>Heure des dieux :</b> tous les jours de ${eco.heure_dieux_debut ?? 19} h à ${eco.heure_dieux_fin ?? 22} h (heure de Paris), ${eco.heure_dieux_parties ?? 3} parties en ligne contre de vrais joueurs, commencées pendant cette plage, rapportent un booster offert, une fois par jour. Victoires, défaites et abandons comptent, si la partie est valide (au moins 75 secondes). En 2 contre 2, il faut au moins un joueur humain dans chaque équipe.</li>` : ""}
       <li><b>Trophées :</b> chaque trophée a 4 rangs (bronze, argent, or, platine). Les rangs bronze, argent et or rapportent 15, 30 puis 60 or, et le rang platine un paquet classique. Les trophées de panthéon (Champion d’Égypte, d’Inde, du Nord, de l’Olympe) rapportent un paquet de leur panthéon aux rangs or et platine. Réclamez vos récompenses dans votre profil.</li>
       <li><b>Paquets offerts :</b> ils s’ouvrent gratuitement dans la boutique, avec les mêmes chances qu’un paquet acheté.</li>
       <li><b>Boutique :</b> un paquet coûte ${eco.prix_paquet} or et contient ${eco.cartes_paquet} cartes, dont au moins une rare. Le paquet classique mélange toutes les factions ; chaque faction a aussi son paquet, qui ne contient que ses cartes. Des boosters spéciaux peuvent proposer des cartes promotionnelles (absentes des autres paquets et non fabricables) et des illustrations alternatives (même carte, apparence différente, à choisir dans votre collection). Chances par carte : commune ${pct(eco.probabilites.commune)}, rare ${pct(eco.probabilites.rare)}, épique ${pct(eco.probabilites.epique)}, légendaire ${pct(eco.probabilites.legendaire)}.</li>
@@ -14662,21 +14663,21 @@ async function chargerHeureDieux(){
   if(typeof S!=="undefined" && S && S.vainqueur!==undefined && S.vainqueur!==null && ui.ecran==="jeu") renderCouche();
 }
 // Heure de Paris, en minutes depuis minuit
-function minutesParis(){
-  const p = new Intl.DateTimeFormat("fr-FR", {timeZone:"Europe/Paris", hour:"numeric", minute:"numeric", hour12:false}).formatToParts(new Date());
+function minutesParis(quand){
+  const p = new Intl.DateTimeFormat("fr-FR", {timeZone:"Europe/Paris", hour:"numeric", minute:"numeric", hour12:false}).formatToParts(quand || new Date());
   const v = t => Number((p.find(x => x.type===t) || {}).value || 0);
   return (v("hour") % 24)*60 + v("minute");
 }
 const texteHeure = h => { const hh = Math.floor(h), mm = Math.round((h - hh)*60); return `${hh % 24} h${mm ? " " + String(mm).padStart(2, "0") : ""}`; };
 const dureeTexte = m => m>=60 ? `${Math.floor(m/60)} h ${String(m % 60).padStart(2, "0")}` : `${Math.max(1, m)} min`;
 // État calculé : plage, minutes avant l’ouverture ou avant la fermeture
-function etatHeureDieux(){
+function etatHeureDieux(quand){
   const eco = PROG.eco || {}, hd = PROG.hd || {};
   const but = hd.but ?? eco.heure_dieux_parties ?? 3;
   if(!but) return null;
   const d = Number(hd.debut ?? eco.heure_dieux_debut ?? 19), f = Number(hd.fin ?? eco.heure_dieux_fin ?? 22);
   if(d===f) return null;
-  const m = minutesParis(), dm = Math.round(d*60), fm = Math.round(f*60) % 1440;
+  const m = minutesParis(quand), dm = Math.round(d*60), fm = Math.round(f*60) % 1440;
   const ouverte = fm > dm ? (m>=dm && m<fm) : (m>=dm || m<fm);
   const avantFin = ((fm - m) % 1440 + 1440) % 1440, avantDebut = ((dm - m) % 1440 + 1440) % 1440;
   return {but, d, f, ouverte, avantFin, avantDebut, parties:Math.min(hd.parties || 0, but), booster:!!hd.booster};
@@ -14693,7 +14694,8 @@ function htmlHeureDieux(){
       ${offert ? `<button type="button" class="btn hd-btn" data-act="paquet-offert" data-id="classique">Ouvrir le booster</button>` : ""}`;
   else if(e.ouverte) corps = `<span class="hd-titre">✨ L’Heure des dieux</span>
       <span class="hd-texte">${e.but} parties en ligne contre de vrais joueurs = <b>1 booster offert</b>. Victoire ou défaite, tout compte !</span>
-      <span class="hd-suivi">${pipsHd(e)} <b>${e.parties} / ${e.but}</b> · <span class="hd-compte">encore ${dureeTexte(e.avantFin)}</span></span>`;
+      <span class="hd-suivi">${pipsHd(e)} <b>${e.parties} / ${e.but}</b> · <span class="hd-compte">encore ${dureeTexte(e.avantFin)}</span></span>
+      <span class="hd-note">Une partie commencée avant ${texteHeure(e.f)} compte, même si elle se termine après.</span>`;
   else corps = `<span class="hd-titre">L’Heure des dieux</span>
       <span class="hd-texte">Tous les jours ${plageTexte(e)} : ${e.but} parties en ligne contre de vrais joueurs = 1 booster offert.</span>
       <span class="hd-suivi"><span class="hd-compte">Commence dans ${dureeTexte(e.avantDebut)}</span></span>`;
@@ -14706,7 +14708,9 @@ function htmlHeureDieuxFin(){
   const recent = hd.booster && Date.now() - new Date(hd.booster).getTime() < 10*60*1000;
   const offert = (PROG.paquetsOfferts || {}).classique > 0;
   if(recent) return `<p class="gain hd-fin hd-obtenu">🎁 Heure des dieux : booster offert !${offert ? ` <button type="button" class="btn hd-btn" data-act="paquet-offert" data-id="classique">Ouvrir</button>` : ""}</p>`;
-  if(e.ouverte && !e.booster) return `<p class="gain hd-fin">✨ Heure des dieux : ${pipsHd(e)} ${e.parties} / ${e.but} parties</p>`;
+  // La partie compte si elle a commencé pendant la plage
+  const commenceeDedans = S.debut ? (etatHeureDieux(new Date(S.debut)) || {}).ouverte : e.ouverte;
+  if(commenceeDedans && !e.booster) return `<p class="gain hd-fin">✨ Heure des dieux : ${pipsHd(e)} ${e.parties} / ${e.but} parties</p>`;
   return "";
 }
 // Compte à rebours de l’accueil, mis à jour chaque minute sans tout réafficher

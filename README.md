@@ -588,8 +588,8 @@ Fichiers : `supabase-boutique-payante.sql` et `supabase/functions/paypal/index.t
 
 ## Heure des dieux
 Script : `supabase-heure-des-dieux.sql` (en dernier, relançable). Réglages dans Admin → Économie.
-- Chaque jour, de 19 h à 22 h (heure de Paris, réglable), 3 parties valides contre de vrais joueurs = 1 paquet classique offert, une fois par jour. Il apparaît dans la Boutique (Paquets offerts) et s’ouvre aussi depuis le bandeau de l’accueil.
-- Partie valide : même règle que pour l’or et la cote (au moins 75 secondes, partie non annulée). Victoire, défaite et abandon (le sien ou celui de l’adversaire) comptent ; le même adversaire peut compter 3 fois. 1 contre 1 en ligne, ou 2 contre 2 avec au moins un humain dans chaque équipe (la partie compte alors pour chaque humain). Les parties contre l’ordinateur ne comptent pas. Une partie compte si elle se termine pendant la plage.
+- Chaque jour, de 19 h à 22 h (heure de Paris, réglable), 3 parties valides commencées pendant la plage contre de vrais joueurs = 1 paquet classique offert, une fois par jour. Il apparaît dans la Boutique (Paquets offerts) et s’ouvre aussi depuis le bandeau de l’accueil.
+- Partie valide : même règle que pour l’or et la cote (au moins 75 secondes, partie non annulée). Victoire, défaite et abandon (le sien ou celui de l’adversaire) comptent ; le même adversaire peut compter 3 fois. 1 contre 1 en ligne, ou 2 contre 2 avec au moins un humain dans chaque équipe (la partie compte alors pour chaque humain). Les parties contre l’ordinateur ne comptent pas. Une partie compte si elle **commence** pendant la plage (ouverture de la partie), même si elle se termine après.
 - Le comptage est fait par le serveur à l’enregistrement de chaque partie (table `heure_dieux`) ; une erreur de comptage n’empêche jamais l’enregistrement d’une partie.
 - Accueil : bandeau avec compte à rebours avant la plage, puis progression (1/3) et temps restant pendant la plage. Fin de partie : progression ou « booster offert ».
 - Surveillance : alerte « Heure des dieux : parties très courtes » quand un booster est obtenu avec des parties toutes de moins de 2 minutes.
