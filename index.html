@@ -14721,6 +14721,29 @@ setInterval(() => {
   if(!b.classList.contains(etat) || Date.now() - (PROG.hdQuand || 0) > 5*60*1000) chargerHeureDieux().then(() => { const n = document.querySelector(".hd-bandeau"); if(n) n.outerHTML = htmlHeureDieux(); });
   else b.outerHTML = htmlHeureDieux();
 }, 30000);
+// Traductions anglaises de l’Heure des dieux et des récompenses de quêtes
+{
+  const hEn = (h, m) => `${h}:${m || "00"}`;
+  ajouterTraductions("en", {
+    "L’Heure des dieux":"The Hour of the Gods", "✨ L’Heure des dieux":"✨ The Hour of the Gods", "✓ Heure des dieux":"✓ Hour of the Gods",
+    "Heure des dieux":"Hour of the Gods", "Heure des dieux :":"Hour of the Gods:", "✨ Heure des dieux :":"✨ Hour of the Gods:",
+    "1 booster offert":"1 free booster", ". Victoire ou défaite, tout compte !":". Win or lose, every game counts!",
+    "Ouvrir le booster":"Open the booster", "🎁 Heure des dieux : booster offert !":"🎁 Hour of the Gods: free booster!",
+    "Booster du jour obtenu. Prochaine Heure des dieux demain.":"Today’s booster earned. Next Hour of the Gods tomorrow."
+  }, [
+    [/^(\d+) parties en ligne contre de vrais joueurs =$/, n => `${n} online games against real players =`],
+    [/^Tous les jours de (\d+) h(?: (\d+))? à (\d+) h(?: (\d+))?( \(heure de Paris\))? : (\d+) parties en ligne contre de vrais joueurs = 1 booster offert\.$/,
+      (a, am, b, bm, p, n) => `Every day from ${hEn(a, am)} to ${hEn(b, bm)}${p ? " (Paris time)" : ""}: ${n} online games against real players = 1 free booster.`],
+    [/^Commence dans (.+)$/, d => `Starts in ${d}`],
+    [/^encore (.+)$/, d => `${d} left`],
+    [/^Une partie commencée avant (\d+) h(?: (\d+))? compte, même si elle se termine après\.$/, (h, m) => `A game started before ${hEn(h, m)} counts, even if it ends later.`],
+    [/^Booster du jour obtenu\. Prochaine Heure des dieux dans (.+)\.$/, d => `Today’s booster earned. Next Hour of the Gods in ${d}.`],
+    [/^(\d+) parties? sur (\d+)$/, (a, b) => `${a} of ${b} games`],
+    [/^(\d+) \/ (\d+) parties$/, (a, b) => `${a} / ${b} games`],
+    [/^\+(\d+) or reçus$/, n => `+${n} gold received`], [/^\+(\d+) encre reçue$/, n => `+${n} ink received`], [/^\+(\d+) encre$/, n => `+${n} ink`],
+    [/^\+(\d+) or : quête réussie !$/, n => `+${n} gold: quest complete!`], [/^\+(\d+) encre : quête réussie !$/, n => `+${n} ink: quest complete!`]
+  ]);
+}
 
 /* ----- Administration : planning personnel (tâches principales, sous-tâches, échéances) ----- */
 async function chargerPlanning(){
