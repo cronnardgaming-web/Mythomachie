@@ -592,6 +592,7 @@ Script : `supabase-planning.sql` (relançable). Admin → Accueil → Planning, 
 - Rangement automatique : En retard (rouge), Cette semaine (orange), Plus tard, Sans date, Terminées (repliées). Filtre par catégorie, barre d’avancement.
 - Le menu affiche le nombre de tâches en retard, et le Tableau de bord rappelle les tâches en retard et celles de la semaine.
 - 22 tâches de départ sont ajoutées à la première exécution (mise en ligne, boutique, légal, saison 2, panthéon japonais, saison 3…) : modifiez-les librement.
+- **Sous-tâches** (script `supabase-planning-sous-taches.sql`, à exécuter après `supabase-planning.sql`, relançable) : « ＋ Sous-tâche » sur une tâche en fait une tâche principale. Chaque sous-tâche a sa date ; la tâche principale prend l’échéance de la prochaine sous-tâche à faire (affichée avec son nom) et se range selon elle. Une sous-tâche cochée reste dans sa tâche, barrée, et l’échéance passe à la suivante. Cocher la tâche principale propose de finir les sous-tâches restantes ; la supprimer supprime ses sous-tâches. Une tâche existante se rattache à une tâche principale (ou s’en détache) dans son panneau Notes (⋯). Le compteur « en retard » compte les sous-tâches et les tâches simples.
 
 ## Odyssées : combats contre les Fléaux (admin seulement)
 Administration › Contenu du jeu › **Odyssées**, en six sections :

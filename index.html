@@ -287,6 +287,33 @@ fieldset.survol{border-color:var(--cible);border-style:dashed;border-width:2px}
 .tache-suppr{margin-left:auto}
 .tache-notes{width:100%;box-sizing:border-box;font-size:14px !important;resize:vertical;margin-top:4px}
 .tache-notes.repliee{color:var(--ink-2)}
+.tache.principale{border-left-width:6px}
+.tache-echeance-calc{display:inline-flex;gap:4px;align-items:center;font-weight:600;color:var(--ink)}
+.tache-prochaine{color:var(--ink-2);font-style:italic;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tache-plier{font-weight:600}
+.plan-barre.petite{display:block;width:100%;max-width:240px;height:5px;margin:4px 0 2px 5px}
+.sous-taches{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px;border-left:2px dashed var(--line);padding-left:10px}
+.tache.sous-tache{background:var(--table);padding:4px 8px;border-left-width:3px;transition:none}
+.tache.sous-tache .tache-case{margin-top:4px;width:18px;height:18px}
+.tache.sous-tache .tache-titre{font-size:15px !important;font-weight:500}
+.tache.sous-tache.faite{opacity:.55}
+.tache.principale.faite .sous-tache.faite{opacity:1}
+.sous-ligne{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13px;color:var(--ink-2)}
+.sous-ligne .tache-titre{flex:1 1 220px;width:auto}
+.sous-ligne input[type=date]{font-size:13px !important}
+.tache.retard>.tache-corps>.tache-infos .tache-delai,.tache.sous-tache.retard .tache-delai{color:var(--danger);font-weight:600}
+.tache.sous-tache.proche .tache-delai{color:#b8741a;font-weight:600}
+.sous-ajout{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 0 12px}
+.sous-ajout input{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--table);color:var(--ink)}
+.sous-ajout .sous-nouv-titre{flex:1 1 240px}
+.sous-ajout .btn{width:auto;padding:5px 12px;font-size:14px}
+.tache-details{margin-top:2px}
+.tache-parent{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--ink-2);margin-top:4px}
+.tache-parent select{font:inherit;font-size:13px;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--table);color:var(--ink);max-width:100%}
+.tache.principale .sous-tache .tache-delai{color:var(--ink-2);font-weight:400}
+.tache.principale .sous-tache.retard .tache-delai{color:var(--danger);font-weight:600}
+.tache.principale .sous-tache.proche .tache-delai{color:#b8741a;font-weight:600}
+
 .adm-boutique-payante .champs input,.adm-legal .champs input{min-width:min(420px, 100%)}
 body.compact .hall-icone.ico-texte{font-size:16px}
 .hall-icone svg{width:22px;height:22px}
@@ -2830,6 +2857,11 @@ body.compact .camp-adv > .ligne-heros{justify-content:flex-start}
 .ody-image-vide{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:110px;min-width:180px;border:1.5px dashed var(--line);border-radius:8px;color:var(--ink-2);font-size:13px;padding:8px}
 .ody-image-vide small{font-size:11.5px}
 .ody-image{cursor:pointer}
+.ody-symboles{display:flex;flex-wrap:wrap;gap:8px 16px;border:1px solid var(--line);border-radius:8px;grid-column:2}
+.ody-symboles label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--ink-2)}
+.ody-symboles input{width:70px}
+.ody-symboles .aide{flex-basis:100%;margin:2px 0 0}
+.ody-syms{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -4592,137 +4624,139 @@ function finTour(){
 // Capacités : e = un effet par palier (le dernier sert pour les paliers suivants)
 // Cartes : t = sbire | elite | danger | action | maitrise ; sym = frappe | ruse | essor | fav (★)
 const FLEAUX_DEFAUT = {
-  ames: {nom:"Les âmes errantes", lieu:"Les portes de l’Occident", pantheon:"egy", rang:"1", heure:"1re heure", pv:356, fureur:[3, 4], maitrises:[2], paliers:["Les âmes perdues", "La foule des morts"], fav:"essor", plateauMax:[3, 4], zoneMaitrises:75,
+  ames: {nom:"Les âmes errantes", lieu:"Les portes de l’Occident", pantheon:"egy", rang:"1", heure:"1re heure", pv:330, fureur:[3, 4], maitrises:[2], paliers:["Les âmes perdues", "La foule des morts"], fav:"essor", plateauMax:[3, 4], zoneMaitrises:75,
     cap:{essor:{nom:"Retour", e:[{pose:["ame", 1]}, {pose:["ame", 2]}]}, frappe:{nom:"Plainte", e:[{deg:1}, {deg:2}]}, ruse:{nom:"Égarement", e:[{orMoins:1}, {orMoins:2}]}},
     cartes:{
-      ame:{nom:"Âme errante", t:"sbire", atk:1, vie:1, mots:["ethere"], n:4, sym:"frappe"},
-      ombre:{nom:"Ombre de l’Occident", t:"sbire", atk:2, vie:2, n:2, sym:"ruse"},
-      spectre:{nom:"Spectre du portier", t:"elite", atk:2, vie:5, mots:["provocation"], n:1, sym:"fav", chaqueTour:{soinFleau:1}},
-      brouillard:{nom:"Brouillard des morts", t:"danger", n:2, d:{orMoins:1}, prix:{or:2}},
-      lamentation:{nom:"Lamentation", t:"action", n:2, e:{deg:2, cible:"heros"}, sym:"frappe"},
-      appel:{nom:"Appel des morts", t:"action", n:2, e:{pose:["ame", 1]}, sym:"fav"},
-      nuit:{nom:"La nuit tombe", t:"maitrise", n:2, m:{fureur:1}}},
+      ame:{nom:"Âme errante", t:"sbire", atk:1, vie:1, mots:["ethere"], n:4, syms:{frappe:4}},
+      ombre:{nom:"Ombre de l’Occident", t:"sbire", atk:2, vie:2, n:2, syms:{ruse:2}},
+      spectre:{nom:"Spectre du portier", t:"elite", atk:2, vie:5, mots:["provocation"], n:1, chaqueTour:{soinFleau:1}, syms:{fav:1}},
+      brouillard:{nom:"Brouillard des morts", t:"danger", n:2, d:{orMoins:1}, prix:{or:2}, syms:{ruse:2}},
+      lamentation:{nom:"Lamentation", t:"action", n:2, e:{deg:2, cible:"heros"}, syms:{frappe:2}},
+      appel:{nom:"Appel des morts", t:"action", n:2, e:{pose:["ame", 1]}, syms:{fav:2}},
+      nuit:{nom:"La nuit tombe", t:"maitrise", n:2, m:{fureur:1}, syms:{essor:2}}},
     repl:{debut:"Où est le chemin ? Personne ne nous guide…", palier:["Nous sommes trop nombreux à errer !"], defaite:"Enfin… la barque."}},
   crocodile: {nom:"Le crocodile des profondeurs", zoneMaitrises:75, lieu:"Les marais noirs", pantheon:"egy", rang:"2A", heure:"3e heure", pv:400, fureur:[1, 2], maitrises:[2], paliers:["Le crocodile", "Le dévoreur"], fav:"frappe", objectif:{type:"survivre", tours:30}, regle:{eaux:1}, regleTexte:"Les eaux : à chaque tour du Fléau, 1 dégât à votre créature la plus faible.", plateauMax:[3, 4],
     cap:{frappe:{nom:"Mâchoires", e:[{deg:3, cible:"plusChere"}, {deg:4, cible:"plusChere"}]}, ruse:{nom:"Remous", e:[{retourMain:"moinsChere"}, {retourMain:"plusChere"}]}, essor:{nom:"Plongée", e:[{soinFleau:3}, {soinFleau:5}]}},
     cartes:{
-      crocodile:{nom:"Crocodile du Nil", t:"sbire", atk:3, vie:3, n:3, sym:"fav"},
-      jeune:{nom:"Jeune crocodile", t:"sbire", atk:2, vie:2, mots:["rapidite"], n:3, sym:"ruse"},
-      noye:{nom:"Mort noyé", t:"sbire", atk:2, vie:3, n:1, sym:"essor"},
-      hippo:{nom:"Hippopotame furieux", t:"elite", atk:4, vie:6, mots:["provocation"], n:1, sym:"essor", chaqueTour:{soinFleau:1}},
-      eaux:{nom:"Eaux montantes", t:"danger", n:2, d:{degHeros:1}, prix:{or:3}},
-      vase:{nom:"Vase du fleuve", t:"danger", n:1, d:{surcoutPremier:1}, prix:{puissance:2}},
-      lame:{nom:"Lame de fond", t:"action", n:2, e:{deg:2, cible:"plusFaible"}, sym:"ruse"},
-      sousleau:{nom:"Attaque sous l’eau", t:"action", n:1, e:{deg:4, cible:"heros"}, sym:"fav"},
-      maree:{nom:"Marée noire", t:"action", n:1, e:{pose:["jeune", 2]}, sym:"essor"},
-      sombres:{nom:"Eaux plus sombres", t:"maitrise", n:2, m:{fureur:1}}},
+      crocodile:{nom:"Crocodile du Nil", t:"sbire", atk:3, vie:3, n:3, syms:{fav:3}},
+      jeune:{nom:"Jeune crocodile", t:"sbire", atk:2, vie:2, mots:["rapidite"], n:3, syms:{ruse:3}},
+      noye:{nom:"Mort noyé", t:"sbire", atk:2, vie:3, n:1, syms:{essor:1}},
+      hippo:{nom:"Hippopotame furieux", t:"elite", atk:4, vie:6, mots:["provocation"], n:1, chaqueTour:{soinFleau:1}, syms:{essor:1}},
+      eaux:{nom:"Eaux montantes", t:"danger", n:2, d:{degHeros:1}, prix:{or:3}, syms:{ruse:2}},
+      vase:{nom:"Vase du fleuve", t:"danger", n:1, d:{surcoutPremier:1}, prix:{puissance:2}, syms:{ruse:1}},
+      lame:{nom:"Lame de fond", t:"action", n:2, e:{deg:2, cible:"plusFaible"}, syms:{ruse:2}},
+      sousleau:{nom:"Attaque sous l’eau", t:"action", n:1, e:{deg:4, cible:"heros"}, syms:{fav:1}},
+      maree:{nom:"Marée noire", t:"action", n:1, e:{pose:["jeune", 2]}, syms:{essor:1}},
+      sombres:{nom:"Eaux plus sombres", t:"maitrise", n:2, m:{fureur:1}, syms:{essor:2}}},
     repl:{debut:"La barque est lourde… elle coulera.", palier:["Les eaux montent !"], defaite:"Le jour revient toujours…"}},
-  gardien: {nom:"Le gardien de la 5e porte", lieu:"Le lac de feu", pantheon:"egy", rang:"3A", heure:"5e heure", pv:184, fureur:[1, 2], maitrises:[2], paliers:["Le gardien", "La porte embrasée"], fav:"essor", regle:{feu:1}, regleTexte:"Le feu : les sbires du Fléau ont Résistance.", plateauMax:[3, 4], zoneMaitrises:75,
+  gardien: {nom:"Le gardien de la 5e porte", lieu:"Le lac de feu", pantheon:"egy", rang:"3A", heure:"5e heure", pv:152, fureur:[1, 2], maitrises:[2], paliers:["Le gardien", "La porte embrasée"], fav:"essor", regle:{feu:1}, regleTexte:"Le feu : les sbires du Fléau ont Résistance.", plateauMax:[2, 3], zoneMaitrises:75,
     cap:{essor:{nom:"Herse de flammes", e:[{herse:{atk:0, vie:2}}, {herse:{atk:1, vie:2}}]}, frappe:{nom:"Langues de feu", e:[{deg:1, cible:"tous"}, [{deg:1, cible:"tous"}, {deg:2, cible:"heros"}]]}, ruse:{nom:"Question du gardien", e:[{defausseHasard:1}, {defausseHasard:1}]}},
     cartes:{
-      flamme:{nom:"Flamme gardienne", t:"sbire", atk:1, vie:3, n:3, sym:"frappe"},
-      demon:{nom:"Démon du lac", t:"sbire", atk:1, vie:3, n:3, sym:"fav"},
-      babouin:{nom:"Babouin de feu", t:"sbire", atk:2, vie:2, n:2, sym:"ruse"},
-      porte:{nom:"Porte de feu", t:"elite", atk:0, vie:8, mots:["provocation"], n:1, sym:"fav", chaqueTour:{deg:1, cible:"heros"}},
-      chaleur:{nom:"Chaleur du lac", t:"danger", n:2, d:{orMoins:1}, prix:{puissance:2}},
-      nom:{nom:"Nom secret", t:"danger", n:1, d:{interditPlusChere:1}, prix:{or:3}},
-      jet:{nom:"Jet de flammes", t:"action", n:2, e:{deg:3, cible:"plusForte"}, sym:"frappe"},
-      brasier:{nom:"Brasier", t:"action", n:1, e:[{deg:2, cible:"heros"}, {deg:1, cible:"tous"}], sym:"frappe"},
-      reveil:{nom:"Réveil des gardiens", t:"action", n:1, e:{pose:["flamme", 2]}, sym:"fav"},
-      purification:{nom:"Purification", t:"action", n:1, e:{soinFleau:4}, sym:"fav"},
-      cle:{nom:"Clé de la porte", t:"maitrise", n:2, m:{fureur:1}}},
+      flamme:{nom:"Flamme gardienne", t:"sbire", atk:1, vie:3, n:3, syms:{frappe:3}},
+      demon:{nom:"Démon du lac", t:"sbire", atk:1, vie:3, n:3, syms:{fav:3}},
+      babouin:{nom:"Babouin de feu", t:"sbire", atk:1, vie:2, n:2, syms:{ruse:2}},
+      porte:{nom:"Porte de feu", t:"elite", atk:0, vie:8, mots:["provocation"], n:1, chaqueTour:{deg:1, cible:"heros"}, syms:{fav:1}},
+      chaleur:{nom:"Chaleur du lac", t:"danger", n:2, d:{orMoins:1}, prix:{puissance:2}, syms:{ruse:2}},
+      nom:{nom:"Nom secret", t:"danger", n:1, d:{interditPlusChere:1}, prix:{or:3}, syms:{ruse:1}},
+      jet:{nom:"Jet de flammes", t:"action", n:2, e:{deg:3, cible:"plusForte"}, syms:{frappe:2}},
+      brasier:{nom:"Brasier", t:"action", n:1, e:[{deg:2, cible:"heros"}, {deg:1, cible:"tous"}], syms:{frappe:1}},
+      reveil:{nom:"Réveil des gardiens", t:"action", n:1, e:{pose:["flamme", 2]}, syms:{fav:1}},
+      purification:{nom:"Purification", t:"action", n:1, e:{soinFleau:4}, syms:{fav:1}},
+      cle:{nom:"Clé de la porte", t:"maitrise", n:2, m:{fureur:1}, syms:{essor:2}}},
     repl:{debut:"Dis-moi mon nom, ou brûle.", palier:["Le lac s’embrase !"], defaite:"Passe, seigneur des morts. La porte est à toi."}},
   scorpions: {nom:"La nuée de scorpions", zoneMaitrises:75, lieu:"Les sables de Sokar", pantheon:"egy", rang:"2B", heure:"3e heure", pv:30, fureur:[0, 1], maitrises:[2], paliers:["L’essaim", "La nuée"], fav:"frappe", objectif:{type:"detruire", carte:"nid", n:3}, regle:{sables:1}, regleTexte:"Les sables : -1 or au premier tour qui suit chaque mélange de votre deck.", plateauMax:[5, 6],
     cap:{frappe:{nom:"Piqûres", e:[{degParScorpion:4}, {degParScorpion:6}]}, ruse:{nom:"Venin", e:[{atkTemp:{cible:"plusForte", v:2}}, {atkTemp:{cible:"plusForte", v:3}}]}, essor:{nom:"Éclosion", e:[{eclosion:0}, {eclosion:1}]}},
     cartes:{
-      nid:{nom:"Nid de scorpions", t:"elite", atk:0, vie:40, mots:["provocation"], n:0},
-      scorpion:{nom:"Scorpion", t:"sbire", atk:1, vie:1, mots:["rapidite"], n:3, sym:"fav", scorpion:true},
-      desert:{nom:"Scorpion du désert", t:"sbire", atk:2, vie:2, n:3, sym:"ruse", scorpion:true},
-      geant:{nom:"Scorpion géant", t:"sbire", atk:3, vie:4, n:1, sym:"essor", scorpion:true},
-      sables:{nom:"Sables mouvants", t:"danger", n:2, d:{plusChereBloquee:1}, prix:{or:3}},
-      nuee:{nom:"Nuée", t:"action", n:2, e:{pose:["scorpion", 2]}, sym:"essor"},
-      dard:{nom:"Dard empoisonné", t:"action", n:2, e:{deg:2, cible:"heros"}, sym:"fav"},
-      ponte:{nom:"Ponte", t:"action", n:1, e:{soinNid:3}, sym:"essor"},
-      engourdissement:{nom:"Engourdissement", t:"action", n:1, e:{epuise:{cible:"plusForte", tours:1}}, sym:"ruse"},
-      essaim:{nom:"Essaim grandissant", t:"maitrise", n:2, m:{fureur:1}}},
+      nid:{nom:"Nid de scorpions", t:"elite", atk:0, vie:40, mots:["provocation"], n:0, syms:{}},
+      scorpion:{nom:"Scorpion", t:"sbire", atk:1, vie:1, mots:["rapidite"], n:3, scorpion:true, syms:{fav:3}},
+      desert:{nom:"Scorpion du désert", t:"sbire", atk:2, vie:2, n:3, scorpion:true, syms:{ruse:3}},
+      geant:{nom:"Scorpion géant", t:"sbire", atk:3, vie:4, n:1, scorpion:true, syms:{essor:1}},
+      sables:{nom:"Sables mouvants", t:"danger", n:2, d:{plusChereBloquee:1}, prix:{or:3}, syms:{ruse:2}},
+      nuee:{nom:"Nuée", t:"action", n:2, e:{pose:["scorpion", 2]}, syms:{essor:2}},
+      dard:{nom:"Dard empoisonné", t:"action", n:2, e:{deg:2, cible:"heros"}, syms:{fav:2}},
+      ponte:{nom:"Ponte", t:"action", n:1, e:{soinNid:3}, syms:{essor:1}},
+      engourdissement:{nom:"Engourdissement", t:"action", n:1, e:{epuise:{cible:"plusForte", tours:1}}, syms:{ruse:1}},
+      essaim:{nom:"Essaim grandissant", t:"maitrise", n:2, m:{fureur:1}, syms:{essor:2}}},
     repl:{debut:"Le sable grouille…", palier:["Les nids s’agitent."], defaite:"Tu connais le chemin, maintenant. Je t’accompagne. (Anubis)"}},
-  serket: {nom:"Serket corrompue", lieu:"La caverne de Sokar", pantheon:"egy", rang:"3B", heure:"5e heure", pv:235, fureur:[0, 1], maitrises:[2], paliers:["Serket", "Serket dévorée par le venin"], fav:"frappe", regle:{venin:1}, regleTexte:"Le venin : au début de votre tour, chacune de vos créatures blessées perd 1 PV de plus.", plateauMax:[3, 4], zoneMaitrises:75,
+  serket: {nom:"Serket corrompue", lieu:"La caverne de Sokar", pantheon:"egy", rang:"3B", heure:"5e heure", pv:216, fureur:[0, 0], maitrises:[2], paliers:["Serket", "Serket dévorée par le venin"], fav:"frappe", regle:{venin:1}, regleTexte:"Le venin : au début de votre tour, chacune de vos créatures blessées perd 1 PV de plus.", plateauMax:[2, 3], zoneMaitrises:75,
     cap:{frappe:{nom:"Dard", e:[{deg:3, cible:"heros"}, {deg:4, cible:"heros"}]}, ruse:{nom:"Paralysie", e:[{epuise:{cible:"plusForte", tours:2}}, {epuise:{cible:"deuxPlusFortes", tours:2}}]}, essor:{nom:"Mue", e:[{soinFleau:3}, [{soinFleau:4}, {pose:["scorpion", 1]}]]}},
     cartes:{
-      scorpion:{nom:"Scorpion", t:"sbire", atk:2, vie:1, mots:["rapidite"], n:3, sym:"fav", scorpion:true},
-      desert:{nom:"Scorpion du désert", t:"sbire", atk:3, vie:2, n:3, sym:"essor", scorpion:true},
-      pretresse:{nom:"Prêtresse corrompue", t:"sbire", atk:3, vie:4, n:2, sym:"ruse"},
-      noir:{nom:"Scorpion noir", t:"elite", atk:5, vie:5, mots:["provocation"], n:1, sym:"fav", chaqueTour:{deg:1, cible:"heros"}},
-      poison:{nom:"Poison lent", t:"danger", n:2, d:{degHeros:1}, prix:{or:3}},
-      engourdissement:{nom:"Engourdissement", t:"danger", n:1, d:{atkMoins:1}, prix:{puissance:2}},
-      venin:{nom:"Venin", t:"action", n:2, e:{deg:2, cible:"plusForte"}, sym:"ruse"},
-      etreinte:{nom:"Étreinte de Serket", t:"action", n:1, e:{malediction:1}, sym:"fav"},
-      appel:{nom:"Appel de la nuée", t:"action", n:1, e:{pose:["scorpion", 2]}, sym:"essor"},
-      sang:{nom:"Sang froid", t:"action", n:1, e:{soinFleau:4}, sym:"essor"},
-      venapo:{nom:"Venin d’Apophis", t:"maitrise", n:2, m:{fureur:1}}},
+      scorpion:{nom:"Scorpion", t:"sbire", atk:2, vie:1, mots:["rapidite"], n:3, scorpion:true, syms:{fav:3}},
+      desert:{nom:"Scorpion du désert", t:"sbire", atk:3, vie:2, n:3, scorpion:true, syms:{essor:3}},
+      pretresse:{nom:"Prêtresse corrompue", t:"sbire", atk:3, vie:4, n:2, syms:{ruse:2}},
+      noir:{nom:"Scorpion noir", t:"elite", atk:5, vie:5, mots:["provocation"], n:1, chaqueTour:{deg:1, cible:"heros"}, syms:{fav:1}},
+      poison:{nom:"Poison lent", t:"danger", n:2, d:{degHeros:1}, prix:{or:3}, syms:{ruse:2}},
+      engourdissement:{nom:"Engourdissement", t:"danger", n:1, d:{atkMoins:1}, prix:{puissance:2}, syms:{ruse:1}},
+      venin:{nom:"Venin", t:"action", n:2, e:{deg:2, cible:"plusForte"}, syms:{ruse:2}},
+      etreinte:{nom:"Étreinte de Serket", t:"action", n:1, e:{malediction:1}, syms:{fav:1}},
+      appel:{nom:"Appel de la nuée", t:"action", n:1, e:{pose:["scorpion", 2]}, syms:{essor:1}},
+      sang:{nom:"Sang froid", t:"action", n:1, e:{soinFleau:4}, syms:{essor:1}},
+      venapo:{nom:"Venin d’Apophis", t:"maitrise", n:2, m:{fureur:1}, syms:{essor:2}}},
     repl:{debut:"Je protégeais les morts… Maintenant je les dévore.", palier:["Le venin d’Apophis coule en moi !"], defaite:"Osiris… libère-moi."}},
-  enfants: {nom:"Les enfants d’Apophis", zoneMaitrises:75, lieu:"Le passage des serpents", pantheon:"egy", rang:"4", heure:"6e heure", pv:380, fureur:[0, 1], maitrises:[2], paliers:["Les serpents", "Le nœud de serpents"], fav:"frappe", objectif:{type:"proteger", allie:{nom:"Râ", atk:0, vie:95, mots:["provocation"]}}, regle:{serpents:1}, regleTexte:"Les serpents : les sbires du Fléau ont Rapidité.", plateauMax:[3, 4],
+  enfants: {nom:"Les enfants d’Apophis", zoneMaitrises:75, lieu:"Le passage des serpents", pantheon:"egy", rang:"4", heure:"6e heure", pv:472, fureur:[0, 1], maitrises:[2], paliers:["Les serpents", "Le nœud de serpents"], fav:"frappe", objectif:{type:"proteger", allie:{nom:"Râ", atk:0, vie:155, mots:["provocation"]}}, regle:{serpents:1}, regleTexte:"Les serpents : les sbires du Fléau ont Rapidité.", plateauMax:[3, 4],
     cap:{frappe:{nom:"Étreinte", e:[{deg:1, cible:"allie"}, {deg:2, cible:"allie"}]}, ruse:{nom:"Venin noir", e:[{perdProvoc:"plusFaible"}, {perdProvoc:"toutes"}]}, essor:{nom:"Mue", e:[{pose:["nil", 1]}, {pose:["nil", 2]}]}},
     cartes:{
-      nil:{nom:"Serpent du Nil", t:"sbire", atk:1, vie:1, n:3, sym:"fav"},
-      vipere:{nom:"Vipère des ténèbres", t:"sbire", atk:1, vie:3, n:3, sym:"ruse"},
-      geant:{nom:"Serpent géant", t:"sbire", atk:2, vie:4, n:1, sym:"essor"},
-      gueule:{nom:"Gueule d’Apophis", t:"elite", atk:2, vie:6, mots:["provocation"], n:1, sym:"fav", chaqueTour:{deg:1, cible:"allie"}},
-      ombre:{nom:"Ombre du serpent", t:"danger", n:2, d:{orMoins:1}, prix:{puissance:2}},
-      nuit:{nom:"Nuit sans étoiles", t:"danger", n:1, d:{soinAllieInterdit:1}, prix:{or:3}},
-      morsure:{nom:"Morsure sournoise", t:"action", n:2, e:{deg:1, cible:"allie"}, sym:"fav"},
-      noeud:{nom:"Nœud de serpents", t:"action", n:1, e:{pose:["nil", 2]}, sym:"essor"},
-      sifflement:{nom:"Sifflement", t:"action", n:1, e:{epuise:{cible:"deuxPlusFortes", tours:1}}, sym:"ruse"},
-      eveil:{nom:"Le serpent s’éveille", t:"maitrise", n:2, m:{fureur:1}}},
+      nil:{nom:"Serpent du Nil", t:"sbire", atk:1, vie:1, n:3, syms:{fav:3}},
+      vipere:{nom:"Vipère des ténèbres", t:"sbire", atk:1, vie:3, n:3, syms:{ruse:3}},
+      geant:{nom:"Serpent géant", t:"sbire", atk:2, vie:4, n:1, syms:{essor:1}},
+      gueule:{nom:"Gueule d’Apophis", t:"elite", atk:2, vie:6, mots:["provocation"], n:1, chaqueTour:{deg:1, cible:"allie"}, syms:{fav:1}},
+      ombre:{nom:"Ombre du serpent", t:"danger", n:2, d:{orMoins:1}, prix:{puissance:2}, syms:{ruse:2}},
+      nuit:{nom:"Nuit sans étoiles", t:"danger", n:1, d:{soinAllieInterdit:1}, prix:{or:3}, syms:{ruse:1}},
+      morsure:{nom:"Morsure sournoise", t:"action", n:2, e:{deg:1, cible:"allie"}, syms:{fav:2}},
+      noeud:{nom:"Nœud de serpents", t:"action", n:1, e:{pose:["nil", 2]}, syms:{essor:1}},
+      sifflement:{nom:"Sifflement", t:"action", n:1, e:{epuise:{cible:"deuxPlusFortes", tours:1}}, syms:{ruse:1}},
+      eveil:{nom:"Le serpent s’éveille", t:"maitrise", n:2, m:{fureur:1}, syms:{essor:2}}},
     repl:{debut:"Père a faim.", palier:["Il arrive !"], defaite:"Apophis m’attend à la dernière porte. Il nous faut un allié digne de ce combat. (Râ)"}},
-  seth: {nom:"Seth, seigneur du chaos", lieu:"La forteresse rouge", pantheon:"egy", rang:"5A", heure:"9e heure", pv:195, fureur:[0, 1], maitrises:[2], paliers:["Seth", "Seth à la couronne rouge"], fav:"frappe", regle:{chaos:1}, regleTexte:"Le chaos : à chaque changement de palier, le marché est renouvelé.", plateauMax:[3, 3], zoneMaitrises:75,
+  seth: {nom:"Seth, seigneur du chaos", lieu:"La forteresse rouge", pantheon:"egy", rang:"5A", heure:"9e heure", pv:160, fureur:[0, 0], maitrises:[2], paliers:["Seth", "Seth à la couronne rouge"], fav:"frappe", regle:{chaos:1}, regleTexte:"Le chaos : à chaque changement de palier, le marché est renouvelé.", plateauMax:[2, 2], zoneMaitrises:75,
     cap:{frappe:{nom:"Lance rouge", e:[{deg:3, cible:"plusChere"}, [{deg:4, cible:"plusChere"}, {deg:1, cible:"heros"}]]}, ruse:{nom:"Tempête de sable", e:[{defausseHasard:1}, {defausseHasard:2}]}, essor:{nom:"Fils du désert", e:[{pose:["guerrier", 1]}, {pose:["guerrier", 2]}]}},
     cartes:{
-      guerrier:{nom:"Guerrier de Seth", t:"sbire", atk:1, vie:3, n:3, sym:"fav"},
-      bete:{nom:"Bête de Seth", t:"sbire", atk:1, vie:2, mots:["rapidite"], n:3, sym:"ruse"},
-      hippo:{nom:"Hippopotame rouge", t:"sbire", atk:1, vie:5, n:2, sym:"essor"},
-      garde:{nom:"Garde rouge", t:"elite", atk:2, vie:7, mots:["provocation", "resistance"], n:1, sym:"fav", chaqueTour:{deg:1, cible:"heros"}},
-      vent:{nom:"Vent du désert", t:"danger", n:2, d:{piocheMoins:1}, prix:{or:3}},
-      jalousie:{nom:"Jalousie", t:"danger", n:1, d:{orMoins:1}, prix:{puissance:2}},
-      coup:{nom:"Coup de lance", t:"action", n:2, e:{deg:4, cible:"plusForte"}, sym:"fav"},
-      demembrement:{nom:"Démembrement", t:"action", n:1, e:{malediction:1}, sym:"ruse"},
-      chaos:{nom:"Chaos", t:"action", n:1, e:{renouveleMarche:1}, sym:"ruse"},
-      rage:{nom:"Rage du frère", t:"action", n:1, e:{soinFleau:4}, sym:"essor"},
-      couronne:{nom:"Couronne rouge", t:"maitrise", n:2, m:{fureur:1}}},
+      guerrier:{nom:"Guerrier de Seth", t:"sbire", atk:1, vie:3, n:3, syms:{fav:3}},
+      bete:{nom:"Bête de Seth", t:"sbire", atk:1, vie:2, mots:["rapidite"], n:3, syms:{ruse:3}},
+      hippo:{nom:"Hippopotame rouge", t:"sbire", atk:1, vie:5, n:2, syms:{essor:2}},
+      garde:{nom:"Garde rouge", t:"elite", atk:1, vie:7, mots:["provocation", "resistance"], n:1, chaqueTour:{deg:1, cible:"heros"}, syms:{fav:1}},
+      vent:{nom:"Vent du désert", t:"danger", n:2, d:{piocheMoins:1}, prix:{or:3}, syms:{ruse:2}},
+      jalousie:{nom:"Jalousie", t:"danger", n:1, d:{orMoins:1}, prix:{puissance:2}, syms:{ruse:1}},
+      coup:{nom:"Coup de lance", t:"action", n:2, e:{deg:4, cible:"plusForte"}, syms:{fav:2}},
+      demembrement:{nom:"Démembrement", t:"action", n:1, e:{malediction:1}, syms:{ruse:1}},
+      chaos:{nom:"Chaos", t:"action", n:1, e:{renouveleMarche:1}, syms:{ruse:1}},
+      rage:{nom:"Rage du frère", t:"action", n:1, e:{soinFleau:4}, syms:{essor:1}},
+      couronne:{nom:"Couronne rouge", t:"maitrise", n:2, m:{fureur:1}, syms:{essor:2}}},
     repl:{debut:"Frère. Tu es revenu d’entre les morts pour me supplier ?", palier:["Je t’ai déjà tué une fois !"], defaite:"Tu m’as battu. Alors je combattrai à tes côtés, une nuit. Une seule."}},
   sekhmet: {nom:"Sekhmet déchaînée", zoneMaitrises:75, lieu:"Le temple de la lionne", pantheon:"egy", rang:"5B", heure:"9e heure", pv:40, pvMin:1, fureur:[2, 2], maitrises:[2], paliers:["La lionne", "L’Œil de Râ"], fav:"frappe", objectif:{type:"apaiser", tours:30, bieres:3}, regle:{colere:6}, regleTexte:"La colère : sa Fureur augmente de 1 à chaque tour (6 au plus). Chaque Bière rouge achetée la fait baisser de 2 ; la 3e l’apaise. Ses PV ne descendent pas sous 1.", marche:[["biere", 3]], plateauMax:[3, 4],
     cap:{frappe:{nom:"Griffes", e:[[{deg:2, cible:"plusForte"}, {deg:1, cible:"heros"}], [{deg:3, cible:"plusForte"}, {deg:2, cible:"heros"}]]}, ruse:{nom:"Soif", e:[{biereSurcout:1}, {biereSurcout:2}]}, essor:{nom:"Rugissement", e:[{fureur:1}, {fureur:2}]}},
     cartes:{
-      lionne:{nom:"Lionne de Sekhmet", t:"sbire", atk:2, vie:2, mots:["rapidite"], n:3, sym:"fav"},
-      lionceau:{nom:"Lionceau", t:"sbire", atk:1, vie:2, n:3, sym:"essor"},
-      pretre:{nom:"Prêtre de la lionne", t:"sbire", atk:1, vie:4, n:2, sym:"ruse"},
-      alpha:{nom:"Lionne alpha", t:"elite", atk:3, vie:6, mots:["provocation"], n:1, sym:"fav", chaqueTour:{deg:1, cible:"heros"}},
-      chaleur:{nom:"Chaleur rouge", t:"danger", n:2, d:{degHeros:1}, prix:{or:3}},
-      sang:{nom:"Sang sur le Nil", t:"danger", n:1, d:{orMoins:1}, prix:{puissance:2}},
-      bond:{nom:"Bond de la lionne", t:"action", n:2, e:{deg:3, cible:"plusChere"}, sym:"fav"},
-      carnage:{nom:"Carnage", t:"action", n:1, e:{deg:2, cible:"tous"}, sym:"fav"},
-      ivresse:{nom:"Ivresse de sang", t:"action", n:1, e:{soinFleau:4}, sym:"essor"},
-      chasse:{nom:"Chasse", t:"action", n:1, e:{pose:["lionceau", 2]}, sym:"essor"},
-      oeil:{nom:"Œil brûlant", t:"maitrise", n:2, m:{sbireAtk:1}},
+      lionne:{nom:"Lionne de Sekhmet", t:"sbire", atk:2, vie:2, mots:["rapidite"], n:3, syms:{fav:3}},
+      lionceau:{nom:"Lionceau", t:"sbire", atk:1, vie:2, n:3, syms:{essor:3}},
+      pretre:{nom:"Prêtre de la lionne", t:"sbire", atk:1, vie:4, n:2, syms:{ruse:2}},
+      alpha:{nom:"Lionne alpha", t:"elite", atk:3, vie:6, mots:["provocation"], n:1, chaqueTour:{deg:1, cible:"heros"}, syms:{fav:1}},
+      chaleur:{nom:"Chaleur rouge", t:"danger", n:2, d:{degHeros:1}, prix:{or:3}, syms:{ruse:2}},
+      sang:{nom:"Sang sur le Nil", t:"danger", n:1, d:{orMoins:1}, prix:{puissance:2}, syms:{ruse:1}},
+      bond:{nom:"Bond de la lionne", t:"action", n:2, e:{deg:3, cible:"plusChere"}, syms:{fav:2}},
+      carnage:{nom:"Carnage", t:"action", n:1, e:{deg:2, cible:"tous"}, syms:{fav:1}},
+      ivresse:{nom:"Ivresse de sang", t:"action", n:1, e:{soinFleau:4}, syms:{essor:1}},
+      chasse:{nom:"Chasse", t:"action", n:1, e:{pose:["lionceau", 2]}, syms:{essor:1}},
+      oeil:{nom:"Œil brûlant", t:"maitrise", n:2, m:{sbireAtk:1}, syms:{essor:2}},
       biere:{nom:"Bière rouge", t:"marche", prix:4, effet:{soin:3}, n:0}},
     repl:{debut:"Les hommes ont encore péché. Je les dévorerai tous.", palier:["Je suis l’Œil de Râ !"], defaite:"Ma colère dort… pour l’instant. Montre-moi ce serpent."}},
-  apophis: {nom:"Apophis, le serpent du chaos", lieu:"La dernière porte", pantheon:"egy", rang:"6", heure:"12e heure", pv:253, fureur:[1, 2, 3], maitrises:[2, 2], paliers:["Le serpent", "Les ténèbres", "La fin du monde"], fav:"frappe", allieChoix:true, regle:{tenebres:1}, regleTexte:"Les ténèbres : une carte du marché sur deux est cachée jusqu’au palier 2.", plateauMax:[3, 4, 5], zoneMaitrises:75,
+  apophis: {nom:"Apophis, le serpent du chaos", lieu:"La dernière porte", pantheon:"egy", rang:"6", heure:"12e heure", pv:216, fureur:[0, 1, 2], maitrises:[2, 2], paliers:["Le serpent", "Les ténèbres", "La fin du monde"], fav:"frappe", allieChoix:true, regle:{tenebres:1}, regleTexte:"Les ténèbres : une carte du marché sur deux est cachée jusqu’au palier 2.", plateauMax:[2, 3, 4], zoneMaitrises:75,
     cap:{frappe:{nom:"Engloutir", e:[{deg:4, cible:"plusChere"}, {deg:5, cible:"plusChere"}, {detruit:"plusChere"}]}, ruse:{nom:"Ténèbres", e:[{piocheMoins:1}, [{piocheMoins:1}, {defausseHasard:1}], {malediction:1}]}, essor:{nom:"Anneaux", e:[{soinFleau:4}, {soinFleau:5}, {pose:["enfant", 2]}]}},
     cartes:{
-      enfant:{nom:"Enfant d’Apophis", t:"sbire", atk:1, vie:2, mots:["rapidite"], n:3, sym:"fav"},
-      serpent:{nom:"Serpent des ténèbres", t:"sbire", atk:2, vie:3, n:3, sym:"ruse"},
-      demon:{nom:"Démon du chaos", t:"sbire", atk:3, vie:4, n:2, sym:"essor"},
-      anneau:{nom:"Anneau d’Apophis", t:"elite", atk:1, vie:8, mots:["provocation"], n:2, sym:"essor", chaqueTour:{soinFleau:1}},
-      nuit:{nom:"Nuit éternelle", t:"danger", n:2, d:{piocheMoins:1}, prix:{or:3}},
-      eclipse:{nom:"Éclipse", t:"danger", n:1, d:{orMoins:1}, prix:{puissance:2}},
-      chaos:{nom:"Chaos primordial", t:"danger", n:1, d:{atkMoins:1}, prix:{puissance:3}},
-      gueule:{nom:"Gueule béante", t:"action", n:2, e:{deg:5, cible:"heros"}, sym:"fav"},
-      avaler:{nom:"Avaler le soleil", t:"action", n:1, e:{bannitMarche:"plusChere"}, sym:"ruse"},
-      constriction:{nom:"Constriction", t:"action", n:1, e:{epuise:{cible:"deuxPlusFortes", tours:1}}, sym:"ruse"},
-      mue:{nom:"Mue des ténèbres", t:"action", n:1, e:{soinFleau:5}, sym:"essor"},
-      nuitfin:{nom:"Nuit sans fin", t:"maitrise", n:4, m:{fureur:1}}},
+      enfant:{nom:"Enfant d’Apophis", t:"sbire", atk:1, vie:2, mots:["rapidite"], n:3, syms:{fav:3}},
+      serpent:{nom:"Serpent des ténèbres", t:"sbire", atk:1, vie:3, n:3, syms:{ruse:3}},
+      demon:{nom:"Démon du chaos", t:"sbire", atk:2, vie:4, n:2, syms:{essor:2}},
+      anneau:{nom:"Anneau d’Apophis", t:"elite", atk:1, vie:8, mots:["provocation"], n:2, chaqueTour:{soinFleau:1}, syms:{essor:2}},
+      nuit:{nom:"Nuit éternelle", t:"danger", n:2, d:{piocheMoins:1}, prix:{or:3}, syms:{ruse:2}},
+      eclipse:{nom:"Éclipse", t:"danger", n:1, d:{orMoins:1}, prix:{puissance:2}, syms:{ruse:1}},
+      chaos:{nom:"Chaos primordial", t:"danger", n:1, d:{atkMoins:1}, prix:{puissance:3}, syms:{ruse:1}},
+      gueule:{nom:"Gueule béante", t:"action", n:2, e:{deg:5, cible:"heros"}, syms:{fav:2}},
+      avaler:{nom:"Avaler le soleil", t:"action", n:1, e:{bannitMarche:"plusChere"}, syms:{ruse:1}},
+      constriction:{nom:"Constriction", t:"action", n:1, e:{epuise:{cible:"deuxPlusFortes", tours:1}}, syms:{ruse:1}},
+      mue:{nom:"Mue des ténèbres", t:"action", n:1, e:{soinFleau:5}, syms:{essor:1}},
+      nuitfin:{nom:"Nuit sans fin", t:"maitrise", n:4, m:{fureur:1}, syms:{essor:4}}},
     repl:{debut:"Chaque nuit, je l’attends. Chaque nuit, il passe. Pas celle-ci.", palier:["Les ténèbres n’ont pas de fin.", "Si je tombe, je reviendrai demain."], defaite:"Si je tombe, je reviendrai demain…"}}
 };
+
+
 
 const odyConf = () => (typeof CONFIG!=="undefined" && CONFIG && CONFIG.odyssees && typeof CONFIG.odyssees==="object") ? CONFIG.odyssees : {};
 const FLEAUX = new Proxy({}, {
@@ -4756,7 +4790,7 @@ const NOMS_SYM_FLEAU = {frappe:"Frappe", ruse:"Ruse", essor:"Essor"};
 const ICONES_SYM_FLEAU = {frappe:"⚔", ruse:"☾", essor:"▲", fav:"★"};
 
 // ----- Identifiants et textes
-const idFleau = (cle, k, jeton) => `fl_${cle}_${k}${jeton ? "_j" : ""}`;
+const idFleau = (cle, k, jeton, sym) => `fl_${cle}_${k}${jeton ? "_j" : ""}${sym ? "~" + sym : ""}`;
 const estFleau = () => !!(S && S.fleau);
 const min1 = t => String(t || "").charAt(0).toLowerCase() + String(t || "").slice(1);
 const nomMin = n => /^(Le|La|Les) /.test(n) ? n.charAt(0).toLowerCase() + n.slice(1) : n;
@@ -4806,8 +4840,24 @@ function texteDangerFleau(d){
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
 const textePrixDanger = p => p.or ? `${p.or} or` : `${p.puissance} puissance`;
-function texteCarteFleau(c, cle){
-  const f = FLEAUX[cle], sym = c.sym ? (c.sym==="fav" ? `★ ${f.cap[f.fav].nom}` : `${NOMS_SYM_FLEAU[c.sym]} : ${f.cap[c.sym].nom}`) : "";
+// Chaque exemplaire d’une carte du Fléau porte un symbole : la carte décrit leur répartition, par ex. {ruse:1, fav:2, frappe:1}
+const ORDRE_SYM = ["frappe", "ruse", "essor", "fav"];
+const SYM_DEFAUT = {danger:"ruse", maitrise:"essor", action:"frappe", sbire:"frappe", elite:"fav"};
+function symsCarte(c){
+  if(!c || c.t==="marche") return {};
+  if(c.syms && typeof c.syms==="object"){ const o = {}; ORDRE_SYM.forEach(x => { const v = Math.max(0, Math.floor(Number(c.syms[x]) || 0)); if(v) o[x] = v; }); return o; }
+  const n = Math.max(0, Math.floor(Number(c.n) || 0));
+  return n ? {[c.sym || SYM_DEFAUT[c.t] || "frappe"]:n} : {};
+}
+const nbCarte = c => c && c.t==="marche" ? Math.max(0, Number(c.n) || 0) : Object.values(symsCarte(c)).reduce((a, b) => a + b, 0);
+function nomSymbole(sym, f){
+  if(!sym || !f || !f.cap) return "";
+  const s = sym==="fav" ? f.fav : sym, cap = f.cap[s];
+  return `${sym==="fav" ? "★ " : ""}${NOMS_SYM_FLEAU[s] || s}${cap ? ` : ${cap.nom}` : ""}`;
+}
+const texteSymsCarte = (c, f) => Object.entries(symsCarte(c)).map(([s, n]) => `${n} ${nomSymbole(s, f)}`).join(", ");
+function texteCarteFleau(c, cle, symUnique){
+  const f = FLEAUX[cle], sym = symUnique ? nomSymbole(symUnique, f) : texteSymsCarte(c, f);
   let t = "";
   if(c.t==="danger") t = `Danger. ${texteDangerFleau(c.d)}. Payez ${textePrixDanger(c.prix)} pendant votre tour pour l’enlever.`;
   else if(c.t==="action") t = `Action du Fléau : ${texteEffetFleau(c.e, cle)}.`;
@@ -4815,7 +4865,7 @@ function texteCarteFleau(c, cle){
   else if(c.t==="elite") t = `Élite du Fléau.${c.chaqueTour ? ` À chaque tour du Fléau : ${min1(texteEffetFleau(c.chaqueTour, cle))}.` : ""}`;
   else if(c.t==="sbire") t = "Sbire du Fléau.";
   else if(c.t==="marche") t = "Apaise Sekhmet : à l’achat, sa Fureur baisse de 2. La 3e achetée l’apaise.";
-  return t + (sym ? ` Symbole : ${sym}.` : "");
+  return t + (sym ? (symUnique ? ` Symbole : ${sym}.` : ` Symboles : ${sym}.`) : "");
 }
 
 // ----- Enregistrement des cartes (non énumérables : invisibles hors du combat)
@@ -4831,6 +4881,10 @@ function enregistrerCartesFleau(cle){
     for(const [k, c] of Object.entries(f.cartes)){
       const img = c.image ? {image:c.image, imageHD:c.imageHD || c.image} : {};
       const base = {nom:c.nom, ...img, fl:{cle, k, t:c.t}, texteFleau:texteCarteFleau(c, cle), typeAffiche:{sbire:"Sbire", elite:"Élite", danger:"Danger", action:"Action", maitrise:"Maîtrise", marche:"Sort"}[c.t]};
+      for(const sym of Object.keys(symsCarte(c))){
+        const variante = {...base, fl:{cle, k, t:c.t, sym}, texteFleau:texteCarteFleau(c, cle, sym)};
+        defs[idFleau(cle, k, false, sym)] = c.t==="sbire" || c.t==="elite" ? {...variante, type:"creature", attaque:c.atk || 0, vie:c.vie || 1, mots:c.mots || []} : {...variante, type:"sort"};
+      }
       if(c.t==="sbire" || c.t==="elite"){
         defs[idFleau(cle, k)] = {...base, type:"creature", attaque:c.atk || 0, vie:c.vie || 1, mots:c.mots || []};
         defs[idFleau(cle, k, true)] = {...base, type:"creature", attaque:c.atk || 0, vie:c.vie || 1, mots:c.mots || [], jeton:true, typeAffiche:"Jeton"};
@@ -4854,7 +4908,7 @@ function construireDeckFleau(cle){
   const f = FLEAUX[cle], maitrises = [], autres = [];
   for(const [k, c] of Object.entries(f.cartes)){
     if(c.t==="marche") continue;
-    for(let i=0;i<(Number(c.n) || 0);i++) (c.t==="maitrise" ? maitrises : autres).push(inst(idFleau(cle, k)));
+    for(const [sym, n] of Object.entries(symsCarte(c))) for(let i=0;i<n;i++) (c.t==="maitrise" ? maitrises : autres).push(inst(idFleau(cle, k, false, sym)));
   }
   // Les Maîtrises sont réparties dans la première partie du deck (zoneMaitrises, en %), une par pile :
   // le Fléau atteint ses paliers pendant le combat, pas après
@@ -4884,7 +4938,7 @@ function deckMarcheFleau(cle, pantheon){
   }
   const hasard = melange(pool).slice(0, Math.max(0, Number(r.aleatoire) || 0));
   const extra = [];
-  Object.entries(f.cartes).forEach(([k, c]) => { if(c.t==="marche") for(let i=0;i<(Number(c.n) || 0);i++) extra.push(idFleau(cle, k)); });
+  Object.entries(f.cartes).forEach(([k, c]) => { if(c.t==="marche") for(let i=0;i<nbCarte(c);i++) extra.push(idFleau(cle, k)); });
   (f.marche || []).forEach(([k, n]) => { if(!f.cartes[k] || !(Number(f.cartes[k].n) > 0)) for(let i=0;i<n;i++) extra.push(idFleau(cle, k)); });
   S.fleau.marcheInfo = {perso:perso.length, hasard:hasard.length, pantheons:autres};
   return melange([...perso, ...hasard, ...extra].map(inst));
@@ -5143,12 +5197,13 @@ function revelerFleau(){
       : `joue ${d.nom} : ${min1(texteEffetFleau(src.e))}`;
     recit(src.t==="maitrise" ? "maitrise" : src.t==="danger" ? "danger" : "revele", `Révèle une carte et ${quoi}.`);
   }
-  if(src.sym && S.vainqueur===null){
-    const s = src.sym==="fav" ? f.fav : src.sym, cap = f.cap[s];
+  const symR = d.fl.sym;
+  if(symR && S.vainqueur===null){
+    const s = symR==="fav" ? f.fav : symR, cap = f.cap[s];
     const e = cap.e[Math.min(S.fleau.palier, cap.e.length - 1)];
-    recit("cap", `${src.sym==="fav" ? "★ " : ""}${NOMS_SYM_FLEAU[s]} : ${cap.nom}. ${texteEffetFleau(e)}.`);
-    log(`${src.sym==="fav" ? "★ " : ""}${NOMS_SYM_FLEAU[s]} : ${cap.nom}.`);
-    S.fleau.derniereCap = {s, fav:src.sym==="fav", n:(S.fleau.derniereCap ? S.fleau.derniereCap.n : 0) + 1};
+    recit("cap", `${symR==="fav" ? "★ " : ""}${NOMS_SYM_FLEAU[s]} : ${cap.nom}. ${texteEffetFleau(e)}.`);
+    log(`${symR==="fav" ? "★ " : ""}${NOMS_SYM_FLEAU[s]} : ${cap.nom}.`);
+    S.fleau.derniereCap = {s, fav:symR==="fav", n:(S.fleau.derniereCap ? S.fleau.derniereCap.n : 0) + 1};
     executerEffetFleau(e);
   }
   nettoyer(); verifierVictoire();
@@ -5652,7 +5707,7 @@ function odyCombats(){
   const r = odyRegles();
   const lignes = Object.entries(FLEAUX).map(([cle, f]) => {
     const ob = f.objectif ? {survivre:`Survivre ${f.objectif.tours} tours`, proteger:f.objectif.tours ? `Protéger ${f.objectif.allie && f.objectif.allie.nom} ${f.objectif.tours} tours` : `Vaincre en protégeant ${f.objectif.allie && f.objectif.allie.nom}`, detruire:`Détruire ${f.objectif.n} élites`, apaiser:`Apaiser (${f.objectif.bieres} Bières ou ${f.objectif.tours} tours)`}[f.objectif.type] || "Vaincre" : "Vaincre";
-    const nb = Object.values(f.cartes).reduce((s, c) => s + (c.t==="marche" ? 0 : Number(c.n) || 0), 0);
+    const nb = Object.values(f.cartes).reduce((s, c) => s + (c.t==="marche" ? 0 : nbCarte(c)), 0);
     return `<tr><td>${imgMini(f.image, f.nom)}</td><td><b>${esc(f.rang || "")}</b></td><td><b>${esc(f.nom)}</b><br><span class="aide">${esc(f.lieu || "")}, ${esc(f.heure || "")}</span></td><td>${f.pv}</td><td>${f.paliers.length}</td><td>${f.fureur.join(" → ")}</td><td>${nb}</td><td>${esc(ob)}</td>
       <td><button type="button" class="btn" data-act="ody-jouer" data-id="${cle}">Jouer</button></td></tr>`;
   }).join("");
@@ -5734,8 +5789,8 @@ function odyCartes(){
   const lignes = Object.entries(FLEAUX).filter(([cle]) => !filtre || cle===filtre).flatMap(([cle, f]) => Object.entries(f.cartes).map(([k, c]) => {
     const stats = c.t==="sbire" || c.t==="elite" ? `${c.atk || 0}/${c.vie || 1}` : c.t==="danger" && c.prix ? `payer ${textePrixDanger(c.prix)}` : c.t==="marche" ? `${c.prix || 0} or` : "";
     const ouvert = sel===`${cle}|${k}`;
-    return `<tr class="${ouvert ? "ouvert" : ""}"><td>${imgMini(c.image, c.nom)}</td><td><b>${esc(c.nom)}</b><br><span class="aide">${esc(f.nom)}</span></td><td>${esc((ODY_TYPES_CARTE.find(([t]) => t===c.t) || [0, c.t])[1])}</td><td>${stats}</td><td>${Number(c.n) || 0}</td>
-      <td>${c.sym ? esc((ODY_SYMBOLES.find(([s]) => s===c.sym) || [0, c.sym])[1]) : ""}</td><td class="ody-texte">${esc(texteCarteFleau(c, cle))}</td>
+    return `<tr class="${ouvert ? "ouvert" : ""}"><td>${imgMini(c.image, c.nom)}</td><td><b>${esc(c.nom)}</b><br><span class="aide">${esc(f.nom)}</span></td><td>${esc((ODY_TYPES_CARTE.find(([t]) => t===c.t) || [0, c.t])[1])}</td><td>${stats}</td><td>${nbCarte(c)}</td>
+      <td class="ody-syms">${c.t==="marche" ? "" : Object.entries(symsCarte(c)).map(([x, n]) => `<span title="${esc(nomSymbole(x, f))}">${n} ${ICONES_SYM_FLEAU[x]}</span>`).join(" ")}</td><td class="ody-texte">${esc(texteCarteFleau(c, cle))}</td>
       <td><button type="button" class="btn second" data-act="ody-carte" data-id="${cle}|${k}">${ouvert ? "Fermer" : "Modifier"}</button></td></tr>
       ${ouvert ? `<tr class="ody-edition"><td colspan="8">${odyEditeurCarte(cle, k)}</td></tr>` : ""}`;
   })).join("");
@@ -5756,12 +5811,14 @@ function odyEditeurCarte(cle, k){
     <div class="ody-champs">
       ${champTexte("Nom", `${P}.nom`, c.nom)}
       ${champSelect("Type", `${P}.t`, c.t, ODY_TYPES_CARTE)}
-      ${c.t==="marche" ? champNombre("Exemplaires dans le marché", `${P}.n`, c.n || 0) : champNombre("Exemplaires dans le deck", `${P}.n`, c.n || 0)}
-      ${c.t!=="maitrise" && c.t!=="marche" && c.t!=="danger" ? champSelect("Symbole", `${P}.sym`, c.sym || "", ODY_SYMBOLES) : ""}
+      ${c.t==="marche" ? champNombre("Exemplaires dans le marché", `${P}.n`, c.n || 0) : ""}
       ${creatureT ? champNombre("Attaque", `${P}.atk`, c.atk || 0) + champNombre("Points de vie", `${P}.vie`, c.vie || 1) : ""}
       ${c.t==="marche" ? champNombre("Prix en or", `${P}.prix`, c.prix || 0) + champNombre("Soin quand on la joue", `${P}.effet.soin`, (c.effet || {}).soin || 0) : ""}
       ${c.t==="danger" ? `<label class="champ"><span>Prix pour l’enlever</span><span class="ody-prix"><input type="number" min="0" step="1" value="${(c.prix || {}).or ?? (c.prix || {}).puissance ?? 2}" data-ody-prix="${cle}|${k}|v"><select data-ody-prix="${cle}|${k}|m"><option value="or" ${(c.prix || {}).puissance ? "" : "selected"}>or</option><option value="puissance" ${(c.prix || {}).puissance ? "selected" : ""}>puissance</option></select></span></label>` : ""}
     </div>
+    ${c.t!=="marche" ? `<fieldset class="ody-symboles"><legend>Exemplaires et symboles : ${nbCarte(c)} dans le deck</legend>
+      ${ORDRE_SYM.map(x => `<label><span>${x==="fav" ? `★ Favorite (${esc(NOMS_SYM_FLEAU[f.fav])} : ${esc(f.cap[f.fav].nom)})` : `${ICONES_SYM_FLEAU[x]} ${esc(nomSymbole(x, f))}`}</span><input type="number" min="0" step="1" value="${symsCarte(c)[x] || 0}" data-ody-sym="${cle}|${k}|${x}"></label>`).join("")}
+      <p class="aide">Chaque exemplaire porte un symbole ; quand il est révélé, il déclenche la capacité correspondante (★ = la favorite).</p></fieldset>` : ""}
     ${creatureT ? `<fieldset class="ody-mots"><legend>Mots-clés</legend>${ODY_MOTS.map(([m, t]) => `<label><input type="checkbox" data-ody-mot="${cle}|${k}|${m}" ${(c.mots || []).includes(m) ? "checked" : ""}> ${t}</label>`).join("")}</fieldset>` : ""}
     ${c.t==="elite" ? `<div><h4>À chaque tour du Fléau</h4>${htmlEffets(cle, `cartes.${k}.chaqueTour`, "effet", f)}</div>` : ""}
     ${c.t==="action" ? `<div><h4>Effet</h4>${htmlEffets(cle, `cartes.${k}.e`, "effet", f)}</div>` : ""}
@@ -5901,7 +5958,7 @@ function actionOdyssee(act, id){
     case "ody-vue": adm.odyVue = id; break;
     case "ody-reinit": if(confirm("Revenir aux valeurs proposées pour ce Fléau ? Vos modifications et ses images seront perdues.")){ delete confOdy().fleaux[id]; sauver(); } break;
     case "ody-carte": adm.odyCarte = adm.odyCarte===id ? "" : id; break;
-    case "ody-carte-ajout": { const f = fleauModifiable(id), k = "c" + Date.now().toString(36); f.cartes[k] = {nom:"Nouvelle carte", t:"sbire", atk:1, vie:1, n:1, sym:"frappe"}; adm.odyCarte = `${id}|${k}`; sauver(); break; }
+    case "ody-carte-ajout": { const f = fleauModifiable(id), k = "c" + Date.now().toString(36); f.cartes[k] = {nom:"Nouvelle carte", t:"sbire", atk:1, vie:1, n:1, syms:{frappe:1}}; adm.odyCarte = `${id}|${k}`; sauver(); break; }
     case "ody-carte-suppr": if(confirm("Supprimer cette carte du Fléau ?")){ const f = fleauModifiable(a); delete f.cartes[b]; adm.odyCarte = ""; sauver(); } break;
     case "ody-eff-ajout": { const f = fleauModifiable(a), l = atomesDepuis(lireChemin(f, b), c); const k0 = Object.keys(ODY_EFFETS[c])[0]; l.push({k:k0, v:1, c:"", carte:Object.keys(f.cartes).find(x => f.cartes[x].t==="sbire")}); ecrireChemin(f, b, effetDepuisAtomes(l, c)); sauver(); break; }
     case "ody-eff-suppr": { const [cle, ch, genre, i] = String(id).split("|"); const f = fleauModifiable(cle), l = atomesDepuis(lireChemin(f, ch), genre); l.splice(Number(i), 1); ecrireChemin(f, ch, effetDepuisAtomes(l, genre)); sauver(); break; }
@@ -5919,7 +5976,7 @@ document.addEventListener("change", e => {
   const d = el.dataset;
   if(d.ody){ (adm.ody || (adm.ody = {}))[d.ody.replace("ody-", "")] = el.value; return; }
   if(d.odySimopt){ (adm.odySimOpts || (adm.odySimOpts = {}))[d.odySimopt] = el.value; return; }
-  if(!(d.odySel || d.odyEff || d.odyMot || d.odyPrix || d.odyObj || d.odyRegle || d.odyPanAjout)) return;
+  if(!(d.odySel || d.odyEff || d.odyMot || d.odyPrix || d.odyObj || d.odyRegle || d.odyPanAjout || d.odySym)) return;
   if(ui.ecran!=="admin" || !accesAdmin()) return;
   if(d.odySel==="filtre"){ adm.odyFiltre = el.value; adm.odyCarte = ""; return renderAdmin(); }
   if(d.odySel){ adm.odyFleau = el.value; return renderAdmin(); }
@@ -5930,6 +5987,10 @@ document.addEventListener("change", e => {
     else if(champ==="v" || champ==="v2") a[champ] = Math.max(0, Math.floor(Number(el.value) || 0));
     else a[champ] = el.value;
     ecrireChemin(f, ch, effetDepuisAtomes(l, genre));
+  } else if(d.odySym){
+    const [cle, k, x] = d.odySym.split("|"), c = fleauModifiable(cle).cartes[k];
+    const o = symsCarte(c); o[x] = Math.max(0, Math.floor(Number(el.value) || 0)); if(!o[x]) delete o[x];
+    c.syms = o; c.n = Object.values(o).reduce((a, b) => a + b, 0); delete c.sym;
   } else if(d.odyMot){
     const [cle, k, m] = d.odyMot.split("|"), c = fleauModifiable(cle).cartes[k];
     c.mots = (c.mots || []).filter(x => x!==m); if(el.checked) c.mots.push(m);
@@ -14565,7 +14626,7 @@ function htmlReglageBruitages(){
 document.addEventListener("input", e => { if(e.target.hasAttribute && e.target.hasAttribute("data-bruitages-volume")){ const p = prefsBruitages(); p.volume = Number(e.target.value); sauverPrefsBruitages(p); } });
 document.addEventListener("change", e => { if(e.target.hasAttribute && e.target.hasAttribute("data-bruitages-volume")) lireSon("carte", {}); });
 
-/* ----- Administration : planning personnel (tâches, échéances) ----- */
+/* ----- Administration : planning personnel (tâches principales, sous-tâches, échéances) ----- */
 async function chargerPlanning(){
   adm.planningCharge = true;
   try { adm.planning = (await rpc("admin_planning")) || []; adm.planningErreur = null; }
@@ -14573,51 +14634,118 @@ async function chargerPlanning(){
   if(ui.ecran==="admin") renderAdmin();
 }
 const joursAvant = d => { if(!d) return null; const a = new Date(); a.setHours(0, 0, 0, 0); return Math.round((new Date(d + "T00:00:00") - a)/864e5); };
-const tachesEnRetard = () => (adm.planning || []).filter(t => !t.fait && t.echeance && joursAvant(t.echeance) < 0).length;
-function texteEcheance(t){
-  const j = joursAvant(t.echeance);
+const memeId = (a, b) => a!=null && b!=null && String(a)===String(b);
+const sousTaches = t => (adm.planning || []).filter(x => memeId(x.parent, t.id))
+  .sort((a, b) => (a.echeance || "9999").localeCompare(b.echeance || "9999") || a.id - b.id);
+// Prochaine sous-tâche à faire (la plus proche échéance) : elle donne l’échéance de la tâche principale
+function prochaineSousTache(t){
+  const r = sousTaches(t).filter(x => !x.fait);
+  return r.find(x => x.echeance) || null;
+}
+const echeanceTache = t => sousTaches(t).length ? (prochaineSousTache(t) || {}).echeance || null : t.echeance;
+// Ce qui compte pour « en retard » et « cette semaine » : sous-tâches et tâches simples encore à faire
+const tachesAFaire = () => { const L = adm.planning || [];
+  return L.filter(t => !t.fait && !L.some(x => memeId(x.parent, t.id)) && !(t.parent!=null && (L.find(p => memeId(p.id, t.parent)) || {}).fait)); };
+const tachesEnRetard = () => tachesAFaire().filter(t => t.echeance && joursAvant(t.echeance) < 0).length;
+const tachesSemaine = () => tachesAFaire().filter(t => t.echeance && joursAvant(t.echeance)>=0 && joursAvant(t.echeance)<=7).length;
+function texteEcheance(d, fait){
+  const j = joursAvant(d);
   if(j===null) return "";
-  if(t.fait) return new Date(t.echeance + "T00:00:00").toLocaleDateString(LOC(), {day:"numeric", month:"short"});
+  if(fait) return new Date(d + "T00:00:00").toLocaleDateString(LOC(), {day:"numeric", month:"short"});
   if(j<0) return `en retard de ${-j} jour${j<-1 ? "s" : ""}`;
   if(j===0) return "aujourd’hui";
   if(j===1) return "demain";
   return `dans ${j} jours`;
 }
+const classeEcheance = (d, fait) => { const j = joursAvant(d); return fait ? "faite" : j===null ? "" : j<0 ? "retard" : j<=3 ? "proche" : ""; };
+const dateCourte = d => new Date(d + "T00:00:00").toLocaleDateString(LOC(), {weekday:"short", day:"numeric", month:"short"});
+// Choix de la tâche principale (dans le panneau Détails)
+function htmlChoixParent(t){
+  if(sousTaches(t).length) return "";
+  const choix = (adm.planning || []).filter(x => x.parent==null && !memeId(x.id, t.id) && (!x.fait || memeId(x.id, t.parent)))
+    .sort((a, b) => a.titre.localeCompare(b.titre, "fr"));
+  return `<label class="tache-parent">Tâche principale :
+    <select data-plan-champ="parent" data-id="${t.id}">
+      <option value="">— aucune (tâche indépendante)</option>
+      ${choix.map(x => `<option value="${x.id}" ${memeId(x.id, t.parent) ? "selected" : ""}>${esc(x.titre)}</option>`).join("")}
+    </select></label>`;
+}
+function htmlDetails(t){
+  const ouverte = memeId(adm.planOuverte, t.id);
+  if(!ouverte && !t.notes) return "";
+  return `<div class="tache-details">
+    <textarea class="tache-notes ${ouverte ? "" : "repliee"}" data-plan-champ="notes" data-id="${t.id}" rows="${ouverte ? 3 : 1}" placeholder="Notes" maxlength="2000">${esc(t.notes || "")}</textarea>
+    ${ouverte ? htmlChoixParent(t) : ""}
+  </div>`;
+}
+function htmlSousTache(s, parent){
+  const ouverte = memeId(adm.planOuverte, s.id);
+  return `<li class="tache sous-tache ${classeEcheance(s.echeance, s.fait)}" data-tache="${s.id}">
+    <input type="checkbox" class="tache-case" data-plan-fait="${s.id}" ${s.fait ? "checked" : ""} aria-label="Sous-tâche terminée">
+    <div class="tache-corps">
+      <div class="sous-ligne">
+        <input type="text" class="tache-titre" data-plan-champ="titre" data-id="${s.id}" value="${esc(s.titre)}" aria-label="Nom de la sous-tâche" maxlength="300">
+        <input type="date" class="tache-date" data-plan-champ="echeance" data-id="${s.id}" value="${esc(s.echeance || "")}" aria-label="Échéance">
+        <span class="tache-delai">${s.echeance ? texteEcheance(s.echeance, s.fait) : "sans date"}</span>
+        <button type="button" class="btn-discret" data-act="plan-notes" data-id="${s.id}" aria-expanded="${ouverte}" title="Notes et tâche principale">${s.notes ? "📝" : "⋯"}</button>
+        <button type="button" class="btn-discret" data-act="plan-suppr" data-id="${s.id}" aria-label="Supprimer la sous-tâche" title="Supprimer">🗑</button>
+      </div>
+      ${htmlDetails(s)}
+    </div>
+  </li>`;
+}
 function htmlTache(t){
-  const j = joursAvant(t.echeance), cls = t.fait ? "faite" : j===null ? "" : j<0 ? "retard" : j<=3 ? "proche" : "";
-  const ouverte = adm.planOuverte===t.id;
-  return `<li class="tache ${cls}" data-tache="${t.id}">
+  const st = sousTaches(t), principale = st.length > 0, ajout = memeId(adm.planSousAjout, t.id);
+  const ech = echeanceTache(t), cls = classeEcheance(ech, t.fait), ouverte = memeId(adm.planOuverte, t.id);
+  const repliee = principale && (adm.planReplie || {})[t.id]!==undefined ? adm.planReplie[t.id] : !!t.fait;
+  const nbFaites = st.filter(s => s.fait).length, proch = principale ? prochaineSousTache(t) : null;
+  const restantes = st.length - nbFaites;
+  let echeanceHtml;
+  if(!principale) echeanceHtml = `<input type="date" class="tache-date" data-plan-champ="echeance" data-id="${t.id}" value="${esc(t.echeance || "")}" aria-label="Échéance">
+        ${t.echeance ? `<span class="tache-delai">${texteEcheance(t.echeance, t.fait)}</span>` : ""}`;
+  else if(proch) echeanceHtml = `<span class="tache-echeance-calc" title="Échéance de la prochaine sous-tâche">📅 ${dateCourte(proch.echeance)} · <span class="tache-delai">${texteEcheance(proch.echeance, t.fait)}</span></span>`;
+  else echeanceHtml = `<span class="tache-echeance-calc">${restantes ? "Sous-tâches sans date" : "Toutes les sous-tâches sont faites"}</span>`;
+  return `<li class="tache ${principale ? "principale" : ""} ${cls}" data-tache="${t.id}">
     <input type="checkbox" class="tache-case" data-plan-fait="${t.id}" ${t.fait ? "checked" : ""} aria-label="Terminée">
     <div class="tache-corps">
       <input type="text" class="tache-titre" data-plan-champ="titre" data-id="${t.id}" value="${esc(t.titre)}" aria-label="Nom de la tâche" maxlength="300">
       <div class="tache-infos">
-        <input type="date" class="tache-date" data-plan-champ="echeance" data-id="${t.id}" value="${esc(t.echeance || "")}" aria-label="Échéance">
-        ${t.echeance ? `<span class="tache-delai">${texteEcheance(t)}</span>` : ""}
+        ${principale ? `<button type="button" class="btn-discret tache-plier" data-act="plan-plier" data-id="${t.id}" aria-expanded="${!repliee}">${repliee ? "▸" : "▾"} ${nbFaites}/${st.length} sous-tâche${st.length>1 ? "s" : ""}</button>` : ""}
+        ${echeanceHtml}
+        ${proch && !t.fait ? `<span class="tache-prochaine" title="Prochaine sous-tâche">→ ${esc(proch.titre)}</span>` : ""}
         <input type="text" class="tache-cat" data-plan-champ="categorie" data-id="${t.id}" value="${esc(t.categorie || "")}" placeholder="Catégorie" list="plan-categories" aria-label="Catégorie" maxlength="60">
+        ${!principale && !t.fait ? `<button type="button" class="btn-discret" data-act="plan-sous-ajout" data-id="${t.id}">＋ Sous-tâche</button>` : ""}
         <button type="button" class="btn-discret" data-act="plan-notes" data-id="${t.id}" aria-expanded="${ouverte}">${t.notes ? "📝 Notes" : "＋ Note"}</button>
         <button type="button" class="btn-discret tache-suppr" data-act="plan-suppr" data-id="${t.id}" aria-label="Supprimer la tâche" title="Supprimer">🗑</button>
       </div>
-      ${ouverte || t.notes ? `<textarea class="tache-notes ${ouverte ? "" : "repliee"}" data-plan-champ="notes" data-id="${t.id}" rows="${ouverte ? 3 : 1}" placeholder="Notes" maxlength="2000">${esc(t.notes || "")}</textarea>` : ""}
+      ${principale ? `<span class="plan-barre petite"><span style="width:${Math.round(nbFaites/st.length*100)}%"></span></span>` : ""}
+      ${htmlDetails(t)}
+      ${principale && !repliee ? `<ul class="sous-taches">${st.map(s => htmlSousTache(s, t)).join("")}</ul>` : ""}
+      ${(principale && !repliee && !t.fait) || ajout ? `<div class="sous-ajout" data-parent="${t.id}">
+        <input type="text" class="sous-nouv-titre" placeholder="Nouvelle sous-tâche, ex. Créer les 3 cartes de saison" maxlength="300" aria-label="Nouvelle sous-tâche">
+        <input type="date" class="sous-nouv-date" aria-label="Échéance de la sous-tâche">
+        <button type="button" class="btn second" data-act="plan-sous-ajouter" data-id="${t.id}">Ajouter</button>
+      </div>` : ""}
     </div>
   </li>`;
 }
 function admPlanning(){
   if(!adm.planningCharge && PROG.pret) chargerPlanning();
   if(!adm.planning) return `<div class="adm-page"><h2>Planning</h2><p class="attente">Chargement…</p></div>`;
-  const toutes = adm.planning, cats = [...new Set(toutes.map(t => t.categorie).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+  const toutes = adm.planning.filter(t => t.parent==null), cats = [...new Set(toutes.map(t => t.categorie).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
   const filtre = adm.planCat || "", voirFaites = !!adm.planFaites;
   const l = toutes.filter(t => !filtre || t.categorie===filtre);
-  const afaire = l.filter(t => !t.fait).sort((a, b) => (a.echeance || "9999").localeCompare(b.echeance || "9999") || a.id - b.id);
+  const e = t => echeanceTache(t), j = t => joursAvant(e(t));
+  const afaire = l.filter(t => !t.fait).sort((a, b) => (e(a) || "9999").localeCompare(e(b) || "9999") || a.id - b.id);
   const faites = l.filter(t => t.fait).sort((a, b) => String(b.fait_le || "").localeCompare(String(a.fait_le || "")));
   const groupe = (titre, liste, cls = "") => liste.length ? `<h3 class="plan-groupe ${cls}">${titre} <span class="aide">${liste.length}</span></h3><ul class="taches">${liste.map(htmlTache).join("")}</ul>` : "";
-  const j = t => joursAvant(t.echeance);
   const total = toutes.length, nbFaites = toutes.filter(t => t.fait).length;
   return `<div class="adm-page adm-planning">
     <h2>Planning</h2>
-    <p class="aide">Votre liste de choses à faire, visible par vous seul. Cliquez sur un nom, une date ou une catégorie pour le modifier ; cochez quand c’est fini.</p>
+    <p class="aide">Votre liste de choses à faire, visible par vous seul. Une tâche peut avoir des sous-tâches (bouton « ＋ Sous-tâche ») : elle prend alors l’échéance de la prochaine sous-tâche à faire. Cliquez sur un nom, une date ou une catégorie pour le modifier ; cochez quand c’est fini.</p>
     ${adm.planningErreur ? `<p style="color:var(--danger)">${esc(adm.planningErreur)}</p>` : ""}
     <div class="plan-ajout">
-      <input type="text" id="plan-nouv-titre" placeholder="Nouvelle tâche, ex. Créer les 3 cartes de la saison 3" maxlength="300" aria-label="Nouvelle tâche">
+      <input type="text" id="plan-nouv-titre" placeholder="Nouvelle tâche, ex. Finaliser la saison 3" maxlength="300" aria-label="Nouvelle tâche">
       <input type="date" id="plan-nouv-date" aria-label="Échéance">
       <input type="text" id="plan-nouv-cat" placeholder="Catégorie" list="plan-categories" maxlength="60" aria-label="Catégorie" value="${esc(filtre)}">
       <button type="button" class="btn" data-act="plan-ajouter">Ajouter</button>
@@ -14627,10 +14755,10 @@ function admPlanning(){
       ${["", ...cats].map(c => `<button type="button" class="btn ${filtre===c ? "" : "second"}" data-act="plan-filtre" data-id="${esc(c)}">${c ? esc(c) : "Toutes"}</button>`).join("")}
     </div>
     <p class="plan-bilan">${nbFaites} / ${total} tâche${total>1 ? "s" : ""} terminée${nbFaites>1 ? "s" : ""}${total ? `<span class="plan-barre"><span style="width:${Math.round(nbFaites/total*100)}%"></span></span>` : ""}</p>
-    ${groupe("En retard", afaire.filter(t => t.echeance && j(t)<0), "retard")}
-    ${groupe("Cette semaine", afaire.filter(t => t.echeance && j(t)>=0 && j(t)<=7))}
-    ${groupe("Plus tard", afaire.filter(t => t.echeance && j(t)>7))}
-    ${groupe("Sans date", afaire.filter(t => !t.echeance))}
+    ${groupe("En retard", afaire.filter(t => e(t) && j(t)<0), "retard")}
+    ${groupe("Cette semaine", afaire.filter(t => e(t) && j(t)>=0 && j(t)<=7))}
+    ${groupe("Plus tard", afaire.filter(t => e(t) && j(t)>7))}
+    ${groupe("Sans date", afaire.filter(t => !e(t)))}
     ${!afaire.length ? `<p class="aide">${filtre ? "Rien à faire dans cette catégorie." : "Rien à faire pour l’instant !"}</p>` : ""}
     ${faites.length ? `<h3 class="plan-groupe"><button type="button" class="lien" data-act="plan-voir-faites">${voirFaites ? "▾" : "▸"} Terminées</button> <span class="aide">${faites.length}</span></h3>
       ${voirFaites ? `<ul class="taches">${faites.map(htmlTache).join("")}</ul>` : ""}` : ""}
@@ -14638,27 +14766,50 @@ function admPlanning(){
 }
 async function enregistrerTache(t){
   try { await rpc("admin_planning_maj", {p:t}); }
-  catch(e) { erreur(e.message); await chargerPlanning(); }
+  catch(e) {
+    erreur(/column|parent/i.test(e.message) ? "Exécutez d’abord le script supabase-planning-sous-taches.sql dans Supabase (SQL Editor, puis Run)." : e.message);
+    await chargerPlanning();
+  }
+}
+function ajouterSousTache(pid){
+  const L = adm.planning || [], p = L.find(x => memeId(x.id, pid)); if(!p) return;
+  const zone = document.querySelector(`.sous-ajout[data-parent="${pid}"]`); if(!zone) return;
+  const ti = zone.querySelector(".sous-nouv-titre"), da = zone.querySelector(".sous-nouv-date");
+  const titre = ti.value.trim();
+  if(!titre){ erreur("Donnez un nom à la sous-tâche."); ti.focus(); return; }
+  const nouv = {titre, echeance:da.value || null, categorie:p.categorie || "", notes:"", parent:p.id};
+  rpc("admin_planning_maj", {p:nouv}).then(n => {
+    adm.planning = [...(adm.planning || []), {...nouv, id:n, fait:false}];
+    adm.planSousAjout = null; adm.planReplie = {...(adm.planReplie || {}), [p.id]:false};
+    renderAdmin();
+    const c = document.querySelector(`.sous-ajout[data-parent="${pid}"] .sous-nouv-titre`); if(c) c.focus();
+  }, e => erreur(/column|parent/i.test(e.message) ? "Exécutez d’abord le script supabase-planning-sous-taches.sql dans Supabase (SQL Editor, puis Run)." : e.message));
 }
 function actionPlanning(act, id){
-  const L = adm.planning || [], t = L.find(x => String(x.id)===String(id));
+  const L = adm.planning || [], t = L.find(x => memeId(x.id, id));
   if(act==="plan-ajouter"){
     const v = k => document.getElementById(k).value.trim();
     const nouv = {titre:v("plan-nouv-titre"), echeance:v("plan-nouv-date") || null, categorie:v("plan-nouv-cat"), notes:""};
     if(!nouv.titre){ erreur("Donnez un nom à la tâche."); document.getElementById("plan-nouv-titre").focus(); return; }
     rpc("admin_planning_maj", {p:nouv}).then(n => {
-      adm.planning = [...L, {...nouv, id:n, fait:false}];
+      adm.planning = [...L, {...nouv, id:n, fait:false, parent:null}];
       renderAdmin();
       const c = document.getElementById("plan-nouv-titre"); if(c) c.focus();
     }, e => erreur(e.message));
     return;
   }
+  if(act==="plan-sous-ajout" && t){ adm.planSousAjout = memeId(adm.planSousAjout, t.id) ? null : t.id; renderAdmin();
+    const c = document.querySelector(`.sous-ajout[data-parent="${t.id}"] .sous-nouv-titre`); if(c) c.focus(); return; }
+  if(act==="plan-sous-ajouter"){ ajouterSousTache(id); return; }
+  if(act==="plan-plier" && t){ const st = sousTaches(t), r = adm.planReplie || {}; const actuel = r[t.id]!==undefined ? r[t.id] : !!t.fait;
+    adm.planReplie = {...r, [t.id]:!actuel}; renderAdmin(); return; }
   if(act==="plan-filtre"){ adm.planCat = id || ""; renderAdmin(); return; }
   if(act==="plan-voir-faites"){ adm.planFaites = !adm.planFaites; renderAdmin(); return; }
-  if(act==="plan-notes"){ adm.planOuverte = adm.planOuverte===t?.id ? null : t?.id; renderAdmin(); const z = document.querySelector(`[data-plan-champ="notes"][data-id="${id}"]`); if(z && adm.planOuverte) z.focus(); return; }
+  if(act==="plan-notes"){ adm.planOuverte = memeId(adm.planOuverte, t?.id) ? null : t?.id; renderAdmin(); const z = document.querySelector(`[data-plan-champ="notes"][data-id="${id}"]`); if(z && adm.planOuverte!=null) z.focus(); return; }
   if(act==="plan-suppr" && t){
-    if(!confirm(`Supprimer la tâche « ${t.titre} » ?`)) return;
-    adm.planning = L.filter(x => x!==t); renderAdmin();
+    const st = sousTaches(t);
+    if(!confirm(st.length ? `Supprimer la tâche « ${t.titre} » et ses ${st.length} sous-tâche${st.length>1 ? "s" : ""} ?` : `Supprimer ${t.parent!=null ? "la sous-tâche" : "la tâche"} « ${t.titre} » ?`)) return;
+    adm.planning = L.filter(x => x!==t && !memeId(x.parent, t.id)); renderAdmin();
     rpc("admin_planning_suppr", {p_id:t.id}).catch(e => { erreur(e.message); chargerPlanning(); });
   }
 }
@@ -14667,24 +14818,42 @@ document.addEventListener("change", e => {
   const el = e.target; if(!el.dataset) return;
   if(el.dataset.planFait){
     const t = (adm.planning || []).find(x => String(x.id)===el.dataset.planFait); if(!t) return;
+    const st = sousTaches(t), restantes = st.filter(s => !s.fait);
+    if(el.checked && restantes.length){
+      if(!confirm(`Il reste ${restantes.length} sous-tâche${restantes.length>1 ? "s" : ""} à faire dans « ${t.titre} ». Tout marquer comme fait ?`)){ el.checked = false; return; }
+      const maintenant = new Date().toISOString();
+      restantes.forEach(s => { s.fait = true; s.fait_le = maintenant; enregistrerTache(s); });
+    }
     t.fait = el.checked; t.fait_le = el.checked ? new Date().toISOString() : null;
-    const li = el.closest(".tache"); if(li) li.classList.add(el.checked ? "vient-finie" : "vient-rouverte");
-    setTimeout(() => renderAdmin(), el.checked ? 450 : 0);
+    const li = el.closest(".tache");
+    // Une sous-tâche reste à sa place (barrée) ; une tâche principale ou simple part dans « Terminées »
+    if(li && t.parent==null) li.classList.add(el.checked ? "vient-finie" : "vient-rouverte");
+    setTimeout(() => renderAdmin(), el.checked && t.parent==null ? 450 : 0);
     enregistrerTache(t);
     return;
   }
   if(el.dataset.planChamp){
     const t = (adm.planning || []).find(x => String(x.id)===el.dataset.id); if(!t) return;
-    const k = el.dataset.planChamp, v = k==="echeance" ? (el.value || null) : el.value.trim();
+    const k = el.dataset.planChamp;
+    if(k==="parent"){
+      const p = el.value ? (adm.planning || []).find(x => String(x.id)===el.value) : null;
+      t.parent = p ? p.id : null; if(p) t.categorie = p.categorie || "";
+      if(p) adm.planReplie = {...(adm.planReplie || {}), [p.id]:false};
+      adm.planOuverte = null; enregistrerTache(t); renderAdmin(); return;
+    }
+    const v = k==="echeance" ? (el.value || null) : el.value.trim();
     if(k==="titre" && !v){ el.value = t.titre; return erreur("Une tâche doit avoir un nom."); }
     if((t[k] || "")===(v || "")) return;
     t[k] = v; enregistrerTache(t);
+    // La catégorie d’une tâche principale s’applique à ses sous-tâches
+    if(k==="categorie") sousTaches(t).forEach(s => { if(s.categorie!==v){ s.categorie = v; enregistrerTache(s); } });
     if(k!=="titre" && k!=="notes") renderAdmin();
   }
 });
 document.addEventListener("keydown", e => {
   if(e.key!=="Enter" || !e.target.closest) return;
   if(e.target.closest(".plan-ajout")){ e.preventDefault(); actionPlanning("plan-ajouter"); return; }
+  const sa = e.target.closest(".sous-ajout"); if(sa){ e.preventDefault(); ajouterSousTache(sa.dataset.parent); return; }
   if(e.target.matches && e.target.matches('input[data-plan-champ]')){ e.preventDefault(); e.target.blur(); }
 });
 
@@ -16213,7 +16382,7 @@ function admAccueil(){
   const R = PROG.adminStats && PROG.adminStats.resume;
   if(PROG.actif && PROG.pret && !PROG.adminStats) chargerAdminStats().then(() => { if(adm.onglet==="accueil") renderAdmin(); }).catch(() => {});
   if(PROG.actif && PROG.pret && !adm.planningCharge) chargerPlanning();
-  const retard = tachesEnRetard(), semaine = (adm.planning || []).filter(t => !t.fait && t.echeance && joursAvant(t.echeance)>=0 && joursAvant(t.echeance)<=7).length;
+  const retard = tachesEnRetard(), semaine = tachesSemaine();
   const absentes = PROG.catalogueServeur ? Object.keys(CARTES).filter(k => !PROG.catalogueServeur.has(k)).length : 0;
   const alertes = PROG.surv && PROG.surv.alertes ? PROG.surv.alertes.filter(a => !a.traite).length : null;
   const sa = Object.entries(CONFIG.saisons || {}).filter(([, s]) => s.active).sort((a, b) => String(a[1].debut).localeCompare(String(b[1].debut)))
