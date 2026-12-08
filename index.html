@@ -1509,19 +1509,20 @@ button.ligne-deck{cursor:pointer} button.ligne-deck:hover{filter:brightness(1.08
 .bonus-2v2.obtenu{border:1px solid #2f9e63;color:#4fd18b}
 .pastille-bonus-2v2{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:99px;color:#2b1a06;background:linear-gradient(180deg,#ffe28a,#e0b13d);font-family:"Alegreya Sans",system-ui,sans-serif;letter-spacing:0;text-transform:none;font-variant:normal}
 .pastille-bonus-2v2.obtenu{color:#e8ffe9;background:#2f9e63}
-.hd-bandeau{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 12px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--table);font-size:14px;color:var(--ink)}
-.hd-bandeau .hd-titre{font-family:"Cinzel",serif;font-weight:700;font-size:15px;letter-spacing:.02em}
-.hd-bandeau .hd-texte{flex:1 1 260px;color:var(--ink-2)}
-.hd-bandeau .hd-suivi{display:inline-flex;align-items:center;gap:8px;font-size:13.5px}
+.hd-bandeau{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;margin:0 0 8px;padding:5px 12px;min-height:34px;border-radius:9px;border:1px solid var(--line);background:var(--table);font-size:13px;line-height:1.25;color:var(--ink);white-space:nowrap;overflow:hidden;cursor:help}
+.hd-bandeau .hd-titre{font-family:"Cinzel",serif;font-weight:700;font-size:13.5px;letter-spacing:.02em;flex:none}
+.hd-bandeau .hd-texte{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--ink-2)}
+.hd-bandeau .hd-compte{flex:none;font-weight:600}
+.hd-bandeau .hd-nb{flex:none}
+.hd-bandeau .hd-pips{flex:none}
 .hd-bandeau.hd-ouverte{border-color:#d9a93a;background:linear-gradient(135deg,rgba(255,214,110,.28),rgba(224,177,61,.12));box-shadow:0 0 0 1px rgba(224,177,61,.35),0 4px 18px rgba(224,177,61,.22)}
 .hd-bandeau.hd-ouverte .hd-titre{color:#9a6a08}
 .hd-bandeau.hd-ouverte .hd-texte{color:var(--ink)}
 .hd-bandeau.hd-obtenu .hd-titre{color:#2f9e63}
 .hd-pips{display:inline-flex;gap:4px}
-.hd-bandeau .hd-note{flex-basis:100%;font-size:12.5px;color:var(--ink-2)}
-.hd-pips span{width:12px;height:12px;border-radius:50%;border:2px solid #d9a93a;background:transparent}
+.hd-pips span{width:10px;height:10px;border-radius:50%;border:2px solid #d9a93a;background:transparent}
 .hd-pips span.plein{background:linear-gradient(180deg,#ffe28a,#e0b13d)}
-.hd-btn{width:auto !important;padding:5px 14px !important;font-size:14px !important}
+.hd-btn{width:auto !important;flex:none;padding:3px 12px !important;font-size:13px !important;min-height:0 !important}
 .hd-fin{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
 .hd-fin.hd-obtenu{color:#2f9e63}
 .quete span.recompense-encre{color:#4a6fd1;font-weight:600}
@@ -9736,6 +9737,7 @@ const champsLegauxManquants = () => CHAMPS_LEGAUX.filter(([k]) => !String(legal(
 const lienLegal = (k, txt) => `<button type="button" class="lien" data-legal="${k}">${txt}</button>`;
 
 function texteLegal(k){
+  if(LANGUE==="en") return texteLegalEn(k);
   const editeur = lg("editeur"), contact = `${lg("email")} ou le bouton 💬 « Me contacter » du jeu`;
   if(k==="mentions") return `
     <h3>Éditeur du jeu</h3>
@@ -9813,7 +9815,7 @@ function ouvrirLegal(k){
   const page = PAGES_LEGALES.some(([x]) => x===k) ? k : "mentions";
   d.innerHTML = `<div class="boite boite-legal" role="dialog" aria-modal="true" aria-label="Informations légales">
     <div class="onglets-legal" role="tablist">${PAGES_LEGALES.map(([x, t]) => `<button type="button" role="tab" aria-selected="${x===page}" class="${x===page ? "actif" : ""}" data-legal="${x}">${t}</button>`).join("")}</div>
-    <div class="texte-legal" lang="fr"><h2>${PAGES_LEGALES.find(([x]) => x===page)[1]}</h2>${texteLegal(page)}
+    <div class="texte-legal" lang="${LANGUE==="en" ? "en" : "fr"}"><h2>${PAGES_LEGALES.find(([x]) => x===page)[1]}</h2>${texteLegal(page)}
       <p class="aide">Dernière mise à jour : ${lg("maj")}.</p></div>
     <div class="actions"><button type="button" class="btn" data-legal-fermer>Fermer</button></div>
   </div>`;
@@ -10143,7 +10145,8 @@ function htmlParrainage(){
   const jusqua = p.saisie_jusqua ? new Date(p.saisie_jusqua).toLocaleString(LOC(), {weekday:"long", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit"}) : "";
   return `<section class="bloc-profil bloc-parrainage">
     <h2>Parrainage</h2>
-    <p class="aide">Invitez vos amis : ils indiquent votre code en créant leur compte (ou dans les 72 heures qui suivent). Dès qu’un ami a terminé <b>5 parties contre l’ordinateur</b> et <b>1 partie classée</b>, vous recevez une récompense dans votre boîte aux lettres.</p>
+    ${LANGUE==="en" ? `<p class="aide">Invite your friends: they enter your code when creating their account (or within the next 72 hours). As soon as a friend has finished <b>5 games against the computer</b> and <b>1 ranked game</b>, you receive a reward in your mailbox.</p>`
+    : `<p class="aide">Invitez vos amis : ils indiquent votre code en créant leur compte (ou dans les 72 heures qui suivent). Dès qu’un ami a terminé <b>5 parties contre l’ordinateur</b> et <b>1 partie classée</b>, vous recevez une récompense dans votre boîte aux lettres.</p>`}
     <div class="parr-code">
       <span class="parr-code-val" data-sans-trad>${esc(p.code)}</span>
       <div class="actions">
@@ -10152,13 +10155,19 @@ function htmlParrainage(){
         ${navigator.share ? `<button type="button" class="btn second" data-act="parr-partager">Partager</button>` : ""}
       </div>
     </div>
-    <ul class="parr-paliers">
+    ${LANGUE==="en" ? `<ul class="parr-paliers">
+      <li><span class="ico-parr">🎁</span>1<sup>st</sup> friend, then the 5<sup>th</sup>, 10<sup>th</sup>, 15<sup>th</sup>…: <b>1 classic booster</b></li>
+      <li><span class="ico-parr">🪙</span>2<sup>nd</sup>, 4<sup>th</sup>, 6<sup>th</sup>… friend: <b>25 gold</b></li>
+      <li><span class="ico-parr">💧</span>3<sup>rd</sup>, 7<sup>th</sup>, 9<sup>th</sup>… friend: <b>10 ink</b></li>
+      <li><span class="ico-parr">👑</span>50<sup>th</sup> friend: <b>one booster of each kind</b> (maximum: 50 friends)</li>
+    </ul>` : ""}
+    <ul class="parr-paliers" ${LANGUE==="en" ? 'style="display:none"' : ""}>
       <li><span class="ico-parr">🎁</span>1<sup>er</sup> ami, puis le 5<sup>e</sup>, le 10<sup>e</sup>, le 15<sup>e</sup>… : <b>1 booster classique</b></li>
       <li><span class="ico-parr">🪙</span>2<sup>e</sup>, 4<sup>e</sup>, 6<sup>e</sup>… ami : <b>25 or</b></li>
       <li><span class="ico-parr">💧</span>3<sup>e</sup>, 7<sup>e</sup>, 9<sup>e</sup>… ami : <b>10 encres</b></li>
       <li><span class="ico-parr">👑</span>50<sup>e</sup> ami : <b>un booster de chaque sorte</b> (maximum : 50 amis)</li>
     </ul>
-    <p class="parr-compte"><b>${p.valides} / ${p.max}</b> ami${p.valides>1 ? "s" : ""} validé${p.valides>1 ? "s" : ""}${p.prochain ? ` · prochaine récompense : <b>${esc(texteCadeauParrainage(p.prochain))}</b>` : " · maximum atteint, merci !"}</p>
+    <p class="parr-compte"><b>${p.valides} / ${p.max}</b> ${LANGUE==="en" ? `friend${p.valides>1 ? "s" : ""} validated` : `ami${p.valides>1 ? "s" : ""} validé${p.valides>1 ? "s" : ""}`}${p.prochain ? `${LANGUE==="en" ? " · next reward: " : " · prochaine récompense : "}<b>${esc(traduire(texteCadeauParrainage(p.prochain)))}</b>` : LANGUE==="en" ? " · maximum reached, thank you!" : " · maximum atteint, merci !"}</p>
     ${filleuls.length ? `<ul class="parr-filleuls">${filleuls.map(x => `<li class="${x.valide ? "valide" : ""}"><b data-sans-trad>${esc(x.pseudo)}</b>
       ${x.valide ? `<span class="parr-ok">✓ Validé${x.cadeau ? ` · ${esc(texteCadeauParrainage(x.cadeau))}` : ""}</span>` : progres(x)}</li>`).join("")}</ul>` : `<p class="aide">Aucun ami parrainé pour l’instant.</p>`}
     ${p.mon_parrain ? `<h3>Votre parrain</h3>
@@ -11856,6 +11865,18 @@ function echelleMenus(){
   return Math.max(1, Math.min(ECHELLE_MAX, Math.floor(z * 100) / 100));
 }
 function zoomer(el, z){ if(!el) return; const v = z && Math.abs(z - 1) > .005 ? String(z) : ""; if(el.style.zoom!==v) el.style.zoom = v; }
+// Accueil sur ordinateur : tout tient dans l’écran, sans ascenseur (réduit si besoin)
+function ajusterAccueil(couche, z){
+  const hall = couche && couche.querySelector(".hall");
+  if(!hall || innerWidth < 900 || innerHeight < 480) return;
+  const bas = () => { let b = 0; hall.querySelectorAll("section, button, a, .lien-hall, p, h2").forEach(e => { const r = e.getBoundingClientRect(); if(r.height) b = Math.max(b, r.bottom); }); return b; };
+  for(let k = 0; k < 5; k++){
+    const b = bas(), dispo = innerHeight - 8;
+    if(b <= dispo + 0.5) break;
+    const zc = parseFloat(couche.style.zoom) || 1;
+    zoomer(couche, Math.max(0.5, Math.floor(zc * dispo / b * 1000) / 1000));
+  }
+}
 function ajusterBureau(){
   const app = document.getElementById("app");
   if(!app) return;
@@ -11868,6 +11889,7 @@ function ajusterBureau(){
     // Menus (hors admin et hors téléphone) : agrandissement par « zoom », qui garde le défilement et les positions justes
     const z = compact || ui.ecran==="admin" ? 1 : echelleMenus();
     zoomer(app, z); zoomer(couche, compact ? 1 : z);
+    ajusterAccueil(couche, compact ? 1 : z);
     ajusterClassement();
     return;
   }
@@ -12060,7 +12082,6 @@ function htmlHall(){
     ${compteIncomplet ? htmlCompte() : ""}
     ${htmlBandeauDefaites()}
     ${htmlBandeauRetour()}
-    ${htmlBandeauBeta()}
     ${htmlBandeauPause()}
     <div class="hall-grille ${PROG.saison ? "avec-saison" : ""}">
       <section class="hall-jouer" aria-labelledby="titre-jouer">
@@ -14655,6 +14676,275 @@ function htmlReglageBruitages(){
 document.addEventListener("input", e => { if(e.target.hasAttribute && e.target.hasAttribute("data-bruitages-volume")){ const p = prefsBruitages(); p.volume = Number(e.target.value); sauverPrefsBruitages(p); } });
 document.addEventListener("change", e => { if(e.target.hasAttribute && e.target.hasAttribute("data-bruitages-volume")) lireSon("carte", {}); });
 
+/* ----- Pages légales en anglais (traduction de la version française, qui fait foi) ----- */
+function texteLegalEn(k){
+  // Champs saisis en français (statut, TVA) : traduits s’ils sont connus
+  const lgT = c => { const v = String(legal()[c] || "").trim(); return v ? esc(traduire(v)) : lg(c); };
+  const editeur = lg("editeur"), contact = `${lg("email")} or the game’s 💬 “Contact me” button`;
+  const note = `<p class="aide"><i>This English translation is provided for convenience. In case of difference, the French version prevails.</i></p>`;
+  if(k==="mentions") return `${note}
+    <h3>Game publisher</h3>
+    <p>${traduire(NOM_JEU)} is published by <b>${editeur}</b>, ${lgT("statut")}.<br>Publication manager: ${lg("responsable")}.<br>
+      SIRET: ${lg("siret")}<br>Address: ${lg("adresse")}<br>Contact: ${lg("email")}<br>${lgT("tva")}</p>
+    <h3>Hosting</h3>
+    <p><b>Game website</b>: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States (GitHub Pages).<br>
+      <b>Accounts and game data</b>: Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapore 049513. Data hosted in the region: ${lg("region")}.<br>
+      <b>Payments</b>: PayPal (Europe) S.à r.l. et Cie, S.C.A., 22-24 Boulevard Royal, L-2449 Luxembourg.</p>
+    <h3>Intellectual property</h3>
+    <p>The game, its name, rules, texts, artwork, music and sounds belong to ${editeur} or to their authors (see the Credits). Any reproduction or reuse without permission is prohibited.</p>
+    <h3>Contact</h3><p>${contact}.</p>`;
+  if(k==="confidentialite") return `${note}
+    <p>This page explains which data ${traduire(NOM_JEU)} uses, why, and how to exercise your rights (General Data Protection Regulation, GDPR).</p>
+    <h3>Data controller</h3><p>${editeur}, ${lg("responsable")}, ${lg("adresse")} — ${lg("email")}.</p>
+    <h3>Data used</h3>
+    <ul>
+      <li><b>Account</b>: email address, username, password (encrypted, never readable by the publisher), creation date.</li>
+      <li><b>Game</b>: collection, decks, gold, ink, games played and their statistics, leaderboard, quests, trophies, friends, challenges, mailbox messages, referrals.</li>
+      <li><b>Security</b>: IP address (kept 12 months at most), anti-cheat alerts, any sanctions.</li>
+      <li><b>Reports and messages</b> you send me, with, for a bug, technical information (screen, browser, latest actions of the game).</li>
+      <li><b>Purchases</b>: offer bought, amount, date, PayPal transaction number and payer’s country, confirmation of being 18 or older for gold. Your bank details are processed only by PayPal: I never have access to them.</li>
+    </ul>
+    <h3>Why, and on what basis</h3>
+    <ul>
+      <li>Running the game and your account: performance of the contract (the terms of use).</li>
+      <li>Security, anti-cheating and moderation: legitimate interest in keeping the game fair.</li>
+      <li>Sales and accounting: performance of the sales contract and legal obligations.</li>
+      <li>Answering your messages: legitimate interest.</li>
+    </ul>
+    <p>No data is sold, or used for advertising or profiling.</p>
+    <h3>How long</h3>
+    <ul>
+      <li>Account and game data: as long as the account exists. You can ask for its deletion at any time; an account inactive for 3 years may be deleted.</li>
+      <li>IP addresses: 12 months at most.</li>
+      <li>Accounting records related to purchases: 10 years (legal obligation), even after the account is deleted.</li>
+    </ul>
+    <h3>Who receives the data</h3>
+    <p>Only the publisher has access to it, along with their technical providers, solely to run the service: Supabase (hosting of accounts and game data), GitHub (website hosting), PayPal (payments, controller of its own processing). Some of these providers are located outside the European Union; transfers are governed by the European Commission’s standard contractual clauses.</p>
+    <h3>Storage on your device (cookies)</h3>
+    <p>The game stores in your browser only what it needs to work: your login session and your settings (language, sound, animations). These are exempt from consent. No advertising tracker or audience measurement tool is used. To display, the game loads fonts and libraries from Google Fonts and jsDelivr: these services technically receive your IP address.</p>
+    <h3>Minors</h3>
+    <p>Players under 15 need a parent’s permission to create an account. Buying gold is reserved for adults.</p>
+    <h3>Your rights</h3>
+    <p>You can ask to access your data, correct it, delete it, receive it in a portable format, or object to its processing: write to ${contact}. You will get an answer within one month. If you believe your rights are not respected, you can lodge a complaint with the CNIL, the French data protection authority (www.cnil.fr).</p>`;
+  if(k==="cgu") return `${note}
+    <p>These terms apply to any use of ${traduire(NOM_JEU)}. Creating an account or playing means you accept them.</p>
+    <h3>1. The game</h3><p>${traduire(NOM_JEU)} is a free online card game published by ${editeur}. It is under development: its content, rules and card balance may change at any time.</p>
+    <h3>2. Your account</h3><p>The account is personal. You are responsible for keeping your password confidential. Your username must not be offensive or misleading, or infringe the rights of others. Players under 15 need a parent’s permission.</p>
+    <h3>3. Code of conduct</h3><p>In particular, the following are prohibited: cheating, using programs or exploiting bugs in the game, creating accounts to abuse referrals or rewards, offensive, hateful or harassing remarks, and selling accounts or game content.</p>
+    <h3>4. Sanctions</h3><p>In case of a breach, the publisher may, depending on its seriousness: issue a warning, suspend the account temporarily or permanently, block access from an IP address, or delete the account. The player concerned can appeal by message.</p>
+    <h3>5. Virtual content</h3><p>Gold, ink, cards, boosters and artwork are virtual content. They are granted to you for personal use in the game, cannot be transferred or exchanged, and have no monetary value: they cannot be converted into money. Gold lets you buy boosters whose content is drawn at random, according to the odds shown in the shop.</p>
+    <h3>6. Availability and liability</h3><p>The publisher does their best to keep the game available and error-free, without being able to guarantee it. They cannot be held liable for an interruption, a loss of data caused by a technical problem beyond their control, or improper use.</p>
+    <h3>7. Personal data</h3><p>See the ${lienLegal("confidentialite", "Privacy")} page.</p>
+    <h3>8. Purchases</h3><p>Purchases are governed by the ${lienLegal("cgv", "general terms of sale")}.</p>
+    <h3>9. Changes and applicable law</h3><p>These terms may be changed; the version in force is the one published in the game. They are governed by French law.</p>
+    <h3>Contact</h3><p>${contact}.</p>`;
+  if(k==="cgv") return `${note}
+    <h3>1. Seller</h3><p>${editeur}, ${lgT("statut")}, ${lg("responsable")}, SIRET ${lg("siret")}, ${lg("adresse")}, ${lg("email")}.</p>
+    <h3>2. Products</h3><p>The shop offers digital content to use in ${traduire(NOM_JEU)}: gold packs (the game currency, used in particular to buy boosters with random content), ink packs (to craft the cards of your choice) and alternative card artwork. Their description and price are shown in the shop before purchase.</p>
+    <h3>3. Prices</h3><p>Prices are shown in euros, all taxes included. ${lgT("tva")}</p>
+    <h3>4. Order</h3><p>To buy: choose the offer, accept these terms and the waiver of the right of withdrawal (article 6), then pay with PayPal (PayPal account or bank card). The order is final once the payment is validated by PayPal. Gold packs are reserved for adults, who confirm it before their first purchase.</p>
+    <h3>5. Payment and delivery</h3><p>Payment is processed securely by PayPal; the publisher never has access to your bank details. The content is credited immediately to your game account, and the purchase appears in your profile (“My purchases”). PayPal sends you a receipt by email.</p>
+    <h3>6. Right of withdrawal</h3><p>In accordance with article L221-28 13° of the French Consumer Code, the 14-day right of withdrawal does not apply to digital content supplied immediately, when the buyer has expressly agreed to this immediate supply and acknowledged losing their right of withdrawal. This agreement is asked for before each purchase.</p>
+    <h3>7. Warranty and problems</h3><p>You benefit from the legal guarantee of conformity for digital content (articles L224-25-12 and following of the French Consumer Code). If a purchase was not credited or does not work, contact ${contact}, giving the PayPal transaction number: the content will be credited or the purchase refunded. A payment disputed or refunded through PayPal leads to the removal of the corresponding content.</p>
+    <h3>8. Suspended or deleted account</h3><p>Purchased content remains tied to your account. If the account is suspended or deleted for a serious breach of the terms of use, content already used is not refunded.</p>
+    <h3>9. Complaints</h3><p>In case of dispute, write to ${contact}: we will look for an amicable solution together.</p>
+    <h3>10. Personal data and applicable law</h3><p>See the ${lienLegal("confidentialite", "Privacy")} page. These terms are governed by French law.</p>`;
+  return "";
+}
+/* ----- Traductions anglaises complémentaires (textes oubliés : fenêtres, compte, boutique, parrainage, partie…) ----- */
+{
+  const nomEn = n => (typeof traduireNom==="function" ? traduireNom(n) : n);
+  const ADJ = {"égyptienne":"Egyptian", "égyptiennes":"Egyptian", "égyptien":"Egyptian", "égyptiens":"Egyptian", "hindoue":"Hindu", "hindoues":"Hindu", "hindou":"Hindu", "hindous":"Hindu",
+    "nordique":"Norse", "nordiques":"Norse", "grecque":"Greek", "grecques":"Greek", "grec":"Greek", "grecs":"Greek", "japonaise":"Japanese", "japonaises":"Japanese", "celte":"Celtic", "celtes":"Celtic"};
+  const adj = a => ADJ[a] || ADJ[String(a).toLowerCase()] || a;
+  const pl = (n, un, plusieurs) => `${n} ${Number(String(n).replace(/\D/g, ""))===1 ? un : plusieurs}`;
+  const motifsAvant = TRAD.en.motifs.length;
+  ajouterTraductions("en", {
+    // Accueil et menus
+    "Mentions légales":"Legal notice", "Confidentialité":"Privacy", "Conditions d’utilisation":"Terms of use", "Conditions de vente":"Terms of sale",
+    "Informations légales":"Legal information", "Couper la musique":"Mute the music", "Activer la musique":"Turn the music on", "Couper les bruitages":"Mute sound effects", "Activer les bruitages":"Turn sound effects on",
+    "Me contacter":"Contact me", "Contacter le créateur du jeu":"Contact the game’s creator", "Contacter le créateur":"Contact the creator",
+    "Signaler un bug":"Report a bug", "🐞 Signaler un bug":"🐞 Report a bug", "💬 Contacter le créateur":"💬 Contact the creator", "Aide":"Help",
+    "Boîte aux lettres":"Mailbox", "Le choc des panthéons":"The clash of pantheons", "Bêta":"Beta", "Soutenir le jeu":"Support the game",
+    // Signaler un bug / contacter
+    "Décrivez ce qui s’est passé et ce que vous attendiez. L’écran en cours, la partie et les dernières actions sont joints automatiquement pour m’aider à corriger.":"Describe what happened and what you expected. The current screen, the game and the latest actions are attached automatically to help me fix it.",
+    "Une idée, une question, un problème avec votre compte ? Écrivez-moi : la réponse arrivera dans votre boîte aux lettres.":"An idea, a question, a problem with your account? Write to me: the answer will arrive in your mailbox.",
+    "Sujet":"Subject", "Message":"Message", "Envoyer":"Send", "Ex. : la carte reste bloquée dans ma main":"E.g.: the card stays stuck in my hand", "Ex. : idée de carte":"E.g.: card idea",
+    "Décrivez un peu plus votre message.":"Please describe your message a little more.", "Merci ! Votre signalement a bien été envoyé.":"Thank you! Your report has been sent.",
+    "Merci ! Votre message a bien été envoyé.":"Thank you! Your message has been sent.", "L’envoi n’est pas encore disponible sur ce serveur.":"Sending isn’t available on this server yet.",
+    // Pages légales
+    "Dernière mise à jour :":"Last updated:", "Nom commercial":"Trade name", "Statut juridique":"Legal status", "Nom et prénom du responsable":"Name of the person in charge", "Numéro SIRET":"SIRET number",
+    "Adresse postale":"Postal address", "Adresse e-mail de contact":"Contact email address", "Mention TVA":"VAT statement", "Région d’hébergement des données Supabase":"Supabase data hosting region", "Date de dernière mise à jour":"Date of last update",
+    "TVA non applicable, article 293 B du Code général des impôts.":"VAT not applicable, article 293 B of the French General Tax Code.", "TVA non applicable, art. 293 B du CGI":"VAT not applicable, art. 293 B of the French General Tax Code",
+    "Entreprise individuelle":"Sole proprietorship", "entreprise individuelle":"sole proprietorship", "Micro-entreprise":"Micro-enterprise", "micro-entreprise":"micro-enterprise", "Auto-entrepreneur":"Self-employed", "auto-entrepreneur":"self-employed",
+    // Connexion et compte
+    "Votre adresse n’est pas encore confirmée.":"Your address isn’t confirmed yet.", "Renvoyer l’e-mail de confirmation":"Resend the confirmation email", "Renvoyer l’e-mail":"Resend the email",
+    "En créant un compte, vous acceptez les":"By creating an account, you accept the", "conditions d’utilisation":"terms of use", "et la":"and the", "politique de confidentialité":"privacy policy",
+    ". Moins de 15 ans : avec l’accord d’un parent.":". Under 15: with a parent’s permission.", "Compte suspendu":"Account suspended",
+    "L’accès au jeu est bloqué depuis cette connexion.":"Access to the game is blocked from this connection.", "Votre compte est suspendu jusqu’au":"Your account is suspended until",
+    "Votre compte est suspendu définitivement.":"Your account is permanently suspended.", "Vous pensez qu’il s’agit d’une erreur ? Écrivez-moi, j’examinerai votre demande.":"Think this is a mistake? Write to me and I’ll look into it.",
+    "Motif :":"Reason:", "💬 Contester":"💬 Appeal", ". Ouvrez-le et cliquez sur le lien : vous reviendrez dans le jeu automatiquement.":". Open it and click the link: you’ll come back to the game automatically.",
+    "Votre adresse":"Your address", "est confirmée. Choisissez un mot de passe pour terminer votre compte.":"is confirmed. Choose a password to finish your account.",
+    "Un e-mail de confirmation a été envoyé à":"A confirmation email has been sent to", ". Cliquez sur son lien pour continuer.":". Click its link to continue.",
+    "Ce compte est suspendu.":"This account is suspended.", "Compte invité":"Guest account", "Confirmation en attente":"Confirmation pending",
+    "Votre progression n’est enregistrée que dans ce navigateur. Sauvegardez-la pour la retrouver sur un autre appareil.":"Your progress is only saved in this browser. Save it to find it on another device.",
+    "Sauvegarder ma progression":"Save my progress", "Dernière étape : choisissez un mot de passe pour pouvoir vous connecter sur un autre appareil.":"Last step: choose a password so you can log in on another device.",
+    "Un e-mail a été envoyé à":"An email has been sent to", ". Cliquez sur le lien qu’il contient pour confirmer votre adresse (pensez à regarder dans les courriers indésirables).":". Click the link it contains to confirm your address (remember to check your spam folder).",
+    "Changer d’adresse":"Change address", "Nouveau mot de passe":"New password", "Choisir un mot de passe":"Choose a password", "Choisissez votre nouveau mot de passe.":"Choose your new password.",
+    "Dernière étape pour sauvegarder votre progression sur":"Last step to save your progress on", ". Au moins 8 caractères, avec des lettres et des chiffres.":". At least 8 characters, with letters and digits.",
+    "Au moins 8 caractères, avec des lettres et des chiffres.":"At least 8 characters, with letters and digits.", "Vérifiez vos e-mails":"Check your email",
+    "Reliez votre progression à une adresse e-mail : collection, decks, or et encre. Vous pourrez ensuite vous connecter sur n’importe quel appareil.":"Link your progress to an email address: collection, decks, gold and ink. You’ll then be able to log in on any device.",
+    "Sur ce navigateur, la progression actuelle de l’invité sera remplacée par celle de votre compte.":"In this browser, the guest’s current progress will be replaced by your account’s.",
+    "Plus tard":"Later", "Le serveur n’est pas encore prêt : exécutez le script supabase-phase4.sql dans Supabase.":"The server isn’t ready yet.",
+    // Bienvenue
+    "Ouvrir mon premier paquet":"Open my first pack",
+    // Parrainage
+    "Parrainage":"Referrals", "Copier le code":"Copy the code", "Copier le lien d’invitation":"Copy the invitation link", "Partager":"Share", "Aucun ami parrainé pour l’instant.":"No referred friends yet.",
+    "Votre parrain":"Your referrer", "Vous avez un parrain ?":"Were you referred by someone?", "Code de parrainage":"Referral code", "Valider":"Confirm", "✓ Validé":"✓ Validated",
+    "✓ Conditions remplies : votre parrain a reçu sa récompense.":"✓ Conditions met: your referrer has received their reward.", "· prochaine récompense :":"· next reward:", " · maximum atteint, merci !":" · maximum reached, thank you!",
+    "1 booster classique":"1 classic booster", "un booster de chaque sorte":"one booster of each kind", "Code de parrainage (facultatif)":"Referral code (optional)",
+    // Profil, amis, boîte, nouveautés, crédits, classement
+    "Vous n’avez pas encore de pseudo.":"You don’t have a username yet.", "Chargement de vos statistiques…":"Loading your statistics…", "Chargement de votre collection…":"Loading your collection…",
+    "Les joueurs classés après le podium apparaîtront ici.":"Players ranked after the podium will appear here.", "déjà dans votre liste":"already in your list", "Aucun joueur ne correspond.":"No player matches.",
+    "Pas encore d’amis : recherchez un pseudo, ou ajoutez un adversaire récent.":"No friends yet: search for a username, or add a recent opponent.", "✓ Récupéré":"✓ Collected",
+    "Aucun message pour le moment.":"No messages for now.", "Aucune note de mise à jour pour le moment.":"No update notes for now.", "Aucune musique créditée pour l’instant.":"No credited music yet.",
+    // Collection, decks, boutique
+    "Vous possédez une illustration alternative de cette carte":"You own an alternative artwork of this card", "Illustration alternative à découvrir":"Alternative artwork to discover", "Illustration alternative":"Alternative artwork",
+    "Aucune carte ne correspond à ces filtres.":"No card matches these filters.", "Aucune carte possédée ne correspond à ces filtres.":"No owned card matches these filters.",
+    "Carte de départ : vous commencez chaque partie avec":"Starter card: you start every game with", "Elle ne se fabrique pas et ne se recycle pas.":"It can’t be crafted or recycled.",
+    "Toujours disponible au marché, à chaque partie.":"Always available at the market, in every game.", "Carte de saison.":"Season card.",
+    "Carte promotionnelle : elle ne se fabrique pas et ne se recycle pas.":"Promotional card: it can’t be crafted or recycled.", "Vous avez déjà le nombre maximum d’exemplaires utiles.":"You already have the maximum number of useful copies.",
+    "Vous avez atteint la limite de 9 decks.":"You’ve reached the limit of 9 decks.", "Aucun deck pour l’instant.":"No decks yet.", "Booster spécial":"Special booster", "Édition spéciale.":"Special edition.",
+    "Illustration mise à jour.":"Artwork updated.", "Aucune carte disponible pour compléter le deck.":"No card available to complete the deck.", "Palier maximal atteint.":"Maximum tier reached.", "Divinité :":"Deity:",
+    "Bonus d’attaque":"Attack bonus", "Bonus de PV":"HP bonus", "Nombre d’attaques":"Number of attacks", "(désactivé)":"(disabled)",
+    // Boutique payante et achat
+    "Packs d’or":"Gold packs", "Packs d’encre":"Ink packs", "Réservé aux 18 ans et plus":"18+ only", "Déjà possédée":"Already owned", "TTC":"incl. VAT",
+    "Chaque achat aide à faire vivre le jeu. Paiement sécurisé par PayPal (compte PayPal ou carte bancaire), crédité immédiatement.":"Every purchase helps keep the game alive. Secure payment with PayPal (PayPal account or bank card), credited immediately.",
+    "Je confirme avoir":"I confirm I am", "18 ans ou plus":"18 or older", "J’accepte les":"I accept the", "conditions générales de vente":"general terms of sale",
+    ". Je demande à recevoir ce contenu numérique immédiatement et je reconnais perdre ainsi mon droit de rétractation de 14 jours.":". I ask to receive this digital content immediately and I acknowledge that I thereby lose my 14-day right of withdrawal.",
+    "Cochez la case ci-dessus pour afficher le paiement.":"Tick the box above to show the payment.", "Cochez les cases ci-dessus pour afficher le paiement.":"Tick the boxes above to show the payment.",
+    "Chargement de PayPal…":"Loading PayPal…", "Validation du paiement…":"Validating the payment…", "Le paiement n’a pas abouti.":"The payment didn’t go through.", "Paiement annulé.":"Payment cancelled.",
+    "PayPal n’a pas pu être chargé. Vérifiez votre connexion ou désactivez le bloqueur de publicités pour ce site.":"PayPal couldn’t be loaded. Check your connection or disable the ad blocker for this site.",
+    "Le paiement n’est pas encore disponible sur ce serveur.":"Payment isn’t available on this server yet.", "Nouvelle illustration débloquée":"New artwork unlocked",
+    // Partie
+    "Connexion au serveur de jeu…":"Connecting to the game server…", "Réessayer":"Try again", "Ticket de partie manquant.":"Missing game ticket.", "Cartes bannies":"Banished cards",
+    "La défausse est vide.":"The discard pile is empty.", "Votre défausse":"Your discard pile", "Défausse de l’ordinateur":"Computer’s discard pile", "Défausse de votre adversaire":"Opponent’s discard pile", "Défausse de votre allié":"Your ally’s discard pile",
+    "Avant de jouer, choisissez une carte de votre main.":"Before playing, choose a card from your hand.", "Votre adversaire vous force à défausser : choisissez une carte de votre main.":"Your opponent forces you to discard: choose a card from your hand.",
+    "Choisissez une carte de votre main à défausser.":"Choose a card from your hand to discard.", "Cartes jouées ce tour":"Cards played this turn",
+    "L’hôte de la partie ne répond plus : un autre joueur va la reprendre dans quelques secondes.":"The game’s host isn’t responding: another player will take over in a few seconds.",
+    "Vous avez abandonné la partie.":"You forfeited the game.", "Les deux héros adverses sont tombés.":"Both opposing heroes have fallen.",
+    "Le Fléau joue son tour…":"The Scourge is playing its turn…", "Tour de votre adversaire…":"Your opponent’s turn…", "Partie perdue":"Game lost", "Partie en cours":"Game in progress",
+    "Masquer ce message":"Hide this message", "Vous n’avez plus joué pendant plusieurs tours dans votre partie contre":"You stopped playing for several turns in your game against",
+    "Vous n’êtes pas revenu à temps dans votre partie contre":"You didn’t come back in time to your game against", "Cote :":"Rating:",
+    "Les tickets de chaque joueur sont créés. La partie en temps réel arrive à l’étape suivante du développement.":"Each player’s ticket has been created. The real-time game is coming in the next development step.",
+    "L’ordinateur joue avec un deck tiré au hasard dans toutes les cartes.":"The computer plays with a deck drawn at random from all the cards.",
+    "Il vous faut 100 or pour acheter un paquet. Gagnez de l’or en jouant des parties et en réussissant les quêtes du jour.":"You need 100 gold to buy a pack. Earn gold by playing games and completing daily quests.",
+    "une illustration exclusive":"an exclusive artwork", "Quatre joueurs : c’est complet !":"Four players: the lobby is full!"
+  }, [
+    // Pages légales : champ à compléter, date de mise à jour
+    [/^\[(.+) à compléter\]$/, c => `[${traduire(c)} to be completed]`],
+    [/^Dernière mise à jour : (.+)\.$/, d => `Last updated: ${d}.`],
+    // Accueil
+    [/^Nouveautés \((\d+) non lues?\)$/, n => `What’s new (${n} unread)`],
+    [/^Boîte aux lettres \((\d+) messages? non lus?\)$/, n => `Mailbox (${n} unread message${n>1 ? "s" : ""})`],
+    [/^(\d+) récompenses? à réclamer$/, n => `${pl(n, "reward", "rewards")} to claim`],
+    [/^(\d+) jours? avant l’ouverture$/, n => `${pl(n, "day", "days")} before opening`], [/^jours? avant l’ouverture$/, () => "days before opening"],
+    [/^Ouvre le (.+)$/, d => `Opens on ${d}`], [/^dans (\d+) jours?$/, n => `in ${pl(n, "day", "days")}`],
+    // Connexion
+    [/^Lien invalide ou expiré : (.+)\. Demandez un nouveau lien\.$/, m => `Invalid or expired link: ${m}. Ask for a new link.`],
+    // Bienvenue
+    [/^Étape (\d) sur (\d)$/, (a, b) => `Step ${a} of ${b}`],
+    [/^: de quoi acheter votre premier paquet de (\d+) cartes dans la boutique\.$/, n => `: enough to buy your first pack of ${n} cards in the shop.`],
+    // Parrainage
+    [/^(\d+) \/ 5 parties contre l’ordinateur$/, n => `${n} / 5 games against the computer`], [/^(\d+) \/ 1 partie classée$/, n => `${n} / 1 ranked game`],
+    [/^✓ Validé · (.+)$/, c => `✓ Validated · ${traduire(c)}`], [/^amis? validés?$/, () => "friends validated"],
+    [/^(\d+) boosters, un de chaque sorte$/, n => `${n} boosters, one of each kind`], [/^(\d+) encres$/, n => `${n} ink`],
+    [/^Indiquez son code jusqu’au (.+)\.$/, d => `Enter their code until ${d}.`],
+    [/^· pour qu’il reçoive sa récompense :$/, () => "· for them to receive their reward:"],
+    [/^Parrainage enregistré : (.+) est votre parrain\.$/, n => `Referral saved: ${n} is your referrer.`], [/^(.+) est maintenant votre parrain\.$/, n => `${n} is now your referrer.`],
+    [/^Rejoins-moi sur (.+) ! Mon code de parrainage : (.+)$/, (j, c) => `Join me on ${j}! My referral code: ${c}`],
+    // Collection et boutique
+    [/^Illustration de (.+)$/, n => `Artwork of ${nomEn(n)}`], [/^Révéler la carte (\d+)$/, n => `Reveal card ${n}`], [/^Retourner la carte (\d+)$/, n => `Flip card ${n}`], [/^Carte (\d+) révélée$/, n => `Card ${n} revealed`],
+    [/^Recycler 1 exemplaire en trop \(\+(\d+) encre\)$/, n => `Recycle 1 extra copy (+${n} ink)`], [/^Il vous manque (\d+) encre pour la fabriquer\.$/, n => `You need ${n} more ink to craft it.`],
+    [/^Fabriquer \((\d+) encre\)$/, n => `Craft (${n} ink)`], [/^\+(\d+) encre\.$/, n => `+${n} ink.`], [/^\+(\d+) or !$/, n => `+${n} gold!`],
+    [/^Il vous faut (\d+) or pour acheter un paquet\. Gagnez de l’or en jouant des parties et en réussissant les quêtes du jour\.$/, n => `You need ${n} gold to buy a pack. Earn gold by playing games and completing daily quests.`],
+    [/^(.+) offerts? : à ouvrir dans la boutique !$/, l => `${l.split(" et ").map(x => traduire(x)).join(" and ")} received: open in the shop!`],
+    [/^Merci pour votre soutien ! (.+)\.$/, t => `Thank you for your support! ${traduire(t).replace(/(\d) encres$/, "$1 ink").replace(/ \(déjà crédité\)$/, " (already credited)")}.`],
+    [/^\+([\d  ,.]+) encres$/, n => `+${n} ink`], [/^\+([\d  ,.]+) encres \(déjà crédité\)$/, n => `+${n} ink (already credited)`], [/^\+([\d  ,.]+) or \(déjà crédité\)$/, n => `+${n} gold (already credited)`],
+    [/^l’illustration « (.+) » \((.*)\)$/, (v, c) => `the “${v}” artwork (${nomEn(c)})`],
+    [/^(\d+) cartes? ajoutées?\.$/, n => `${pl(n, "card", "cards")} added.`],
+    [/^Il manque (\d+) cartes?\.$/, n => `${pl(n, "card is", "cards are")} missing.`], [/^Il y a (\d+) cartes? en trop\.$/, n => `${pl(n, "card", "cards")} too many.`],
+    [/^Recycler (\d+) exemplaires? en trop pour (\d+) encre \? Vous gardez toujours le maximum utile de chaque carte pour vos decks\.$/, (n, e) => `Recycle ${pl(n, "extra copy", "extra copies")} for ${e} ink? You always keep the useful maximum of each card for your decks.`],
+    [/^([\d  ,.]+) exemplaires? recyclés? : \+([\d  ,.]+) encre !$/, (n, e) => `${pl(n, "copy", "copies")} recycled: +${e} ink!`],
+    // Partie
+    [/^Équipe une créature : \+(\d+)\/\+(\d+)\.$/, (a, b) => `Equips a creature: +${a}/+${b}.`], [/^Équipe une créature : \+(\d+) attaque\.$/, a => `Equips a creature: +${a} attack.`],
+    [/^Équipe une créature : \+(\d+) attaque, (\d+) attaques\.$/, (a, b) => `Equips a creature: +${a} attack, ${b} attacks.`],
+    [/^Cartes bannies : (\d+)$/, n => `Banished cards: ${n}`], [/^Dévotion (.+) : palier (\d)$/, (f, p) => `${adj(f)} Devotion: tier ${p}`],
+    [/^(.*)Partie terminée au tour (\d+)\.$/, (a, t) => `${a ? traduire(a.trim()) + " " : ""}Game over on turn ${t}.`],
+    [/^(.+) a quitté la partie : victoire par abandon\.$/, n => `${n} left the game: win by forfeit.`],
+    [/^(.+) n’a plus joué : victoire par inactivité de l’adversaire\.$/, n => `${n} stopped playing: win by the opponent’s inactivity.`],
+    [/^Jouer : (.+)$/, e => `Play: ${traduire(e)}`],
+    [/^Votre adversaire vous force à défausser : choisissez (\d+) cartes de votre main\.$/, n => `Your opponent forces you to discard: choose ${n} cards from your hand.`],
+    [/^Avant de jouer, choisissez (\d+) cartes de votre main\.$/, n => `Before playing, choose ${n} cards from your hand.`],
+    [/^Choisissez une carte de votre main à défausser \(encore (\d+)\)\.$/, n => `Choose a card from your hand to discard (${n} more).`],
+    [/^Partie ([A-Z0-9]{4,8})$/, c => `Game ${c}`], [/^Supprimer la partie ([A-Z0-9]{4,8})$/, c => `Delete game ${c}`],
+    [/^laissée (.+?)(, tour (\d+))?$/, (q, x, t) => `left ${traduire(q)}${t ? `, turn ${t}` : ""}`], [/^, tour (\d+)$/, t => `, turn ${t}`],
+    [/^Défausse (?:de |d’)(.+)$/, n => `${nomEn(n)}’s discard pile`],
+    [/^(\d+) cartes?, de la plus récente à la plus ancienne$/, n => `${pl(n, "card", "cards")}, from newest to oldest`],
+    [/^Esprit : revient dans (\d+) tours?$/, n => `Spirit: returns in ${pl(n, "turn", "turns")}`],
+    [/^Toute l’équipe (A|B) a quitté la partie : victoire par forfait de l’équipe (A|B)\. La partie continue contre les ordinateurs, pour le plaisir\.$/, (a, b) => `All of team ${a} left the game: team ${b} wins by forfeit. The game continues against the computers, for fun.`],
+    [/^🏆 Victoire par forfait enregistrée( \(cote [+-]?\d+\))?\. Vous pouvez finir la partie contre les ordinateurs, pour le plaisir\.$/, c => `🏆 Win by forfeit recorded${c ? c.replace("cote", "rating") : ""}. You can finish the game against the computers, for fun.`],
+    [/^\((.+)\) : votre adversaire a été déclaré vainqueur\.$/, q => `(${traduire(q)}): your opponent was declared the winner.`],
+    [/^(\d+) places? tenues? par l’ordinateur$/, n => `${pl(n, "seat", "seats")} held by the computer`],
+    [/^(\d+) joueurs? sur 4 · en attente depuis (\d+) s\.$/, (n, s) => `${pl(n, "player", "players")} out of 4 · waiting for ${s} s.`],
+    [/^vous défie( \(cote ([\d  ,.]+)\))? !$/, (x, c) => `challenges you${c ? ` (rating ${c})` : ""}!`],
+    // Dévotion dans l’atelier de deck
+    [/^\. Encore (\d+) cartes? (\S+) pour (.+)\.$/, (n, f, h) => `. ${n} more ${adj(f)} card${n>1 ? "s" : ""} for ${traduire(h)}.`],
+    [/^(\d+) \/ (\d+) cartes (\S+)\. Encore (\d+) cartes? (\S+) pour gagner en dévotion et faire évoluer ton dieu et (?:tes cartes|ta carte) (.+)\.$/,
+      (a, b, f, n, f2, c) => `${a} / ${b} ${adj(f)} cards. ${n} more ${adj(f2)} card${n>1 ? "s" : ""} to gain devotion and evolve your god and your ${nomEn(c)} card${/tes cartes/.test(c) ? "s" : ""}.`],
+    [/^(\d+) \/ (\d+) cartes (\S+)\. Dévotion maximale : ton dieu primordial et tes cartes de départ ont atteint leur forme la plus puissante\.$/, (a, b, f) => `${a} / ${b} ${adj(f)} cards. Maximum devotion: your primordial god and your starter cards have reached their most powerful form.`],
+    [/^\(palier (\d)\)\.$/, p => `(tier ${p}).`],
+    [/^Récompense : (\d+) or$/, n => `Reward: ${n} gold`], [/^Réclamer (\d+) or$/, n => `Claim ${n} gold`],
+    [/^Adresse confirmée : (.+)$/, e => `Address confirmed: ${e}`],
+    // Problèmes d’un deck mis bout à bout : une phrase à la fois
+    [/^((?:Vous ne possédez que|Il manque|Il y a) .+?\.) ((?:Vous ne possédez que|Il manque|Il y a) .+)$/, (a, b) => `${traduire(a)} ${traduire(b)}`],
+    [/^Elle s’obtient en accomplissant les étapes de la saison en cours, et sera disponible dans les boosters à la fin de la saison, le (.+)\. D’ici là, elle ne se fabrique pas\.$/, d => `It’s earned by completing the stages of the current season, and will be available in boosters at the end of the season, on ${d}. Until then, it can’t be crafted.`],
+    [/^1 partie classée · meilleure cote : ([\d  ,.]+)$/, c => `1 ranked game · best rating: ${c}`],
+    [/^\+(\d+) attaque et \+(\d+) PV, tant qu’elle reste en vie\.$/, (a, b) => `+${a} attack and +${b} HP, as long as it stays alive.`],
+    [/^\+(\d+) attaques?, tant qu’elle reste en vie\.$/, a => `+${a} attack, as long as it stays alive.`],
+    [/^Pouvoir un peu plus fort, (\d+) (.+?)s? aux couleurs du panthéon$/, (n, c) => `Slightly stronger power, ${n} ${nomEn(c)} cards in the pantheon’s colours`],
+    [/^Pouvoir encore plus fort, et votre (.+) devient une créature du panthéon$/, c => `Even stronger power, and your ${nomEn(c)} becomes a pantheon creature`],
+    [/^Deck : 1 carte$/, () => "Deck: 1 card"],
+    [/^Dévotion (\S+) : (\d+) \/ (\d+)$/, (f, a, b) => `${adj(f)} Devotion: ${a} / ${b}`],
+    [/^Version (\S+)$/, f => ADJ[f.toLowerCase()] ? `${adj(f)} version` : null],
+    [/^Avec (\d+) cartes d’un même panthéon ou plus dans votre deck, (\d+) de vos (.+?)s? prennent cette version\.$/, (a, b, c) => `With ${a} or more cards from the same pantheon in your deck, ${b} of your ${nomEn(c)} cards take this version.`],
+    [/^Avec (\d+) cartes d’un même panthéon dans votre deck, votre (.+) prend cette version\.$/, (a, c) => `With ${a} cards from the same pantheon in your deck, your ${nomEn(c)} takes this version.`],
+    [/^Version de base, utilisée sans Dévotion\. (Avec .+)$/, r => `Base version, used without Devotion. ${traduire(r)}`],
+    [/^(.+), version (\S+)\. (Avec .+)$/, (n, f, r) => `${nomEn(n)}, ${adj(f)} version. ${traduire(r)}`]
+  ]);
+  // Ces modèles précis passent avant les modèles généraux (« X : Y »)
+  TRAD.en.motifs.unshift(...TRAD.en.motifs.splice(motifsAvant));
+  ajouterTraductions("en", {
+    "Toujours disponible au marché, à chaque partie. Elle ne se fabrique pas et ne se recycle pas.":"Always available at the market, in every game. It can’t be crafted or recycled.",
+    "(heure de Paris)":"(Paris time)",
+    "toutes réussies, à demain !":"all done, see you tomorrow!", "Rang platine atteint":"Platinum rank reached", "Jouer sans collection":"Play without a collection",
+    "Les decks sont tirés au hasard et les parties ne rapportent pas d’or.":"Decks are drawn at random and games don’t earn gold.",
+    "exemplaires. Elle ne se fabrique pas et ne se recycle pas.":"copies. It can’t be crafted or recycled.", "exemplaire. Elle ne se fabrique pas et ne se recycle pas.":"copy. It can’t be crafted or recycled."
+  }, [
+    // Deux noms séparés par « : » (offre d’illustration : carte et illustration), seulement s’ils sont traduits
+    [/^(.+) : (.+)$/, (a, b) => { const ta = nomEn(a), tb = nomEn(b); return ta!==a || tb!==b ? `${ta}: ${tb}` : null; }],
+    // Plusieurs phrases à la suite (ex. liste de problèmes d’un deck) : chaque phrase est traduite
+    [/^(.+?[.!?]) ([A-ZÀ-ÖØ-Ý].*[.!?])$/s, (a, b) => { const parts = (a + " " + b).split(/(?<=[.!?]) (?=[A-ZÀ-ÖØ-Ý])/); if(parts.length<2) return null;
+      const t = parts.map(x => traduire(x)); return t.some((x, i) => x!==parts[i]) ? t.join(" ") : null; }]
+  ]);
+}
+
+// Tutoriel : fragments entre les noms de cartes
+ajouterTraductions("en", {
+  "Jouez les cartes «":"Play the cards “", "» et «":"” and “", "» pour gagner beaucoup de":"” to gain a lot of", "La créature «":"The creature “",
+  ": ils se déclenchent grâce à vos autres cartes égyptiennes.":": they trigger thanks to your other Egyptian cards.", ": ils se déclenchent grâce à vos autres cartes Égyptiennes.":": they trigger thanks to your other Egyptian cards."
+}, [[/^: ils se déclenchent grâce à vos autres cartes (\S+)\.$/, f => `: they trigger thanks to your other ${({"égyptiennes":"Egyptian","hindoues":"Hindu","nordiques":"Norse","grecques":"Greek"})[f.toLowerCase()] || f} cards.`]]);
+
 /* ----- L’Heure des dieux : plage horaire où 3 parties en ligne contre de vrais joueurs offrent un booster ----- */
 async function chargerHeureDieux(){
   if(!PROG.actif || !PROG.pret) return;
@@ -14689,17 +14979,13 @@ function htmlHeureDieux(){
   if(!PROG.hd && !PROG.hdCharge){ PROG.hdCharge = true; chargerHeureDieux().then(() => { if(!S && ui.ecran==="jeu") renderCouche(); }); }
   const e = etatHeureDieux(); if(!e) return "";
   const offert = (PROG.paquetsOfferts || {}).classique > 0;
+  // Une seule ligne compacte (l’accueil doit tenir dans l’écran) ; l’explication complète est dans l’infobulle
+  const aide = `Tous les jours ${plageTexte(e)} : ${e.but} parties en ligne contre de vrais joueurs = 1 booster offert. Victoire ou défaite, tout compte. Une partie commencée avant ${texteHeure(e.f)} compte, même si elle se termine après.`;
   let corps;
-  if(e.booster) corps = `<span class="hd-titre">✓ Heure des dieux</span><span class="hd-texte">Booster du jour obtenu. Prochaine Heure des dieux ${e.ouverte ? "demain" : e.avantDebut<=e.avantFin ? `dans ${dureeTexte(e.avantDebut)}` : "demain"}.</span>
-      ${offert ? `<button type="button" class="btn hd-btn" data-act="paquet-offert" data-id="classique">Ouvrir le booster</button>` : ""}`;
-  else if(e.ouverte) corps = `<span class="hd-titre">✨ L’Heure des dieux</span>
-      <span class="hd-texte">${e.but} parties en ligne contre de vrais joueurs = <b>1 booster offert</b>. Victoire ou défaite, tout compte !</span>
-      <span class="hd-suivi">${pipsHd(e)} <b>${e.parties} / ${e.but}</b> · <span class="hd-compte">encore ${dureeTexte(e.avantFin)}</span></span>
-      <span class="hd-note">Une partie commencée avant ${texteHeure(e.f)} compte, même si elle se termine après.</span>`;
-  else corps = `<span class="hd-titre">L’Heure des dieux</span>
-      <span class="hd-texte">Tous les jours ${plageTexte(e)} : ${e.but} parties en ligne contre de vrais joueurs = 1 booster offert.</span>
-      <span class="hd-suivi"><span class="hd-compte">Commence dans ${dureeTexte(e.avantDebut)}</span></span>`;
-  return `<div class="hd-bandeau ${e.booster ? "hd-obtenu" : e.ouverte ? "hd-ouverte" : "hd-attente"}" role="status">${corps}</div>`;
+  if(e.booster) corps = `<span class="hd-titre">✓ Heure des dieux</span><span class="hd-texte">Booster du jour obtenu</span>${offert ? `<button type="button" class="btn hd-btn" data-act="paquet-offert" data-id="classique">Ouvrir</button>` : ""}`;
+  else if(e.ouverte) corps = `<span class="hd-titre">✨ Heure des dieux</span><span class="hd-texte">${e.but} parties en ligne = 1 booster</span>${pipsHd(e)}<b class="hd-nb">${e.parties} / ${e.but}</b><span class="hd-compte">encore ${dureeTexte(e.avantFin)}</span>`;
+  else corps = `<span class="hd-titre">Heure des dieux</span><span class="hd-texte">${texteHeure(e.d)} – ${texteHeure(e.f)} : ${e.but} parties en ligne = 1 booster</span><span class="hd-compte">dans ${dureeTexte(e.avantDebut)}</span>`;
+  return `<div class="hd-bandeau ${e.booster ? "hd-obtenu" : e.ouverte ? "hd-ouverte" : "hd-attente"}" role="status" title="${esc(aide)}">${corps}</div>`;
 }
 // Ligne de fin de partie
 function htmlHeureDieuxFin(){
@@ -14729,9 +15015,14 @@ setInterval(() => {
     "Heure des dieux":"Hour of the Gods", "Heure des dieux :":"Hour of the Gods:", "✨ Heure des dieux :":"✨ Hour of the Gods:",
     "1 booster offert":"1 free booster", ". Victoire ou défaite, tout compte !":". Win or lose, every game counts!",
     "Ouvrir le booster":"Open the booster", "🎁 Heure des dieux : booster offert !":"🎁 Hour of the Gods: free booster!",
-    "Booster du jour obtenu. Prochaine Heure des dieux demain.":"Today’s booster earned. Next Hour of the Gods tomorrow."
+    "Booster du jour obtenu. Prochaine Heure des dieux demain.":"Today’s booster earned. Next Hour of the Gods tomorrow.", "Booster du jour obtenu":"Today’s booster earned", "Ouvrir":"Open", "✨ Heure des dieux":"✨ Hour of the Gods", "Victoire ou défaite, tout compte.":"Win or lose, every game counts."
   }, [
     [/^(\d+) parties en ligne contre de vrais joueurs =$/, n => `${n} online games against real players =`],
+    [/^(\d+) parties en ligne = 1 booster$/, n => `${n} online games = 1 booster`],
+    [/^(\d+) h(?: (\d+))? – (\d+) h(?: (\d+))? : (\d+) parties en ligne = 1 booster$/, (a, am, b, bm, n) => `${hEn(a, am)}–${hEn(b, bm)}: ${n} online games = 1 booster`],
+    [/^dans (\d+ h \d+|\d+ min)$/, d => `in ${d}`],
+    [/^Tous les jours de (\d+) h(?: (\d+))? à (\d+) h(?: (\d+))?( \(heure de Paris\))? : (\d+) parties en ligne contre de vrais joueurs = 1 booster offert\. Victoire ou défaite, tout compte\. Une partie commencée avant (\d+) h(?: (\d+))? compte, même si elle se termine après\.$/,
+      (a, am, b, bm, p, n, c, cm) => `Every day from ${hEn(a, am)} to ${hEn(b, bm)}${p ? " (Paris time)" : ""}: ${n} online games against real players = 1 free booster. Win or lose, every game counts. A game started before ${hEn(c, cm)} counts, even if it ends later.`],
     [/^Tous les jours de (\d+) h(?: (\d+))? à (\d+) h(?: (\d+))?( \(heure de Paris\))? : (\d+) parties en ligne contre de vrais joueurs = 1 booster offert\.$/,
       (a, am, b, bm, p, n) => `Every day from ${hEn(a, am)} to ${hEn(b, bm)}${p ? " (Paris time)" : ""}: ${n} online games against real players = 1 free booster.`],
     [/^Commence dans (.+)$/, d => `Starts in ${d}`],
