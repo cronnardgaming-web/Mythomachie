@@ -2883,6 +2883,164 @@ body.compact .camp-adv > .ligne-heros{justify-content:flex-start}
 .ody-symboles input{width:70px}
 .ody-symboles .aide{flex-basis:100%;margin:2px 0 0}
 .ody-syms{white-space:nowrap}
+
+/* ===== Tenir dans un écran (ordinateur) ===== */
+@media (min-width:901px){
+  /* Saison */
+  .page-saison.v2{gap:12px}
+  .page-saison.v2 .bandeau-saison{padding:12px 20px;gap:14px}
+  .page-saison.v2 .titre-bandeau h2{font-size:clamp(20px,2.2vw,26px);margin:0 0 4px}
+  .page-saison.v2 .regle-saison{font-size:13px;line-height:1.4;max-width:820px}
+  .page-saison.v2 .compteurs-bandeau b{font-size:32px}
+  .travaux-colonnes.serres{overflow:hidden;gap:8px;padding-bottom:2px}
+  .travaux-colonnes.serres .colonne-travail{flex:0 0 232px}
+  .travaux-colonnes.serres .colonne-travail:is(.ferme,.fini){flex:1 1 0;min-width:40px;max-width:120px}
+  .travaux-colonnes.serres .colonne-travail:is(.ferme,.fini) > header{padding:10px 2px 0;gap:10px;flex:1 1 auto;min-height:0}
+  .travaux-colonnes.serres .colonne-travail:is(.ferme,.fini) .num-travail{min-width:32px;height:32px;font-size:12px}
+  .travaux-colonnes.serres .colonne-travail:is(.ferme,.fini) h3{writing-mode:vertical-rl;writing-mode:sideways-rl;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:100%;min-height:0}
+  .travaux-colonnes.serres .colonne-travail:is(.ferme,.fini) .verrou-travail{padding:8px 0 12px}
+  .travaux-colonnes.serres .colonne-travail:is(.ferme,.fini) .verrou-travail > :not(.cadenas-travail){display:none}
+  .travaux-colonnes.serres .colonne-travail.fini .sceau{position:static;order:-1}
+  .travaux-colonnes.serres .colonne-travail .filigrane{display:none}
+  .recompenses-saison.ajuste{overflow:hidden}
+  /* 2 contre 2 */
+  .page-2v2{gap:12px}
+  .bandeau-2v2{padding:10px 18px}
+  .bandeau-2v2 h2{font-size:22px;margin:0 0 2px}
+  .bandeau-2v2 p{font-size:14px;line-height:1.4}
+  .grille-2v2{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .grille-2v2 > .prep-2v2,.grille-2v2 > .bloc-2v2:nth-child(2){grid-row:1 / span 2}
+  .grille-2v2 > :not(.bloc-2v2){grid-column:3;margin:0}
+  .bloc-2v2{padding:12px 14px}
+  .bloc-2v2 h2{font-size:17px;margin:0 0 4px}
+  .bloc-2v2 h3{margin:8px 0 4px;font-size:13px}
+  .prep-2v2 .choix-pastilles{flex-wrap:nowrap;gap:4px}
+  .prep-2v2 .pastille-choix{white-space:nowrap;padding:4px 8px;font-size:13px;line-height:1.2;flex:0 1 auto;min-width:0}
+  .prep-2v2 .pastille-choix small{font-size:10.5px}
+  .prep-2v2 .aide{font-size:12.5px;margin:6px 0 0;line-height:1.35}
+  .prep-2v2 .avertissement{margin:8px 0 0;padding:6px 10px;font-size:13.5px}
+  .prep-2v2 .bonus-2v2{margin-top:8px;padding:6px 10px;font-size:13px}
+  .btn-lancer-2v2{margin-top:10px;padding-top:8px;padding-bottom:8px}
+  .regles-2v2{font-size:13px;line-height:1.38;gap:4px;padding-left:18px}
+  .quetes-2v2{gap:6px}
+  /* Crédits : sur deux colonnes */
+  .page-credits{display:grid;grid-template-columns:1fr 1fr;max-width:1100px;gap:12px;align-items:stretch}
+  .page-credits > section:first-child,.page-credits > section:last-child:nth-child(4){grid-column:1 / -1}
+  .page-credits > section:first-child{padding-top:10px;padding-bottom:10px}
+  .page-credits .liste-credits{gap:8px;margin:6px 0 10px}
+  .page-credits > section:nth-child(3) .liste-credits{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+  .page-credits h2{margin:0 0 4px}
+  .bloc-createurs .createur{margin:2px 0 8px}
+}
+/* Bannière Heure des dieux : les horaires s’effacent quand la place manque (ils restent dans l’infobulle) */
+.hd-bandeau{container-type:inline-size}
+.hd-bandeau .hd-heures{flex:none;color:var(--ink-2);font-weight:600}
+.hd-bandeau{gap:8px}
+@container (max-width:380px){ .hd-bandeau .hd-texte{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.1;font-size:11.5px !important} }
+@container (max-width:520px){ .hd-bandeau .hd-heures{display:none} .hd-bandeau > *{margin-left:-2px} .hd-bandeau .hd-titre{margin-left:0} .hd-bandeau.hd-ouverte .hd-pips,.hd-bandeau.hd-ouverte .pips-hd{display:none} .hd-bandeau .hd-titre{font-size:12.5px;letter-spacing:0} .hd-bandeau .hd-texte,.hd-bandeau .hd-compte{font-size:12.5px} }
+/* ===== Thème clair : textes lisibles ===== */
+:root[data-theme="light"] :is(.recu-palier){color:#1d7a47}
+:root[data-theme="light"] :is(.ligne-atelier.r-rare .nom-ligne){color:#235fae}
+:root[data-theme="light"] :is(.ligne-atelier.r-epique .nom-ligne){color:#7436b8}
+:root[data-theme="light"] :is(.ligne-atelier.r-legendaire .nom-ligne){color:#8a5a06}
+:root[data-theme="light"] :is(.quetes-2v2 .pied-q .aide){color:var(--ink-2)}
+:root[data-theme="light"] :is(body:not(.en-partie) .entete h1, .bandeau-2v2 h2, .titre-bandeau h2){background:linear-gradient(180deg,#b8861f 0%,#8a5a0a 55%,#6b4504 100%);-webkit-background-clip:text;background-clip:text;filter:none}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]) :is(.recu-palier){color:#1d7a47}
+  :root:not([data-theme="dark"]) :is(.ligne-atelier.r-rare .nom-ligne){color:#235fae}
+  :root:not([data-theme="dark"]) :is(.ligne-atelier.r-epique .nom-ligne){color:#7436b8}
+  :root:not([data-theme="dark"]) :is(.ligne-atelier.r-legendaire .nom-ligne){color:#8a5a06}
+  :root:not([data-theme="dark"]) :is(.quetes-2v2 .pied-q .aide){color:var(--ink-2)}
+  :root:not([data-theme="dark"]) :is(body:not(.en-partie) .entete h1, .bandeau-2v2 h2, .titre-bandeau h2){background:linear-gradient(180deg,#b8861f 0%,#8a5a0a 55%,#6b4504 100%);-webkit-background-clip:text;background-clip:text;filter:none}
+}
+
+/* ===== Accueil sur téléphone : tout tient dans l’écran ===== */
+/* Paysage */
+body.compact .hall-grille.avec-saison,body.compact .hall-grille{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) minmax(0,.82fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"jouer saison tuiles" "jouer quete tuiles" "jouer quete apprendre";align-items:stretch}
+body.compact .hall-grille:not(.avec-saison){grid-template-areas:"jouer quete tuiles" "jouer quete tuiles" "jouer quete apprendre"}
+body.compact .hall-saison{min-height:118px}
+body.compact .contenu-hall-saison{padding:8px 10px;gap:3px}
+body.compact .contenu-hall-saison .sur-titre{display:none}
+body.compact .contenu-hall-saison h2{font-size:15px}
+body.compact .contenu-hall-saison .btn{padding:5px 8px;font-size:12.5px}
+body.compact .hall-quete .quete{padding:8px 10px;gap:4px}
+body.compact .titre-quetes{font-size:14px !important}
+body.compact .titre-quetes .aide{display:none}
+body.compact .ligne-quete .texte-quete{font-size:12.5px;line-height:1.25}
+body.compact .ligne-quete{row-gap:2px}
+body.compact .hall-tuiles{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:6px}
+body.compact:not(.en-partie) .tuile-hall{flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4px;gap:2px}
+body.compact .tuile-hall .tuile-info{display:none}
+body.compact .tuile-hall .tuile-titre{font-size:12.5px}
+body.compact .hall-apprendre{gap:2px 4px;justify-content:space-around}
+body.compact .hall-apprendre .lien-hall{font-size:0;padding:4px;gap:0}
+body.compact .hall-apprendre .lien-hall .ico,body.compact .hall-apprendre .lien-hall .ico-texte-hall{font-size:18px;width:20px;height:20px}
+body.compact .hall-apprendre .pastille-nouveau{display:none}
+/* Portrait */
+@media (max-width:600px) and (orientation:portrait){
+  body:not(.compact) .hall{gap:8px}
+  body:not(.compact) .hall-logo .logo{font-size:28px}
+  body:not(.compact) .hall-logo .sous-logo{display:none}
+  body:not(.compact) .hall-droite{gap:6px}
+  body:not(.compact) .hall-icone{width:36px;height:36px}
+  body:not(.compact) .hall-grille,body:not(.compact) .hall-grille.avec-saison{gap:8px}
+  body:not(.compact) .hall-jouer{padding:10px 12px;gap:8px}
+  body:not(.compact) .hall-jouer h2{display:none}
+  body:not(.compact) .hall-jouer .btn-geant{padding-top:10px;padding-bottom:10px}
+  body:not(.compact) .hall-jouer .ligne-deck{margin-top:0;padding:6px 10px;font-size:13.5px}
+  body:not(.compact) .hall-modes{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row;gap:6px}
+  body:not(.compact) .hall-modes .btn{padding:6px 4px;font-size:12px;line-height:1.2}
+  body:not(.compact) .hall-saison{min-height:128px}
+  body:not(.compact) .contenu-hall-saison{padding:10px 12px;gap:4px}
+  body:not(.compact) .contenu-hall-saison .sur-titre{display:none}
+  body:not(.compact) .contenu-hall-saison h2{font-size:17px}
+  body:not(.compact) .contenu-hall-saison .btn{padding:6px 10px;font-size:13px}
+  body:not(.compact) .hall-quete .quete{padding:8px 12px;gap:4px}
+  body:not(.compact) .titre-quetes{font-size:15px !important}
+  body:not(.compact) .titre-quetes .aide{display:none}
+  body:not(.compact) .ligne-quete .texte-quete{font-size:13px;line-height:1.25}
+  body:not(.compact) .hall-tuiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  body:not(.compact):not(.en-partie) .tuile-hall{flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 4px;gap:3px;min-height:0}
+  body:not(.compact) .tuile-hall .tuile-info{display:none}
+  body:not(.compact) .tuile-hall .tuile-titre{font-size:13px}
+  body:not(.compact) .hall-apprendre{gap:0 4px;justify-content:space-around}
+  body:not(.compact) .hall-apprendre .lien-hall{font-size:0;padding:6px;gap:0}
+  body:not(.compact) .hall-apprendre .lien-hall .ico,body:not(.compact) .hall-apprendre .lien-hall .ico-texte-hall{font-size:20px;width:22px;height:22px}
+  body:not(.compact) .hall-apprendre .pastille-nouveau{display:none}
+}
+
+/* Cadre de défilement des écrans longs */
+.cadre-defile{display:contents}
+.cadre-defile.actif{display:block;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:color-mix(in srgb, var(--bronze) 60%, transparent) transparent}
+.cadre-defile.actif::-webkit-scrollbar{width:8px}
+.cadre-defile.actif::-webkit-scrollbar-thumb{background:color-mix(in srgb, var(--bronze) 55%, transparent);border-radius:8px}
+.cadre-defile.actif::-webkit-scrollbar-track{background:transparent}
+
+/* Petits écrans : rien ne déborde en largeur */
+@media (max-width:900px), (max-height:520px){ .atelier{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:860px){ .page-regles{grid-template-columns:minmax(0,1fr)} .sommaire{min-width:0} }
+/* Classement sur téléphone en portrait : la colonne « Parties » s’efface pour que le tableau tienne en largeur */
+@media (max-width:480px){ .defile-tableau :is(th,td):nth-child(4){display:none} .defile-tableau :is(th,td){padding-left:6px;padding-right:6px} }
+/* Éditeur sur téléphone : les filtres passent à la ligne au lieu de glisser */
+@media (max-width:900px), (max-height:520px){ .outils-atelier .puces-outils,.outils-atelier .ligne-outils{flex-wrap:wrap;overflow:visible} }
+/* Saison sur téléphone : les travaux s’empilent, les récompenses passent sur deux colonnes */
+@media (max-width:900px){
+  .page-saison.v2 .recompenses-saison{flex-direction:column;overflow:visible}
+  .page-saison.v2 .recompenses-saison > h2{writing-mode:horizontal-tb;transform:none}
+  .page-saison.v2 .recompenses-saison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .page-saison.v2 .recompenses-saison > h2{grid-column:1 / -1}
+  .page-saison.v2 .lot-saison{flex:none;min-width:0}
+  .travaux-colonnes{flex-direction:column;overflow:visible;gap:6px;padding:0}
+  .colonne-travail,body.compact .colonne-travail{flex:none;width:100%;height:auto !important;min-height:0}
+  .colonne-travail.ouvert{min-height:260px}
+  .colonne-travail:is(.ferme,.fini) > header{flex-direction:row;justify-content:flex-start;padding:8px 12px;gap:10px;text-align:left}
+  .colonne-travail:is(.ferme,.fini) .num-travail{min-width:30px;height:30px;font-size:12px}
+  .colonne-travail:is(.ferme,.fini) h3{font-size:14px}
+  .colonne-travail:is(.ferme,.fini) .verrou-travail{position:absolute;right:12px;top:50%;transform:translateY(-50%);padding:0;flex-direction:row;gap:6px;align-items:center}
+  .colonne-travail:is(.ferme,.fini) .verrou-travail > :not(.cadenas-travail){display:none}
+  .colonne-travail:is(.ferme,.fini) .filigrane{display:none}
+  .colonne-travail.fini .sceau{top:50%;transform:translateY(-50%);right:12px}
+}
 </style>
 </head>
 <body>
@@ -6448,8 +6606,8 @@ function render(){
   queueMicrotask(majMusique);
   if(ui.ecran==="admin"){ INSTANT = null; renderAdmin(); return; }
   if(ui.ecran!=="jeu" || !tutoActif()){ const p = document.getElementById("tuto-panneau"); if(p) p.remove(); }
-  if(ui.ecran==="credits"){ INSTANT = null; app.innerHTML = pageCredits(); document.getElementById("couche").innerHTML = ""; document.getElementById("couche").classList.remove("accueil"); return; }
-  if(ui.ecran==="regles"){ INSTANT = null; app.innerHTML = pageRegles(); document.getElementById("couche").innerHTML = ""; document.getElementById("couche").classList.remove("accueil"); return; }
+  if(ui.ecran==="credits"){ INSTANT = null; app.innerHTML = pageCredits(); envelopperCadre(app); prevoirAjustement(); document.getElementById("couche").innerHTML = ""; document.getElementById("couche").classList.remove("accueil"); return; }
+  if(ui.ecran==="regles"){ INSTANT = null; app.innerHTML = pageRegles(); envelopperCadre(app); prevoirAjustement(); document.getElementById("couche").innerHTML = ""; document.getElementById("couche").classList.remove("accueil"); return; }
   if(["collection","decks","editeur","boutique","profil","saison","classement","amis","boite","nouveautes","mode2v2","salon2v2"].includes(ui.ecran)){ INSTANT = null; renderProg(); return; }
   if(!S && typeof L2!=="undefined" && L2.attente){ INSTANT = null; app.innerHTML = `<div class="attente-partie-2v2"><p class="attente">${esc(L2.attente)}</p><p class="aide">Préparation de la partie de 2 contre 2 en ligne.</p></div>`; document.getElementById("couche").innerHTML = ""; return; }
   if(!S){ INSTANT = null; app.innerHTML = ""; renderCouche(); if(PROG.pret) signaler(); return; }
@@ -6615,7 +6773,7 @@ function animerChangements(){
   INSTANT = apres;
   const monTour = apres.courant===vue() && S.vainqueur===null && !ui.couvert;
   const texteTour = S.mode==="duo" ? `Au tour de ${S.joueurs[S.courant].nom}` : "À vous de jouer";
-  const sousTexte = `Tour ${est2v2() ? Math.ceil(S.tour/4) : S.tour}`;
+  const sousTexte = `Tour ${tourAffiche()}`;
   const tourAdverse = S.vainqueur===null && apres.courant!==vue() && S.mode!=="duo";
   const qui = est2v2() ? (apres.courant===2 ? "Tour de votre allié" : `Tour de ${S.joueurs[apres.courant].nom}`) : S.fleau ? "Tour du Fléau" : S.mode==="ia" ? "Tour de l’ordinateur" : "Tour de l’adversaire";
   if(!avant || avant.id!==apres.id){ if(monTour) banniereTour(texteTour, sousTexte, false, apres.courant); else if(tourAdverse) banniereTour(qui, sousTexte, true, apres.courant); return; }
@@ -9117,7 +9275,10 @@ function renderProg(){
   const pages = {collection:pageCollection, decks:pageDecks, editeur:pageEditeur, boutique:pageBoutique, profil:pageProfil, saison:pageSaison, classement:pageClassement, amis:pageAmis, boite:pageBoite, nouveautes:pageNouveautes, mode2v2:pageMode2v2, salon2v2:pageSalon2v2};
   const defil = {}; app.querySelectorAll(".grille-atelier, .liste-atelier, .atelier-deck").forEach(el => { defil[el.className.split(" ")[0]] = el.scrollTop; });
   const yPage = window.scrollY;
+  const cadreAvant = app.querySelector(":scope > .cadre-defile");
+  if(cadreAvant && CADRE.ecran===ui.ecran) CADRE.haut = cadreAvant.scrollTop;
   app.innerHTML = PROG.pret || ui.ecran==="mode2v2" ? pages[ui.ecran]() : `${entete(NOM_JEU)}<p class="attente">Chargement…</p>`;
+  envelopperCadre(app); try { ajusterCadre(); } catch(e) {}
   app.querySelectorAll(".grille-atelier, .liste-atelier, .atelier-deck").forEach(el => { const v = defil[el.className.split(" ")[0]]; if(v) el.scrollTop = v; });
   if(ui.ecran!=="boutique" && Math.abs(window.scrollY - yPage)>1) window.scrollTo(0, yPage);
   signaler();
@@ -9260,7 +9421,7 @@ function actionProg(act, id){
         const cartes = await rpc("ouvrir_paquet", bid ? {p_booster:bid} : f ? {p_faction:f} : {});
         PROG.paquet = {cartes, faction:f, titre: bs ? (bs.nom || "Booster spécial") : f ? `Paquet ${FACTIONS[f].m}` : "Paquet classique",
                        reveles:new Set(), anim:new Set(), nouvelles:new Set(cartes.filter(c => !avant[c]))};
-        try { window.scrollTo({top:0, behavior:"auto"}); } catch(e) {}
+        try { window.scrollTo({top:0, behavior:"auto"}); CADRE.haut = 0; const c = document.querySelector("#app > .cadre-defile"); if(c) c.scrollTop = 0; } catch(e) {}
       });
       return true;
     }
@@ -9288,7 +9449,7 @@ function actionProg(act, id){
         const cartes = await rpc("ouvrir_paquet", {p_faction:f, p_offert:true});
         PROG.paquet = {cartes, faction:f, titre:`${NOM_PAQUET(id)} (offert)`, reveles:new Set(), anim:new Set(), nouvelles:new Set(cartes.filter(c => !avant[c]))};
         await chargerPaquetsOfferts();
-        try { window.scrollTo({top:0, behavior:"auto"}); } catch(e) {}
+        try { window.scrollTo({top:0, behavior:"auto"}); CADRE.haut = 0; const c = document.querySelector("#app > .cadre-defile"); if(c) c.scrollTop = 0; } catch(e) {}
       });
       return true;
     }
@@ -11868,16 +12029,108 @@ function zoomer(el, z){ if(!el) return; const v = z && Math.abs(z - 1) > .005 ? 
 // Accueil sur ordinateur : tout tient dans l’écran, sans ascenseur (réduit si besoin)
 function ajusterAccueil(couche, z){
   const hall = couche && couche.querySelector(".hall");
-  if(!hall || innerWidth < 900 || innerHeight < 480) return;
+  if(!hall) return;
+  const mini = innerWidth < 900 || innerHeight < 480 ? 0.7 : 0.5;
   const bas = () => { let b = 0; hall.querySelectorAll("section, button, a, .lien-hall, p, h2").forEach(e => { const r = e.getBoundingClientRect(); if(r.height) b = Math.max(b, r.bottom); }); return b; };
   for(let k = 0; k < 5; k++){
     const b = bas(), dispo = innerHeight - 8;
     if(b <= dispo + 0.5) break;
     const zc = parseFloat(couche.style.zoom) || 1;
-    zoomer(couche, Math.max(0.5, Math.floor(zc * dispo / b * 1000) / 1000));
+    zoomer(couche, Math.max(mini, Math.floor(zc * dispo / b * 1000) / 1000));
   }
 }
+function zoomCumule(el){ let z = 1; for(let e = el; e && e!==document.documentElement; e = e.parentElement){ const v = parseFloat(e.style && e.style.zoom); if(v) z *= v; } return z; }
+function ajusterZoomCarte(){
+  document.querySelectorAll(".zoom-fond").forEach(f => {
+    const z = f.querySelector(".zoom"); if(!z) return;
+    zoomer(z, 1); z.style.flexWrap = ""; [...z.children].forEach(c => c.style.flexShrink = "");
+    const zf = zoomCumule(f), cs = getComputedStyle(f);
+    const dispoH = innerHeight - (parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)) * zf;
+    const dispoW = innerWidth - (parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)) * zf;
+    const echelle = r => Math.min(1, dispoH / r.height, dispoW / r.width);
+    let k = echelle(z.getBoundingClientRect());
+    // Écran bas (téléphone en paysage) : carte et informations côte à côte si elles sont plus grandes ainsi
+    if(k < 1){
+      z.style.flexWrap = "nowrap"; [...z.children].forEach(c => c.style.flexShrink = "0");   // chaque bloc garde ses proportions
+      const k2 = echelle(z.getBoundingClientRect());
+      if(k2 > k) k = k2; else { z.style.flexWrap = ""; [...z.children].forEach(c => c.style.flexShrink = ""); }
+    }
+    if(k < 0.999) zoomer(z, Math.max(0.3, Math.floor(k * 995) / 1000));
+  });
+}
+const ECRANS_AJUSTES = new Set(["saison","mode2v2","credits","editeur","profil"]);
+function rapportZoom(el){ const r = el.getBoundingClientRect(); return el.offsetHeight ? r.height / el.offsetHeight : 1; }
+function hauteurDispo(el, marge){ const f = rapportZoom(el) || 1; return Math.floor((innerHeight - Math.max(0, el.getBoundingClientRect().top) - marge) / f); }
+function ajusterPages(){
+  if(document.body.classList.contains("en-partie") || !ECRANS_AJUSTES.has(ui.ecran)) return;
+  const app = document.getElementById("app"), large = innerWidth >= 901 && !document.body.classList.contains("compact");
+  // Éditeur : l’atelier prend exactement la hauteur restante
+  const at = document.querySelector(".atelier");
+  if(at && large){ at.style.height = ""; at.style.height = Math.max(420, hauteurDispo(at, 14)) + "px"; }
+  // Saison : les travaux tiennent en largeur, colonnes et récompenses à la hauteur de l’écran
+  const tc = document.querySelector(".travaux-colonnes");
+  if(tc){
+    tc.classList.remove("serres");
+    const rs = document.querySelector(".recompenses-saison");
+    tc.querySelectorAll(".colonne-travail").forEach(c => c.style.height = "");
+    if(rs){ rs.classList.remove("ajuste"); rs.style.height = ""; rs.querySelectorAll(".lot-saison").forEach(l => l.style.zoom = ""); }
+    if(large){
+      if(tc.scrollWidth > tc.clientWidth + 2) tc.classList.add("serres");
+      const h = Math.max(340, Math.min(640, hauteurDispo(tc, 16)));
+      tc.querySelectorAll(".colonne-travail").forEach(c => c.style.height = h + "px");
+      if(rs){
+        rs.style.height = h + "px"; rs.classList.add("ajuste");
+        for(let k = 0; k < 4 && rs.scrollHeight > rs.clientHeight + 1; k++){
+          const lots = [...rs.querySelectorAll(".lot-saison")]; if(!lots.length) break;
+          const z0 = parseFloat(lots[0].style.zoom) || 1, ratio = rs.clientHeight / rs.scrollHeight;
+          const z = Math.max(0.4, Math.floor(z0 * (ratio + (1 - ratio) * 0.15) * 1000) / 1000);
+          lots.forEach(l => l.style.zoom = String(z));
+        }
+      }
+    }
+  }
+  // En dernier recours : légère réduction de la page entière, jamais en dessous de 75 %
+  if(!app) return;
+  for(let k = 0; k < 4; k++){
+    const trop = document.documentElement.scrollHeight - innerHeight;
+    if(trop <= 1) break;
+    const z0 = parseFloat(app.style.zoom) || 1, min = large ? 0.75 : 0.85;
+    const z = Math.max(min, Math.floor(z0 * innerHeight / (innerHeight + trop) * 1000) / 1000);
+    if(z >= z0 || !(large || ui.ecran==="profil")) break;
+    zoomer(app, z);
+  }
+}
+// Le contenu sous l’en-tête est rangé dans un cadre ; il ne défile que si la page ne tient pas dans l’écran
+const CADRE = {ecran:null, haut:0};
+function envelopperCadre(app){
+  const ent = app.querySelector(":scope > .entete");
+  if(!ent) return;
+  const cadre = document.createElement("div"); cadre.className = "cadre-defile";
+  [...app.children].filter(e => e!==ent).forEach(e => cadre.appendChild(e));
+  app.appendChild(cadre);
+  if(CADRE.ecran!==ui.ecran){ CADRE.ecran = ui.ecran; CADRE.haut = 0; }
+  cadre.addEventListener("scroll", () => { if(CADRE.ecran===ui.ecran) CADRE.haut = cadre.scrollTop; }, {passive:true});
+}
+function ajusterCadre(){
+  const app = document.getElementById("app"), cadre = app && app.querySelector(":scope > .cadre-defile");
+  if(!cadre) return;
+  if(document.body.classList.contains("en-partie") || ui.ecran==="admin"){ cadre.classList.remove("actif"); cadre.style.height = ""; return; }
+  const haut = CADRE.haut;
+  cadre.classList.remove("actif"); cadre.style.height = "";
+  if(document.documentElement.scrollHeight <= innerHeight + 1) return;
+  cadre.classList.add("actif");
+  cadre.style.height = Math.max(160, hauteurDispo(cadre, 8)) + "px";
+  const trop = document.documentElement.scrollHeight - innerHeight;
+  if(trop > 0) cadre.style.height = Math.max(160, parseFloat(cadre.style.height) - Math.ceil(trop / (rapportZoom(cadre) || 1)) - 1) + "px";
+  if(haut) cadre.scrollTop = haut;
+}
 function ajusterBureau(){
+  ajusterBureauBase();
+  try { ajusterPages(); } catch(e) {}
+  try { ajusterCadre(); } catch(e) {}
+  try { ajusterZoomCarte(); } catch(e) {}
+}
+function ajusterBureauBase(){
   const app = document.getElementById("app");
   if(!app) return;
   const couche = document.getElementById("couche");
@@ -12107,10 +12360,10 @@ function htmlHall(){
         ${tuile("prog-profil", "profil", "Profil", (recompensesEnAttente() ? `<span class="pastille-recompense">${recompensesEnAttente()} récompense${recompensesEnAttente()>1 ? "s" : ""} à réclamer</span>` : "") + (trophees===null ? "Statistiques et trophées" : `${trophees} / ${TROPHEES.length*4} rangs de trophées`))}
       </nav>
       <nav class="hall-apprendre" aria-label="Apprendre">
-        <button type="button" class="lien-hall" data-act="tuto">${ico("tuto")} Tutoriel ${tutoFait ? "" : `<span class="pastille-nouveau">Nouveau</span>`}</button>
-        <button type="button" class="lien-hall" data-act="regles">${ico("regles")} Règles du jeu</button>
-        <button type="button" class="lien-hall" data-act="credits">${ico("credits")} Crédits</button>
-        <button type="button" class="lien-hall" data-legal="mentions"><span class="ico ico-texte-hall" aria-hidden="true">⚖</span> Mentions légales</button>
+        <button type="button" class="lien-hall" data-act="tuto" title="Tutoriel">${ico("tuto")} Tutoriel ${tutoFait ? "" : `<span class="pastille-nouveau">Nouveau</span>`}</button>
+        <button type="button" class="lien-hall" data-act="regles" title="Règles du jeu">${ico("regles")} Règles du jeu</button>
+        <button type="button" class="lien-hall" data-act="credits" title="Crédits">${ico("credits")} Crédits</button>
+        <button type="button" class="lien-hall" data-legal="mentions" title="Mentions légales"><span class="ico ico-texte-hall" aria-hidden="true">⚖</span> Mentions légales</button>
         ${lienDon() ? `<button type="button" class="lien-hall lien-don" data-act="don">${ico("don")} Soutenir le jeu</button>` : ""}
       </nav>
     </div>
@@ -14983,8 +15236,8 @@ function htmlHeureDieux(){
   const aide = `Tous les jours ${plageTexte(e)} : ${e.but} parties en ligne contre de vrais joueurs = 1 booster offert. Victoire ou défaite, tout compte. Une partie commencée avant ${texteHeure(e.f)} compte, même si elle se termine après.`;
   let corps;
   if(e.booster) corps = `<span class="hd-titre">✓ Heure des dieux</span><span class="hd-texte">Booster du jour obtenu</span>${offert ? `<button type="button" class="btn hd-btn" data-act="paquet-offert" data-id="classique">Ouvrir</button>` : ""}`;
-  else if(e.ouverte) corps = `<span class="hd-titre">✨ Heure des dieux</span><span class="hd-texte">${e.but} parties en ligne = 1 booster</span>${pipsHd(e)}<b class="hd-nb">${e.parties} / ${e.but}</b><span class="hd-compte">encore ${dureeTexte(e.avantFin)}</span>`;
-  else corps = `<span class="hd-titre">Heure des dieux</span><span class="hd-texte">${texteHeure(e.d)} – ${texteHeure(e.f)} : ${e.but} parties en ligne = 1 booster</span><span class="hd-compte">dans ${dureeTexte(e.avantDebut)}</span>`;
+  else if(e.ouverte) corps = `<span class="hd-titre">✨ Heure des dieux</span><span class="hd-texte">${e.but} parties = 1 booster</span>${pipsHd(e)}<b class="hd-nb">${e.parties} / ${e.but}</b><span class="hd-compte">encore ${dureeTexte(e.avantFin)}</span>`;
+  else corps = `<span class="hd-titre">Heure des dieux</span><span class="hd-heures">${texteHeure(e.d)} – ${texteHeure(e.f)}</span><span class="hd-texte">${e.but} parties = 1 booster</span><span class="hd-compte">dans ${dureeTexte(e.avantDebut)}</span>`;
   return `<div class="hd-bandeau ${e.booster ? "hd-obtenu" : e.ouverte ? "hd-ouverte" : "hd-attente"}" role="status" title="${esc(aide)}">${corps}</div>`;
 }
 // Ligne de fin de partie
@@ -15019,6 +15272,8 @@ setInterval(() => {
   }, [
     [/^(\d+) parties en ligne contre de vrais joueurs =$/, n => `${n} online games against real players =`],
     [/^(\d+) parties en ligne = 1 booster$/, n => `${n} online games = 1 booster`],
+    [/^(\d+) parties = 1 booster$/, n => `${n} games = 1 booster`],
+    [/^(\d+) h(?: (\d+))? – (\d+) h(?: (\d+))?$/, (a, am, b, bm) => `${hEn(a, am)}–${hEn(b, bm)}`],
     [/^(\d+) h(?: (\d+))? – (\d+) h(?: (\d+))? : (\d+) parties en ligne = 1 booster$/, (a, am, b, bm, n) => `${hEn(a, am)}–${hEn(b, bm)}: ${n} online games = 1 booster`],
     [/^dans (\d+ h \d+|\d+ min)$/, d => `in ${d}`],
     [/^Tous les jours de (\d+) h(?: (\d+))? à (\d+) h(?: (\d+))?( \(heure de Paris\))? : (\d+) parties en ligne contre de vrais joueurs = 1 booster offert\. Victoire ou défaite, tout compte\. Une partie commencée avant (\d+) h(?: (\d+))? compte, même si elle se termine après\.$/,
@@ -15080,7 +15335,7 @@ function htmlChoixParent(t){
       ${choix.map(x => `<option value="${x.id}" ${memeId(x.id, t.parent) ? "selected" : ""}>${esc(x.titre)}</option>`).join("")}
     </select></label>`;
 }
-function htmlDetails(t){
+function htmlDetailsTache(t){
   const ouverte = memeId(adm.planOuverte, t.id);
   if(!ouverte && !t.notes) return "";
   return `<div class="tache-details">
@@ -15100,7 +15355,7 @@ function htmlSousTache(s, parent){
         <button type="button" class="btn-discret" data-act="plan-notes" data-id="${s.id}" aria-expanded="${ouverte}" title="Notes et tâche principale">${s.notes ? "📝" : "⋯"}</button>
         <button type="button" class="btn-discret" data-act="plan-suppr" data-id="${s.id}" aria-label="Supprimer la sous-tâche" title="Supprimer">🗑</button>
       </div>
-      ${htmlDetails(s)}
+      ${htmlDetailsTache(s)}
     </div>
   </li>`;
 }
@@ -15129,7 +15384,7 @@ function htmlTache(t){
         <button type="button" class="btn-discret tache-suppr" data-act="plan-suppr" data-id="${t.id}" aria-label="Supprimer la tâche" title="Supprimer">🗑</button>
       </div>
       ${principale ? `<span class="plan-barre petite"><span style="width:${Math.round(nbFaites/st.length*100)}%"></span></span>` : ""}
-      ${htmlDetails(t)}
+      ${htmlDetailsTache(t)}
       ${principale && !repliee ? `<ul class="sous-taches">${st.map(s => htmlSousTache(s, t)).join("")}</ul>` : ""}
       ${(principale && !repliee && !t.fait) || ajout ? `<div class="sous-ajout" data-parent="${t.id}">
         <input type="text" class="sous-nouv-titre" placeholder="Nouvelle sous-tâche, ex. Créer les 3 cartes de saison" maxlength="300" aria-label="Nouvelle sous-tâche">
@@ -16957,8 +17212,8 @@ function pageMode2v2(){
             <p class="aide">Trois nouvelles quêtes chaque jour, propres au 2 contre 2.</p>`}
         </section>
 ` : ""}
+        ${htmlEnLigne2v2()}
       </div>
-      ${htmlEnLigne2v2()}
       ${htmlTuto2v2()}
     </div>`;
 }

@@ -617,3 +617,29 @@ Paliers : le Fléau ne monte de palier que par ses Maîtrises (placées dans les
 Équilibrage (simulations) : combats de 30 à 40 tours, héros à 60 PV en Odyssée (réglable dans Panthéons), plateau du Fléau limité par palier (un sbire en trop est défaussé). Victoires simulées : 92 % au premier combat, puis 70 à 88 %, 62 % contre Apophis.
 
 Tout est enregistré dans la configuration (clé `odyssees` de config.json) : exportez config.json pour publier. Un Fléau n’est copié dans la configuration qu’à sa première modification (bouton « Revenir aux valeurs proposées » pour l’annuler). Les cartes des Fléaux n’apparaissent ni dans la collection ni dans les decks. La « Malédiction » est une carte provisoire. Aucune étape Supabase.
+
+## Correctifs du 9 décembre
+
+- Le bandeau « Tour N » et le compteur du plateau affichent maintenant le même numéro de tour.
+- Admin, Surveillance : le détail des alertes s’affiche de nouveau (il était écrasé par le planning).
+- Heure des dieux : la bannière n’est plus coupée. Les horaires s’effacent quand la place manque, et l’infobulle les donne toujours.
+- Sur ordinateur, ces écrans tiennent dans la fenêtre, sans ascenseur :
+  - Saison : les travaux fermés deviennent des colonnes étroites, et les récompenses s’ajustent à la hauteur ;
+  - 2 contre 2 : sur trois colonnes, avec « Jouer en ligne » dans la troisième ;
+  - Crédits : sur deux colonnes ;
+  - Éditeur de deck : à la hauteur exacte de la fenêtre.
+- Profil sur téléphone à l’horizontale : il tient dans l’écran.
+- Thème clair : plusieurs textes sont plus lisibles (titres dorés, récompenses de quêtes, noms des cartes rares et épiques dans l’éditeur).
+- Accueil sur téléphone : tout tient dans l’écran, en portrait comme à l’horizontale.
+  - Les tuiles n’affichent plus que leur nom.
+  - Les liens Tutoriel, Règles, Crédits et Mentions légales deviennent des icônes, avec leur nom en infobulle.
+  - Les quêtes sont resserrées.
+  - À l’horizontale, l’accueil passe sur trois colonnes.
+- Écrans longs (Collection, Règles, Classement, Amis, Boîte, Nouveautés ; sur téléphone : Saison, 2 contre 2, Crédits, Éditeur, Boutique) :
+  - l’en-tête reste fixe et le contenu défile dans un cadre, la page elle-même ne bouge plus ;
+  - le cadre garde sa position quand l’écran se met à jour.
+- Téléphone :
+  - Saison : les travaux s’empilent et les récompenses passent sur deux colonnes ;
+  - Éditeur : il ne déborde plus en largeur, et les filtres passent à la ligne ;
+  - Classement : la colonne « Parties » s’efface en portrait ;
+  - Règles : elles ne débordent plus en largeur.
