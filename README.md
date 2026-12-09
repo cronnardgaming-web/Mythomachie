@@ -627,3 +627,6 @@ Tout est enregistré dans la configuration (clé `odyssees` de config.json) : ex
   - Les récompenses « À gagner » sont rangées en 2 × 2.
   - Le texte d’explication est un peu plus petit.
   - Trois travaux sont visibles à la fois. Deux flèches dorées les font glisser un par un, et la position est gardée quand une quête est validée.
+- Quêtes (quêtes du jour, travaux de saison, quêtes du 2 contre 2) : le texte n’est plus barré.
+  - En cours : la quête est grisée.
+  - Accomplie : le texte, le signe ✓ et la barre de progression passent en or.

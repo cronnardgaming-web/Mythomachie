@@ -2926,6 +2926,31 @@ body.compact .camp-adv > .ligne-heros{justify-content:flex-start}
 .fleche-travaux{display:none}
 .fenetre-travaux{min-width:0}
 @media (prefers-reduced-motion: reduce){ .fenetre-travaux .travaux-colonnes{transition:none !important} }
+
+:root{--quete-or:#f0c95e;--quete-or-barre:linear-gradient(90deg,#c8953f,#f0cf7f)}
+:root[data-theme="light"]{--quete-or:#8a5a06;--quete-or-barre:linear-gradient(90deg,#8a5a06,#c8953f)}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){--quete-or:#8a5a06;--quete-or-barre:linear-gradient(90deg,#8a5a06,#c8953f)} }
+/* En cours : grisée */
+.ligne-quete:not(.faite):not(.finie) .texte-quete,
+.quetes-travail li:not(.faite):not(.finie) .texte-q,
+.quetes-2v2 li:not(.faite) .texte-q{color:var(--ink-2)}
+.corps-travail .quetes-travail li:not(.faite):not(.finie) .texte-q{color:#b9b2a2}
+/* Accomplie : dorée, avec le signe validé de la même couleur */
+.ligne-quete.faite .texte-quete,
+.quetes-travail li.faite .texte-q,
+.corps-travail .quetes-travail li.faite .texte-q,
+.quetes-2v2 li.faite .texte-q{text-decoration:none !important;opacity:1 !important;color:var(--quete-or) !important;font-weight:600}
+.corps-travail .quetes-travail li.faite .texte-q{color:#f0c95e !important}
+.ligne-quete.faite .progres-quete,
+.quetes-travail li.faite .prog-q,
+.corps-travail .quetes-travail li.faite .prog-q,
+.quetes-2v2 li.faite .recu-palier{color:var(--quete-or) !important;font-weight:700}
+.corps-travail .quetes-travail li.faite .prog-q{color:#f0c95e !important}
+.ligne-quete.faite .barre > span,
+.quetes-travail li.faite .barre > span,
+.corps-travail .quetes-travail li.faite .barre > span,
+.quetes-2v2 li.faite .barre > span{background:var(--quete-or-barre) !important}
+.corps-travail .quetes-travail li.faite .barre > span{background:linear-gradient(90deg,#c8953f,#f0cf7f) !important}
 </style>
 </head>
 <body>
