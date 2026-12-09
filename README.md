@@ -623,3 +623,7 @@ Tout est enregistré dans la configuration (clé `odyssees` de config.json) : ex
 - Le bandeau « Tour N » affiche le même numéro de tour que le plateau.
 - Admin, Surveillance : le détail des alertes s’affiche de nouveau.
 - Aucun autre changement : l’affichage est celui de la version précédente.
+- Saison sur ordinateur : l’écran tient en hauteur, sans défilement.
+  - Les récompenses « À gagner » sont rangées en 2 × 2.
+  - Le texte d’explication est un peu plus petit.
+  - Trois travaux sont visibles à la fois. Deux flèches dorées les font glisser un par un, et la position est gardée quand une quête est validée.

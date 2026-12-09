@@ -2883,6 +2883,49 @@ body.compact .camp-adv > .ligne-heros{justify-content:flex-start}
 .ody-symboles input{width:70px}
 .ody-symboles .aide{flex-basis:100%;margin:2px 0 0}
 .ody-syms{white-space:nowrap}
+
+/* ===== Saison (ordinateur) : 3 travaux, flèches, une seule hauteur d’écran ===== */
+@media (min-width:901px){
+  body:not(.compact) .page-saison.v2{gap:12px}
+  body:not(.compact) .page-saison.v2 .bandeau-saison{padding:12px 20px}
+  body:not(.compact) .page-saison.v2 .regle-saison{font-size:12.5px;line-height:1.4;max-width:860px}
+  body:not(.compact) .page-saison.v2 .corps-saison{grid-template-columns:300px minmax(0,1fr);align-items:stretch;min-height:0}
+  /* Récompenses en 2 × 2 */
+  body:not(.compact) .page-saison.v2 .recompenses-saison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:min-content;align-content:start;gap:8px;padding:10px;overflow:hidden;min-height:0}
+  body:not(.compact) .page-saison.v2 .recompenses-saison > h2{grid-column:1 / -1}
+  body:not(.compact) .page-saison.v2 .lot-saison{margin:0;padding:22px 6px 6px;min-width:0}
+  body:not(.compact) .page-saison.v2 .seuil-lot{left:-4px;top:-4px;width:36px;height:36px}
+  body:not(.compact) .page-saison.v2 .seuil-lot b{font-size:14px}
+  body:not(.compact) .page-saison.v2 .seuil-lot span{font-size:6.5px}
+  body:not(.compact) .page-saison.v2 .lot-carte{width:84px}
+  body:not(.compact) .page-saison.v2 .lot-carte .carte{--w:84px}
+  body:not(.compact) .page-saison.v2 .lot-carte + .lot-carte{margin-left:-46px}
+  body:not(.compact) .page-saison.v2 .medaillons-lot span{font-size:11px;padding:1px 7px}
+  body:not(.compact) .page-saison.v2 .etat-lot{margin-top:4px;font-size:12px}
+  /* Fenêtre des travaux */
+  body:not(.compact) .fenetre-travaux{position:relative;overflow:hidden;min-width:0;min-height:0;border-radius:6px}
+  body:not(.compact) .fenetre-travaux .travaux-colonnes{height:100%;overflow:visible;padding:0;gap:12px;scroll-snap-type:none;
+    transform:translateX(calc(var(--i, 0) * (100% + 12px) / -3));transition:transform .55s cubic-bezier(.22,.8,.24,1)}
+  body:not(.compact) .fenetre-travaux .colonne-travail{flex:0 0 calc((100% - 24px) / 3);height:100%}
+  body:not(.compact) .fenetre-travaux .corps-travail{transform-origin:bottom center}
+  /* Flèches dorées */
+  body:not(.compact) .fleche-travaux{display:grid;place-items:center;position:absolute;top:40%;z-index:6;width:54px;height:54px;margin-top:-27px;padding:0;border-radius:50%;cursor:pointer;
+    background:radial-gradient(circle at 50% 35%, #2a2112, #120d06 70%);border:2px solid #d9b25a;
+    box-shadow:0 0 0 3px rgba(18,13,6,.85), 0 0 0 4px #8a6420, 0 8px 22px rgba(0,0,0,.7), inset 0 0 12px rgba(240,207,127,.25);
+    transition:transform .2s, opacity .25s, box-shadow .2s}
+  body:not(.compact) .fleche-travaux.gauche{left:10px}
+  body:not(.compact) .fleche-travaux.droite{right:10px}
+  body:not(.compact) .fleche-travaux.gauche svg{transform:scaleX(-1)}
+  body:not(.compact) .fleche-travaux svg{width:30px;height:30px;overflow:visible}
+  body:not(.compact) .fleche-travaux .f-ext{fill:none;stroke:#f0cf7f;stroke-width:4.5;stroke-linecap:square;stroke-linejoin:miter}
+  body:not(.compact) .fleche-travaux .f-int{fill:none;stroke:#c8953f;stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter}
+  body:not(.compact) .fleche-travaux:hover:not(:disabled){transform:scale(1.08);box-shadow:0 0 0 3px rgba(18,13,6,.85), 0 0 0 4px #d9b25a, 0 0 22px rgba(240,207,127,.45), inset 0 0 14px rgba(240,207,127,.35)}
+  body:not(.compact) .fleche-travaux:disabled{opacity:0;pointer-events:none}
+}
+/* Téléphone : comme avant (défilement horizontal des travaux), sans flèches */
+.fleche-travaux{display:none}
+.fenetre-travaux{min-width:0}
+@media (prefers-reduced-motion: reduce){ .fenetre-travaux .travaux-colonnes{transition:none !important} }
 </style>
 </head>
 <body>
@@ -11896,8 +11939,41 @@ function ajusterZoomCarte(){
     if(k < 0.999) zoomer(z, Math.max(0.3, Math.floor(k * 995) / 1000));
   });
 }
+// Saison sur ordinateur : la page tient dans l’écran (colonnes, récompenses, quêtes)
+function ajusterSaison(){
+  const fen = document.querySelector(".fenetre-travaux"), rs = document.querySelector(".recompenses-saison");
+  if(!fen || document.body.classList.contains("en-partie")) return;
+  const corps = fen.closest(".corps-saison");
+  [corps, rs].forEach(e => { if(e) e.style.height = ""; });
+  if(rs) rs.querySelectorAll(".lot-saison").forEach(l => l.style.zoom = "");
+  fen.querySelectorAll(".corps-travail").forEach(c => c.style.zoom = "");
+  if(innerWidth < 901 || document.body.classList.contains("compact")) return;
+  const f = () => { const r = corps.getBoundingClientRect(); return corps.offsetHeight ? r.height / corps.offsetHeight : 1; };
+  let h = Math.floor((innerHeight - corps.getBoundingClientRect().top - 14) / f());
+  h = Math.max(300, h);
+  corps.style.height = h + "px";
+  const trop = document.documentElement.scrollHeight - innerHeight;
+  if(trop > 0){ h = Math.max(300, h - Math.ceil(trop / f()) - 1); corps.style.height = h + "px"; }
+  // Récompenses : réduites juste ce qu’il faut pour tenir
+  if(rs){
+    for(let k = 0; k < 5 && rs.scrollHeight > rs.clientHeight + 1; k++){
+      const lots = [...rs.querySelectorAll(".lot-saison")]; if(!lots.length) break;
+      const z0 = parseFloat(lots[0].style.zoom) || 1, r = rs.clientHeight / rs.scrollHeight;
+      lots.forEach(l => l.style.zoom = String(Math.max(0.5, Math.floor(z0 * (r + (1 - r) * 0.2) * 1000) / 1000)));
+    }
+  }
+  // Quêtes : tout le bloc reste visible dans sa colonne
+  fen.querySelectorAll(".colonne-travail").forEach(col => {
+    const c = col.querySelector(".corps-travail"); if(!c) return;
+    for(let k = 0; k < 4 && col.scrollHeight > col.clientHeight + 1; k++){
+      const z0 = parseFloat(c.style.zoom) || 1;
+      c.style.zoom = String(Math.max(0.72, Math.floor(z0 * (1 - (col.scrollHeight - col.clientHeight) / Math.max(1, c.offsetHeight * z0) - 0.02) * 1000) / 1000));
+    }
+  });
+}
 function ajusterBureau(){
   ajusterBureauBase();
+  try { ajusterSaison(); } catch(e) {}
   try { ajusterZoomCarte(); } catch(e) {}
 }
 function ajusterBureauBase(){
@@ -14241,6 +14317,30 @@ function htmlColonneTravail(s, t, k){
       : `<div class="verrou-travail"><span class="cadenas-travail" aria-hidden="true">🔒</span><b>Fermé</b><span>Ouvre le ${dateLongue(t.ouverture)}</span>${jr ? `<small>dans ${jr} jour${jr>1 ? "s" : ""}</small>` : ""}</div>`}
   </article>`;
 }
+// Travaux visibles à la fois sur ordinateur, et premier travail affiché (gardé d’un affichage à l’autre)
+const TRAVAUX_VUS = 3;
+function indexSaison(s){
+  const n = (s.travaux || []).length, max = Math.max(0, n - TRAVAUX_VUS);
+  if(!PROG.saisonVue || PROG.saisonVue.id!==s.id){
+    let a = s.travaux.findIndex(t => travailActif(t) && !t.fini);
+    if(a<0) a = Math.min(n - 1, s.finis || 0);
+    PROG.saisonVue = {id:s.id, i:Math.min(max, Math.max(0, a - 1))};
+  }
+  PROG.saisonVue.i = Math.min(max, Math.max(0, PROG.saisonVue.i));
+  return PROG.saisonVue.i;
+}
+const svgFleche = () => `<svg viewBox="0 0 40 40" aria-hidden="true"><path class="f-ext" d="M14 7 L28 20 L14 33" /><path class="f-int" d="M10 12 L19 20 L10 28" /></svg>`;
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-glisse]");
+  if(!b || !PROG.saison || !PROG.saisonVue) return;
+  e.preventDefault();
+  const s = PROG.saison, max = Math.max(0, s.travaux.length - TRAVAUX_VUS);
+  PROG.saisonVue.i = Math.min(max, Math.max(0, PROG.saisonVue.i + Number(b.dataset.glisse)));
+  const tc = document.querySelector(".travaux-colonnes"); if(tc) tc.style.setProperty("--i", PROG.saisonVue.i);
+  const g = document.querySelector(".fleche-travaux.gauche"), d = document.querySelector(".fleche-travaux.droite");
+  if(g) g.disabled = PROG.saisonVue.i<=0; if(d) d.disabled = PROG.saisonVue.i>=max;
+  try { sonsActionProg("saison-glisse"); } catch(err) {}
+});
 function pageSaison(){
   const s = PROG.saison;
   if(!s) return `${entete("Saison")}<div class="page-saison"><p class="aide">Aucune saison n’est prévue pour le moment. Revenez bientôt !</p></div>`;
@@ -14258,7 +14358,11 @@ function pageSaison(){
       </section>
       <div class="corps-saison">
         <aside class="recompenses-saison" aria-label="Récompenses à gagner"><h2>À gagner</h2>${htmlRecompensesSaison(s)}</aside>
-        <section class="travaux-colonnes" aria-label="${esc((M.en ? "The " : "Les ") + M.des)}">${s.travaux.map((t, k) => htmlColonneTravail(s, t, k)).join("")}</section>
+        <div class="fenetre-travaux">
+          <button type="button" class="fleche-travaux gauche" data-glisse="-1" aria-label="${M.en ? "Previous" : "Précédent"}" ${indexSaison(s)<=0 ? "disabled" : ""}>${svgFleche()}</button>
+          <section class="travaux-colonnes" style="--i:${indexSaison(s)}" aria-label="${esc((M.en ? "The " : "Les ") + M.des)}">${s.travaux.map((t, k) => htmlColonneTravail(s, t, k)).join("")}</section>
+          <button type="button" class="fleche-travaux droite" data-glisse="1" aria-label="${M.en ? "Next" : "Suivant"}" ${indexSaison(s)>=Math.max(0, s.travaux.length - TRAVAUX_VUS) ? "disabled" : ""}>${svgFleche()}</button>
+        </div>
       </div>
     </div>`;
 }
