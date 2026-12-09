@@ -1509,19 +1509,20 @@ button.ligne-deck{cursor:pointer} button.ligne-deck:hover{filter:brightness(1.08
 .bonus-2v2.obtenu{border:1px solid #2f9e63;color:#4fd18b}
 .pastille-bonus-2v2{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:99px;color:#2b1a06;background:linear-gradient(180deg,#ffe28a,#e0b13d);font-family:"Alegreya Sans",system-ui,sans-serif;letter-spacing:0;text-transform:none;font-variant:normal}
 .pastille-bonus-2v2.obtenu{color:#e8ffe9;background:#2f9e63}
-.hd-bandeau{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 12px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--table);font-size:14px;color:var(--ink)}
-.hd-bandeau .hd-titre{font-family:"Cinzel",serif;font-weight:700;font-size:15px;letter-spacing:.02em}
-.hd-bandeau .hd-texte{flex:1 1 260px;color:var(--ink-2)}
-.hd-bandeau .hd-suivi{display:inline-flex;align-items:center;gap:8px;font-size:13.5px}
+.hd-bandeau{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;margin:0 0 8px;padding:5px 12px;min-height:34px;border-radius:9px;border:1px solid var(--line);background:var(--table);font-size:13px;line-height:1.25;color:var(--ink);white-space:nowrap;overflow:hidden;cursor:help}
+.hd-bandeau .hd-titre{font-family:"Cinzel",serif;font-weight:700;font-size:13.5px;letter-spacing:.02em;flex:none}
+.hd-bandeau .hd-texte{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--ink-2)}
+.hd-bandeau .hd-compte{flex:none;font-weight:600}
+.hd-bandeau .hd-nb{flex:none}
+.hd-bandeau .hd-pips{flex:none}
 .hd-bandeau.hd-ouverte{border-color:#d9a93a;background:linear-gradient(135deg,rgba(255,214,110,.28),rgba(224,177,61,.12));box-shadow:0 0 0 1px rgba(224,177,61,.35),0 4px 18px rgba(224,177,61,.22)}
 .hd-bandeau.hd-ouverte .hd-titre{color:#9a6a08}
 .hd-bandeau.hd-ouverte .hd-texte{color:var(--ink)}
 .hd-bandeau.hd-obtenu .hd-titre{color:#2f9e63}
 .hd-pips{display:inline-flex;gap:4px}
-.hd-bandeau .hd-note{flex-basis:100%;font-size:12.5px;color:var(--ink-2)}
-.hd-pips span{width:12px;height:12px;border-radius:50%;border:2px solid #d9a93a;background:transparent}
+.hd-pips span{width:10px;height:10px;border-radius:50%;border:2px solid #d9a93a;background:transparent}
 .hd-pips span.plein{background:linear-gradient(180deg,#ffe28a,#e0b13d)}
-.hd-btn{width:auto !important;padding:5px 14px !important;font-size:14px !important}
+.hd-btn{width:auto !important;flex:none;padding:3px 12px !important;font-size:13px !important;min-height:0 !important}
 .hd-fin{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
 .hd-fin.hd-obtenu{color:#2f9e63}
 .quete span.recompense-encre{color:#4a6fd1;font-weight:600}
@@ -6614,7 +6615,7 @@ function animerChangements(){
   INSTANT = apres;
   const monTour = apres.courant===vue() && S.vainqueur===null && !ui.couvert;
   const texteTour = S.mode==="duo" ? `Au tour de ${S.joueurs[S.courant].nom}` : "À vous de jouer";
-  const sousTexte = `Tour ${est2v2() ? Math.ceil(S.tour/4) : S.tour}`;
+  const sousTexte = `Tour ${tourAffiche()}`;
   const tourAdverse = S.vainqueur===null && apres.courant!==vue() && S.mode!=="duo";
   const qui = est2v2() ? (apres.courant===2 ? "Tour de votre allié" : `Tour de ${S.joueurs[apres.courant].nom}`) : S.fleau ? "Tour du Fléau" : S.mode==="ia" ? "Tour de l’ordinateur" : "Tour de l’adversaire";
   if(!avant || avant.id!==apres.id){ if(monTour) banniereTour(texteTour, sousTexte, false, apres.courant); else if(tourAdverse) banniereTour(qui, sousTexte, true, apres.courant); return; }
@@ -11864,7 +11865,42 @@ function echelleMenus(){
   return Math.max(1, Math.min(ECHELLE_MAX, Math.floor(z * 100) / 100));
 }
 function zoomer(el, z){ if(!el) return; const v = z && Math.abs(z - 1) > .005 ? String(z) : ""; if(el.style.zoom!==v) el.style.zoom = v; }
+// Accueil sur ordinateur : tout tient dans l’écran, sans ascenseur (réduit si besoin)
+function ajusterAccueil(couche, z){
+  const hall = couche && couche.querySelector(".hall");
+  if(!hall || innerWidth < 900 || innerHeight < 480) return;
+  const bas = () => { let b = 0; hall.querySelectorAll("section, button, a, .lien-hall, p, h2").forEach(e => { const r = e.getBoundingClientRect(); if(r.height) b = Math.max(b, r.bottom); }); return b; };
+  for(let k = 0; k < 5; k++){
+    const b = bas(), dispo = innerHeight - 8;
+    if(b <= dispo + 0.5) break;
+    const zc = parseFloat(couche.style.zoom) || 1;
+    zoomer(couche, Math.max(0.5, Math.floor(zc * dispo / b * 1000) / 1000));
+  }
+}
+function zoomCumule(el){ let z = 1; for(let e = el; e && e!==document.documentElement; e = e.parentElement){ const v = parseFloat(e.style && e.style.zoom); if(v) z *= v; } return z; }
+function ajusterZoomCarte(){
+  document.querySelectorAll(".zoom-fond").forEach(f => {
+    const z = f.querySelector(".zoom"); if(!z) return;
+    zoomer(z, 1); z.style.flexWrap = ""; [...z.children].forEach(c => c.style.flexShrink = "");
+    const zf = zoomCumule(f), cs = getComputedStyle(f);
+    const dispoH = innerHeight - (parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)) * zf;
+    const dispoW = innerWidth - (parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)) * zf;
+    const echelle = r => Math.min(1, dispoH / r.height, dispoW / r.width);
+    let k = echelle(z.getBoundingClientRect());
+    // Écran bas (téléphone en paysage) : carte et informations côte à côte si elles sont plus grandes ainsi
+    if(k < 1){
+      z.style.flexWrap = "nowrap"; [...z.children].forEach(c => c.style.flexShrink = "0");   // chaque bloc garde ses proportions
+      const k2 = echelle(z.getBoundingClientRect());
+      if(k2 > k) k = k2; else { z.style.flexWrap = ""; [...z.children].forEach(c => c.style.flexShrink = ""); }
+    }
+    if(k < 0.999) zoomer(z, Math.max(0.3, Math.floor(k * 995) / 1000));
+  });
+}
 function ajusterBureau(){
+  ajusterBureauBase();
+  try { ajusterZoomCarte(); } catch(e) {}
+}
+function ajusterBureauBase(){
   const app = document.getElementById("app");
   if(!app) return;
   const couche = document.getElementById("couche");
@@ -11876,6 +11912,7 @@ function ajusterBureau(){
     // Menus (hors admin et hors téléphone) : agrandissement par « zoom », qui garde le défilement et les positions justes
     const z = compact || ui.ecran==="admin" ? 1 : echelleMenus();
     zoomer(app, z); zoomer(couche, compact ? 1 : z);
+    ajusterAccueil(couche, compact ? 1 : z);
     ajusterClassement();
     return;
   }
@@ -12068,7 +12105,6 @@ function htmlHall(){
     ${compteIncomplet ? htmlCompte() : ""}
     ${htmlBandeauDefaites()}
     ${htmlBandeauRetour()}
-    ${htmlBandeauBeta()}
     ${htmlBandeauPause()}
     <div class="hall-grille ${PROG.saison ? "avec-saison" : ""}">
       <section class="hall-jouer" aria-labelledby="titre-jouer">
@@ -14966,17 +15002,13 @@ function htmlHeureDieux(){
   if(!PROG.hd && !PROG.hdCharge){ PROG.hdCharge = true; chargerHeureDieux().then(() => { if(!S && ui.ecran==="jeu") renderCouche(); }); }
   const e = etatHeureDieux(); if(!e) return "";
   const offert = (PROG.paquetsOfferts || {}).classique > 0;
+  // Une seule ligne compacte (l’accueil doit tenir dans l’écran) ; l’explication complète est dans l’infobulle
+  const aide = `Tous les jours ${plageTexte(e)} : ${e.but} parties en ligne contre de vrais joueurs = 1 booster offert. Victoire ou défaite, tout compte. Une partie commencée avant ${texteHeure(e.f)} compte, même si elle se termine après.`;
   let corps;
-  if(e.booster) corps = `<span class="hd-titre">✓ Heure des dieux</span><span class="hd-texte">Booster du jour obtenu. Prochaine Heure des dieux ${e.ouverte ? "demain" : e.avantDebut<=e.avantFin ? `dans ${dureeTexte(e.avantDebut)}` : "demain"}.</span>
-      ${offert ? `<button type="button" class="btn hd-btn" data-act="paquet-offert" data-id="classique">Ouvrir le booster</button>` : ""}`;
-  else if(e.ouverte) corps = `<span class="hd-titre">✨ L’Heure des dieux</span>
-      <span class="hd-texte">${e.but} parties en ligne contre de vrais joueurs = <b>1 booster offert</b>. Victoire ou défaite, tout compte !</span>
-      <span class="hd-suivi">${pipsHd(e)} <b>${e.parties} / ${e.but}</b> · <span class="hd-compte">encore ${dureeTexte(e.avantFin)}</span></span>
-      <span class="hd-note">Une partie commencée avant ${texteHeure(e.f)} compte, même si elle se termine après.</span>`;
-  else corps = `<span class="hd-titre">L’Heure des dieux</span>
-      <span class="hd-texte">Tous les jours ${plageTexte(e)} : ${e.but} parties en ligne contre de vrais joueurs = 1 booster offert.</span>
-      <span class="hd-suivi"><span class="hd-compte">Commence dans ${dureeTexte(e.avantDebut)}</span></span>`;
-  return `<div class="hd-bandeau ${e.booster ? "hd-obtenu" : e.ouverte ? "hd-ouverte" : "hd-attente"}" role="status">${corps}</div>`;
+  if(e.booster) corps = `<span class="hd-titre">✓ Heure des dieux</span><span class="hd-texte">Booster du jour obtenu</span>${offert ? `<button type="button" class="btn hd-btn" data-act="paquet-offert" data-id="classique">Ouvrir</button>` : ""}`;
+  else if(e.ouverte) corps = `<span class="hd-titre">✨ Heure des dieux</span><span class="hd-texte">${e.but} parties en ligne = 1 booster</span>${pipsHd(e)}<b class="hd-nb">${e.parties} / ${e.but}</b><span class="hd-compte">encore ${dureeTexte(e.avantFin)}</span>`;
+  else corps = `<span class="hd-titre">Heure des dieux</span><span class="hd-texte">${texteHeure(e.d)} – ${texteHeure(e.f)} : ${e.but} parties en ligne = 1 booster</span><span class="hd-compte">dans ${dureeTexte(e.avantDebut)}</span>`;
+  return `<div class="hd-bandeau ${e.booster ? "hd-obtenu" : e.ouverte ? "hd-ouverte" : "hd-attente"}" role="status" title="${esc(aide)}">${corps}</div>`;
 }
 // Ligne de fin de partie
 function htmlHeureDieuxFin(){
@@ -15006,9 +15038,14 @@ setInterval(() => {
     "Heure des dieux":"Hour of the Gods", "Heure des dieux :":"Hour of the Gods:", "✨ Heure des dieux :":"✨ Hour of the Gods:",
     "1 booster offert":"1 free booster", ". Victoire ou défaite, tout compte !":". Win or lose, every game counts!",
     "Ouvrir le booster":"Open the booster", "🎁 Heure des dieux : booster offert !":"🎁 Hour of the Gods: free booster!",
-    "Booster du jour obtenu. Prochaine Heure des dieux demain.":"Today’s booster earned. Next Hour of the Gods tomorrow."
+    "Booster du jour obtenu. Prochaine Heure des dieux demain.":"Today’s booster earned. Next Hour of the Gods tomorrow.", "Booster du jour obtenu":"Today’s booster earned", "Ouvrir":"Open", "✨ Heure des dieux":"✨ Hour of the Gods", "Victoire ou défaite, tout compte.":"Win or lose, every game counts."
   }, [
     [/^(\d+) parties en ligne contre de vrais joueurs =$/, n => `${n} online games against real players =`],
+    [/^(\d+) parties en ligne = 1 booster$/, n => `${n} online games = 1 booster`],
+    [/^(\d+) h(?: (\d+))? – (\d+) h(?: (\d+))? : (\d+) parties en ligne = 1 booster$/, (a, am, b, bm, n) => `${hEn(a, am)}–${hEn(b, bm)}: ${n} online games = 1 booster`],
+    [/^dans (\d+ h \d+|\d+ min)$/, d => `in ${d}`],
+    [/^Tous les jours de (\d+) h(?: (\d+))? à (\d+) h(?: (\d+))?( \(heure de Paris\))? : (\d+) parties en ligne contre de vrais joueurs = 1 booster offert\. Victoire ou défaite, tout compte\. Une partie commencée avant (\d+) h(?: (\d+))? compte, même si elle se termine après\.$/,
+      (a, am, b, bm, p, n, c, cm) => `Every day from ${hEn(a, am)} to ${hEn(b, bm)}${p ? " (Paris time)" : ""}: ${n} online games against real players = 1 free booster. Win or lose, every game counts. A game started before ${hEn(c, cm)} counts, even if it ends later.`],
     [/^Tous les jours de (\d+) h(?: (\d+))? à (\d+) h(?: (\d+))?( \(heure de Paris\))? : (\d+) parties en ligne contre de vrais joueurs = 1 booster offert\.$/,
       (a, am, b, bm, p, n) => `Every day from ${hEn(a, am)} to ${hEn(b, bm)}${p ? " (Paris time)" : ""}: ${n} online games against real players = 1 free booster.`],
     [/^Commence dans (.+)$/, d => `Starts in ${d}`],
@@ -15066,7 +15103,7 @@ function htmlChoixParent(t){
       ${choix.map(x => `<option value="${x.id}" ${memeId(x.id, t.parent) ? "selected" : ""}>${esc(x.titre)}</option>`).join("")}
     </select></label>`;
 }
-function htmlDetails(t){
+function htmlDetailsTache(t){
   const ouverte = memeId(adm.planOuverte, t.id);
   if(!ouverte && !t.notes) return "";
   return `<div class="tache-details">
@@ -15086,7 +15123,7 @@ function htmlSousTache(s, parent){
         <button type="button" class="btn-discret" data-act="plan-notes" data-id="${s.id}" aria-expanded="${ouverte}" title="Notes et tâche principale">${s.notes ? "📝" : "⋯"}</button>
         <button type="button" class="btn-discret" data-act="plan-suppr" data-id="${s.id}" aria-label="Supprimer la sous-tâche" title="Supprimer">🗑</button>
       </div>
-      ${htmlDetails(s)}
+      ${htmlDetailsTache(s)}
     </div>
   </li>`;
 }
@@ -15115,7 +15152,7 @@ function htmlTache(t){
         <button type="button" class="btn-discret tache-suppr" data-act="plan-suppr" data-id="${t.id}" aria-label="Supprimer la tâche" title="Supprimer">🗑</button>
       </div>
       ${principale ? `<span class="plan-barre petite"><span style="width:${Math.round(nbFaites/st.length*100)}%"></span></span>` : ""}
-      ${htmlDetails(t)}
+      ${htmlDetailsTache(t)}
       ${principale && !repliee ? `<ul class="sous-taches">${st.map(s => htmlSousTache(s, t)).join("")}</ul>` : ""}
       ${(principale && !repliee && !t.fait) || ajout ? `<div class="sous-ajout" data-parent="${t.id}">
         <input type="text" class="sous-nouv-titre" placeholder="Nouvelle sous-tâche, ex. Créer les 3 cartes de saison" maxlength="300" aria-label="Nouvelle sous-tâche">
