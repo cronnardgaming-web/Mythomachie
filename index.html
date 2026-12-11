@@ -2951,6 +2951,85 @@ body.compact .camp-adv > .ligne-heros{justify-content:flex-start}
 .corps-travail .quetes-travail li.faite .barre > span,
 .quetes-2v2 li.faite .barre > span{background:var(--quete-or-barre) !important}
 .corps-travail .quetes-travail li.faite .barre > span{background:linear-gradient(90deg,#c8953f,#f0cf7f) !important}
+/* ===== Collection : reflets selon la rareté ===== */
+@property --mx{syntax:"<percentage>";inherits:true;initial-value:50%}
+@property --my{syntax:"<percentage>";inherits:true;initial-value:30%}
+#app .grille .col-item:not(.manque) > .carte,#couche .zoom .carte-ouverte:not(.non-possedee){
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1));
+  transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
+#app .grille .col-item:not(.manque) > .carte.incline{--sc:1.06;z-index:4;transition:transform .09s linear,box-shadow .35s ease;box-shadow:0 18px 30px rgba(0,0,0,.5),0 4px 10px rgba(0,0,0,.35)}
+#couche .zoom .carte-ouverte.incline{transition:transform .09s linear}
+.reflet{position:absolute;inset:0;z-index:7;border-radius:inherit;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .4s ease}
+.incline > .reflet{opacity:1}
+/* Commune : le relief seul. Rare : reflet argenté */
+.r-rare > .reflet{background:
+  radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.42),rgba(225,235,255,.14) 24%,rgba(255,255,255,0) 50%),
+  linear-gradient(120deg,rgba(255,255,255,0) 32%,rgba(225,235,255,.22) 47%,rgba(255,255,255,.3) 50%,rgba(225,235,255,.22) 53%,rgba(255,255,255,0) 68%);
+  background-size:100% 100%,240% 240%;background-position:center,var(--mx) var(--my);mix-blend-mode:screen}
+/* Épique : reflet irisé */
+.r-epique > .reflet{background:
+  radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.4),rgba(255,255,255,0) 40%),
+  linear-gradient(115deg,rgba(0,0,0,0) 16%,rgba(214,90,255,.42) 30%,rgba(90,140,255,.42) 42%,rgba(80,230,255,.38) 52%,rgba(150,255,190,.32) 62%,rgba(255,220,120,.25) 70%,rgba(0,0,0,0) 82%);
+  background-size:100% 100%,260% 260%;background-position:center,var(--mx) var(--my);mix-blend-mode:screen}
+/* Légendaire : feuille d’or et étincelles */
+.r-legendaire > .reflet{background:
+  radial-gradient(circle at var(--mx) var(--my),rgba(255,246,214,.55),rgba(255,214,120,.12) 26%,rgba(255,214,120,0) 48%),
+  repeating-linear-gradient(118deg,rgba(255,196,90,0) 0%,rgba(255,196,90,0) 4.5%,rgba(255,214,120,.32) 7.5%,rgba(255,246,210,.5) 9%,rgba(255,214,120,.32) 10.5%,rgba(255,196,90,0) 13.5%);
+  background-size:100% 100%,320% 320%;background-position:center,var(--mx) var(--my);mix-blend-mode:screen}
+.r-rare.incline > .reflet,.r-epique.incline > .reflet,.r-legendaire.incline > .reflet{opacity:1}
+/* Au repos, épiques et légendaires gardent un éclat qui passe de temps en temps */
+.r-epique > .reflet::before,.r-legendaire > .reflet::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:45%;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.55) 50%,rgba(255,255,255,0));mix-blend-mode:soft-light;transform:translateX(0) skewX(-12deg);
+  animation:reflet-balayage 6.5s cubic-bezier(.4,0,.2,1) infinite}
+.r-legendaire > .reflet::before{background:linear-gradient(100deg,rgba(255,220,140,0),rgba(255,236,180,.8) 50%,rgba(255,220,140,0));animation-duration:5s}
+.col-item:nth-child(3n+1) .reflet::before{animation-delay:-1.7s}.col-item:nth-child(3n+2) .reflet::before{animation-delay:-3.4s}
+.r-epique:not(.incline) > .reflet,.r-legendaire:not(.incline) > .reflet{opacity:1;background:none}
+@keyframes reflet-balayage{0%,62%{transform:translateX(0) skewX(-12deg)}100%{transform:translateX(420%) skewX(-12deg)}}
+.reflet i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff3c4;box-shadow:0 0 6px 2px rgba(255,214,120,.9);opacity:0;mix-blend-mode:normal;animation:etincelle-legende 3.6s ease-in infinite}
+.reflet i:nth-child(1){left:18%;bottom:20%;animation-delay:0s}
+.reflet i:nth-child(2){left:42%;bottom:12%;animation-delay:.7s}
+.reflet i:nth-child(3){left:66%;bottom:26%;animation-delay:1.4s}
+.reflet i:nth-child(4){left:82%;bottom:14%;animation-delay:2.1s}
+.reflet i:nth-child(5){left:30%;bottom:34%;animation-delay:2.8s}
+.reflet i:nth-child(6){left:56%;bottom:40%;animation-delay:3.3s}
+@keyframes etincelle-legende{0%{transform:translateY(0) scale(.4);opacity:0}15%{opacity:1}70%{opacity:.9}100%{transform:translateY(-70cqw) scale(.2);opacity:0}}
+#couche .zoom .reflet i{animation-name:etincelle-legende-grand}
+@keyframes etincelle-legende-grand{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}70%{opacity:.9}100%{transform:translateY(-260px) scale(.3);opacity:0}}
+
+/* ===== Exemplaires en éventail ===== */
+#app .grille .col-item{isolation:isolate}
+#app .grille .col-item > .carte{position:relative;z-index:1}
+#app .grille .col-item:is([data-nb="2"],[data-nb="3"])::before,#app .grille .col-item[data-nb="3"]::after{
+  content:"";position:absolute;left:0;top:0;width:100%;aspect-ratio:63/88;border-radius:8px;z-index:0;pointer-events:none;
+  background:linear-gradient(155deg,#3b3020,#1d170f 55%,#120e08);
+  box-shadow:inset 0 0 0 1.5px rgba(214,178,98,.75),inset 0 0 0 4px rgba(18,14,8,.9),inset 0 0 0 5px rgba(214,178,98,.35),0 3px 8px rgba(0,0,0,.45);
+  transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#app .grille .col-item:is([data-nb="2"],[data-nb="3"])::before{transform:translate(5px,-4px) rotate(3deg)}
+#app .grille .col-item[data-nb="3"]::after{z-index:-1;transform:translate(10px,-8px) rotate(6deg)}
+#app .grille .col-item:is([data-nb="2"],[data-nb="3"]):hover::before{transform:translate(9px,-6px) rotate(5.5deg)}
+#app .grille .col-item[data-nb="3"]:hover::after{transform:translate(17px,-11px) rotate(10deg)}
+
+/* ===== Forge : dissolution en encre ===== */
+.fx-dissolution{position:fixed;z-index:9990;pointer-events:none;margin:0;display:block}
+.fx-dissolution > *{position:absolute !important;inset:0;margin:0 !important}
+.fx-encre-volute{position:fixed;z-index:9991;pointer-events:none;border-radius:50%;
+  background:radial-gradient(circle,#f1e6ff 0%,#b48cff 40%,rgba(110,60,200,0) 72%);box-shadow:0 0 8px 2px rgba(160,110,255,.55)}
+/* ===== Forge : colonne de lumière ===== */
+.fx-forge{position:fixed;z-index:9990;pointer-events:none;width:0}
+.fx-forge .ff-colonne{position:absolute;left:0;top:0;bottom:0;width:var(--l);mix-blend-mode:screen;
+  background:linear-gradient(90deg,rgba(255,200,90,0),rgba(255,206,110,.22) 18%,rgba(255,226,150,.42) 38%,rgba(255,244,210,.7) 50%,rgba(255,226,150,.42) 62%,rgba(255,206,110,.22) 82%,rgba(255,200,90,0));
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0),#000 35%,#000 92%,rgba(0,0,0,0));mask-image:linear-gradient(180deg,rgba(0,0,0,0),#000 35%,#000 92%,rgba(0,0,0,0));filter:blur(1.5px)}
+.fx-forge .ff-coeur{position:absolute;left:0;top:0;bottom:0;width:calc(var(--l) * .1);opacity:.8;background:linear-gradient(90deg,rgba(255,255,255,0),#fffbe8 50%,rgba(255,255,255,0));
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0),#000 40%,#000 95%,rgba(0,0,0,0));mask-image:linear-gradient(180deg,rgba(0,0,0,0),#000 40%,#000 95%,rgba(0,0,0,0));mix-blend-mode:screen;filter:blur(2px)}
+.fx-forge .ff-socle{position:absolute;left:0;bottom:22px;width:calc(var(--l) * 1.15);height:calc(var(--l) * .22);border-radius:50%;
+  background:radial-gradient(ellipse,rgba(255,244,210,.8),rgba(255,206,110,.4) 35%,rgba(255,190,80,0) 70%);mix-blend-mode:screen}
+.fx-forge-etincelle{position:fixed;z-index:9991;pointer-events:none;width:4px;height:4px;border-radius:50%;background:#fff6d6;box-shadow:0 0 8px 3px rgba(255,206,110,.85)}
+#couche .zoom .carte-ouverte.materialise{animation:materialiser 1s cubic-bezier(.25,.8,.25,1) both}
+@keyframes materialiser{
+  0%{clip-path:inset(100% 0 0 0 round 12px);filter:brightness(2.6) saturate(.4)}
+  55%{clip-path:inset(0 0 0 0 round 12px);filter:brightness(1.9) saturate(.8)}
+  100%{clip-path:inset(0 0 0 0 round 12px);filter:none}}
+@media (prefers-reduced-motion: reduce){ .reflet::before,.reflet i{animation:none !important} }
 
 /* Titre du jeu : « Le choc des panthéons » centré sous Mythomachie, encadré de deux traits */
 .bloc-logo{display:inline-flex;flex-direction:column;align-items:center;max-width:100%;vertical-align:top}
@@ -2958,6 +3037,17 @@ body.compact .camp-adv > .ligne-heros{justify-content:flex-start}
 .bloc-logo .sous-logo{display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:.18em;padding-left:.18em;white-space:nowrap;text-align:center}
 .bloc-logo .sous-logo::before,.bloc-logo .sous-logo::after{content:"";flex:none;height:1px;width:28px;background:linear-gradient(90deg,transparent,var(--bronze))}
 .bloc-logo .sous-logo::after{background:linear-gradient(90deg,var(--bronze),transparent)}
+
+/* Accueil : le titre garde sa place, rien ne vient se coller à côté */
+.hall-logo .bloc-logo{display:flex;width:fit-content}
+/* En-tête de l’accueil : icônes en haut à droite, bourse et pseudo en dessous */
+.hall-tete{align-items:flex-start}
+.hall-droite{flex-direction:column;align-items:flex-end;gap:8px;max-width:100%;min-width:0}
+.hall-droite > *{max-width:100%}
+.hall-droite > .hall-icones{order:-1;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.hall-droite > .hall-compte{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+/* Joueurs en ligne, dans le bloc Jouer */
+.hall-jouer > .pastille-en-ligne{align-self:center;margin:0 auto}
 </style>
 </head>
 <body>
@@ -9082,7 +9172,7 @@ function pageCollection(){
       const nb = PROG.collection[id] || 0;
       const alts = Object.keys(CONFIG.variantes || {}).filter(v => CONFIG.variantes[v].carte===id), altPossedee = alts.some(v => (PROG.variantes || {})[v]);
       const saisonEnCours = saisonVerrouillee(CARTES[id]);
-      return `<div class="col-item ${nb ? "" : "manque"}">${saisonEnCours ? `<span class="badge-saison" title="Carte de saison : dans les paquets à la fin de la saison">Saison</span>` : ""}${alts.length ? `<span class="etoile-alt ${altPossedee ? "possedee" : ""}" title="${altPossedee ? "Vous possédez une illustration alternative de cette carte" : "Illustration alternative à découvrir"}" aria-label="Illustration alternative">${altPossedee ? "★" : "☆"}</span>` : ""}${htmlCarte({id, uid:id, v:prefVariantes()[id]}, {act:"col-sel", id})}<span class="badge-nb">${nb ? "×" + nb : "0"}</span></div>`;
+      return `<div class="col-item ${nb ? "" : "manque"}" data-nb="${Math.min(3, nb)}">${saisonEnCours ? `<span class="badge-saison" title="Carte de saison : dans les paquets à la fin de la saison">Saison</span>` : ""}${alts.length ? `<span class="etoile-alt ${altPossedee ? "possedee" : ""}" title="${altPossedee ? "Vous possédez une illustration alternative de cette carte" : "Illustration alternative à découvrir"}" aria-label="Illustration alternative">${altPossedee ? "★" : "☆"}</span>` : ""}${htmlCarte({id, uid:id, v:prefVariantes()[id]}, {act:"col-sel", id})}<span class="badge-nb">${nb ? "×" + nb : "0"}</span></div>`;
     }).join("") || `<p class="aide">Aucune carte ne correspond à ces filtres.</p>`}</div>`;
 }
 // Grande vue : l’illustration seule, puis le texte de la carte en dessous
@@ -9192,12 +9282,14 @@ function renderProg(){
   const pages = {collection:pageCollection, decks:pageDecks, editeur:pageEditeur, boutique:pageBoutique, profil:pageProfil, saison:pageSaison, classement:pageClassement, amis:pageAmis, boite:pageBoite, nouveautes:pageNouveautes, mode2v2:pageMode2v2, salon2v2:pageSalon2v2};
   const defil = {}; app.querySelectorAll(".grille-atelier, .liste-atelier, .atelier-deck").forEach(el => { defil[el.className.split(" ")[0]] = el.scrollTop; });
   const yPage = window.scrollY;
+  let grilleAvant = null; try { grilleAvant = instantaneGrille(); } catch(e) {}
   app.innerHTML = PROG.pret || ui.ecran==="mode2v2" ? pages[ui.ecran]() : `${entete(NOM_JEU)}<p class="attente">Chargement…</p>`;
   app.querySelectorAll(".grille-atelier, .liste-atelier, .atelier-deck").forEach(el => { const v = defil[el.className.split(" ")[0]]; if(v) el.scrollTop = v; });
   if(ui.ecran!=="boutique" && Math.abs(window.scrollY - yPage)>1) window.scrollTo(0, yPage);
   signaler();
   if(PROG.paquet) PROG.paquet.anim = new Set();
   document.getElementById("couche").innerHTML = ui.ecran==="collection" && PROG.zoom ? htmlZoom() : "";
+  try { apresRenduCollection(grilleAvant); } catch(e) {}
   if(cle){ const el = app.querySelector(`[data-prog="${cle}"]`); if(el){ el.focus(); if(pos!=null) try { el.setSelectionRange(pos, pos); } catch(e) {} } }
 }
 
@@ -9282,8 +9374,8 @@ function actionProg(act, id){
       if(l.length) PROG.sel = l[(i + (act==="zoom-suiv" ? 1 : -1) + l.length) % l.length];
       break;
     }
-    case "col-fabriquer": if(saisonVerrouillee(CARTES[id])){ erreur("Cette carte ne peut pas être fabriquée (carte de saison ou promotionnelle)."); return true; } action(() => rpc("fabriquer", {c:id}), `${CARTES[id].nom} ajoutée à votre collection.`); return true;
-    case "col-recycler": action(() => rpc("recycler", {c:id}), g => `+${g} encre.`); return true;
+    case "col-fabriquer": if(saisonVerrouillee(CARTES[id])){ erreur("Cette carte ne peut pas être fabriquée (carte de saison ou promotionnelle)."); return true; } fabriquerAvecForge(id, `${CARTES[id].nom} ajoutée à votre collection.`); return true;
+    case "col-recycler": recyclerAvecForge(id); return true;
     case "deck-nouveau": PROG.deckEdit = {id:null, nom:"Nouveau deck", cartes:[]}; ui.ecran = "editeur"; break;
     case "deck-modifier": { const d = PROG.decks.find(x => x.id===id); if(d){ PROG.deckEdit = {id:d.id, nom:d.nom, cartes:[...(d.cartes || [])]}; ui.ecran = "editeur"; } break; }
     case "deck-dupliquer": { const d = PROG.decks.find(x => x.id===id); if(d) action(async () => { const { error } = await sbc().from("decks").insert({nom:d.nom + " (copie)", cartes:d.cartes}); if(error) throw new Error(error.message); }, "Deck dupliqué."); return true; }
@@ -12197,17 +12289,17 @@ function htmlHall(){
   const compteIncomplet = typeof compteEtat==="function" && compteEtat()!=="complet";
   return `<div class="hall" role="main" aria-label="${NOM_JEU}">
     <header class="hall-tete">
-      <div class="hall-logo"><div class="bloc-logo"><h1 class="logo">${NOM_JEU}${betaActive() ? `<span class="tampon-beta" aria-hidden="true">Bêta</span>` : ""}</h1><span class="sous-logo">Le choc des panthéons</span></div>${PROG.actif && PROG.enLigneNb ? `<span class="pastille-en-ligne"><i aria-hidden="true"></i>${nf(PROG.enLigneNb)} joueur${PROG.enLigneNb>1 ? "s" : ""} en ligne</span>` : ""}${htmlPastilleRecherche()}</div>
+      <div class="hall-logo"><div class="bloc-logo"><h1 class="logo">${NOM_JEU}${betaActive() ? `<span class="tampon-beta" aria-hidden="true">Bêta</span>` : ""}</h1><span class="sous-logo">Le choc des panthéons</span></div>${htmlPastilleRecherche()}</div>
       <div class="hall-droite">
-        ${bourse()}
-        <button type="button" class="hall-profil" data-act="prog-profil" title="Mon profil"><span class="avatar" aria-hidden="true">${esc((pseudo || "?").charAt(0).toUpperCase())}</span><span class="nom-profil">${pseudo ? esc(pseudo) : "Choisir un pseudo"}${p.titre ? `<small class="titre-joueur">${esc(p.titre)}</small>` : ""}</span></button>
-        ${PROG.actif && PROG.pret ? `<button type="button" class="hall-icone avec-pastille" data-act="prog-nouveautes" aria-label="Nouveautés${notesNonLues() ? ` (${notesNonLues()} non lue${notesNonLues()>1 ? "s" : ""})` : ""}" title="Nouveautés">${ico("nouveautes")}${notesNonLues() ? `<span class="pastille-compte">${notesNonLues()}</span>` : ""}</button>
+        <div class="hall-compte">${bourse()}
+        <button type="button" class="hall-profil" data-act="prog-profil" title="Mon profil"><span class="avatar" aria-hidden="true">${esc((pseudo || "?").charAt(0).toUpperCase())}</span><span class="nom-profil">${pseudo ? esc(pseudo) : "Choisir un pseudo"}${p.titre ? `<small class="titre-joueur">${esc(p.titre)}</small>` : ""}</span></button></div>
+        <div class="hall-icones">${PROG.actif && PROG.pret ? `<button type="button" class="hall-icone avec-pastille" data-act="prog-nouveautes" aria-label="Nouveautés${notesNonLues() ? ` (${notesNonLues()} non lue${notesNonLues()>1 ? "s" : ""})` : ""}" title="Nouveautés">${ico("nouveautes")}${notesNonLues() ? `<span class="pastille-compte">${notesNonLues()}</span>` : ""}</button>
         <button type="button" class="hall-icone avec-pastille" data-act="prog-boite" aria-label="Boîte aux lettres${SOC.boite && SOC.boite.non_lus ? ` (${SOC.boite.non_lus} message${SOC.boite.non_lus>1 ? "s" : ""} non lu${SOC.boite.non_lus>1 ? "s" : ""})` : ""}" title="Boîte aux lettres">${ico("lettre")}${SOC.boite && SOC.boite.non_lus ? `<span class="pastille-compte">${SOC.boite.non_lus}</span>` : ""}</button>` : ""}
         ${aDesMusiques() ? `<button type="button" class="hall-icone" data-act="son" aria-pressed="${prefsMusique().actif}" aria-label="${prefsMusique().actif ? "Couper la musique" : "Activer la musique"}" title="${prefsMusique().actif ? "Couper la musique" : "Activer la musique"}">${SVG_SON(prefsMusique().actif)}</button>` : ""}
         ${PROG.actif && PROG.pret ? `<button type="button" class="hall-icone ico-texte" data-signal="bug" aria-label="Signaler un bug" title="Signaler un bug">🐞</button>
         <button type="button" class="hall-icone ico-texte" data-signal="contact" aria-label="Me contacter" title="Contacter le créateur du jeu">💬</button>` : ""}
         <button type="button" class="hall-icone" data-act="reglages-ouvrir" aria-label="Réglages" title="Réglages">${ico("reglages")}</button>
-        ${accesAdmin() ? `<button type="button" class="hall-icone" data-act="admin" aria-label="Administration" title="Administration">${ico("admin")}</button>` : ""}
+        ${accesAdmin() ? `<button type="button" class="hall-icone" data-act="admin" aria-label="Administration" title="Administration">${ico("admin")}</button>` : ""}</div>
       </div>
     </header>
     ${compteIncomplet ? htmlCompte() : ""}
@@ -12217,6 +12309,7 @@ function htmlHall(){
     <div class="hall-grille ${PROG.saison ? "avec-saison" : ""}">
       <section class="hall-jouer" aria-labelledby="titre-jouer">
         <h2 id="titre-jouer">Jouer</h2>
+        ${PROG.actif && PROG.enLigneNb ? `<span class="pastille-en-ligne"><i aria-hidden="true"></i>${nf(PROG.enLigneNb)} joueur${PROG.enLigneNb>1 ? "s" : ""} en ligne</span>` : ""}
         ${htmlHeureDieux()}
         ${htmlBoutonJouer()}
         <div class="hall-modes">
@@ -16905,6 +16998,256 @@ document.addEventListener("change", e => {
   adm.anim2[el.dataset.anim2] = el.type==="number" ? Number(el.value) : el.value;
 });
 
+/* ===== Collection : reflets selon la rareté, forge animée, tri glissant ===== */
+const FXC = {n:0};
+const fxOk = () => { try { return niveauAnim()>0 && !matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e) { return false; } };
+const rareteDe = el => (String(el.className).match(/\br-(commune|rare|epique|legendaire)\b/) || [])[1] || "commune";
+
+// --- Reflets : une couche de lumière par carte (collection et grande vue)
+function enrichirCollection(){
+  if(ui.ecran!=="collection") return;
+  document.querySelectorAll("#app .grille .col-item:not(.manque) > .carte, #couche .zoom .carte-ouverte:not(.non-possedee)").forEach(c => {
+    if(c.querySelector(":scope > .reflet")) return;
+    const r = rareteDe(c);
+    const s = document.createElement("span"); s.className = "reflet"; s.setAttribute("aria-hidden", "true");
+    if(r==="legendaire") s.innerHTML = "<i></i><i></i><i></i><i></i><i></i><i></i>";
+    c.appendChild(s);
+  });
+}
+const CIBLE_INCLINE = "#app .grille .col-item:not(.manque) > .carte, #couche .zoom .carte-ouverte:not(.non-possedee)";
+let inclineEl = null, inclineRaf = 0, inclinePt = null;
+function poserIncline(){
+  inclineRaf = 0;
+  const el = inclineEl, p = inclinePt; if(!el || !p) return;
+  const r = el.getBoundingClientRect(); if(!r.width) return;
+  const x = Math.min(1, Math.max(0, (p.x - r.left) / r.width)), y = Math.min(1, Math.max(0, (p.y - r.top) / r.height));
+  const max = el.classList.contains("carte-ouverte") ? 7 : 11;
+  el.style.setProperty("--rx", ((0.5 - y) * max * 2).toFixed(2) + "deg");
+  el.style.setProperty("--ry", ((x - 0.5) * max * 2).toFixed(2) + "deg");
+  el.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+  el.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+  el.classList.add("incline");
+}
+function lacherIncline(el){
+  if(!el) return;
+  el.classList.remove("incline");
+  ["--rx", "--ry"].forEach(k => el.style.setProperty(k, "0deg"));
+}
+document.addEventListener("pointermove", e => {
+  if(ui.ecran!=="collection" || !fxOk()) return;
+  const el = e.target.closest && e.target.closest(CIBLE_INCLINE);
+  if(el!==inclineEl){ lacherIncline(inclineEl); inclineEl = el; }
+  if(!el) return;
+  inclinePt = {x:e.clientX, y:e.clientY};
+  if(!inclineRaf) inclineRaf = requestAnimationFrame(poserIncline);
+}, {passive:true});
+document.addEventListener("pointerout", e => {
+  if(!inclineEl) return;
+  if(e.relatedTarget && inclineEl.contains(e.relatedTarget)) return;
+  if(e.target===inclineEl || inclineEl.contains(e.target)){ lacherIncline(inclineEl); inclineEl = null; }
+}, {passive:true});
+document.addEventListener("pointercancel", () => { lacherIncline(inclineEl); inclineEl = null; }, {passive:true});
+
+// --- Tri glissant : les cartes rejoignent leur nouvelle place
+function instantaneGrille(){
+  if(ui.ecran!=="collection") return null;
+  const m = new Map();
+  document.querySelectorAll("#app .grille .col-item").forEach(e => {
+    const c = e.querySelector(".carte[data-id]"); if(!c) return;
+    const r = e.getBoundingClientRect(); if(r.bottom < -300 || r.top > innerHeight + 300) return;
+    m.set(c.dataset.id, {x:r.left, y:r.top});
+  });
+  return m;
+}
+function glisserGrille(avant){
+  if(!avant || !avant.size || !fxOk()) return;
+  const nouveaux = [];
+  document.querySelectorAll("#app .grille .col-item").forEach(e => {
+    const c = e.querySelector(".carte[data-id]"); if(!c) return;
+    const r = e.getBoundingClientRect(); if(r.bottom < 0 || r.top > innerHeight) return;
+    const a = avant.get(c.dataset.id);
+    if(a){
+      const dx = a.x - r.left, dy = a.y - r.top;
+      if(Math.abs(dx) + Math.abs(dy) > 1) e.animate([{transform:`translate(${dx}px,${dy}px)`}, {transform:"translate(0,0)"}], {duration:520, easing:"cubic-bezier(.2,.8,.2,1)"});
+    } else nouveaux.push(e);
+  });
+  nouveaux.slice(0, 48).forEach((e, i) => e.animate([{opacity:0, transform:"translateY(14px) scale(.9)"}, {opacity:1, transform:"none"}],
+    {duration:420, delay:140 + i*16, easing:"cubic-bezier(.2,.8,.2,1)", fill:"backwards"}));
+}
+
+// --- Dissolution d’une carte en encre (recyclage)
+const NS_SVG = "http://www.w3.org/2000/svg";
+// L’exemplaire restant s’efface pendant que sa copie se dissout, puis revient
+const VOILE = [{opacity:0, filter:"brightness(.6)"}, {opacity:0, filter:"brightness(.6)", offset:.45}, {opacity:1, filter:"none"}];
+function voilerOriginal(el, duree, t0){
+  const a = el.animate(VOILE, {duration:duree, easing:"cubic-bezier(.3,.1,.3,1)"});
+  a.currentTime = Math.max(0, performance.now() - t0);
+  if(el.closest("#couche")) FXC.voileZoom = {duree, t0};
+}
+function dissoudreCarte(el, opts = {}){
+  const r = el.getBoundingClientRect();
+  if(!r.width || r.bottom < 0 || r.top > innerHeight) return null;
+  const id = "fx-dissolution-" + (++FXC.n), duree = (opts.duree || 1300) * Math.max(.6, Math.min(1.4, (FX_LENT || 2) / 2));
+  // Filtre : un bruit qui ronge la carte, avec un liseré violet lumineux sur le bord
+  const svg = document.createElementNS(NS_SVG, "svg");
+  svg.setAttribute("width", "0"); svg.setAttribute("height", "0"); svg.setAttribute("aria-hidden", "true");
+  svg.style.cssText = "position:fixed;left:0;top:0;width:0;height:0;pointer-events:none";
+  const graine = Math.floor(Math.random()*999), freq = (5.5 / Math.max(120, r.width)).toFixed(4);
+  svg.innerHTML = `<filter id="${id}" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="${freq} ${freq}" numOctaves="4" seed="${graine}" result="bruit"/>
+    <feColorMatrix in="bruit" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1" result="opaque"/>
+    <feColorMatrix in="opaque" type="luminanceToAlpha" result="lum"/>
+    <feComponentTransfer in="lum" result="masque"><feFuncA class="fa" type="linear" slope="30" intercept="-6.5"/></feComponentTransfer>
+    <feComponentTransfer in="lum" result="bord"><feFuncA class="fb" type="linear" slope="30" intercept="-5.3"/></feComponentTransfer>
+    <feComposite in="bord" in2="masque" operator="out" result="lisere"/>
+    <feFlood flood-color="#a97cff" flood-opacity=".85" result="violet"/>
+    <feComposite in="violet" in2="lisere" operator="in" result="lueur0"/>
+    <feComposite in="lueur0" in2="SourceAlpha" operator="in" result="lueur1"/>
+    <feGaussianBlur in="lueur1" stdDeviation="2.2" result="lueur"/>
+    <feComposite in="SourceGraphic" in2="masque" operator="in" result="reste"/>
+    <feMerge><feMergeNode in="lueur"/><feMergeNode in="reste"/></feMerge></filter>`;
+  document.body.appendChild(svg);
+  // Copie de la carte, posée exactement par-dessus
+  const enveloppe = document.createElement("div");
+  enveloppe.className = "fx-dissolution" + (el.classList.contains("carte-ouverte") ? " zoom" : "");
+  enveloppe.setAttribute("aria-hidden", "true");
+  enveloppe.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+  const copie = el.cloneNode(true);
+  copie.classList.remove("incline"); copie.removeAttribute("data-act"); copie.style.setProperty("--w", r.width + "px");
+  copie.style.width = r.width + "px"; copie.style.height = r.height + "px"; copie.style.margin = "0"; copie.style.transform = "none"; copie.style.animation = "none";
+  copie.querySelectorAll(".reflet").forEach(x => x.remove());
+  enveloppe.appendChild(copie); document.body.appendChild(enveloppe);
+  enveloppe.style.filter = `url(#${id})`;
+  if(opts.masquerOriginal !== false) voilerOriginal(el, duree * 1.1, performance.now());
+  enveloppe.animate([{transform:"translateY(0) rotate(0) scale(1)", opacity:1}, {transform:"translateY(-16px) rotate(-1.5deg) scale(1.04)", opacity:1, offset:.75}, {transform:"translateY(-24px) rotate(-2deg) scale(1.06)", opacity:0}],
+    {duration:duree, easing:"cubic-bezier(.3,.1,.3,1)", fill:"both"});
+  const fa = svg.querySelector(".fa"), fb = svg.querySelector(".fb"), t0 = performance.now();
+  // Gouttes d’encre qui s’échappent de la carte
+  const nb = Math.round(Math.max(8, Math.min(22, r.width / 12)));
+  for(let i = 0; i<nb; i++){
+    const g = document.createElement("span"); g.className = "fx-encre-volute"; g.setAttribute("aria-hidden", "true");
+    const x = r.left + r.width * (0.1 + Math.random()*0.8), y = r.top + r.height * (0.25 + Math.random()*0.7);
+    g.style.left = x + "px"; g.style.top = y + "px";
+    const t = 4 + Math.random()*6; g.style.width = g.style.height = t + "px";
+    document.body.appendChild(g);
+    g.animate([{transform:"translate(-50%,-50%) scale(.2)", opacity:0},
+      {transform:`translate(calc(-50% + ${(Math.random()-.5)*30}px), calc(-50% - ${20 + Math.random()*40}px)) scale(1)`, opacity:.95, offset:.35},
+      {transform:`translate(calc(-50% + ${(Math.random()-.5)*70}px), calc(-50% - ${60 + Math.random()*90}px)) scale(.3)`, opacity:0}],
+      {duration:duree * (0.75 + Math.random()*0.5), delay:duree * Math.random() * 0.55, easing:"cubic-bezier(.2,.6,.3,1)", fill:"both"})
+      .finished.then(() => g.remove(), () => g.remove());
+  }
+  return new Promise(fin => {
+    const pas = () => {
+      const x = Math.min(1, (performance.now() - t0) / duree), k = x<.5 ? 2*x*x : 1 - Math.pow(-2*x + 2, 2)/2;
+      const a = 1 - 30 * (0.27 + 0.47 * k);
+      fa.setAttribute("intercept", a.toFixed(3)); fb.setAttribute("intercept", (a + 1.2).toFixed(3));
+      if(x<1) requestAnimationFrame(pas); else { enveloppe.remove(); svg.remove(); fin({x:r.left + r.width/2, y:r.top + r.height/2}); }
+    };
+    requestAnimationFrame(pas);
+  });
+}
+function ajouterEncreAffichee(n){
+  const de = FXC.encreAff, a = de + n; FXC.encreAff = a;
+  document.querySelectorAll(".bourse .res.encre b, .bourse-flottante .res.encre b").forEach(b => compterVers(b, de, a));
+}
+// Recycler un exemplaire depuis la grande vue
+function recyclerAvecForge(id){
+  const el = document.querySelector("#couche .zoom .carte-ouverte");
+  if(!fxOk() || !el){ action(() => rpc("recycler", {c:id}), g => `+${g} encre.`); return; }
+  const r = el.getBoundingClientRect();
+  DERNIER_CLIC = {act:"col-recycler", r:{left:r.left + r.width*.3, top:r.top + r.height*.3, width:r.width*.4, height:r.height*.4}, t:Date.now()};
+  action(async () => ({encre:await rpc("recycler", {c:id})}), g => `+${g.encre} encre.`, true);
+  const z = document.querySelector("#couche .zoom .carte-ouverte");
+  if(z) dissoudreCarte(z, {duree:1500});
+}
+// Tout recycler : les cartes se dissolvent l’une après l’autre, à 0,5 s d’écart
+async function cascadeRecyclage(){
+  // Ce qu’il y a à recycler est relevé tout de suite, avant toute réponse du serveur
+  const prix = (PROG.eco && PROG.eco.encre_recyclage) || {commune:5, rare:20, epique:100, legendaire:400};
+  const surplus = new Map();
+  for(const [id, nb] of Object.entries(PROG.collection || {})){
+    const d = CARTES[id], trop = nb - maxCopies(id);
+    if(!d || d.promo || trop<=0 || !estCollectionnable(d)) continue;
+    surplus.set(id, {gain:trop * (prix[d.rarete || "commune"] || 0), max:maxCopies(id)});
+  }
+  { const b = document.querySelector(".bourse .res.encre b"); FXC.encreAff = b ? Number(String(b.textContent).replace(/\D/g, "")) || 0 : 0; }
+  const grilles = document.querySelectorAll("#app .grille"), g = grilles[grilles.length - 1];
+  if(g){
+    const top = g.getBoundingClientRect().top;
+    if(top > innerHeight * 0.45 || top < -innerHeight * 0.5){ window.scrollTo({top:Math.max(0, scrollY + top - 90), behavior:"smooth"}); await new Promise(ok => setTimeout(ok, 650)); }
+  }
+  const cibles = [];
+  document.querySelectorAll("#app .grille .col-item > .carte[data-id]").forEach(c => {
+    const s = surplus.get(c.dataset.id); if(!s) return;
+    const r = c.getBoundingClientRect(); if(r.bottom < 0 || r.top > innerHeight || !r.width) return;
+    cibles.push({c, id:c.dataset.id, gain:s.gain, max:s.max});
+  });
+  const fins = cibles.map((x, i) => new Promise(ok => setTimeout(async () => {
+    const el = document.querySelector(`#app .grille .col-item > .carte[data-id="${CSS.escape(x.id)}"]`) || x.c;
+    const p = dissoudreCarte(el, {duree:1300});
+    const badge = el.parentElement && el.parentElement.querySelector(".badge-nb");
+    setTimeout(() => { if(badge) badge.textContent = "×" + x.max; if(el.parentElement) el.parentElement.dataset.nb = String(Math.min(3, x.max)); }, 450);
+    const r = el.getBoundingClientRect();
+    setTimeout(() => {
+      volerJetons.gains = null;
+      volerJetons({x:r.left + r.width/2, y:r.top + r.height/2}, ".bourse .res.encre", "goutte", Math.max(3, Math.min(8, 2 + Math.round(x.gain/40))));
+      setTimeout(() => ajouterEncreAffichee(x.gain), 560 * (FX_LENT || 1));
+    }, 380);
+    await p; ok(x.gain);
+  }, i*500)));
+  const vus = (await Promise.all(fins)).reduce((a, b) => a + b, 0);
+  await new Promise(ok => setTimeout(ok, 700 * (FX_LENT || 1)));
+  return vus;
+}
+
+// --- Fabrication : une colonne de lumière dorée, la carte apparaît dedans
+function colonneDeLumiere(el){
+  const r = el.getBoundingClientRect(); if(!r.width) return {annuler(){}};
+  const fx = document.createElement("div"); fx.className = "fx-forge"; fx.setAttribute("aria-hidden", "true");
+  const larg = r.width * 0.95, cx = r.left + r.width/2;
+  fx.innerHTML = `<div class="ff-colonne"></div><div class="ff-coeur"></div><div class="ff-socle"></div>`;
+  fx.style.cssText = `left:${cx}px;top:0;height:${r.bottom + 30}px;--l:${larg}px;--bas:${r.height}px`;
+  document.body.appendChild(fx);
+  const d = 1600 * Math.max(.6, Math.min(1.4, (FX_LENT || 2) / 2));
+  fx.querySelector(".ff-colonne").animate([{transform:"translateX(-50%) scaleX(0)", opacity:0}, {transform:"translateX(-50%) scaleX(1)", opacity:1, offset:.18}, {transform:"translateX(-50%) scaleX(.85)", opacity:.95, offset:.6}, {transform:"translateX(-50%) scaleX(.05)", opacity:0}], {duration:d, easing:"cubic-bezier(.3,.1,.3,1)", fill:"both"});
+  fx.querySelector(".ff-coeur").animate([{transform:"translateX(-50%) scaleX(0)", opacity:0}, {transform:"translateX(-50%) scaleX(1)", opacity:1, offset:.22}, {transform:"translateX(-50%) scaleX(.6)", opacity:.9, offset:.6}, {transform:"translateX(-50%) scaleX(0)", opacity:0}], {duration:d, easing:"ease-out", fill:"both"});
+  fx.querySelector(".ff-socle").animate([{transform:"translate(-50%,-50%) scale(.2)", opacity:0}, {transform:"translate(-50%,-50%) scale(1)", opacity:1, offset:.3}, {transform:"translate(-50%,-50%) scale(1.5)", opacity:0}], {duration:d, easing:"ease-out", fill:"both"});
+  for(let i = 0; i<22; i++){
+    const m = document.createElement("span"); m.className = "fx-forge-etincelle";
+    const x = r.left + r.width * (0.15 + Math.random()*0.7), y = r.bottom - Math.random()*r.height*0.25;
+    m.style.left = x + "px"; m.style.top = y + "px"; document.body.appendChild(m);
+    m.animate([{transform:"translate(-50%,-50%) scale(.3)", opacity:0}, {transform:`translate(-50%, calc(-50% - ${r.height*0.3}px)) scale(1)`, opacity:1, offset:.3},
+      {transform:`translate(calc(-50% + ${(Math.random()-.5)*40}px), calc(-50% - ${r.height*(0.8 + Math.random()*0.5)}px)) scale(.4)`, opacity:0}],
+      {duration:d*(0.6 + Math.random()*0.4), delay:d*Math.random()*0.35, easing:"cubic-bezier(.2,.6,.3,1)", fill:"both"}).finished.then(() => m.remove(), () => m.remove());
+  }
+  const t = setTimeout(() => fx.remove(), d + 50);
+  return {annuler(){ clearTimeout(t); fx.animate([{opacity:1}, {opacity:0}], {duration:250, fill:"both"}).finished.then(() => fx.remove(), () => fx.remove()); }};
+}
+function fabriquerAvecForge(id, message){
+  const el = document.querySelector("#couche .zoom .carte-ouverte");
+  if(!fxOk() || !el){ action(() => rpc("fabriquer", {c:id}), message); return; }
+  const lumiere = colonneDeLumiere(el);
+  action(async () => {
+    try { const r = await rpc("fabriquer", {c:id}); FXC.fabrique = id; return r; }
+    catch(e) { lumiere.annuler(); throw e; }
+  }, message);
+}
+function apresRenduCollection(avant){
+  if(ui.ecran!=="collection") return;
+  enrichirCollection();
+  glisserGrille(avant);
+  const v = FXC.voileZoom;
+  if(v){
+    if(performance.now() - v.t0 >= v.duree) FXC.voileZoom = null;
+    else { const z = document.querySelector("#couche .zoom .carte-ouverte"); if(z) voilerOriginal(z, v.duree, v.t0); }
+  }
+  if(FXC.fabrique && !PROG.occupe){
+    const el = document.querySelector("#couche .zoom .carte-ouverte:not(.non-possedee)");
+    if(el){ FXC.fabrique = null; el.classList.add("materialise"); try { jouerSon("recompense"); } catch(e) {}
+      el.addEventListener("animationend", () => el.classList.remove("materialise"), {once:true}); }
+  }
+}
+
 /* ----- Collection : recycler tous les exemplaires en trop ----- */
 function surplusCollection(){
   const prix = (PROG.eco && PROG.eco.encre_recyclage) || {commune:5, rare:20, epique:100, legendaire:400};
@@ -16926,6 +17269,13 @@ async function recyclerToutSurplus(){
   const s = surplusCollection(); if(!s.ex) return;
   if(!confirm(`Recycler ${s.ex} exemplaire${s.ex>1 ? "s" : ""} en trop pour ${s.encre} encre ? Vous gardez toujours le maximum utile de chaque carte pour vos decks.`)) return;
   action(async () => {
+    const anim = fxOk() ? cascadeRecyclage() : null;
+    try { const r = await recyclerSurplusServeur(); if(anim) await anim; return r; }
+    catch(e) { if(anim) await anim; throw e; }
+  }, r => `${nf(r.exemplaires || 0)} exemplaire${(r.exemplaires || 0)>1 ? "s" : ""} recyclé${(r.exemplaires || 0)>1 ? "s" : ""} : +${nf(r.encre || 0)} encre !`);
+}
+async function recyclerSurplusServeur(){
+  {
     try { return await rpc("recycler_surplus"); }
     catch(e) {
       if(!/function|does not exist|schema cache/i.test(e.message)) throw e;
@@ -16937,7 +17287,7 @@ async function recyclerToutSurplus(){
       }
       return {exemplaires:ex, encre};
     }
-  }, r => `${nf(r.exemplaires || 0)} exemplaire${(r.exemplaires || 0)>1 ? "s" : ""} recyclé${(r.exemplaires || 0)>1 ? "s" : ""} : +${nf(r.encre || 0)} encre !`);
+  }
 }
 
 /* ----- Administration : tableau de bord ----- */

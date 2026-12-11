@@ -631,3 +631,11 @@ Tout est enregistré dans la configuration (clé `odyssees` de config.json) : ex
   - En cours : la quête est grisée.
   - Accomplie : le texte, le signe ✓ et la barre de progression passent en or.
 - Titre du jeu : sur tous les écrans, « Le choc des panthéons » est centré sous « Mythomachie », avec un trait de chaque côté.
+- Accueil :
+  - le nombre de joueurs en ligne est dans le bloc Jouer ;
+  - en haut à droite, les icônes passent sur la première ligne, avec la bourse et le pseudo juste en dessous.
+- Collection :
+  - reflets selon la rareté au survol ;
+  - forge animée : la carte recyclée se dissout en encre, la carte fabriquée apparaît dans une colonne de lumière, et « Tout recycler » enchaîne les dissolutions à 0,5 s d’écart ;
+  - les cartes glissent vers leur nouvelle place quand on trie ou filtre ;
+  - les exemplaires en double s’affichent en éventail.
