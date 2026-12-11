@@ -2951,6 +2951,13 @@ body.compact .camp-adv > .ligne-heros{justify-content:flex-start}
 .corps-travail .quetes-travail li.faite .barre > span,
 .quetes-2v2 li.faite .barre > span{background:var(--quete-or-barre) !important}
 .corps-travail .quetes-travail li.faite .barre > span{background:linear-gradient(90deg,#c8953f,#f0cf7f) !important}
+
+/* Titre du jeu : « Le choc des panthéons » centré sous Mythomachie, encadré de deux traits */
+.bloc-logo{display:inline-flex;flex-direction:column;align-items:center;max-width:100%;vertical-align:top}
+.bloc-logo .logo{padding-left:.06em}
+.bloc-logo .sous-logo{display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:.18em;padding-left:.18em;white-space:nowrap;text-align:center}
+.bloc-logo .sous-logo::before,.bloc-logo .sous-logo::after{content:"";flex:none;height:1px;width:28px;background:linear-gradient(90deg,transparent,var(--bronze))}
+.bloc-logo .sous-logo::after{background:linear-gradient(90deg,var(--bronze),transparent)}
 </style>
 </head>
 <body>
@@ -6879,7 +6886,7 @@ function renderCouche(){
     h = "";
   } else if(!S){
     h = `<div class="boite" role="dialog" aria-label="Nouvelle partie">
-      <h2 class="logo">${NOM_JEU}</h2><span class="sous-logo">Le choc des panthéons</span>
+      <div class="bloc-logo"><h2 class="logo">${NOM_JEU}</h2><span class="sous-logo">Le choc des panthéons</span></div>
       <p>Un premier essai jouable : quatre factions, un marché commun et des créatures sur le plateau. Choisissez un mode pour commencer.</p>
       <div class="actions">
         <button type="button" class="btn" data-act="mode-ia">Jouer contre l’ordinateur</button>
@@ -8954,7 +8961,7 @@ function htmlQuete(){
     <div class="quete-pied">${v} / ${q.but} ${faite ? `<span class="ok">Récompense obtenue</span>` : v>=q.but ? `<button type="button" class="btn" data-act="quete-reclamer">Réclamer ${gain} or</button>` : `<span>Récompense : ${gain} or</span>`}</div></div>`;
 }
 function htmlAccueilProg(regles){
-  if(!PROG.pret) return `<div class="boite" role="dialog" aria-label="${NOM_JEU}"><h2 class="logo">${NOM_JEU}</h2><span class="sous-logo">Le choc des panthéons</span>
+  if(!PROG.pret) return `<div class="boite" role="dialog" aria-label="${NOM_JEU}"><div class="bloc-logo"><h2 class="logo">${NOM_JEU}</h2><span class="sous-logo">Le choc des panthéons</span></div>
     ${PROG.erreur ? `<p style="color:var(--danger)">${esc(PROG.erreur)}</p><div class="actions"><button type="button" class="btn" data-act="prog-reessayer">Réessayer</button></div>
       <h3>Jouer sans collection</h3><p class="aide">Les decks sont tirés au hasard et les parties ne rapportent pas d’or.</p>
       <div class="actions"><button type="button" class="btn second" data-act="mode-ia">Contre l’ordinateur</button><button type="button" class="btn second" data-act="mode-duo">Deux joueurs sur cet écran</button><button type="button" class="btn second" data-act="en-ligne">En ligne</button></div>
@@ -10513,7 +10520,7 @@ function htmlPorte(){
   const v = PROG.porteVue, f = PROG.formCompte, occ = PROG.occupe ? "disabled" : "";
   if(f.parrain===undefined) try { f.parrain = localStorage.getItem("parrain-code") || ""; } catch(e) { f.parrain = ""; }
   const champ = (cle, label, type, auto, extra) => `<label class="champ"><span>${label}</span><input type="${type}" data-compte="${cle}" autocomplete="${auto}" value="${type==="password" ? "" : esc(f[cle] || "")}" ${extra || ""}></label>`;
-  const tete = `<div class="porte-tete"><h2 class="logo">${NOM_JEU}</h2><span class="sous-logo">Le choc des panthéons</span></div>`;
+  const tete = `<div class="porte-tete"><div class="bloc-logo"><h2 class="logo">${NOM_JEU}</h2><span class="sous-logo">Le choc des panthéons</span></div></div>`;
   const onglets = `<div class="onglets-porte" role="tablist">
     <button type="button" role="tab" aria-selected="${v==="connexion"}" class="${v==="connexion" ? "actif" : ""}" data-act="porte-vue-connexion">Se connecter</button>
     <button type="button" role="tab" aria-selected="${v==="inscription"}" class="${v==="inscription" ? "actif" : ""}" data-act="porte-vue-inscription">Créer un compte</button></div>`;
@@ -10664,7 +10671,7 @@ function pageCredits(){
   return `<header class="entete"><h1>Crédits</h1><button type="button" class="btn-discret" data-act="regles-retour" style="margin-left:auto">Retour à l’accueil</button></header>
     <div class="page-credits">
       <section class="bloc-profil">
-        <h2 class="logo" style="font-size:30px">${NOM_JEU}</h2><span class="sous-logo">Le choc des panthéons</span>
+        <div class="bloc-logo"><h2 class="logo" style="font-size:30px">${NOM_JEU}</h2><span class="sous-logo">Le choc des panthéons</span></div>
       </section>
       <section class="bloc-profil bloc-createurs">
         <h2>Création</h2>
@@ -12190,7 +12197,7 @@ function htmlHall(){
   const compteIncomplet = typeof compteEtat==="function" && compteEtat()!=="complet";
   return `<div class="hall" role="main" aria-label="${NOM_JEU}">
     <header class="hall-tete">
-      <div class="hall-logo"><h1 class="logo">${NOM_JEU}${betaActive() ? `<span class="tampon-beta" aria-hidden="true">Bêta</span>` : ""}</h1><span class="sous-logo">Le choc des panthéons</span>${PROG.actif && PROG.enLigneNb ? `<span class="pastille-en-ligne"><i aria-hidden="true"></i>${nf(PROG.enLigneNb)} joueur${PROG.enLigneNb>1 ? "s" : ""} en ligne</span>` : ""}${htmlPastilleRecherche()}</div>
+      <div class="hall-logo"><div class="bloc-logo"><h1 class="logo">${NOM_JEU}${betaActive() ? `<span class="tampon-beta" aria-hidden="true">Bêta</span>` : ""}</h1><span class="sous-logo">Le choc des panthéons</span></div>${PROG.actif && PROG.enLigneNb ? `<span class="pastille-en-ligne"><i aria-hidden="true"></i>${nf(PROG.enLigneNb)} joueur${PROG.enLigneNb>1 ? "s" : ""} en ligne</span>` : ""}${htmlPastilleRecherche()}</div>
       <div class="hall-droite">
         ${bourse()}
         <button type="button" class="hall-profil" data-act="prog-profil" title="Mon profil"><span class="avatar" aria-hidden="true">${esc((pseudo || "?").charAt(0).toUpperCase())}</span><span class="nom-profil">${pseudo ? esc(pseudo) : "Choisir un pseudo"}${p.titre ? `<small class="titre-joueur">${esc(p.titre)}</small>` : ""}</span></button>

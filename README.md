@@ -630,3 +630,4 @@ Tout est enregistré dans la configuration (clé `odyssees` de config.json) : ex
 - Quêtes (quêtes du jour, travaux de saison, quêtes du 2 contre 2) : le texte n’est plus barré.
   - En cours : la quête est grisée.
   - Accomplie : le texte, le signe ✓ et la barre de progression passent en or.
+- Titre du jeu : sur tous les écrans, « Le choc des panthéons » est centré sous « Mythomachie », avec un trait de chaque côté.
