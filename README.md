@@ -651,3 +651,5 @@ Tout est enregistré dans la configuration (clé `odyssees` de config.json) : ex
   - la jauge en segments et la ligne « pouvoir : X / 10 » sont retirées, et l’anneau autour du portrait indique toujours la charge ;
   - il n’y a plus d’emplacements en pointillés ;
   - le nom de la divinité est aux couleurs de son panthéon, et le pseudo du joueur est en or.
+- Plateau : les créatures ont un peu plus d’espace au-dessus d’elles. Une carte choisie, avec sa pastille d’attaque, ne sort plus du cadre.
+- Dos des cartes : dans Admin → Règles, une nouvelle section « Dos des cartes » permet d’ajouter une image (format conseillé 630 × 880). Elle remplace le dos d’origine sur les decks, la main de l’adversaire, les cartes à révéler des paquets et les exemplaires en double de la collection. Pensez à exporter config.json.

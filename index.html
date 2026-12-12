@@ -3172,6 +3172,8 @@ body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .me
 body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .medaillon-bloc) .dos-mini{width:24px;height:34px;margin-left:-18px;transform-origin:50% 140%;
   transform:rotate(calc((var(--i) - (var(--n) - 1) / 2) * 8deg))}
 body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .medaillon-bloc) .dos-mini:first-child{margin-left:0}
+/* Créatures : un peu d’air au-dessus des cartes (pastille d’attaque, carte choisie qui se soulève) pour ne jamais toucher le cadre */
+body:not(.compact) .plateau:not(.plateau-2v2) .camp-moi > .rangee,body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .rangee{padding-top:18px;padding-bottom:8px}
 /* Défausse vide dans le bandeau : un simple contour, sans pointillés */
 body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .medaillon-bloc) .pile-vide{border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);background:color-mix(in srgb,var(--ink) 4%,transparent)}
 /* Les cartes jouées par l’adversaire ont la priorité sur la place */
@@ -3188,6 +3190,17 @@ body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .me
 body:not(.compact) .plateau:not(.plateau-2v2) .camp-moi > .ligne-heros > .joues-bandeau{margin-left:auto}
 body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .medaillon-bloc) > .joues-bandeau{padding-left:0}
 body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .medaillon-bloc) > .main-adverse{margin-left:auto}
+
+/* Dos des cartes personnalisé (Admin → Règles) */
+.dos-perso :is(.dos-pile,.dos-mini,button.dos){background-image:var(--dos-image) !important;background-size:cover !important;background-position:center !important;background-color:#2a2014 !important}
+.dos-perso .dos-pile > span{display:none}
+.dos-perso #app .grille .col-item:is([data-nb="2"],[data-nb="3"])::before,.dos-perso #app .grille .col-item[data-nb="3"]::after{background:var(--dos-image) center/cover,#2a2014}
+.dos-admin{display:grid;grid-template-columns:auto auto 1fr;gap:16px;align-items:start;margin-bottom:18px}
+.dos-admin .ody-image img{aspect-ratio:63/88;width:150px;object-fit:cover;border-radius:8px}
+.dos-admin-apercu{display:flex;align-items:flex-end;gap:10px;padding-top:6px}
+.dos-admin-apercu .apercu-dos{position:relative;display:grid;place-items:center;width:84px;aspect-ratio:63/88;--i:0;transform:none}
+.dos-admin-apercu .dos-mini{margin-left:0}
+@media (max-width:900px){ .dos-admin{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -6751,7 +6764,16 @@ function htmlMedaillon(j, estMoi, inter, cible){
       ${activable ? `<button type="button" class="btn btn-pouvoir" data-act="pouvoir">Activer</button>` : ""}
     </div></div>`;
 }
+function appliquerDosCarte(){
+  const src = CONFIG && CONFIG.dosCarte && (CONFIG.dosCarte.imageHD || CONFIG.dosCarte.image);
+  const racine = document.documentElement, val = src ? `url("${String(src).replace(/"/g, "%22")}")` : "";
+  if(racine.dataset.dos === (val || "aucun")) return;
+  racine.dataset.dos = val || "aucun";
+  if(val){ racine.style.setProperty("--dos-image", val); racine.classList.add("dos-perso"); }
+  else { racine.style.removeProperty("--dos-image"); racine.classList.remove("dos-perso"); }
+}
 function render(){
+  try { appliquerDosCarte(); } catch(e) {}
   const app = document.getElementById("app");
   if(typeof memoriserPartieLigne==="function") memoriserPartieLigne();
   document.body.classList.toggle("en-partie", !!S && ui.ecran==="jeu");
@@ -7282,6 +7304,7 @@ const champNombre = (l, ch, v) => `<label class="champ"><span>${l}</span><input 
 const champSelect = (l, ch, v, opts) => `<label class="champ"><span>${l}</span><select data-chemin="${ch}">${opts.map(([k,t]) => `<option value="${esc(k)}" ${String(v)===String(k) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
 
 function renderAdmin(){
+  try { appliquerDosCarte(); } catch(e) {}
   queueMicrotask(() => { try { majAmbiance(); } catch(e) {} });   // pas de braises d’ambiance dans l’administration
   const app = document.getElementById("app");
   const actif = document.activeElement;
@@ -7578,7 +7601,14 @@ function admRegles(){
   const depart = Object.entries(CARTES).filter(([,c]) => c.depart);
   const total = depart.reduce((s,[k]) => s + (r.deckDepart[k] || 0), 0);
   const bases = Object.entries(CARTES).filter(([,c]) => c.base).map(([k,c]) => [k,c.nom]);
+  const dos = CONFIG.dosCarte || {};
   return `<div class="adm-page">
+    <h2>Dos des cartes</h2>
+    <div class="dos-admin">
+      ${blocImage("dos:cartes", dos.image, "Dos des cartes")}
+      <div class="dos-admin-apercu" aria-hidden="true"><span class="dos-pile apercu-dos"><span>${NOM_JEU.charAt(0)}</span></span><span class="dos-mini"></span><span class="dos-mini"></span></div>
+      <p class="aide">Image affichée au dos des cartes : decks, main de l’adversaire, cartes à révéler à l’ouverture d’un paquet et exemplaires en double de la collection. Format conseillé : 630 × 880 pixels (portrait). Une image d’un autre format est recadrée automatiquement. Sans image, le dos d’origine est utilisé.</p>
+    </div>
     <h2>Partie</h2>
     <div class="champs">
       ${champNombre("Points de vie de départ", p+".pvDepart", r.pvDepart)}
@@ -8232,6 +8262,10 @@ function cibleImage(cle){
     const [sidT, kT] = id.split("|"), tt = confTravail(sidT, kT); if(tt) tt.cadrage = {...cadrageVide};
     const [sid, k] = id.split("|"), s = CONFIG.saisons && CONFIG.saisons[sid];
     return {obj:s && s.travaux && s.travaux[k], focusY:0.35, formats:[{cle:"image", L:520, H:1200, q:0.85, hd:true}]};
+  }
+  if(type==="dos"){
+    if(!CONFIG.dosCarte) CONFIG.dosCarte = {};
+    return {obj:CONFIG.dosCarte, focusY:0.5, formats:[{cle:"imageHD", L:630, H:880, q:0.9, hd:true}, {cle:"image", L:252, H:352, q:0.86}]};
   }
   if(type==="heros"){
     if(!CONFIG.heros) CONFIG.heros = {};
