@@ -653,3 +653,4 @@ Tout est enregistré dans la configuration (clé `odyssees` de config.json) : ex
   - le nom de la divinité est aux couleurs de son panthéon, et le pseudo du joueur est en or.
 - Plateau : les créatures ont un peu plus d’espace au-dessus d’elles. Une carte choisie, avec sa pastille d’attaque, ne sort plus du cadre.
 - Dos des cartes : dans Admin → Règles, une nouvelle section « Dos des cartes » permet d’ajouter une image (format conseillé 630 × 880). Elle remplace le dos d’origine sur les decks, la main de l’adversaire, les cartes à révéler des paquets et les exemplaires en double de la collection. Pensez à exporter config.json.
+- Admin → Règles : Ctrl+V (Cmd+V sur Mac) colle l’image copiée comme dos des cartes, n’importe où sur la page.

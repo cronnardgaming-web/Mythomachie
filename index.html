@@ -7969,7 +7969,7 @@ function actionAdmin(act, id, el){
     case "images-transfert": if(ASSETS) transfererImages(); return;
     case "image-coller": {
       viserCollage(id);
-      const nomCible = id.startsWith("ody") ? "cette image" : id.startsWith("variante:") ? `l’illustration alternative « ${((CONFIG.variantes || {})[id.slice(9)] || {}).nom || ""} »` : "l’illustration de la carte";
+      const nomCible = id.startsWith("dos:") ? "le dos des cartes" : id.startsWith("ody") ? "cette image" : id.startsWith("variante:") ? `l’illustration alternative « ${((CONFIG.variantes || {})[id.slice(9)] || {}).nom || ""} »` : "l’illustration de la carte";
       const repli = () => erreur(`Appuyez maintenant sur Ctrl+V (Cmd+V sur Mac) : l’image ira dans ${nomCible}.`);
       if(!navigator.clipboard || !navigator.clipboard.read){ repli(); return; }
       navigator.clipboard.read().then(async items => {
@@ -8360,6 +8360,13 @@ document.addEventListener("pointerdown", e => {
   if(z) viserCollage(z.dataset.depot);
 }, true);
 document.addEventListener("paste", e => {
+  if(ui.ecran==="admin" && adm.onglet==="regles"){
+    const itD = [...((e.clipboardData && e.clipboardData.items) || [])].find(i => i.kind==="file" && i.type.startsWith("image/"));
+    if(itD){ e.preventDefault(); viserCollage("dos:cartes"); chargerImage("dos:cartes", itD.getAsFile()); return; }
+    const champD = e.target.closest && e.target.closest("input, textarea");
+    if(!champD) erreur("Le presse-papiers ne contient pas d’image : faites un clic droit sur l’image, puis « Copier l’image ».");
+    return;
+  }
   // Odyssées : l’image copiée va dans la zone visée (portrait, carte, décor, allié)
   if(ui.ecran==="admin" && adm.onglet==="odyssees"){
     const it3 = [...((e.clipboardData && e.clipboardData.items) || [])].find(i => i.kind==="file" && i.type.startsWith("image/"));
