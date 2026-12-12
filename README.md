@@ -639,3 +639,8 @@ Tout est enregistré dans la configuration (clé `odyssees` de config.json) : ex
   - forge animée : la carte recyclée se dissout en encre, la carte fabriquée apparaît dans une colonne de lumière, et « Tout recycler » enchaîne les dissolutions à 0,5 s d’écart ;
   - les cartes glissent vers leur nouvelle place quand on trie ou filtre ;
   - les exemplaires en double s’affichent en éventail.
+- Admin → Cartes :
+  - en haut, le panneau « Équilibre des panthéons », mis à jour à chaque modification : nombre de cartes, créatures, sorts, équipements, budget, valeur et écart, avec un graphique par panthéon et un tableau détaillé ;
+  - on peut exclure les cartes pas encore sorties, et choisir entre les cartes du marché et toutes les cartes ;
+  - l’atelier : filtre par type, icône du type et écart de budget sur chaque ligne de la liste, liste qui reste visible pendant l’édition, carte précédente et suivante avec les flèches ‹ › ou Alt + ↑ / ↓.
+- Plateau : chaque joueur a un bandeau qui regroupe le portrait, le nom, la jauge du pouvoir divin en segments, l’or et la puissance. Pour l’adversaire, la main, le deck et la défausse sont à droite du bandeau ; pour vous, les cartes jouées ce tour.

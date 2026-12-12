@@ -3048,6 +3048,111 @@ body.compact .camp-adv > .ligne-heros{justify-content:flex-start}
 .hall-droite > .hall-compte{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 /* Joueurs en ligne, dans le bloc Jouer */
 .hall-jouer > .pastille-en-ligne{align-self:center;margin:0 auto}
+/* ===== Admin des cartes : équilibre des panthéons ===== */
+.adm-stats{border:1px solid var(--line);border-radius:12px;background:var(--zone);margin:0 0 16px;overflow:hidden}
+.tete-stats{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 14px}
+.titre-stats{display:flex;align-items:center;gap:10px;background:none;border:none;color:var(--ink);font-family:Cinzel,"Times New Roman",serif;font-weight:700;font-size:16px;cursor:pointer;padding:4px 0}
+.titre-stats small{font-family:inherit;font-weight:400;font-size:12px;color:var(--ink-2);letter-spacing:.02em}
+.titre-stats .chevron{display:inline-block;transition:transform .2s;color:var(--bronze)}
+.adm-stats:not(.replie) .titre-stats .chevron{transform:rotate(90deg)}
+.options-stats{display:flex;align-items:center;gap:14px;margin-left:auto;flex-wrap:wrap;font-size:14px;color:var(--ink-2)}
+.options-stats label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.options-stats select{padding:5px 8px}
+.corps-stats{padding:0 14px 14px}
+.adm-stats.replie .corps-stats{display:none}
+.tuiles-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin-bottom:12px}
+.tuile-stat{border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;flex-direction:column;gap:2px;background:color-mix(in srgb, var(--ink) 3%, transparent)}
+.tuile-stat span{font-size:12px;color:var(--ink-2)}
+.tuile-stat b{font-size:22px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.graphes-stats{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+@media (max-width:1100px){ .graphes-stats{grid-template-columns:1fr} }
+.graphe-stat{margin:0;border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.graphe-stat figcaption{font-weight:700;font-size:14px;color:var(--ink)}
+.legende-stats{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);margin-bottom:2px}
+.legende-stats span{display:flex;align-items:center;gap:6px}
+.legende-stats i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.legende-stats i.fort,.st-ecart.fort{background:#D9664A}
+.legende-stats i.faible,.st-ecart.faible{background:#4A8FD9}
+.st-ligne{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;align-items:center;gap:8px;font-size:13px}
+.st-nom{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-total{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.st-piste{position:relative;height:20px}
+.st-pile{display:flex;gap:2px;height:100%;min-width:6px;transition:width .35s ease}
+.st-pile .st-seg{display:flex;align-items:center;justify-content:center;min-width:0;height:100%;border-radius:2px;overflow:hidden;transition:flex-grow .35s ease}
+.st-pile .st-seg:first-child{border-radius:4px 2px 2px 4px}.st-pile .st-seg:last-child{border-radius:2px 4px 4px 2px}.st-pile .st-seg:only-child{border-radius:4px}
+.st-pile .st-seg b{font-size:11.5px;font-weight:700;color:#0f1218;font-variant-numeric:tabular-nums}
+.st-pile .st-seg:hover{filter:brightness(1.15)}
+.st-piste.ecart .st-axe{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--ink-2);opacity:.6}
+.st-ecart{position:absolute;top:3px;bottom:3px;border-radius:4px;transition:width .35s ease,left .35s ease}
+.table-stats{margin-top:12px}
+.table-stats summary{cursor:pointer;font-size:14px;color:var(--ink-2)}
+.table-stats table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;font-variant-numeric:tabular-nums}
+.table-stats th,.table-stats td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.table-stats th[scope="row"],.table-stats thead th:first-child{text-align:left}
+.table-stats thead th{color:var(--ink-2);font-weight:600}
+.table-stats tr.total{font-weight:700}
+.table-stats td.pos{color:#E0866E}.table-stats td.neg{color:#7FB0E6}
+/* ===== Atelier : liste et aperçu restent visibles pendant l’édition ===== */
+@media (min-width:981px){
+  .adm-cartes .adm-liste{position:sticky;top:12px}
+  .adm-cartes .adm-items{max-height:calc(100vh - 250px)}
+}
+.adm-item .type-adm{width:16px;text-align:center;flex:none;font-size:13px;color:var(--ink-2)}
+.adm-item .type-adm.t-creature{color:#1FAEA6}.adm-item .type-adm.t-sort{color:#9B7BE0}.adm-item .type-adm.t-arme{color:#C98A3A}
+.ecart-adm{flex:none;font-size:11.5px;font-variant-numeric:tabular-nums;padding:1px 6px;border-radius:99px;border:1px solid var(--line);color:var(--ink-2)}
+.ecart-adm.ok{color:#6FCF97;border-color:color-mix(in srgb,#6FCF97 45%,transparent)}
+.ecart-adm.proche{color:#E2C46A;border-color:color-mix(in srgb,#E2C46A 45%,transparent)}
+.ecart-adm.fort{color:#E0866E;border-color:color-mix(in srgb,#E0866E 50%,transparent)}
+.ecart-adm.faible{color:#7FB0E6;border-color:color-mix(in srgb,#7FB0E6 50%,transparent)}
+.adm-item .adm-item-info{margin-left:6px;min-width:18px;text-align:right}
+.adm-item > span:nth-child(3){flex:1 1 auto;min-width:0}
+.puces-type-adm{display:grid;grid-template-columns:repeat(4,auto);gap:4px}
+.puces-type-adm button{padding:4px 6px;white-space:nowrap;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink-2);font:inherit;font-size:12.5px;cursor:pointer}
+.puces-type-adm button[aria-pressed="true"]{border-color:var(--bronze);color:var(--ink);background:color-mix(in srgb, var(--bronze) 18%, transparent)}
+.tete-form-adm{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:3;margin:-4px -4px 10px;padding:8px 4px;background:var(--zone);border-bottom:1px solid var(--line)}
+.tete-form-adm h2{margin:0;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-carte-adm{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.nav-carte-adm .btn{padding:4px 12px;font-size:18px;line-height:1}
+.adm-apercu .budget-apercu{margin-top:10px}
+@media (min-width:981px){ .adm-cartes{grid-template-columns:300px minmax(0,1fr) 240px} }
+
+/* ===== Plateau : bandeaux des joueurs ===== */
+.jauge-pouvoir{display:none}
+body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .medaillon-bloc),
+body:not(.compact) .plateau:not(.plateau-2v2) .camp-moi > .ligne-heros{
+  position:relative;justify-content:flex-start;flex-wrap:nowrap;gap:18px;padding:10px 18px 18px 16px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--zone) 92%,transparent),color-mix(in srgb,var(--zone) 70%,transparent));
+  border:1px solid color-mix(in srgb,var(--fc) 38%,var(--line));border-radius:14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 8px 22px rgba(0,0,0,.22)}
+body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .medaillon-bloc)::before,
+body:not(.compact) .plateau:not(.plateau-2v2) .camp-moi > .ligne-heros::before{
+  content:"";position:absolute;left:-1px;top:12px;bottom:12px;width:3px;border-radius:3px;background:linear-gradient(180deg,transparent,var(--fc),transparent)}
+body:not(.compact) .plateau:not(.plateau-2v2) .ligne-heros > .medaillon-bloc{gap:16px;flex:none}
+body:not(.compact) .plateau:not(.plateau-2v2) .ligne-heros .medaillon{width:88px;height:88px}
+body:not(.compact) .plateau:not(.plateau-2v2) .ligne-heros .medaillon .visage{width:70px;height:70px}
+body:not(.compact) .plateau:not(.plateau-2v2) .ligne-heros .medaillon .pv-ecu{bottom:-10px;min-width:40px;height:42px;font-size:19px}
+body:not(.compact) .plateau:not(.plateau-2v2) .ligne-heros .plaque{min-width:170px;gap:2px}
+body:not(.compact) .plateau:not(.plateau-2v2) .ligne-heros .plaque b{font-size:18px;letter-spacing:.03em;line-height:1.1}
+body:not(.compact) .plateau:not(.plateau-2v2) .ligne-heros .plaque .qui{font-size:11.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-2)}
+body:not(.compact) .plateau:not(.plateau-2v2) .ligne-heros .plaque .charge{font-size:12.5px;margin-top:4px}
+body:not(.compact) .plateau:not(.plateau-2v2) .jauge-pouvoir{display:grid;grid-template-columns:repeat(var(--n,10),1fr);gap:2px;width:168px;height:7px;margin-top:3px}
+body:not(.compact) .plateau:not(.plateau-2v2) .jauge-pouvoir i{border-radius:2px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
+body:not(.compact) .plateau:not(.plateau-2v2) .jauge-pouvoir i.on{background:linear-gradient(180deg,#f6dc8e,#c8953f);box-shadow:0 0 4px rgba(240,200,110,.45)}
+body:not(.compact) .plateau:not(.plateau-2v2) .jauge-pouvoir.pleine i{background:linear-gradient(180deg,#fff0bf,#e0a940);animation:jauge-prete 1.6s ease-in-out infinite}
+@keyframes jauge-prete{50%{filter:brightness(1.35)}}
+/* Séparateur vertical entre les zones du bandeau */
+body:not(.compact) .plateau:not(.plateau-2v2) .ligne-heros > .ressources-jeu,
+body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .medaillon-bloc) > .ressources-autre{padding-left:18px;border-left:1px solid var(--line);align-self:stretch;align-items:center}
+body:not(.compact) .plateau:not(.plateau-2v2) .ressources-jeu .ressource .jeton{width:44px;height:44px;font-size:20px}
+body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .medaillon-bloc) > .ressources-autre .mini-jeton{min-width:30px;height:30px;font-size:15px}
+/* Adversaire : main, deck et défausse regroupés à droite */
+body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .medaillon-bloc) > .main-adverse{margin-left:auto;position:relative;padding-right:14px}
+body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .medaillon-bloc) .compte-main{position:absolute;right:0;bottom:-8px;min-width:22px;height:22px;padding:0 5px;border-radius:99px;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--zone);border:1px solid var(--bronze);color:var(--ink)}
+body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .medaillon-bloc) > .piles-adverses{gap:12px;padding-left:18px;border-left:1px solid var(--line)}
+.compte-main{display:none}
+body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .medaillon-bloc) .compte-main{display:grid}
+/* Joueur : cartes jouées ce tour à droite du bandeau */
+body:not(.compact) .plateau:not(.plateau-2v2) .camp-moi > .ligne-heros > .joues{margin-left:auto;justify-content:flex-end}
 </style>
 </head>
 <body>
@@ -6598,7 +6703,7 @@ function htmlMedaillon(j, estMoi, inter, cible){
       <span class="anneau" aria-hidden="true"></span><span class="visage ${h.image ? "portrait-heros" : ""}" aria-hidden="true">${h.image ? `<img src="${h.image}" alt="">` : sym}</span><span class="pv-ecu" title="Points de vie">${j.pv}</span>
     </${balise}>
     <div class="plaque" title="${estMoi ? "" : `Deck : ${j.deck.length}, défausse : ${j.defausse.length}, main : ${j.main.length}`}"><b>${esc(h.nom)}</b>${j.palier ? `<span class="devotion-palier" title="Dévotion ${FACTIONS[j.heros] ? FACTIONS[j.heros].f : ""} : palier ${j.palier}">${"✦".repeat(j.palier)} Dévotion</span>` : ""}<span class="qui">${esc(nomAffiche(j))}</span>
-      ${S.fleau && estMoi ? `<span class="charge">Odyssée : pas de pouvoir de divinité</span>` : `<span class="charge ${pret ? "ok" : ""}">${pret ? `${esc(pv.nom)} est prêt` : `${esc(pv.nom)} : ${m} / ${seuil}`}</span>`}
+      ${S.fleau && estMoi ? `<span class="charge">Odyssée : pas de pouvoir de divinité</span>` : `<span class="charge ${pret ? "ok" : ""}">${pret ? `${esc(pv.nom)} est prêt` : `${esc(pv.nom)} : ${m} / ${seuil}`}</span><span class="jauge-pouvoir ${pret ? "pleine" : ""}" style="--n:${seuil}" aria-hidden="true">${Array.from({length:seuil}, (_, k) => `<i class="${k<m ? "on" : ""}"></i>`).join("")}</span>`}
       ${activable ? `<button type="button" class="btn btn-pouvoir" data-act="pouvoir">Activer</button>` : ""}
     </div></div>`;
 }
@@ -6651,7 +6756,7 @@ function render(){
         <div class="ligne-heros">
           ${S.fleau ? htmlPanneauFleau(inter, visee && t.face) + htmlBandeauFleau() : `${htmlMedaillon(lui, false, inter, visee && t.face)}
           ${htmlRessourcesAutre(lui)}`}
-          <div class="main-adverse" ${S.fleau ? "hidden" : ""} title="${lui.main.length} cartes en main" aria-label="${lui.main.length} cartes en main">${Array.from({length:Math.min(lui.main.length, 10)}, () => `<span class="dos-mini"></span>`).join("")}</div>
+          <div class="main-adverse" ${S.fleau ? "hidden" : ""} title="${lui.main.length} cartes en main" aria-label="${lui.main.length} cartes en main">${Array.from({length:Math.min(lui.main.length, 10)}, () => `<span class="dos-mini"></span>`).join("")}<span class="compte-main" aria-hidden="true">${lui.main.length}</span></div>
           ${S.fleau ? "" : `<div class="piles-adverses">${htmlPile(lui, "deck", true)}${htmlPile(lui, "defausse", true)}</div>`}
         </div>
         <div class="rangee">${lui.plateau.map(c => htmlCrea(c, "enemy", visee && t.creatures.has(c.uid) ? "cible" : "")).join("") || vide("Aucune créature adverse")}</div>
@@ -7089,7 +7194,7 @@ function trierCartes(ids){
 }
 function listeCartes(ids){
   const item = id => `<li><button type="button" class="adm-item f-${CARTES[id].faction || "neutre"} ${id===adm.sel ? "actif" : ""}" data-act="carte-sel" data-id="${id}">
-    <span class="pastille"></span><span>${esc(CARTES[id].nom)}${saisonVerrouillee(CARTES[id]) ? ` <small class="adm-a-venir adm-saison" title="Dans les paquets à partir du ${esc(CARTES[id].saisonFin)}">saison</small>` : ""}${pasEncoreSortie(CARTES[id]) ? ` <small class="adm-a-venir" title="Visible à partir du ${esc(CARTES[id].sortie)}">à venir</small>` : ""}</span><span class="adm-item-info">${CARTES[id].prix ?? "–"}</span></button></li>`;
+    <span class="pastille"></span><span class="type-adm t-${CARTES[id].type}" aria-hidden="true">${ICONE_TYPE_ADM[CARTES[id].type] || "·"}</span><span>${esc(CARTES[id].nom)}${saisonVerrouillee(CARTES[id]) ? ` <small class="adm-a-venir adm-saison" title="Dans les paquets à partir du ${esc(CARTES[id].saisonFin)}">saison</small>` : ""}${pasEncoreSortie(CARTES[id]) ? ` <small class="adm-a-venir" title="Visible à partir du ${esc(CARTES[id].sortie)}">à venir</small>` : ""}</span>${badgeEcartAdm(CARTES[id])}<span class="adm-item-info" title="Prix en or">${CARTES[id].prix ?? "–"}</span></button></li>`;
   if(adm.tri!=="faction") return ids.map(item).join("");
   let html = "", fCour = null, rCour = null;
   const compte = test => ids.filter(test).length;
@@ -7196,6 +7301,139 @@ function renderAdmin(){
 }
 
 const FILTRES_SPECIAUX = ["toutes", "aucune", "saison", "avenir", "illustrations"];
+/* ===== Admin des cartes : équilibre des panthéons (temps réel) et atelier ===== */
+const STATS_ADM = (() => { try { return Object.assign({ouvert:true, sansAVenir:false, perimetre:"marche"}, JSON.parse(localStorage.getItem("adm-stats") || "{}")); } catch(e) { return {ouvert:true, sansAVenir:false, perimetre:"marche"}; } })();
+const sauverStatsAdm = () => { try { localStorage.setItem("adm-stats", JSON.stringify(STATS_ADM)); } catch(e) {} };
+const TYPES_ADM = [["creature", "Créatures", "#1FAEA6"], ["sort", "Sorts", "#9B7BE0"], ["arme", "Équipements", "#C98A3A"]];
+const ICONE_TYPE_ADM = {creature:"⚔", sort:"✦", arme:"⛨"};
+// Pas encore sortie, sans tenir compte du mode « tout voir » de l’admin
+function carteAVenirAdm(d){
+  const j = jourActuel();
+  if(d.sortie && dateValide(d.sortie) && j < d.sortie) return true;
+  if(d.faction && FACTIONS[d.faction] && dateValide(FACTIONS[d.faction].sortie) && j < FACTIONS[d.faction].sortie) return true;
+  try { if(saisonVerrouillee(d)) return true; } catch(e) {}
+  return false;
+}
+const avecBudgetAdm = d => !(d.depart || d.base || d.jeton);
+function calculStatsCartes(){
+  const groupes = [...Object.keys(FACTIONS), ""];
+  const vide = () => ({n:0, creature:0, sort:0, arme:0, commune:0, rare:0, epique:0, legendaire:0, prix:0, nPrix:0, atk:0, vie:0, nCrea:0, budget:0, valeur:0, nBudget:0});
+  const g = Object.fromEntries(groupes.map(k => [k, vide()])), tot = vide();
+  for(const [id, d] of Object.entries(CARTES)){
+    if(!d) continue;
+    if(STATS_ADM.perimetre==="marche" && !avecBudgetAdm(d)) continue;
+    if(STATS_ADM.sansAVenir && carteAVenirAdm(d)) continue;
+    const k = d.faction && FACTIONS[d.faction] ? d.faction : "";
+    for(const s of [g[k], tot]){
+      s.n++; if(s[d.type]!==undefined) s[d.type]++;
+      s[d.rarete || "commune"] = (s[d.rarete || "commune"] || 0) + 1;
+      if(avecBudgetAdm(d)){ s.prix += d.prix || 0; s.nPrix++; const v = valeurCarte(d); s.budget += v.budget; s.valeur += v.valeur; s.nBudget++; }
+      if(d.type==="creature"){ s.atk += d.attaque || 0; s.vie += d.vie || 0; s.nCrea++; }
+    }
+  }
+  return {groupes:groupes.filter(k => g[k].n), g, tot};
+}
+const nomGroupeAdm = k => k ? FACTIONS[k].nom : "Sans panthéon";
+const f1 = x => { const r = Math.round(x * 10) / 10; return (r===0 ? 0 : r).toLocaleString("fr-FR"); };
+const signe1 = x => (Math.round(x * 10) / 10 > 0 ? "+" : "") + f1(x);
+const f0 = x => Math.round(x).toLocaleString("fr-FR");
+function htmlStatsCorps(){
+  const {groupes, g, tot} = calculStatsCartes();
+  if(!tot.n) return `<p class="aide">Aucune carte dans ce périmètre.</p>`;
+  const max = Math.max(...groupes.map(k => g[k].n), 1);
+  const ecMax = Math.max(0.5, ...groupes.map(k => g[k].nBudget ? Math.abs((g[k].valeur - g[k].budget) / g[k].nBudget) : 0));
+  const tuiles = [["Cartes", f0(tot.n)], ...TYPES_ADM.map(([t, l]) => [l, f0(tot[t])]), ["Budget total", f1(tot.budget)], ["Valeur totale", f1(tot.valeur)],
+    ["Écart total", signe1(tot.valeur - tot.budget)]];
+  const barres = groupes.map(k => {
+    const s = g[k];
+    const segs = TYPES_ADM.filter(([t]) => s[t]).map(([t, l, c]) => `<span class="st-seg" style="flex:${s[t]};background:${c}" title="${esc(nomGroupeAdm(k))} : ${s[t]} ${l.toLowerCase()}"><b>${s[t]}</b></span>`).join("");
+    return `<div class="st-ligne"><span class="st-nom">${esc(nomGroupeAdm(k))}</span><div class="st-piste"><div class="st-pile" style="width:${(s.n / max * 100).toFixed(1)}%">${segs}</div></div><span class="st-total">${s.n}</span></div>`;
+  }).join("");
+  const ecarts = groupes.filter(k => g[k].nBudget).map(k => {
+    const s = g[k], e = (s.valeur - s.budget) / s.nBudget, w = Math.min(50, Math.abs(e) / ecMax * 50);
+    return `<div class="st-ligne"><span class="st-nom">${esc(nomGroupeAdm(k))}</span><div class="st-piste ecart"><span class="st-axe"></span><span class="st-ecart ${e>=0 ? "fort" : "faible"}" style="${e>=0 ? "left:50%" : `left:${50 - w}%`};width:${w}%" title="${esc(nomGroupeAdm(k))} : écart moyen ${signe1(e)} par carte"></span></div><span class="st-total">${signe1(e)}</span></div>`;
+  }).join("");
+  const ligne = (k, s, total) => `<tr class="${total ? "total" : ""}"><th scope="row">${total ? "Total" : esc(nomGroupeAdm(k))}</th><td>${s.n}</td>${TYPES_ADM.map(([t]) => `<td>${s[t]}</td>`).join("")}
+    <td>${s.commune || 0} / ${s.rare || 0} / ${s.epique || 0} / ${s.legendaire || 0}</td><td>${s.nPrix ? f1(s.prix / s.nPrix) : "–"}</td>
+    <td>${s.nCrea ? `${f1(s.atk / s.nCrea)} / ${f1(s.vie / s.nCrea)}` : "–"}</td><td>${f1(s.budget)}</td><td>${f1(s.valeur)}</td>
+    <td class="${s.valeur - s.budget>=0 ? "pos" : "neg"}">${signe1(s.valeur - s.budget)}</td></tr>`;
+  return `<div class="tuiles-stats">${tuiles.map(([l, v]) => `<div class="tuile-stat"><span>${l}</span><b>${v}</b></div>`).join("")}</div>
+    <div class="graphes-stats">
+      <figure class="graphe-stat"><figcaption>Cartes par panthéon et par type</figcaption>
+        <div class="legende-stats">${TYPES_ADM.map(([, l, c]) => `<span><i style="background:${c}"></i>${l}</span>`).join("")}</div>${barres}</figure>
+      <figure class="graphe-stat"><figcaption>Écart moyen par carte (valeur − budget)</figcaption>
+        <div class="legende-stats"><span><i class="faible"></i>Plutôt faibles</span><span><i class="fort"></i>Plutôt fortes</span></div>${ecarts || `<p class="aide">Aucune carte avec budget.</p>`}</figure>
+    </div>
+    <details class="table-stats"><summary>Tableau détaillé</summary>
+      <table><thead><tr><th scope="col">Panthéon</th><th scope="col">Cartes</th>${TYPES_ADM.map(([, l]) => `<th scope="col">${l}</th>`).join("")}<th scope="col">C / R / É / L</th><th scope="col">Prix moyen</th><th scope="col">Créatures : atk / PV moyens</th><th scope="col">Budget</th><th scope="col">Valeur</th><th scope="col">Écart</th></tr></thead>
+      <tbody>${groupes.map(k => ligne(k, g[k])).join("")}${ligne("", tot, true)}</tbody></table></details>`;
+}
+function htmlStatsCartes(){
+  return `<section class="adm-stats ${STATS_ADM.ouvert ? "" : "replie"}" aria-label="Équilibre des panthéons">
+    <header class="tete-stats">
+      <button type="button" class="titre-stats" data-adm-stats="ouvrir" aria-expanded="${STATS_ADM.ouvert}"><span class="chevron" aria-hidden="true">▸</span>Équilibre des panthéons <small>mis à jour en direct</small></button>
+      <div class="options-stats">
+        <label><input type="checkbox" data-adm-stats="sansAVenir" ${STATS_ADM.sansAVenir ? "checked" : ""}> Exclure les cartes pas encore sorties</label>
+        <select data-adm-stats="perimetre" aria-label="Cartes comptées">
+          <option value="marche" ${STATS_ADM.perimetre==="marche" ? "selected" : ""}>Cartes du marché</option>
+          <option value="tout" ${STATS_ADM.perimetre==="tout" ? "selected" : ""}>Toutes les cartes (départ, base, jetons)</option>
+        </select>
+      </div>
+    </header>
+    <div class="corps-stats">${STATS_ADM.ouvert ? htmlStatsCorps() : ""}</div>
+  </section>`;
+}
+let majStatsTimer = 0;
+function majStatsCartes(){
+  clearTimeout(majStatsTimer);
+  majStatsTimer = setTimeout(() => {
+    const c = document.querySelector(".adm-stats .corps-stats");
+    if(c && STATS_ADM.ouvert){ const ouvert = !!document.querySelector(".table-stats[open]"); c.innerHTML = htmlStatsCorps(); if(ouvert){ const t = c.querySelector(".table-stats"); if(t) t.open = true; } }
+  }, 120);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest('[data-adm-stats="ouvrir"]'); if(!b) return;
+  STATS_ADM.ouvert = !STATS_ADM.ouvert; sauverStatsAdm();
+  const s = b.closest(".adm-stats"); s.classList.toggle("replie", !STATS_ADM.ouvert); b.setAttribute("aria-expanded", STATS_ADM.ouvert);
+  s.querySelector(".corps-stats").innerHTML = STATS_ADM.ouvert ? htmlStatsCorps() : "";
+});
+document.addEventListener("change", e => {
+  const el = e.target.closest && e.target.closest("[data-adm-stats]"); if(!el || el.dataset.admStats==="ouvrir") return;
+  if(el.dataset.admStats==="sansAVenir") STATS_ADM.sansAVenir = el.checked;
+  if(el.dataset.admStats==="perimetre") STATS_ADM.perimetre = el.value;
+  sauverStatsAdm(); majStatsCartes();
+});
+// Atelier : carte précédente / suivante (boutons et Alt + flèches)
+function voisinesCarte(id){
+  const o = adm.ordre || [], i = o.indexOf(id);
+  return {prec:i>0 ? o[i - 1] : null, suiv:i>=0 && i<o.length - 1 ? o[i + 1] : null, rang:i + 1, total:o.length};
+}
+function htmlNavCarte(id){
+  const v = voisinesCarte(id);
+  return `<div class="nav-carte-adm">
+    <button type="button" class="btn second" data-act="carte-sel" data-id="${v.prec || ""}" ${v.prec ? "" : "disabled"} title="Carte précédente (Alt + ↑)" aria-label="Carte précédente">‹</button>
+    <span>${v.rang ? `${v.rang} / ${v.total}` : ""}</span>
+    <button type="button" class="btn second" data-act="carte-sel" data-id="${v.suiv || ""}" ${v.suiv ? "" : "disabled"} title="Carte suivante (Alt + ↓)" aria-label="Carte suivante">›</button>
+  </div>`;
+}
+document.addEventListener("keydown", e => {
+  if(!e.altKey || (e.key!=="ArrowUp" && e.key!=="ArrowDown") || ui.ecran!=="admin" || adm.onglet!=="cartes" || !adm.sel) return;
+  const v = voisinesCarte(adm.sel), cible = e.key==="ArrowUp" ? v.prec : v.suiv;
+  if(!cible) return;
+  e.preventDefault();
+  const b = document.querySelector(`.nav-carte-adm [data-id="${CSS.escape(cible)}"]`);
+  if(b) b.click();
+});
+function badgeEcartAdm(d){
+  if(!avecBudgetAdm(d)) return "";
+  const e = valeurCarte(d).ecart, cl = Math.abs(e)<=0.5 ? "ok" : Math.abs(e)<=1.2 ? "proche" : e>0 ? "fort" : "faible";
+  return `<span class="ecart-adm ${cl}" title="Écart valeur − budget">${signe1(e)}</span>`;
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-type-adm]"); if(!b) return;
+  adm.filtreType = b.dataset.typeAdm; renderAdmin();
+});
 function admCartes(){
   const tous = Object.keys(CARTES);
   if(!adm.sel || !CARTES[adm.sel]) adm.sel = tous[0] || null;
@@ -7206,10 +7444,12 @@ function admCartes(){
     if(adm.filtre==="avenir" && !pasEncoreSortie(d)) return false;
     if(adm.filtre==="illustrations" && !Object.values(CONFIG.variantes || {}).some(v => v && v.carte===id)) return false;
     if(!FILTRES_SPECIAUX.includes(adm.filtre) && d.faction!==adm.filtre) return false;
+    if(adm.filtreType && adm.filtreType!=="tous" && d.type!==adm.filtreType) return false;
     return !adm.recherche || d.nom.toLowerCase().includes(adm.recherche.toLowerCase());
   });
   const tries = trierCartes(ids);
-  return `<div class="adm-cartes">
+  adm.ordre = tries;
+  return `${htmlStatsCartes()}<div class="adm-cartes">
     <div class="adm-liste">
       <div class="adm-outils">
         <input type="search" placeholder="Rechercher une carte" aria-label="Rechercher une carte" value="${esc(adm.recherche)}" data-adm="recherche">
@@ -7224,6 +7464,7 @@ function admCartes(){
         <select data-adm="tri" aria-label="Trier les cartes">
           ${[["faction","Par faction puis rareté"],["prix","Par prix"],["nom","Par nom"],["creation","Ordre de création"]].map(([k,l]) => `<option value="${k}" ${adm.tri===k ? "selected" : ""}>${l}</option>`).join("")}
         </select>
+        <div class="puces-type-adm" role="group" aria-label="Filtrer par type">${[["tous","Tous"],["creature","Créatures"],["sort","Sorts"],["arme","Équip."]].map(([k,l]) => `<button type="button" title="${k==="arme" ? "Équipements" : ""}" data-type-adm="${k}" aria-pressed="${(adm.filtreType || "tous")===k}">${l}</button>`).join("")}</div>
         <button type="button" class="btn" data-act="carte-nouvelle">Nouvelle carte</button>
       </div>
       <p class="adm-compte">${ids.length} carte${ids.length>1 ? "s" : ""}, prix à droite</p>
@@ -7253,7 +7494,7 @@ function formCarte(id){
         ${champNombre("Nombre invoqué", `${pc}.invoque.n`, e.invoque ? e.invoque.n : 0)}
       </div></details>`;
   }).join("");
-  return `<h2>${esc(d.nom)}</h2>
+  return `<div class="tete-form-adm"><h2>${esc(d.nom)}</h2>${htmlNavCarte(id)}</div>
     <div class="champs">
       ${champTexte("Nom", p+".nom", d.nom)}
       ${champSelect("Type", p+".type", d.type, [["creature","Créature"],["sort","Sort"],["arme","Arme"]])}
@@ -7792,6 +8033,7 @@ function majBudgetDirect(){
   if(b) b.innerHTML = `<legend>Budget</legend>${htmlValeurCarte(d)}`;
   const ap = document.querySelector(".adm-apercu");
   if(ap) try { ap.innerHTML = `<h2>Aperçu</h2>${htmlCarte({id:adm.sel, uid:"apercu"})}`; } catch(e) {}
+  try { majStatsCartes(); const li = document.querySelector(`.adm-item[data-id="${CSS.escape(adm.sel)}"] .ecart-adm`); if(li) li.outerHTML = badgeEcartAdm(d); } catch(e) {}
 }
 // Réaffichage différé après un champ nombre ou date : à la sortie du champ, après un éventuel clic
 let pointeurAppuye = false;
