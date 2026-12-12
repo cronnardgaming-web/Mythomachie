@@ -644,3 +644,10 @@ Tout est enregistré dans la configuration (clé `odyssees` de config.json) : ex
   - on peut exclure les cartes pas encore sorties, et choisir entre les cartes du marché et toutes les cartes ;
   - l’atelier : filtre par type, icône du type et écart de budget sur chaque ligne de la liste, liste qui reste visible pendant l’édition, carte précédente et suivante avec les flèches ‹ › ou Alt + ↑ / ↓.
 - Plateau : chaque joueur a un bandeau qui regroupe le portrait, le nom, la jauge du pouvoir divin en segments, l’or et la puissance. Pour l’adversaire, la main, le deck et la défausse sont à droite du bandeau ; pour vous, les cartes jouées ce tour.
+- Plateau : les cartes jouées pendant le tour s’affichent en mini-cartes dans le bandeau de chaque joueur, avec 5 emplacements. Au-delà, elles se chevauchent pour tenir. Au survol, une mini-carte s’agrandit. Une carte qui peut être sacrifiée a un petit bouton ⚱ dans son coin.
+- Plateau, bandeaux des joueurs :
+  - les cartes jouées par l’adversaire ont la priorité sur la place, avec 5 cartes visibles avant qu’elles se chevauchent ;
+  - la main de l’adversaire est en éventail, pour prendre moins de place ;
+  - la jauge en segments et la ligne « pouvoir : X / 10 » sont retirées, et l’anneau autour du portrait indique toujours la charge ;
+  - il n’y a plus d’emplacements en pointillés ;
+  - le nom de la divinité est aux couleurs de son panthéon, et le pseudo du joueur est en or.

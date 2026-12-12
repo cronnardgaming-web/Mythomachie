@@ -3131,11 +3131,11 @@ body:not(.compact) .plateau:not(.plateau-2v2) .ligne-heros > .medaillon-bloc{gap
 body:not(.compact) .plateau:not(.plateau-2v2) .ligne-heros .medaillon{width:88px;height:88px}
 body:not(.compact) .plateau:not(.plateau-2v2) .ligne-heros .medaillon .visage{width:70px;height:70px}
 body:not(.compact) .plateau:not(.plateau-2v2) .ligne-heros .medaillon .pv-ecu{bottom:-10px;min-width:40px;height:42px;font-size:19px}
-body:not(.compact) .plateau:not(.plateau-2v2) .ligne-heros .plaque{min-width:170px;gap:2px}
+body:not(.compact) .plateau:not(.plateau-2v2) .ligne-heros .plaque{min-width:150px;gap:2px}
 body:not(.compact) .plateau:not(.plateau-2v2) .ligne-heros .plaque b{font-size:18px;letter-spacing:.03em;line-height:1.1}
 body:not(.compact) .plateau:not(.plateau-2v2) .ligne-heros .plaque .qui{font-size:11.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-2)}
 body:not(.compact) .plateau:not(.plateau-2v2) .ligne-heros .plaque .charge{font-size:12.5px;margin-top:4px}
-body:not(.compact) .plateau:not(.plateau-2v2) .jauge-pouvoir{display:grid;grid-template-columns:repeat(var(--n,10),1fr);gap:2px;width:168px;height:7px;margin-top:3px}
+body:not(.compact) .plateau:not(.plateau-2v2) .jauge-pouvoir{display:grid;grid-template-columns:repeat(var(--n,10),1fr);gap:2px;width:150px;height:7px;margin-top:3px}
 body:not(.compact) .plateau:not(.plateau-2v2) .jauge-pouvoir i{border-radius:2px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
 body:not(.compact) .plateau:not(.plateau-2v2) .jauge-pouvoir i.on{background:linear-gradient(180deg,#f6dc8e,#c8953f);box-shadow:0 0 4px rgba(240,200,110,.45)}
 body:not(.compact) .plateau:not(.plateau-2v2) .jauge-pouvoir.pleine i{background:linear-gradient(180deg,#fff0bf,#e0a940);animation:jauge-prete 1.6s ease-in-out infinite}
@@ -3153,6 +3153,41 @@ body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .me
 body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .medaillon-bloc) .compte-main{display:grid}
 /* Joueur : cartes jouées ce tour à droite du bandeau */
 body:not(.compact) .plateau:not(.plateau-2v2) .camp-moi > .ligne-heros > .joues{margin-left:auto;justify-content:flex-end}
+
+/* Bandeaux : sans jauge ni ligne de pouvoir (l’anneau du portrait suffit) */
+body:not(.compact) .plateau:not(.plateau-2v2) .ligne-heros .plaque .charge,
+body:not(.compact) .plateau:not(.plateau-2v2) .jauge-pouvoir{display:none}
+body:not(.compact) .plateau:not(.plateau-2v2) .ligne-heros .plaque{min-width:0}
+/* Noms en couleur : la divinité aux couleurs de son panthéon, le joueur en or */
+body:not(.compact) .plateau:not(.plateau-2v2) .ligne-heros .plaque b{color:color-mix(in srgb,var(--fc) 72%,#fff)}
+body:not(.compact) .plateau:not(.plateau-2v2) .ligne-heros .plaque .qui{color:#e6c06a;font-weight:700}
+:root[data-theme="light"] body:not(.compact) .plateau:not(.plateau-2v2) .ligne-heros .plaque b{color:color-mix(in srgb,var(--fc) 80%,#000)}
+:root[data-theme="light"] body:not(.compact) .plateau:not(.plateau-2v2) .ligne-heros .plaque .qui{color:#8a5a06}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]) body:not(.compact) .plateau:not(.plateau-2v2) .ligne-heros .plaque b{color:color-mix(in srgb,var(--fc) 80%,#000)}
+  :root:not([data-theme="dark"]) body:not(.compact) .plateau:not(.plateau-2v2) .ligne-heros .plaque .qui{color:#8a5a06}
+}
+/* Main adverse en éventail : moins de place */
+body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .medaillon-bloc) > .main-adverse{flex:none;height:54px;align-items:flex-end;padding:0 16px 0 14px}
+body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .medaillon-bloc) .dos-mini{width:24px;height:34px;margin-left:-18px;transform-origin:50% 140%;
+  transform:rotate(calc((var(--i) - (var(--n) - 1) / 2) * 8deg))}
+body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .medaillon-bloc) .dos-mini:first-child{margin-left:0}
+/* Défausse vide dans le bandeau : un simple contour, sans pointillés */
+body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .medaillon-bloc) .pile-vide{border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);background:color-mix(in srgb,var(--ink) 4%,transparent)}
+/* Les cartes jouées par l’adversaire ont la priorité sur la place */
+body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .medaillon-bloc) > .joues-bandeau{flex:1 1 284px;max-width:340px}
+
+/* Cartes jouées ce tour, en mini dans les bandeaux */
+.joues-bandeau{position:relative;display:flex;align-items:center;flex-wrap:nowrap;flex:0 1 284px;min-width:120px;height:76px;padding:0;margin:0 0 0 4px;overflow:hidden;overflow:clip;overflow-clip-margin:40px}
+.joues-bandeau .mini-joue{position:relative;flex:none;width:52px;z-index:1;transition:transform .18s ease}
+.joues-bandeau .mini-joue + .mini-joue{margin-left:var(--ecart,6px)}
+.joues-bandeau .mini-joue .carte{--w:52px;cursor:default;pointer-events:none}
+.joues-bandeau .mini-joue:hover{transform:translateY(-6px) scale(1.5);z-index:5}
+.btn-sac-mini{position:absolute;right:-6px;top:-6px;z-index:2;width:22px;height:22px;border-radius:50%;border:1px solid var(--bronze);background:var(--zone);color:var(--ink);font-size:12px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.btn-sac-mini:hover{background:var(--bronze);color:#1a1206}
+body:not(.compact) .plateau:not(.plateau-2v2) .camp-moi > .ligne-heros > .joues-bandeau{margin-left:auto}
+body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .medaillon-bloc) > .joues-bandeau{padding-left:0}
+body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .medaillon-bloc) > .main-adverse{margin-left:auto}
 </style>
 </head>
 <body>
@@ -6615,6 +6650,15 @@ function htmlCrea(c, act, classes){
       <span class="atk" title="Attaque">${atkTotal(c)}</span><span class="pv ${c.deg>0 ? "blesse" : ""}" title="Points de vie">${vieRestante(c)}</span>
     </span></button>`;
 }
+function htmlJouesBandeau(j, inter){
+  const n = j.joues.length, W = 52, G = 6, L = 5*W + 4*G;
+  const ecart = n>5 ? Math.floor((L - n*W) / (n - 1)) : G;
+  return `<div class="joues joues-bandeau" aria-label="Cartes jouées ce tour" style="--ecart:${ecart}px">${j.joues.map(c => {
+    const d = def(c);
+    const sac = d.sacrifice && inter ? `<button type="button" class="btn-sac-mini" data-act="sac" data-id="${c.uid}" title="Sacrifier : ${esc(decrire(d.sacrifice))}" aria-label="Sacrifier ${esc(d.nom)} : ${esc(decrire(d.sacrifice))}">⚱</button>` : "";
+    return `<span class="mini-joue" data-uid="${c.uid}" title="${esc(d.nom)}">${htmlCarte(Object.assign({}, c, {uid:undefined}))}${sac}</span>`;
+  }).join("")}</div>`;
+}
 function htmlJoue(c, inter){
   const d = def(c);
   const sac = d.sacrifice && inter ? `<button type="button" class="btn-sac" data-act="sac" data-id="${c.uid}">Sacrifier : ${decrire(d.sacrifice)}</button>` : "";
@@ -6755,8 +6799,8 @@ function render(){
       <section class="camp-adv f-${lui.heros || "neutre"}" aria-label="Camp adverse">
         <div class="ligne-heros">
           ${S.fleau ? htmlPanneauFleau(inter, visee && t.face) + htmlBandeauFleau() : `${htmlMedaillon(lui, false, inter, visee && t.face)}
-          ${htmlRessourcesAutre(lui)}`}
-          <div class="main-adverse" ${S.fleau ? "hidden" : ""} title="${lui.main.length} cartes en main" aria-label="${lui.main.length} cartes en main">${Array.from({length:Math.min(lui.main.length, 10)}, () => `<span class="dos-mini"></span>`).join("")}<span class="compte-main" aria-hidden="true">${lui.main.length}</span></div>
+          ${htmlRessourcesAutre(lui)}${document.body.classList.contains("compact") ? "" : htmlJouesBandeau(lui, false)}`}
+          <div class="main-adverse" ${S.fleau ? "hidden" : ""} style="--n:${Math.min(lui.main.length, 10)}" title="${lui.main.length} cartes en main" aria-label="${lui.main.length} cartes en main">${Array.from({length:Math.min(lui.main.length, 10)}, (_, k) => `<span class="dos-mini" style="--i:${k}"></span>`).join("")}<span class="compte-main" aria-hidden="true">${lui.main.length}</span></div>
           ${S.fleau ? "" : `<div class="piles-adverses">${htmlPile(lui, "deck", true)}${htmlPile(lui, "defausse", true)}</div>`}
         </div>
         <div class="rangee">${lui.plateau.map(c => htmlCrea(c, "enemy", visee && t.creatures.has(c.uid) ? "cible" : "")).join("") || vide("Aucune créature adverse")}</div>
@@ -6774,7 +6818,7 @@ function render(){
             <span class="ressource puissance ${inter && moi.combat>0 ? "dispo" : ""}" data-aide="puissance" data-titre="Puissance"><span class="jeton">${moi.combat}</span>puissance</span>
           </div>
 
-          <div class="joues">${moi.joues.map(c => htmlJoue(c, inter)).join("")}</div>
+          ${document.body.classList.contains("compact") ? `<div class="joues">${moi.joues.map(c => htmlJoue(c, inter)).join("")}</div>` : htmlJouesBandeau(moi, inter)}
           ${S.fleau ? htmlDangersFleau(inter) : ""}
         </div>
         <div class="consigne">${consigne(inter, moi)}</div>
@@ -12337,7 +12381,16 @@ function ajusterSaison(){
     }
   });
 }
+// Mini-cartes jouées : elles se resserrent pour tenir dans la place du bandeau
+function ajusterJouesBandeau(){
+  document.querySelectorAll(".joues-bandeau").forEach(b => {
+    const n = b.querySelectorAll(".mini-joue").length, w = b.clientWidth, W = 52, G = 6;
+    const e = n>1 ? Math.min(G, Math.floor((w - n*W) / (n - 1))) : G;
+    b.style.setProperty("--ecart", e + "px");
+  });
+}
 function ajusterBureau(){
+  try { ajusterJouesBandeau(); } catch(e) {}
   ajusterBureauBase();
   try { ajusterSaison(); } catch(e) {}
   try { ajusterZoomCarte(); } catch(e) {}
