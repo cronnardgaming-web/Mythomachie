@@ -3192,8 +3192,8 @@ body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .me
 body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .medaillon-bloc) > .main-adverse{margin-left:auto}
 
 /* Dos des cartes personnalisé (Admin → Règles) */
-.dos-perso :is(.dos-pile,.dos-mini,button.dos){background-image:var(--dos-image) !important;background-size:cover !important;background-position:center !important;background-color:#2a2014 !important}
-.dos-perso .dos-pile > span{display:none}
+.dos-perso :is(.dos-pile,.dos-mini,button.dos,.fx-dos,.ob-dos){background-image:var(--dos-image) !important;background-size:cover !important;background-position:center !important;background-color:#2a2014 !important}
+.dos-perso :is(.dos-pile,.fx-dos,.ob-dos) > span{display:none}
 .dos-perso #app .grille .col-item:is([data-nb="2"],[data-nb="3"])::before,.dos-perso #app .grille .col-item[data-nb="3"]::after{background:var(--dos-image) center/cover,#2a2014}
 .dos-admin{display:grid;grid-template-columns:auto auto 1fr;gap:16px;align-items:start;margin-bottom:18px}
 .dos-admin .ody-image img{aspect-ratio:63/88;width:150px;object-fit:cover;border-radius:8px}
@@ -3201,6 +3201,36 @@ body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .me
 .dos-admin-apercu .apercu-dos{position:relative;display:grid;place-items:center;width:84px;aspect-ratio:63/88;--i:0;transform:none}
 .dos-admin-apercu .dos-mini{margin-left:0}
 @media (max-width:900px){ .dos-admin{grid-template-columns:1fr} }
+/* ===== Notes de mise à jour : cartes avant / après ===== */
+.cartes-equilibrage{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}
+.eq-carte{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--ink) 3%,transparent);display:flex;flex-direction:column;align-items:center;gap:10px}
+.eq-paire{display:flex;align-items:center;gap:12px}
+.eq-cote{display:flex;flex-direction:column;align-items:center;gap:6px}
+.eq-etiquette{font-family:Cinzel,"Times New Roman",serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.eq-etiquette.apres{color:var(--or)}
+.eq-fleche{font-size:26px;color:var(--or);text-shadow:0 0 10px rgba(240,200,110,.4)}
+.eq-zoom{display:block;background:none;border:none;padding:0;cursor:zoom-in;border-radius:10px;transition:transform .18s ease}
+.eq-zoom:hover{transform:translateY(-3px)}
+.eq-dessin .carte{--w:inherit;pointer-events:none}
+.eq-cote:first-child .eq-dessin{filter:saturate(.75) brightness(.9)}
+.eq-diff{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;font-size:14px;text-align:center;max-width:320px}
+.eq-diff li{color:var(--ink-2)}
+.eq-diff li.plus{color:#5fc98e;font-weight:600}
+.eq-diff li.moins{color:#e0705a;font-weight:600}
+.eq-voile{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(6,8,14,.78);backdrop-filter:blur(3px);cursor:zoom-out}
+.eq-voile .eq-dessin .carte{box-shadow:0 20px 60px rgba(0,0,0,.6)}
+/* Admin */
+.eq-editeur{margin:12px 0}
+.eq-admin{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+.eq-admin-tete{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.eq-admin-tete b{flex:1 1 auto;font-family:Cinzel,"Times New Roman",serif}
+.eq-admin-corps{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.eq-admin-corps .cartes-equilibrage{margin:0}
+.eq-admin-corps .eq-dessin{zoom:.75}
+.eq-admin-champs fieldset{margin:0 0 8px}
+.eq-ajout{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.eq-ajout select{min-width:240px}
+@media (max-width:900px){ .eq-admin-corps{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -7607,7 +7637,7 @@ function admRegles(){
     <div class="dos-admin">
       ${blocImage("dos:cartes", dos.image, "Dos des cartes")}
       <div class="dos-admin-apercu" aria-hidden="true"><span class="dos-pile apercu-dos"><span>${NOM_JEU.charAt(0)}</span></span><span class="dos-mini"></span><span class="dos-mini"></span></div>
-      <p class="aide">Image affichée au dos des cartes : decks, main de l’adversaire, cartes à révéler à l’ouverture d’un paquet et exemplaires en double de la collection. Format conseillé : 630 × 880 pixels (portrait). Une image d’un autre format est recadrée automatiquement. Sans image, le dos d’origine est utilisé.</p>
+      <p class="aide">Image affichée au dos des cartes : decks, cartes piochées, main de l’adversaire, cartes à révéler à l’ouverture d’un paquet et exemplaires en double de la collection. Format conseillé : 630 × 880 pixels (portrait). Une image d’un autre format est recadrée automatiquement. Sans image, le dos d’origine est utilisé.</p>
     </div>
     <h2>Partie</h2>
     <div class="champs">
@@ -14411,7 +14441,7 @@ async function chargerBoite(){
   if(avant!=null && SOC.boite && SOC.boite.non_lus > avant) jouerSon("notification");
 }
 async function chargerNotes(){
-  try { const c = sbc(); const r = c ? await c.from("notes_maj").select("id,version,titre,texte,cree").eq("publie", true).order("cree", {ascending:false}).limit(30) : null; SOC.notes = r && !r.error ? r.data : null; }
+  try { const c = sbc(); const r = c ? await c.from("notes_maj").select("*").eq("publie", true).order("cree", {ascending:false}).limit(30) : null; SOC.notes = r && !r.error ? r.data : null; }
   catch(e) { SOC.notes = null; }
 }
 async function chargerDefis(){ try { SOC.defis = (await rpc("mes_defis")) || []; } catch(e) { SOC.defis = []; } majBanniereDefi(); }
@@ -14509,7 +14539,7 @@ function pageNouveautes(){
   return `${entete("Nouveautés")}
     <div class="page-nouveautes">${N.length ? N.map(n => `<article class="note-maj">
       <header>${n.version ? `<span class="version">${esc(n.version)}</span>` : ""}<h2>${esc(enLangue(n, "titre"))}</h2><span class="quand">${new Date(n.cree).toLocaleDateString(LOC(), {day:"numeric", month:"long", year:"numeric"})}</span></header>
-      <div class="corps-note">${enHtml(enLangue(n, "texte"))}</div></article>`).join("") : `<p class="aide">Aucune note de mise à jour pour le moment.</p>`}</div>`;
+      <div class="corps-note">${enHtml(enLangue(n, "texte"))}</div>${htmlEquilibrage(n)}</article>`).join("") : `<p class="aide">Aucune note de mise à jour pour le moment.</p>`}</div>`;
 }
 document.addEventListener("toggle", e => {
   const d = e.target;
@@ -14578,6 +14608,139 @@ function admMessages(){
     <div class="adm-actions"><button type="button" class="btn" data-act="msg-envoyer">Envoyer</button></div>
   </div>`;
 }
+/* ===== Notes de mise à jour : cartes modifiées (avant / après) ===== */
+const CHAMPS_EQ = [["prix", "Prix", "Cost", -1], ["attaque", "Attaque", "Attack", 1], ["vie", "PV", "HP", 1], ["bonus", "Bonus", "Bonus", 1], ["durabilite", "Attaques", "Uses", 1]];
+const BLOCS_EQ = [["effet", "Effet", "Effect"], ["conjuration", "Arrivée", "On arrival"], ["allie", "Combo", "Combo"], ["echo", "Écho", "Echo"], ["sacrifice", "Sacrifice", "Sacrifice"]];
+// Copie d’une carte pour l’annonce (sans les images stockées dans le navigateur, trop lourdes)
+function instantaneCarte(d){
+  if(!d) return null;
+  const c = JSON.parse(JSON.stringify(d));
+  ["image", "imageHD"].forEach(k => { if(typeof c[k]==="string" && c[k].startsWith("data:")) delete c[k]; });
+  return c;
+}
+function versionPubliee(id){
+  try { const pub = typeof CONFIG_SITE!=="undefined" && CONFIG_SITE ? fusionner(CONFIG_SITE) : null; return pub && pub.cartes ? pub.cartes[id] || null : null; } catch(e) { return null; }
+}
+// Dessine une carte à partir de sa copie, sans toucher durablement aux cartes du jeu
+function htmlCarteInstantane(id, snap, w){
+  const vrai = CARTES[id];
+  CARTES[id] = Object.assign({}, vrai || {}, snap || {}, {image:(snap && snap.image) || (vrai && vrai.image), imageHD:(snap && snap.imageHD) || (vrai && vrai.imageHD)});
+  try { return `<div class="eq-dessin" style="--w:${w}px">${htmlCarte({id})}</div>`; }
+  catch(e) { return `<div class="eq-dessin vide" style="--w:${w}px"></div>`; }
+  finally { if(vrai) CARTES[id] = vrai; else delete CARTES[id]; }
+}
+const texteEffetEq = e => { try { return e && Object.keys(e).length ? decrireFR(e) : ""; } catch(x) { return ""; } };
+function differencesCarte(avant, apres){
+  const en = LANGUE==="en", l = [];
+  if(!avant) return [{t:en ? "New card" : "Nouvelle carte", s:"plus"}];
+  for(const [k, fr, ang, sens] of CHAMPS_EQ){
+    const a = avant[k], b = apres[k];
+    if((a ?? null)===(b ?? null) || (a==null && b==null)) continue;
+    if(typeof a!=="number" && typeof b!=="number") continue;
+    const d = ((b || 0) - (a || 0)) * sens;
+    l.push({t:`${en ? ang : fr} ${a ?? 0} → ${b ?? 0}`, s:d>0 ? "plus" : d<0 ? "moins" : ""});
+  }
+  if((avant.rarete || "commune")!==(apres.rarete || "commune")){ const n = r => (RARETES.find(x => x[0]===r) || [r, r])[1]; l.push({t:`${en ? "Rarity" : "Rareté"} : ${n(avant.rarete || "commune")} → ${n(apres.rarete || "commune")}`, s:""}); }
+  const ma = new Set(avant.mots || []), mb = new Set(apres.mots || []);
+  [...mb].filter(m => !ma.has(m)).forEach(m => l.push({t:`+ ${(MOTS && MOTS[m]) || m}`, s:"plus"}));
+  [...ma].filter(m => !mb.has(m)).forEach(m => l.push({t:`− ${(MOTS && MOTS[m]) || m}`, s:"moins"}));
+  for(const [k, fr, ang] of BLOCS_EQ){
+    const ta = texteEffetEq(avant[k]), tb = texteEffetEq(apres[k]);
+    if(ta===tb) continue;
+    let s = "";
+    try { const n = new Set(), va = valeurEffet(avant[k] || {}, n), vb = valeurEffet(apres[k] || {}, n); s = vb>va ? "plus" : vb<va ? "moins" : ""; } catch(e) {}
+    l.push({t:`${en ? ang : fr} : ${ta || "—"} → ${tb || "—"}`, s});
+  }
+  return l;
+}
+function htmlEquilibrage(n){
+  const cartes = Array.isArray(n.cartes) ? n.cartes : [];
+  if(!cartes.length) return "";
+  const en = LANGUE==="en";
+  return `<div class="cartes-equilibrage">${cartes.map(c => {
+    const perso = (c.lignes || "").trim(), lignes = perso ? perso.split("\n").filter(x => x.trim()).map(t => ({t:t.trim(), s:/^\s*\+/.test(t) ? "plus" : /^\s*[-−]/.test(t) ? "moins" : ""})) : differencesCarte(c.avant, c.apres);
+    return `<figure class="eq-carte">
+      <div class="eq-paire">
+        ${c.avant ? `<div class="eq-cote"><span class="eq-etiquette">${en ? "Before" : "Avant"}</span><span class="eq-zoom" role="button" tabindex="0" data-eq-zoom="${esc(c.id)}|avant" aria-label="${en ? "Enlarge" : "Agrandir"}">${htmlCarteInstantane(c.id, c.avant, 132)}</span></div>
+        <span class="eq-fleche" aria-hidden="true">➜</span>` : ""}
+        <div class="eq-cote"><span class="eq-etiquette apres">${c.avant ? (en ? "After" : "Après") : (en ? "New" : "Nouvelle")}</span><span class="eq-zoom" role="button" tabindex="0" data-eq-zoom="${esc(c.id)}|apres" aria-label="${en ? "Enlarge" : "Agrandir"}">${htmlCarteInstantane(c.id, c.apres, 132)}</span></div>
+      </div>
+      ${lignes.length ? `<ul class="eq-diff">${lignes.map(x => `<li class="${x.s}">${esc(x.t)}</li>`).join("")}</ul>` : ""}
+    </figure>`;
+  }).join("")}</div>`;
+}
+// Agrandir une carte de l’annonce
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-eq-zoom]");
+  const voile = e.target.closest && e.target.closest(".eq-voile");
+  if(voile){ voile.remove(); return; }
+  if(!b) return;
+  const [id, cote] = b.dataset.eqZoom.split("|");
+  const notes = (ui.ecran==="admin" ? [adm.noteEdit] : SOC.notes) || [];
+  let c = null; for(const n of notes){ c = n && (n.cartes || []).find(x => x.id===id); if(c) break; }
+  if(!c) return;
+  const v = document.createElement("div"); v.className = "eq-voile"; v.setAttribute("role", "dialog");
+  v.innerHTML = htmlCarteInstantane(id, c[cote], Math.min(340, innerWidth * 0.7));
+  document.body.appendChild(v);
+});
+document.addEventListener("keydown", e => { if((e.key==="Enter" || e.key===" ") && e.target.matches && e.target.matches("[data-eq-zoom]")){ e.preventDefault(); e.target.click(); return; } if(e.key==="Escape"){ const v = document.querySelector(".eq-voile"); if(v) v.remove(); } });
+
+// --- Admin : bloc « Cartes modifiées » dans l’éditeur de note
+function htmlEditeurEquilibrage(E){
+  const cartes = E.cartes || [];
+  const options = trierCartes(Object.keys(CARTES).filter(k => !CARTES[k].jeton)).map(k => `<option value="${k}">${esc(CARTES[k].nom)}</option>`).join("");
+  const champ = (i, cote, k, l, v) => `<label class="champ"><span>${l}</span><input type="number" step="1" data-eq-champ="${i}|${cote}|${k}" value="${v ?? ""}"></label>`;
+  const bloc = (c, i) => {
+    const d = c.apres || {}, champs = cote => CHAMPS_EQ.filter(([k]) => k!=="durabilite" || d.type==="arme").filter(([k]) => (k!=="attaque" && k!=="vie") || d.type==="creature").filter(([k]) => k!=="bonus" || d.type==="arme")
+      .map(([k, l]) => champ(i, cote, k, l, (c[cote] || {})[k])).join("");
+    return `<div class="eq-admin">
+      <div class="eq-admin-tete"><b>${esc(d.nom || c.id)}</b>
+        <button type="button" class="btn-discret" data-eq-act="reprendre" data-eq-i="${i}" title="Copier la carte telle qu’elle est maintenant dans l’admin">Reprendre l’« après » depuis l’admin</button>
+        <button type="button" class="btn-discret" data-eq-act="retirer" data-eq-i="${i}">Retirer</button></div>
+      <div class="eq-admin-corps">
+        <div class="eq-apercu">${htmlEquilibrage({cartes:[c]})}</div>
+        <div class="eq-admin-champs">
+          ${c.avant ? `<fieldset><legend>Avant</legend><div class="champs petits">${champs("avant")}</div></fieldset>` : `<p class="aide">Pas de version en ligne : la carte est annoncée comme nouvelle.</p>`}
+          <fieldset><legend>Après</legend><div class="champs petits">${champs("apres")}</div></fieldset>
+          <label class="champ"><span>Changements affichés (une ligne par changement, « + » en vert, « - » en rouge ; vide = calculés automatiquement)</span>
+            <textarea rows="3" data-eq-lignes="${i}" placeholder="${esc(differencesCarte(c.avant, c.apres).map(x => x.t).join("\n"))}">${esc(c.lignes || "")}</textarea></label>
+        </div>
+      </div></div>`;
+  };
+  return `<fieldset class="eq-editeur"><legend>Cartes modifiées (avant / après)</legend>
+    <p class="aide">L’« avant » vient de la version en ligne (config.json publié) et l’« après » de la carte telle qu’elle est dans l’admin. Les deux sont figés dans la note ; vous pouvez les corriger à la main.</p>
+    ${cartes.map(bloc).join("")}
+    <div class="eq-ajout"><select data-eq-choix aria-label="Carte à ajouter"><option value="">Choisir une carte…</option>${options}</select>
+      <button type="button" class="btn second" data-eq-act="ajouter">Ajouter une carte modifiée</button></div>
+  </fieldset>`;
+}
+function majApercuEq(i){
+  const E = adm.noteEdit; if(!E || !E.cartes || !E.cartes[i]) return;
+  const a = document.querySelectorAll(".eq-admin .eq-apercu")[i];
+  if(a) a.innerHTML = htmlEquilibrage({cartes:[E.cartes[i]]});
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-eq-act]"); if(!b || !adm.noteEdit) return;
+  const E = adm.noteEdit; E.cartes = E.cartes || [];
+  const i = Number(b.dataset.eqI);
+  if(b.dataset.eqAct==="ajouter"){
+    const id = (document.querySelector("[data-eq-choix]") || {}).value;
+    if(!id || !CARTES[id]) return erreur("Choisissez d’abord une carte.");
+    if(E.cartes.some(c => c.id===id)) return erreur("Cette carte est déjà dans la note.");
+    const avant = instantaneCarte(versionPubliee(id)), apres = instantaneCarte(CARTES[id]);
+    E.cartes.push({id, avant, apres, lignes:""});
+    if(avant && JSON.stringify(differencesCarte(avant, apres))==="[]") erreur("Aucune différence avec la version en ligne : corrigez l’« avant » à la main si besoin.");
+  }
+  if(b.dataset.eqAct==="retirer") E.cartes.splice(i, 1);
+  if(b.dataset.eqAct==="reprendre" && E.cartes[i] && CARTES[E.cartes[i].id]) E.cartes[i].apres = instantaneCarte(CARTES[E.cartes[i].id]);
+  renderAdmin();
+});
+document.addEventListener("input", e => {
+  const ds = e.target.dataset || {}; const E = adm.noteEdit; if(!E || !E.cartes) return;
+  if(ds.eqChamp){ const [i, cote, k] = ds.eqChamp.split("|"), c = E.cartes[Number(i)]; if(!c) return; c[cote] = c[cote] || {}; c[cote][k] = e.target.value==="" ? undefined : Number(e.target.value); majApercuEq(Number(i)); }
+  if(ds.eqLignes!==undefined){ const c = E.cartes[Number(ds.eqLignes)]; if(c){ c.lignes = e.target.value; majApercuEq(Number(ds.eqLignes)); } }
+});
+
 function admNotes(){
   if(!adm.notes && PROG.pret){ adm.notes = []; const c = sbc(); if(c) c.from("notes_maj").select("*").order("cree", {ascending:false}).then(r => { adm.notes = r.error ? [] : r.data; if(adm.onglet==="notes") renderAdmin(); }); }
   const E = adm.noteEdit;
@@ -14592,6 +14755,7 @@ function admNotes(){
         <label class="champ"><span>Title</span><input type="text" lang="en" data-note="titre_en" maxlength="120" value="${esc(E.titre_en || "")}"></label>
         <label class="champ"><span>Text</span><textarea lang="en" data-note="texte_en" rows="8">${esc(E.texte_en || "")}</textarea></label>
         <p class="aide">Vide : les joueurs anglophones voient le texte français. Nécessite le script supabase-langues.sql.</p></details>
+      ${htmlEditeurEquilibrage(E)}
       <label class="case"><input type="checkbox" data-note="publie" ${E.publie ? "checked" : ""}> Publiée (visible des joueurs)</label>
       <div class="adm-actions"><button type="button" class="btn" data-act="note-enregistrer">Enregistrer</button><button type="button" class="btn-discret" data-act="note-annuler">Annuler</button></div>
     </div>` : `<div class="adm-actions"><button type="button" class="btn" data-act="note-nouvelle">Nouvelle note</button></div>`}
@@ -14638,11 +14802,11 @@ function actionCommunication(act, id){
     }
     case "msg-joueur": adm.msg = {...adm.msg, dest:"selection", choix:[id]}; adm.onglet = "messages"; PROG.fiche = null; break;
     case "note-nouvelle": adm.noteEdit = {version:"", titre:"", texte:"", publie:false}; break;
-    case "note-modifier": adm.noteEdit = {...(adm.notes || []).find(n => String(n.id)===String(id))}; break;
+    case "note-modifier": adm.noteEdit = JSON.parse(JSON.stringify((adm.notes || []).find(n => String(n.id)===String(id)) || {})); break;
     case "note-annuler": adm.noteEdit = null; break;
     case "note-enregistrer": {
       const E = adm.noteEdit; if(!E || !(E.titre || "").trim()) return erreur("Donnez un titre à la note.");
-      completerAnglais(E, [["titre", "titre_en"], ["texte", "texte_en"]]).then(errTrad => { if(errTrad) erreur(`Note enregistrée sans version anglaise : ${errTrad}.`); return rpc("admin_maj_note", {p:{id:E.id ?? null, version:E.version, titre:E.titre, texte:E.texte, titre_en:E.titre_en || "", texte_en:E.texte_en || "", publie:!!E.publie}}); }).then(() => { adm.noteEdit = null; adm.notes = null; SOC.notes = null; erreur("Note enregistrée."); renderAdmin(); },
+      completerAnglais(E, [["titre", "titre_en"], ["texte", "texte_en"]]).then(errTrad => { if(errTrad) erreur(`Note enregistrée sans version anglaise : ${errTrad}.`); return rpc("admin_maj_note", {p:{id:E.id ?? null, version:E.version, titre:E.titre, texte:E.texte, titre_en:E.titre_en || "", texte_en:E.texte_en || "", publie:!!E.publie, cartes:E.cartes || []}}); }).then(() => { adm.noteEdit = null; adm.notes = null; SOC.notes = null; erreur("Note enregistrée."); renderAdmin(); },
         e => erreur(/function|does not exist|schema cache/i.test(e.message) ? "Exécutez d’abord le script supabase-social.sql dans Supabase." : e.message));
       return;
     }

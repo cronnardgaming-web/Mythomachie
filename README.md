@@ -654,3 +654,10 @@ Tout est enregistré dans la configuration (clé `odyssees` de config.json) : ex
 - Plateau : les créatures ont un peu plus d’espace au-dessus d’elles. Une carte choisie, avec sa pastille d’attaque, ne sort plus du cadre.
 - Dos des cartes : dans Admin → Règles, une nouvelle section « Dos des cartes » permet d’ajouter une image (format conseillé 630 × 880). Elle remplace le dos d’origine sur les decks, la main de l’adversaire, les cartes à révéler des paquets et les exemplaires en double de la collection. Pensez à exporter config.json.
 - Admin → Règles : Ctrl+V (Cmd+V sur Mac) colle l’image copiée comme dos des cartes, n’importe où sur la page.
+- Dos des cartes : l’image s’affiche aussi sur les cartes piochées pendant leur trajet du deck vers la main, pour vous comme pour l’adversaire, et sur les cartes à retourner à l’ouverture d’un booster.
+- Notes de mise à jour (Admin → Communication) : section « Cartes modifiées (avant / après) ».
+  - Le bouton « Ajouter une carte modifiée » prend l’« avant » dans la version en ligne (config.json publié) et l’« après » dans l’admin. Les deux sont figés dans la note.
+  - Prix, attaque, PV, bonus et nombre d’attaques sont modifiables à la main.
+  - La liste des changements affichés peut être écrite à la main : une ligne par changement, « + » en vert, « - » en rouge. Si elle reste vide, elle est calculée automatiquement.
+  - Dans « Nouveautés », les joueurs voient la carte avant → après, les changements en couleur (vert = amélioration, rouge = affaiblissement), et un clic agrandit la carte.
+  - À exécuter une fois dans Supabase : supabase-notes-cartes.sql.
