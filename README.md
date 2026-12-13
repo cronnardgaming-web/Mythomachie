@@ -661,3 +661,5 @@ Tout est enregistré dans la configuration (clé `odyssees` de config.json) : ex
   - La liste des changements affichés peut être écrite à la main : une ligne par changement, « + » en vert, « - » en rouge. Si elle reste vide, elle est calculée automatiquement.
   - Dans « Nouveautés », les joueurs voient la carte avant → après, les changements en couleur (vert = amélioration, rouge = affaiblissement), et un clic agrandit la carte.
   - À exécuter une fois dans Supabase : supabase-notes-cartes.sql.
+- Équilibrage : le bonus de budget des légendaires passe de +0,75 à +1 (rare +0,25 et épique +0,5 ne changent pas). Ça ne change que l’indicateur d’équilibre de l’admin, pas les cartes.
+- Dos des cartes : l’image est maintenant conservée après rechargement de la page et incluse dans l’export de config.json. Avant cette correction, elle était perdue au rechargement : il faut la coller à nouveau une fois.

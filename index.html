@@ -4302,6 +4302,7 @@ function fusionner(obj){
           regles2v2:(obj.regles2v2 && typeof obj.regles2v2==="object") ? copie(obj.regles2v2) : {},
           traductions:(obj.traductions && typeof obj.traductions==="object") ? copie(obj.traductions) : {},
           apparencePaquets:(obj.apparencePaquets && typeof obj.apparencePaquets==="object") ? copie(obj.apparencePaquets) : {},
+          dosCarte:(obj.dosCarte && typeof obj.dosCarte==="object") ? copie(obj.dosCarte) : {},
           credits:{musiques:(obj.credits && Array.isArray(obj.credits.musiques)) ? copie(obj.credits.musiques) : copie(d.credits.musiques)},
           don:(obj.don && typeof obj.don==="object") ? copie(obj.don) : copie(d.don),
           beta:(obj.beta && typeof obj.beta==="object") ? copie(obj.beta) : {},
@@ -14816,7 +14817,7 @@ function actionCommunication(act, id){
 }
 
 /* ----- Administration : valeur estimée d’une carte, comparée à son budget ----- */
-const BONUS_RARETE = {commune:0, rare:0.25, epique:0.5, legendaire:0.75};
+const BONUS_RARETE = {commune:0, rare:0.25, epique:0.5, legendaire:1};
 function valeurEffet(e, notes){
   if(!e || typeof e!=="object") return 0;
   let v = 0;
@@ -14853,7 +14854,7 @@ function htmlValeurCarte(d){
   const etat = Math.abs(e)<=0.5 ? ["equilibree", "équilibrée"] : Math.abs(e)<=1.2 ? ["proche", e>0 ? "un peu forte" : "un peu faible"] : ["ecartee", e>0 ? "forte" : "faible"];
   return `<div class="valeur-carte ${etat[0]}" role="status">
     <div class="chiffres-valeur"><span>Valeur estimée <b>${f(r.valeur)}</b></span><span>Budget <b>${f(r.budget)}</b></span><span>Écart <b>${e>=0 ? "+" : ""}${f(e)}</b> : ${etat[1]}</span></div>
-    <p class="aide">${r.detail.join(" · ") || "aucun effet chiffré"}. Budget = 1,5 + 0,95 × prix + bonus de rareté (rare +0,25, épique +0,5, légendaire +0,75).${r.notes.length ? ` Non chiffré : ${r.notes.join(", ")}.` : ""} Une estimation : la simulation a le dernier mot.</p>
+    <p class="aide">${r.detail.join(" · ") || "aucun effet chiffré"}. Budget = 1,5 + 0,95 × prix + bonus de rareté (rare +0,25, épique +0,5, légendaire +1).${r.notes.length ? ` Non chiffré : ${r.notes.join(", ")}.` : ""} Une estimation : la simulation a le dernier mot.</p>
   </div>`;
 }
 
