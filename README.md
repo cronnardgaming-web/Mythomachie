@@ -663,3 +663,4 @@ Tout est enregistré dans la configuration (clé `odyssees` de config.json) : ex
   - À exécuter une fois dans Supabase : supabase-notes-cartes.sql.
 - Équilibrage : le bonus de budget des légendaires passe de +0,75 à +1 (rare +0,25 et épique +0,5 ne changent pas). Ça ne change que l’indicateur d’équilibre de l’admin, pas les cartes.
 - Dos des cartes : l’image est maintenant conservée après rechargement de la page et incluse dans l’export de config.json. Avant cette correction, elle était perdue au rechargement : il faut la coller à nouveau une fois.
+- Booster cadeau (Admin → Boosters, case « Booster cadeau ») : jamais en vente. On y met 4 cartes ; il contient 1 carte, tirée au hasard parmi les 4 (chance égale), et s’ouvre comme un paquet normal. On l’offre par un message (Communication → Messages → Paquet → « Booster cadeau : … ») ; il apparaît alors dans « Paquets offerts » de la boutique. Script à exécuter une fois dans Supabase : supabase-booster-cadeau.sql.

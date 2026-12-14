@@ -3231,6 +3231,10 @@ body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .me
 .eq-ajout{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .eq-ajout select{min-width:240px}
 @media (max-width:900px){ .eq-admin-corps{grid-template-columns:1fr} }
+.offert-cadeau .sym-offert{color:var(--bc)}
+/* Admin */
+.case-cadeau{display:flex;gap:8px;align-items:flex-start;margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.alerte-cadeau{margin:4px 0 8px;padding:6px 10px;border-radius:8px;background:rgba(214,120,40,.15);border:1px solid rgba(214,120,40,.5);color:#f0b070;font-size:13px}
 </style>
 </head>
 <body>
@@ -3792,6 +3796,9 @@ ajouterGabarits("en", {
   "votre première victoire en # contre #":"your first # vs # win", "# · Vous":"# · You", "# · Votre allié":"# · Your ally", "# · Adversaire":"# · Opponent"
 });
 // Fragments génériques : « Nom : » et « : texte »
+ajouterTraductions("en", {"Booster cadeau":"Gift booster", "1 carte":"1 card",
+  "Ce booster cadeau n’existe pas.":"This gift booster doesn’t exist.", "Vous n’avez pas ce booster cadeau.":"You don’t have this gift booster."},
+  [[/^(.+) \(offert\)$/, n => `${traduireNom(n)} (free)`], [/^⚠ Ce booster contient (\d+) cartes? : mettez-en exactement 4\.$/, n => `⚠ This booster holds ${n} card${n==="1" ? "" : "s"}: put exactly 4 in it.`]]);
 ajouterTraductions("en", {}, [
   [/^(.+) :$/, n => `${traduire(n)}:`], [/^, (.+)$/, t => `, ${traduire(t)}`], [/^: (.+)$/, t => `: ${traduire(t)}`]
 ]);
@@ -9614,7 +9621,7 @@ function pageBoutique(){
   // Un paquet classique (toutes factions) et un paquet par faction, même prix et mêmes chances
   const offres = [{id:"", nom:"Paquet classique", desc:"Cartes de toutes les factions.", sym:NOM_JEU.charAt(0), f:null},
     ...Object.entries(FACTIONS_JEU()).map(([k, f]) => ({id:k, nom:`Paquet ${f.m}`, desc:`Uniquement des cartes ${f.f}s.`.replace(/ss\./, "s."), sym:f.sym, f:k})),
-    ...boostersSpeciaux().filter(([, b]) => b.actif!==false && ((b.cartes || []).length + (b.variantes || []).length) > 0)
+    ...boostersSpeciaux().filter(([, b]) => b.actif!==false && !b.cadeau && ((b.cartes || []).length + (b.variantes || []).length) > 0)
       .map(([bid, b]) => ({id:"b:" + bid, nom:b.nom || "Booster spécial", desc:b.description || "Édition spéciale.", sym:b.symbole || "✦", f:null, couleur:b.couleur || "#8a5a1f", special:true}))];
   return `${entete("Boutique")}
     <div class="boutique">
@@ -9801,6 +9808,7 @@ function actionProg(act, id){
              r => r.or ? `+${r.or} or !` : `${(r.paquets || []).map(NOM_PAQUET).join(" et ")} offert${(r.paquets || []).length>1 ? "s" : ""} : à ouvrir dans la boutique !`, true);
       return true;
     }
+    case "paquet-cadeau": ouvrirBoosterCadeau(id); return true;
     case "paquet-offert": {
       const avant = {...PROG.collection}, f = id && FACTIONS[id] ? id : null;
       const sourceO = document.querySelector(`[data-act="paquet-offert"][data-id="${CSS.escape(String(id || ""))}"]`);
@@ -12862,7 +12870,9 @@ function admBoosters(){
     ${b ? `<div class="editeur-booster">
       <div class="champs">${champTexte("Nom", `boosters.${bid}.nom`, b.nom || "")}${champTexte("Description", `boosters.${bid}.description`, b.description || "")}${champTexte("Symbole (un caractère)", `boosters.${bid}.symbole`, b.symbole || "✦")}
         <label class="champ"><span>Couleur</span><input type="color" data-chemin="boosters.${bid}.couleur" value="${esc(b.couleur || "#8a5a1f")}"></label></div>
-      <label class="case"><input type="checkbox" data-act="booster-actif" data-id="${bid}" ${b.actif!==false ? "checked" : ""}> En vente dans la boutique</label>
+      <label class="case case-cadeau"><input type="checkbox" data-act="booster-cadeau" data-id="${bid}" ${b.cadeau ? "checked" : ""}> <span><b>Booster cadeau</b> : jamais en vente, le joueur reçoit 1 carte tirée au hasard parmi celles de ce contenu (mettez-en 4). À offrir par un message (Communication → Messages → Paquet).</span></label>
+      ${b.cadeau && possiblesCadeau(b).length!==4 ? `<p class="alerte-cadeau">⚠ Ce booster contient ${possiblesCadeau(b).length} carte${possiblesCadeau(b).length>1 ? "s" : ""} : mettez-en exactement 4.</p>` : ""}
+      ${b.cadeau ? "" : `<label class="case"><input type="checkbox" data-act="booster-actif" data-id="${bid}" ${b.actif!==false ? "checked" : ""}> En vente dans la boutique</label>`}
       <p class="resume-booster">Contenu : ${(b.cartes || []).length} carte${(b.cartes || []).length>1 ? "s" : ""} et ${(b.variantes || []).length} illustration${(b.variantes || []).length>1 ? "s" : ""} alternative${(b.variantes || []).length>1 ? "s" : ""}${parRarete ? ` (${parRarete})` : ""}.</p>
       <h3>Illustrations alternatives</h3>
       ${vars.length ? `<div class="grille-choix">${vars.map(([vid, v]) => `<label class="choix-booster"><input type="checkbox" data-act="booster-basculer" data-id="${bid}|variante|${vid}" ${(b.variantes || []).includes(vid) ? "checked" : ""}>
@@ -12901,6 +12911,7 @@ function actionVariantes(act, id){
       adm.booster = bid; sauver(); break;
     }
     case "booster-actif": CONFIG.boosters[id].actif = CONFIG.boosters[id].actif===false; sauver(); break;
+    case "booster-cadeau": { const b = CONFIG.boosters[id]; b.cadeau = !b.cadeau; if(b.cadeau) b.actif = false; sauver(); break; }
     case "booster-suppr": delete CONFIG.boosters[id]; adm.booster = null; sauver(); erreur("Booster supprimé."); break;
     default: return false;
   }
@@ -12916,7 +12927,7 @@ function htmlChoixIllustrations(id){
   const vignette = (vid, possede, titre) => `<div role="button" tabindex="0" class="vignette-choix ${vue===vid ? "vue" : ""} ${pref===vid ? "choisie" : ""} ${possede ? "" : "verrouillee"}" data-act="col-variante-voir" data-id="${vid || ""}" title="${esc(titre)}" aria-label="${esc(titre)}${possede ? "" : " (pas encore obtenue)"}">
       ${htmlCarte({id, v:vid || undefined, uid:"cv-" + (vid || "o")})}${pref===vid ? `<span class="marque-choisie">Affichée</span>` : ""}${possede ? "" : `<span class="cadenas" aria-hidden="true">🔒</span>`}</div>`;
   const vVue = vue ? CONFIG.variantes[vue] : null, possedeVue = !vue || (PROG.variantes && PROG.variantes[vue]);
-  const ou = vue ? boostersDe("variante", vue).filter(([, b]) => b.actif!==false).map(([, b]) => b.nom) : [];
+  const ou = vue ? boostersDe("variante", vue).filter(([, b]) => b.actif!==false && !b.cadeau).map(([, b]) => b.nom) : [];
   const indiceFR = vVue && String(vVue.indice || "").trim(), indiceEN = vVue && String(vVue.indice_en || "").trim();
   const indice = !possedeVue && indiceFR ? (LANGUE==="en" && indiceEN
       ? `<p class="indice-variante" data-sans-trad><b>How to get it:</b> ${esc(indiceEN)}</p>`
@@ -13647,7 +13658,7 @@ function htmlHerosDeck(cartes){
 /* ============================================================
    QUÊTES DU JOUR ET TROPHÉES À 4 RANGS (récompenses vérifiées par le serveur)
    ============================================================ */
-const NOM_PAQUET = t => t==="classique" ? "Paquet classique" : FACTIONS[t] ? `Paquet ${FACTIONS[t].m}` : "Paquet";
+const NOM_PAQUET = t => String(t).startsWith("b:") ? (((CONFIG.boosters || {})[String(t).slice(2)] || {}).nom || "Booster cadeau") : t==="classique" ? "Paquet classique" : FACTIONS[t] ? `Paquet ${FACTIONS[t].m}` : "Paquet";
 const texteRecompense = r => !r ? "" : r.or ? `${r.or} or` : (r.paquets || []).map(NOM_PAQUET).join(" + ");
 function infoTrophee(t){
   // Données du serveur si disponibles, sinon calcul local (prototype)
@@ -13662,6 +13673,25 @@ function recompensesEnAttente(){
   return TROPHEES.reduce((n, t) => { const i = infoTrophee(t); return n + i.paliers.filter((p, k) => (i.valeurs[k] || 0) >= p && !i.reclames.includes(k + 1)).length; }, 0);
 }
 async function chargerTrophees(){ try { PROG.trophees = await rpc("mes_trophees"); } catch(e) { PROG.trophees = null; } }
+/* ===== Booster cadeau : jamais en vente, offert par message ; 1 carte au hasard parmi les 4 du booster ===== */
+const possiblesCadeau = b => [...(b.cartes || []), ...(b.variantes || []).map(v => "v:" + v)];
+// Ouverture : la même que pour un paquet offert, avec une seule carte
+function ouvrirBoosterCadeau(bid){
+  const b = (CONFIG.boosters || {})[bid] || {}, titre = `${b.nom || "Booster cadeau"} (offert)`, avant = {...PROG.collection};
+  const appel = () => rpc("ouvrir_booster_cadeau", {p_booster:bid});
+  const source = document.querySelector(`[data-act="paquet-cadeau"][data-id="${CSS.escape(String(bid))}"]`);
+  if(niveauAnim()>0 && source && !PROG.occupe){
+    ouvrirBoosterAnime({id:"b:" + bid, source, faction:null, titre, appel, apres:() => chargerPaquetsOfferts().then(() => render())});
+    return;
+  }
+  action(async () => {
+    const cartes = await appel();
+    PROG.paquet = {cartes, faction:null, titre, reveles:new Set(), anim:new Set(), nouvelles:new Set(cartes.filter(c => !avant[c]))};
+    await chargerPaquetsOfferts();
+    try { window.scrollTo({top:0, behavior:"auto"}); } catch(e) {}
+  });
+}
+
 async function chargerPaquetsOfferts(){
   try { const c = sbc(); const r = c ? await c.from("paquets_offerts").select("type,nb") : null; PROG.paquetsOfferts = r && !r.error ? Object.fromEntries((r.data || []).filter(x => x.nb>0).map(x => [x.type, x.nb])) : {}; }
   catch(e) { PROG.paquetsOfferts = {}; }
@@ -13712,11 +13742,13 @@ function htmlTropheesProfil(){
 }
 // ----- Boutique : paquets offerts
 function htmlPaquetsOfferts(){
-  const P = PROG.paquetsOfferts || {}, types = Object.keys(P).filter(k => P[k]>0);
+  const P = PROG.paquetsOfferts || {}, types = Object.keys(P).filter(k => P[k]>0 && (!k.startsWith("b:") || (CONFIG.boosters || {})[k.slice(2)]));
   if(!types.length) return "";
   return `<section class="paquets-offerts"><h2>Paquets offerts</h2>
     <p class="aide">Gagnés avec vos trophées ou l’Heure des dieux. Ils s’ouvrent gratuitement, avec les mêmes chances qu’un paquet acheté.</p>
-    <div class="liste-offerts">${types.map(k => `<div class="offert ${k!=="classique" ? "f-" + k : ""}">
+    <div class="liste-offerts">${types.map(k => k.startsWith("b:") ? `<div class="offert offert-cadeau" style="--bc:${esc(couleurPaquet(k))}">
+      <span class="sym-offert">${esc(symbolePaquet(k))}</span><b>${esc(NOM_PAQUET(k))}</b><span class="aide">× ${P[k]}</span>
+      <button type="button" class="btn" data-act="paquet-cadeau" data-id="${esc(k.slice(2))}">Ouvrir</button></div>` : `<div class="offert ${k!=="classique" ? "f-" + k : ""}">
       <span class="sym-offert">${k==="classique" ? "✦" : FACTIONS[k] ? FACTIONS[k].sym : "✦"}</span><b>${esc(NOM_PAQUET(k))}</b><span class="aide">× ${P[k]}</span>
       <button type="button" class="btn" data-act="paquet-offert" data-id="${k}">Ouvrir</button></div>`).join("")}</div></section>`;
 }
@@ -14603,7 +14635,7 @@ function admMessages(){
       <label class="champ"><span>Or</span><input type="number" min="0" data-msg="or" value="${M.or}"></label>
       <label class="champ"><span>Encre</span><input type="number" min="0" data-msg="encre" value="${M.encre}"></label>
       <label class="champ"><span>Carte</span><select data-msg="carte"><option value="">Aucune</option>${cartes.map(k => `<option value="${k}" ${M.carte===k ? "selected" : ""}>${esc(CARTES[k].nom)}</option>`).join("")}</select></label>
-      <label class="champ"><span>Paquet</span><select data-msg="paquet"><option value="">Aucun</option><option value="classique" ${M.paquet==="classique" ? "selected" : ""}>Paquet classique</option>${Object.entries(FACTIONS).map(([k, x]) => `<option value="${k}" ${M.paquet===k ? "selected" : ""}>Paquet ${esc(x.m)}</option>`).join("")}</select></label>
+      <label class="champ"><span>Paquet</span><select data-msg="paquet"><option value="">Aucun</option><option value="classique" ${M.paquet==="classique" ? "selected" : ""}>Paquet classique</option>${Object.entries(FACTIONS).map(([k, x]) => `<option value="${k}" ${M.paquet===k ? "selected" : ""}>Paquet ${esc(x.m)}</option>`).join("")}${Object.entries(CONFIG.boosters || {}).filter(([, b]) => b.cadeau).map(([k, b]) => `<option value="b:${k}" ${M.paquet==="b:" + k ? "selected" : ""}>Booster cadeau : ${esc(b.nom || k)}</option>`).join("")}</select></label>
       <label class="champ"><span>Illustration</span><select data-msg="variante"><option value="">Aucune</option>${Object.entries(CONFIG.variantes || {}).map(([k, v]) => `<option value="${k}" ${M.variante===k ? "selected" : ""}>${esc((CARTES[v.carte] || {}).nom || v.carte)} : ${esc(v.nom || k)}</option>`).join("")}</select></label>
     </fieldset>
     <div class="adm-actions"><button type="button" class="btn" data-act="msg-envoyer">Envoyer</button></div>
@@ -16241,13 +16273,13 @@ function nomCourtPaquet(id){
 }
 const symbolePaquet = id => id && FACTIONS[id] ? FACTIONS[id].sym : id && String(id).startsWith("b:") ? (((CONFIG.boosters || {})[String(id).slice(2)] || {}).symbole || "✦") : (NOM_JEU || "M").charAt(0);
 function htmlBooster(id, classe = ""){
-  const a = apparencePaquet(id), n = PROG.eco ? PROG.eco.cartes_paquet : 5;
+  const a = apparencePaquet(id), bc = id && String(id).startsWith("b:") ? (CONFIG.boosters || {})[String(id).slice(2)] : null, n = bc && bc.cadeau ? 1 : PROG.eco ? PROG.eco.cartes_paquet : 5;
   return `<div class="booster ${id ? "" : "classique"} ${classe}" style="--bc:${couleurPaquet(id)}" aria-hidden="true">
     <span class="booster-dent haut"></span>
     <div class="booster-corps">
       ${a.image ? `<img class="booster-art" src="${a.image}" alt="" draggable="false" style="${styleCadrage(a.cadrage || {posX:50, posY:30, zoom:1})}">` : `<span class="booster-sym">${esc(symbolePaquet(id))}</span>`}
       <span class="booster-voile"></span><span class="booster-reflet"></span>
-      <div class="booster-tete"><span>${n} cartes</span><b>${esc(NOM_JEU || "Mythomachie")}</b></div>
+      <div class="booster-tete"><span>${n} carte${n>1 ? "s" : ""}</span><b>${esc(NOM_JEU || "Mythomachie")}</b></div>
       <div class="booster-bandeau">${esc(nomCourtPaquet(id))}</div>
     </div>
     <span class="booster-dent bas"></span>
