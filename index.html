@@ -3235,6 +3235,81 @@ body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .me
 /* Admin */
 .case-cadeau{display:flex;gap:8px;align-items:flex-start;margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
 .alerte-cadeau{margin:4px 0 8px;padding:6px 10px;border-radius:8px;background:rgba(214,120,40,.15);border:1px solid rgba(214,120,40,.5);color:#f0b070;font-size:13px}
+/* ===== Saison 2 : mondes et saisons passées ===== */
+.rune-monde{display:inline-grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;flex:none;font-family:"Segoe UI Historic","Noto Sans Runic","DejaVu Sans",sans-serif;font-weight:700;color:#fff;
+  background:radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--cm, #c9a45a) 55%, #fff), var(--cm, #c9a45a) 62%, color-mix(in srgb, var(--cm, #c9a45a) 55%, #000));
+  box-shadow:0 0 0 1px rgba(0,0,0,.35), 0 0 8px color-mix(in srgb, var(--cm, #c9a45a) 55%, transparent)}
+/* Barre de la partie */
+.mode-monde{display:inline-flex;align-items:center;gap:6px;max-width:min(52vw, 640px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mode-monde b{color:color-mix(in srgb, var(--cm) 55%, var(--ink))}
+.mode-monde .regle-monde-barre{overflow:hidden;text-overflow:ellipsis;color:var(--ink-2)}
+.pastille-monde-compact{display:none;align-items:center;gap:5px;padding:2px 9px 2px 3px;border-radius:999px;font-size:12px;font-weight:700;
+  background:color-mix(in srgb, var(--cm) 22%, transparent);border:1px solid color-mix(in srgb, var(--cm) 60%, transparent)}
+body.compact .pastille-monde-compact{display:inline-flex}
+/* Encart d’un monde (choix du deck) */
+.encart-monde{display:flex;gap:12px;align-items:center;margin:4px 0 12px;padding:10px 14px;border-radius:8px;text-align:left;
+  background:linear-gradient(90deg, color-mix(in srgb, var(--cm) 26%, transparent), color-mix(in srgb, var(--cm) 6%, transparent));
+  border:1px solid color-mix(in srgb, var(--cm) 55%, transparent)}
+.encart-monde .rune-monde{font-size:22px}
+.encart-monde div{display:flex;flex-direction:column;gap:2px}
+.encart-monde b{font-family:Cinzel,serif;font-size:15px;letter-spacing:.02em}
+.encart-monde span:not(.rune-monde){font-size:14px;line-height:1.35}
+/* Quête « Gagner un combat dans le monde de … » */
+.quetes-travail li.quete-monde{position:relative}
+.ligne-quete-monde{display:flex;align-items:center;gap:6px;min-width:0}
+.regle-quete-monde{display:flex;align-items:center;gap:5px;flex:1;min-width:0;font-size:11px;line-height:1.25;color:color-mix(in srgb, var(--cm) 45%, #e9dfc8);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.regle-quete-monde .rune-monde{font-size:10px}
+.btn-combattre-monde{flex:none;padding:3px 10px;border-radius:999px;border:1px solid #f0cf7f;cursor:pointer;font:700 11.5px/1.2 Cinzel,serif;letter-spacing:.04em;color:#1c1406;
+  background:linear-gradient(180deg,#f3d58c,#c99542);box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .15s, filter .15s}
+.btn-combattre-monde:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn-combattre-monde:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* Saison terminée */
+.page-saison.saison-passee .compteur-termine b{color:#d9b25a}
+.page-saison.v2.saison-passee .corps-saison{grid-template-columns:minmax(0,1fr) !important}
+.nav-entete-saison{margin-left:auto;display:flex;gap:8px}
+.nav-saisons{position:relative}
+.point-saisons{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#e2553a;box-shadow:0 0 0 2px var(--paper, #fff)}
+/* Toutes les saisons */
+.page-toutes-saisons{gap:14px}
+.regle-toutes{text-align:center;margin:0 auto;max-width:820px}
+.fenetre-saisons{position:relative;display:flex;align-items:center;gap:10px;min-height:0}
+.fenetre-saisons .fleche-travaux{position:static;flex:none}
+.liste-saisons{flex:1;min-width:0;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--vus) - 1)*16px) / var(--vus));gap:16px;overflow:hidden;padding:4px 2px 8px}
+.liste-saisons > *{transform:translateX(calc(var(--i) * (-100% - 16px)));transition:transform .45s cubic-bezier(.2,.8,.3,1)}
+.carte-saison{position:relative;overflow:hidden;border-radius:8px;height:min(calc(100vh - 215px), 560px);min-height:360px;display:flex;flex-direction:column;justify-content:flex-end;
+  background:linear-gradient(180deg, color-mix(in srgb, var(--teinte) 62%, #0a1330), color-mix(in srgb, var(--teinte) 22%, #060b1a));
+  border:1px solid color-mix(in srgb, var(--teinte) 55%, #d9b25a);box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.carte-saison.en-cours{border-color:#e9c46a;box-shadow:0 0 0 2px rgba(233,196,106,.55), 0 10px 28px rgba(0,0,0,.3)}
+.carte-saison::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg, rgba(6,12,30,.25) 0%, rgba(6,12,30,.1) 30%, rgba(5,10,24,.82) 62%, rgba(5,10,24,.96) 100%)}
+.fond-carte-saison{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.carte-saison.passee .fond-carte-saison{filter:saturate(.75)}
+.filigrane-carte-saison{position:absolute;inset:0;display:grid;place-items:center;font-size:160px;color:rgba(255,255,255,.08);font-family:Cinzel,serif}
+.contenu-carte-saison{position:relative;z-index:2;display:flex;flex-direction:column;gap:8px;padding:16px 16px 18px;color:#f3ead5;text-align:center;align-items:center}
+.carte-saison h2{margin:0;font-family:Cinzel,serif;font-size:clamp(17px,1.6vw,22px);line-height:1.2;color:#f6e3ad !important;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.statut-saison{align-self:center;padding:3px 10px;border-radius:999px;font:700 11px/1.2 Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;color:#1c1406;background:linear-gradient(180deg,#f3d58c,#c99542)}
+.carte-saison.passee .statut-saison{background:rgba(255,255,255,.14);color:#e7dcc3;border:1px solid rgba(255,255,255,.25)}
+.dates-saison{margin:0;font-size:13px;color:#cfc4ab}
+.progres-carte-saison{display:flex;flex-direction:column;gap:4px;width:100%;font-size:12.5px;color:#e5dbc4}
+.progres-carte-saison .barre{display:block;height:6px;border-radius:3px;overflow:hidden;background:rgba(255,255,255,.16)}
+.progres-carte-saison .barre > span{display:block;height:100%;background:linear-gradient(90deg,#c99542,#f3d58c)}
+.carte-saison .btn-saison{margin-top:4px}
+/* Téléphones : défilement horizontal des saisons (portrait), cartes plus basses (paysage) */
+@media (max-width: 700px){
+  .liste-saisons{grid-auto-columns:76%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+  .liste-saisons > *{transform:none;scroll-snap-align:start}
+  .carte-saison{height:auto;min-height:340px}
+}
+body.compact .carte-saison{height:calc(100vh - 178px);min-height:0}
+body.compact .contenu-carte-saison{gap:5px;padding:10px 10px 12px}
+body.compact .carte-saison h2{font-size:15px}
+body.compact .regle-toutes{font-size:12px}
+body.compact .page-toutes-saisons{gap:8px}
+body.compact .dates-saison{display:none}
+body.compact .carte-saison .btn-saison{padding:6px 10px;font-size:12px;min-height:0}
+body.compact .statut-saison{font-size:9.5px;padding:2px 8px}
+body.compact .progres-carte-saison{font-size:11px}
+
 </style>
 </head>
 <body>
@@ -3795,6 +3870,27 @@ ajouterGabarits("en", {
   "Un héros à # PV":"A hero at # HP", "En # contre #, la":"In # vs #, the", "au tour # commence la Fin des Temps. Les soins faiblissent et chaque héros s’épuise un peu plus à chaque tour, jusqu’à ce qu’une équipe tombe.":"on turn # the End of Days begins. Healing weakens and each hero wears down a little more every turn, until a team falls.",
   "votre première victoire en # contre #":"your first # vs # win", "# · Vous":"# · You", "# · Votre allié":"# · Your ally", "# · Adversaire":"# · Opponent"
 });
+// Saison 2 : saisons passées et mondes
+ajouterTraductions("en", {"Toutes les saisons":"All seasons", "Saisons":"Seasons", "Saison terminée":"Season ended", "Terminée":"Ended", "En cours":"In progress",
+  "Récompenses à réclamer":"Rewards to claim", "récompenses à réclamer":"rewards to claim", "récompense à réclamer":"reward to claim",
+  "Revoir la saison":"Revisit the season", "Aucune saison pour le moment.":"No season yet.", "Récompenses":"Rewards", "Plus disponible":"No longer available",
+  "Combattre":"Fight", "Combat dans le monde":"Fight in the world", "Récompenses de la saison":"Season rewards",
+  "Les saisons terminées restent ouvertes : votre progression est gardée et leurs quêtes rapportent moitié moins. Leurs cartes de saison se trouvent désormais dans les boosters.":
+    "Ended seasons stay open: your progress is kept and their quests earn half as much. Their season cards can now be found in boosters.",
+  "Cette saison est terminée, mais elle reste ouverte : votre progression est gardée et ses quêtes rapportent moitié moins. Ses cartes de saison sont désormais dans les boosters.":
+    "This season has ended, but it stays open: your progress is kept and its quests earn half as much. Its season cards can now be found in boosters.",
+  "Cette saison n’est pas encore terminée.":"This season hasn’t ended yet.", "Cette saison n’est pas terminée.":"This season hasn’t ended yet.",
+  "Terminez d’abord l’étape précédente.":"Complete the previous stage first.", "Monde inconnu.":"Unknown world."},
+  [[/^Jouer (\d+) sorts?$/, n => `Play ${n} spell${n==="1" ? "" : "s"}`],
+   [/^Gagner (\d+) parties? avec une Dévotion de palier (\d+) ou plus$/, (n, p) => `Win ${n} game${n==="1" ? "" : "s"} with Devotion level ${p} or higher`],
+   [/^Gagner (\d+) combats? dans le monde (?:de |d’)(.+)$/, (n, m) => `Win ${n} fight${n==="1" ? "" : "s"} in ${m}`],
+   [/^Monde (?:de |d’)(.+?) : (.+?)\. (.+)$/, m => { const k = Object.keys(MONDES).find(x => MONDES[x].nom===m); return k ? `World of ${m}: ${MONDES[k].regle_en}. ${MONDES[k].texte_en(REGLES_BASE || REGLES)}` : `World of ${m}`; }],
+   [/^Corruption des hommes : (.+) commence son tour avec 1 or en moins\.$/, n => `Corruption of Men: ${T(n)} starts the turn with 1 less gold.`],
+   [/^Brasier : (.+) perd 1 PV\.$/, n => `Blaze: ${T(n)} loses 1 HP.`],
+   [/^Forges des nains : (.+) gagne \+1\/\+1\.$/, n => `Forges of the Dwarves: ${traduireNom(n)} gains +1/+1.`],
+   [/^Lumière des elfes : (.+) récupère 1 PV\.$/, n => `Light of the Elves: ${T(n)} recovers 1 HP.`],
+   [/^Royaume des morts : (.+) pioche une carte\.$/, n => `Realm of the Dead: ${T(n)} draws a card.`]]);
+
 // Fragments génériques : « Nom : » et « : texte »
 ajouterTraductions("en", {"Booster cadeau":"Gift booster", "1 carte":"1 card",
   "Ce booster cadeau n’existe pas.":"This gift booster doesn’t exist.", "Vous n’avez pas ce booster cadeau.":"You don’t have this gift booster."},
@@ -4009,7 +4105,7 @@ ajouterTraductions("en", {
   "Vous ne pouvez pas être votre propre parrain.":"You cannot refer yourself.", "Ce joueur est déjà votre filleul.":"This player is already your referral.",
   "Ce parrain a atteint la limite de 50 filleuls.":"This referrer has reached the limit of 50 referrals.",
   "Le code d’un parrain ne peut être saisi que dans les 72 heures après la création du compte.":"A referral code can only be entered within 72 hours of creating your account.",
-  "Inflige ce nombre de dégâts à une créature adverse choisie au hasard.":"Deals this much damage to a random enemy creature.", "Inflige ce nombre de dégâts à chaque créature adverse.":"Deals this much damage to each enemy creature.", "Vos créatures en jeu gagnent ce bonus d’attaque et de points de vie.":"Your creatures in play gain this attack and health bonus.", "Pose ce nombre de créatures sur votre plateau (des jetons : elles disparaissent à leur mort).":"Puts this many creatures on your board (tokens: they vanish when they die).", "Votre adversaire défausse ce nombre de cartes de sa main, de son choix.":"Your opponent discards this many cards of their choice from their hand.", "Équipe une de vos créatures : elle gagne ce bonus. Sans créature, votre héros gagne la puissance.":"Equips one of your creatures: it gains this bonus. Without a creature, your hero gains the power.", "Glossaire des symboles":"Symbol glossary", "Glossaire":"Glossary", "Tous les symboles des cartes":"Every symbol on the cards", "Ressources":"Resources", "Effets":"Effects", "Quand l’effet se déclenche":"When the effect triggers", "Capacités des créatures":"Creature abilities", "Sans symbole":"No symbol", "Effet immédiat quand vous jouez la carte.":"Immediate effect when you play the card.", "Bonus déclenché si une autre carte du panthéon indiqué par le symbole a été jouée ce tour.":"Bonus triggered if another card from the pantheon shown by the symbol was played this turn.", "Le chiffre à côté d’un symbole donne sa force :":"The number next to a symbol gives its strength:", "suivi du Courroux inflige 3 dégâts,":"followed by Wrath deals 3 damage,", "suivi du renfort donne +2 attaque et +1 PV.":"followed by reinforce gives +2 attack and +1 health.", "dure environ six semaines et propose une série d’étapes, ouvertes à intervalles réguliers (les travaux d’Héraclès, les mondes nordiques…). Elles s’enchaînent : une étape ne se débloque qu’une fois la précédente accomplie. Une étape ouverte le reste jusqu’à la fin de la saison : vous pouvez rattraper votre retard.":"lasts about six weeks and offers a series of stages, opening at regular intervals (the labours of Heracles, the Norse worlds…). They follow one another: a stage unlocks only once the previous one is completed. An opened stage stays open until the end of the season: you can catch up.", "Chaque étape compte plusieurs":"Each stage has several", ", qui rapportent un peu d’or ou d’encre. Elles comptent les parties jouées (contre l’ordinateur, en ligne ou en 2 contre 2) depuis le déblocage de l’étape. Une étape est accomplie quand toutes ses quêtes sont réclamées.":", which give a little gold or ink. They count games played (against the computer, online or in 2 vs 2) since the stage was unlocked. A stage is completed when all its quests are claimed.", "récompensent le nombre d’étapes accomplies : cartes de saison, paquets offerts, illustrations exclusives, titres.":"reward the number of stages completed: season cards, free packs, exclusive artwork, titles.", "ne s’obtiennent qu’en accomplissant les étapes de la saison ; elles rejoignent ensuite les paquets.":"can only be earned by completing the season’s stages; they then join the packs.", ", accomplissez ses étapes pour gagner des cartes exclusives et une illustration unique.":", complete its stages to earn exclusive cards and a unique artwork.", "Vitesse":"Speed", "Rapide":"Fast", "Normale":"Normal", "Cinématique":"Cinematic", "Vitesse des animations":"Animation speed", "« Réduites » garde les éclats et les chiffres, sans objets qui volent. « Rapide » accélère les combats ; les grands moments (VS, pouvoir divin, coup fatal) gardent leur ampleur. Pendant une animation, un clic sur le plateau l’accélère.":"“Reduced” keeps sparks and numbers, without flying objects. “Fast” speeds up fights; big moments (VS, divine power, final blow) keep their full scale. During an animation, click the board to speed it up.", "Pouvoir divin":"Divine power", "Cote":"Rating", "Ordinateur · Expert":"Computer · Expert", "Travail accompli !":"Labour complete!", "Top 10 !":"Top 10!", "Classement :":"Rating:", "Nouvelle carte !":"New card!", "Nouvelle illustration !":"New artwork!", "Génial !":"Awesome!", "Suivante":"Next", "paquet":"pack", "paquets":"packs", "1 contre 1 · saison":"1 vs 1 · season", "1 contre 1 · depuis toujours":"1 vs 1 · all time", "cote de la saison":"season rating", "au classement":"in the ranking", "pas encore classé":"not ranked yet", "jours avant la fin de la saison":"days until the season ends", "Aucune saison en cours.":"No season in progress.", "Jouer une partie classée":"Play a ranked game", "Jouer !":"Play!", "Cote":"Rating", "Rang":"Rank", "Joueur":"Player", "Classement de la saison":"Season ranking", "Récompenses de fin de saison":"End-of-season rewards", "Pour les joueurs ayant terminé au moins une partie classée pendant la saison. À la fin de la saison, toutes les cotes repartent à 1200.":"For players who finished at least one ranked game during the season. At the end of the season, all ratings go back to 1200.", "Place libre":"Free spot", "(vous)":"(you)", "La suite du classement":"The rest of the ranking", "Récompense":"Reward", "Fin de saison aujourd’hui":"Season ends today", "Fin de saison demain":"Season ends tomorrow", "Pas encore classé cette saison : jouez une partie en ligne.":"Not ranked yet this season: play an online game.", "Personne n’est encore classé cette saison. Soyez le premier sur le podium !":"Nobody is ranked yet this season. Be the first on the podium!", "Personne n’est encore classé en 2 contre 2 : soyez le premier sur le podium !":"Nobody is ranked in 2 vs 2 yet: be the first on the podium!", "Terminez au moins une partie classée cette saison pour recevoir une récompense.":"Finish at least one ranked game this season to earn a reward.", "Champions de la saison":"Champions of the season", "Actuellement :":"Currently:", "J’ai compris":"Got it", "Partie perdue pendant votre absence":"Game lost while you were away", "Cote :":"Rating:", "Vous n’êtes pas revenu à temps dans votre partie contre":"You did not come back in time to your game against", "Vous n’avez plus joué pendant plusieurs tours dans votre partie contre":"You stopped playing for several turns in your game against", "Défaite : vous n’êtes pas revenu à temps et votre adversaire a été déclaré vainqueur.":"Defeat: you did not come back in time and your opponent was declared the winner.", "Votre partie vous attend !":"Your game is waiting for you!", "C’est à vous de jouer.":"It’s your turn.", "Revenir dans la partie":"Back to the game", "Connexion…":"Connecting…", "Votre adversaire doit aussi être connecté pour reprendre.":"Your opponent must also be online to resume.", "Vous êtes l’hôte : la partie reprend dès que vous revenez.":"You are the host: the game resumes as soon as you return.", "Cette partie n’est plus disponible.":"This game is no longer available.", "Cette partie est terminée ou n’est plus disponible.":"This game is over or no longer available.", "Contre":"Against", "Affichée":"Displayed", "Pas encore obtenue.":"Not obtained yet.", "À trouver dans :":"Found in:", "Afficher cette illustration":"Display this artwork", "Illustration d’origine.":"Original artwork.", "Comment l’obtenir :":"How to get it:", "1 contre 1":"1 vs 1", "victoires contre l’ordinateur":"wins against the computer", "victoires contre un joueur":"wins against a player", "Vous avez déjà 9 decks : supprimez-en un pour en créer un nouveau.":"You already have 9 decks: delete one to create a new one.",
+  "Inflige ce nombre de dégâts à une créature adverse choisie au hasard.":"Deals this much damage to a random enemy creature.", "Inflige ce nombre de dégâts à chaque créature adverse.":"Deals this much damage to each enemy creature.", "Vos créatures en jeu gagnent ce bonus d’attaque et de points de vie.":"Your creatures in play gain this attack and health bonus.", "Pose ce nombre de créatures sur votre plateau (des jetons : elles disparaissent à leur mort).":"Puts this many creatures on your board (tokens: they vanish when they die).", "Votre adversaire défausse ce nombre de cartes de sa main, de son choix.":"Your opponent discards this many cards of their choice from their hand.", "Équipe une de vos créatures : elle gagne ce bonus. Sans créature, votre héros gagne la puissance.":"Equips one of your creatures: it gains this bonus. Without a creature, your hero gains the power.", "Glossaire des symboles":"Symbol glossary", "Glossaire":"Glossary", "Tous les symboles des cartes":"Every symbol on the cards", "Ressources":"Resources", "Effets":"Effects", "Quand l’effet se déclenche":"When the effect triggers", "Capacités des créatures":"Creature abilities", "Sans symbole":"No symbol", "Effet immédiat quand vous jouez la carte.":"Immediate effect when you play the card.", "Bonus déclenché si une autre carte du panthéon indiqué par le symbole a été jouée ce tour.":"Bonus triggered if another card from the pantheon shown by the symbol was played this turn.", "Le chiffre à côté d’un symbole donne sa force :":"The number next to a symbol gives its strength:", "suivi du Courroux inflige 3 dégâts,":"followed by Wrath deals 3 damage,", "suivi du renfort donne +2 attaque et +1 PV.":"followed by reinforce gives +2 attack and +1 health.", "dure environ six semaines et propose une série d’étapes, ouvertes à intervalles réguliers (les travaux d’Héraclès, les mondes nordiques…). Elles s’enchaînent : une étape ne se débloque qu’une fois la précédente accomplie. Une étape ouverte le reste jusqu’à la fin de la saison : vous pouvez rattraper votre retard.":"lasts about six weeks and offers a series of stages, opening at regular intervals (the labours of Heracles, the Norse worlds…). They follow one another: a stage unlocks only once the previous one is completed. An opened stage stays open until the end of the season: you can catch up.", "Chaque étape compte plusieurs":"Each stage has several", ", qui rapportent un peu d’or ou d’encre. Elles comptent les parties jouées (contre l’ordinateur, en ligne ou en 2 contre 2) depuis le déblocage de l’étape. Une étape est accomplie quand toutes ses quêtes sont réclamées.":", which give a little gold or ink. They count games played (against the computer, online or in 2 vs 2) since the stage was unlocked. A stage is completed when all its quests are claimed.", "récompensent le nombre d’étapes accomplies : cartes de saison, paquets offerts, illustrations exclusives, titres.":"reward the number of stages completed: season cards, free packs, exclusive artwork, titles.", "récompensent le nombre d’étapes accomplies : cartes de saison, paquets offerts, illustrations exclusives.":"reward the number of stages completed: season cards, free packs, exclusive artwork.", "ne s’obtiennent qu’en accomplissant les étapes de la saison ; elles rejoignent ensuite les paquets.":"can only be earned by completing the season’s stages; they then join the packs.", ", accomplissez ses étapes pour gagner des cartes exclusives et une illustration unique.":", complete its stages to earn exclusive cards and a unique artwork.", "Vitesse":"Speed", "Rapide":"Fast", "Normale":"Normal", "Cinématique":"Cinematic", "Vitesse des animations":"Animation speed", "« Réduites » garde les éclats et les chiffres, sans objets qui volent. « Rapide » accélère les combats ; les grands moments (VS, pouvoir divin, coup fatal) gardent leur ampleur. Pendant une animation, un clic sur le plateau l’accélère.":"“Reduced” keeps sparks and numbers, without flying objects. “Fast” speeds up fights; big moments (VS, divine power, final blow) keep their full scale. During an animation, click the board to speed it up.", "Pouvoir divin":"Divine power", "Cote":"Rating", "Ordinateur · Expert":"Computer · Expert", "Travail accompli !":"Labour complete!", "Top 10 !":"Top 10!", "Classement :":"Rating:", "Nouvelle carte !":"New card!", "Nouvelle illustration !":"New artwork!", "Génial !":"Awesome!", "Suivante":"Next", "paquet":"pack", "paquets":"packs", "1 contre 1 · saison":"1 vs 1 · season", "1 contre 1 · depuis toujours":"1 vs 1 · all time", "cote de la saison":"season rating", "au classement":"in the ranking", "pas encore classé":"not ranked yet", "jours avant la fin de la saison":"days until the season ends", "Aucune saison en cours.":"No season in progress.", "Jouer une partie classée":"Play a ranked game", "Jouer !":"Play!", "Cote":"Rating", "Rang":"Rank", "Joueur":"Player", "Classement de la saison":"Season ranking", "Récompenses de fin de saison":"End-of-season rewards", "Pour les joueurs ayant terminé au moins une partie classée pendant la saison. À la fin de la saison, toutes les cotes repartent à 1200.":"For players who finished at least one ranked game during the season. At the end of the season, all ratings go back to 1200.", "Place libre":"Free spot", "(vous)":"(you)", "La suite du classement":"The rest of the ranking", "Récompense":"Reward", "Fin de saison aujourd’hui":"Season ends today", "Fin de saison demain":"Season ends tomorrow", "Pas encore classé cette saison : jouez une partie en ligne.":"Not ranked yet this season: play an online game.", "Personne n’est encore classé cette saison. Soyez le premier sur le podium !":"Nobody is ranked yet this season. Be the first on the podium!", "Personne n’est encore classé en 2 contre 2 : soyez le premier sur le podium !":"Nobody is ranked in 2 vs 2 yet: be the first on the podium!", "Terminez au moins une partie classée cette saison pour recevoir une récompense.":"Finish at least one ranked game this season to earn a reward.", "Champions de la saison":"Champions of the season", "Actuellement :":"Currently:", "J’ai compris":"Got it", "Partie perdue pendant votre absence":"Game lost while you were away", "Cote :":"Rating:", "Vous n’êtes pas revenu à temps dans votre partie contre":"You did not come back in time to your game against", "Vous n’avez plus joué pendant plusieurs tours dans votre partie contre":"You stopped playing for several turns in your game against", "Défaite : vous n’êtes pas revenu à temps et votre adversaire a été déclaré vainqueur.":"Defeat: you did not come back in time and your opponent was declared the winner.", "Votre partie vous attend !":"Your game is waiting for you!", "C’est à vous de jouer.":"It’s your turn.", "Revenir dans la partie":"Back to the game", "Connexion…":"Connecting…", "Votre adversaire doit aussi être connecté pour reprendre.":"Your opponent must also be online to resume.", "Vous êtes l’hôte : la partie reprend dès que vous revenez.":"You are the host: the game resumes as soon as you return.", "Cette partie n’est plus disponible.":"This game is no longer available.", "Cette partie est terminée ou n’est plus disponible.":"This game is over or no longer available.", "Contre":"Against", "Affichée":"Displayed", "Pas encore obtenue.":"Not obtained yet.", "À trouver dans :":"Found in:", "Afficher cette illustration":"Display this artwork", "Illustration d’origine.":"Original artwork.", "Comment l’obtenir :":"How to get it:", "1 contre 1":"1 vs 1", "victoires contre l’ordinateur":"wins against the computer", "victoires contre un joueur":"wins against a player", "Vous avez déjà 9 decks : supprimez-en un pour en créer un nouveau.":"You already have 9 decks: delete one to create a new one.",
   "Vous avez déjà le nombre maximum d’exemplaires.":"You already have the maximum number of copies.", "Vous avez déjà remplacé une quête aujourd’hui.":"You have already replaced a quest today.",
   "Vous ne pouvez défier que vos amis.":"You can only challenge your friends.", "Vous ne pouvez inviter que vos amis.":"You can only invite your friends.",
   "Vous n’avez pas de paquet offert de ce type.":"You have no free pack of this type.", "Vous n’êtes pas dans ce salon.":"You are not in this lobby.",
@@ -4355,9 +4451,10 @@ function encre(hex){
   const r = (n>>16)&255, g = (n>>8)&255, b = n&255;
   return (0.299*r + 0.587*g + 0.114*b)/255 > 0.6 ? "#2b2416" : "#ffffff";
 }
+var REGLES_BASE = null;   // règles du jeu ; REGLES peut être modifié le temps d’une partie dans un monde
 function appliquerConfig(cfg){
   const c = cfg || CONFIG;
-  CARTES = c.cartes; FACTIONS = c.factions; MOTS = c.mots; TERMES = c.termes; REGLES = c.regles; HEROS = c.heros || {};
+  CARTES = c.cartes; FACTIONS = c.factions; MOTS = c.mots; TERMES = c.termes; REGLES = c.regles; REGLES_BASE = c.regles; HEROS = c.heros || {};
   try { ajouterSonsPantheons(); } catch(e) {}   // (au tout premier chargement, la liste des sons n’existe pas encore)
   if(c===CONFIG && typeof majTraductionsConfig==="function") majTraductionsConfig();
   const css = Object.entries(FACTIONS).map(([k,f]) => `.f-${k}{--fc:${f.couleur};--fci:${encre(f.couleur)}}`).join("\n");
@@ -4506,9 +4603,103 @@ function logDevotion(j){
   log(`Dévotion ${FACTIONS[j.heros].f} (${j.nbDevotion} cartes) : ${j.nom} est guidé par ${heroDe(j).nom}.`);
 }
 
+/* ============================================================
+   SAISON 2 : LES MONDES
+   Une partie contre l’ordinateur peut se jouer « dans un monde » : une règle spéciale
+   s’applique aux deux camps. La quête de saison « Gagner un combat dans le monde de … »
+   (type vic_monde) compte ces victoires ; le serveur reprend le monde du ticket de la partie.
+   ============================================================ */
+const MONDES = {
+  asgard:{nom:"Asgard", de:"d’Asgard", sym:"ᚨ", couleur:"#d8b45a",
+    regle:"Faveur des dieux", texte:b => `L’Ultime se charge après 6 créatures ennemies détruites (au lieu de ${b.seuilPouvoir || 10}).`,
+    regle_en:"Favour of the Gods", texte_en:b => `The Ultimate charges after 6 enemy creatures are destroyed (instead of ${b.seuilPouvoir || 10}).`},
+  midgard:{nom:"Midgard", de:"de Midgard", sym:"ᛗ", couleur:"#7d9a5a",
+    regle:"Corruption des hommes", texte:() => "Chaque joueur commence son tour avec 1 or en moins.",
+    regle_en:"Corruption of Men", texte_en:() => "Each player starts their turn with 1 less gold."},
+  alfheim:{nom:"Alfheim", de:"d’Alfheim", sym:"ᛚ", couleur:"#9fd3e0",
+    regle:"Lumière des elfes", texte:() => "Chaque sort joué soigne son lanceur de 1 PV.",
+    regle_en:"Light of the Elves", texte_en:() => "Each spell played heals its caster for 1 HP."},
+  vanaheim:{nom:"Vanaheim", de:"de Vanaheim", sym:"ᚠ", couleur:"#8fbf6a",
+    regle:"Fertilité des Vanes", texte:() => "Chaque joueur commence la partie avec 1 carte de plus en main.",
+    regle_en:"Fertility of the Vanir", texte_en:() => "Each player starts the game with 1 more card in hand."},
+  svartalfheim:{nom:"Svartalfheim", de:"de Svartalfheim", sym:"ᛞ", couleur:"#b07a4a",
+    regle:"Forges des nains", texte:() => "Les équipements donnent +1/+1 de plus (+1 puissance sans créature à équiper).",
+    regle_en:"Forges of the Dwarves", texte_en:() => "Equipment gives +1/+1 more (+1 power with no creature to equip)."},
+  jotunheim:{nom:"Jötunheim", de:"de Jötunheim", sym:"ᛁ", couleur:"#8fb3cf",
+    regle:"Terre des géants", texte:() => "4 créatures au maximum par camp, mais toutes ont +1/+1.",
+    regle_en:"Land of the Giants", texte_en:() => "4 creatures at most per side, but all of them have +1/+1."},
+  niflheim:{nom:"Niflheim", de:"de Niflheim", sym:"ᚾ", couleur:"#a9c4d8",
+    regle:"Brume glaciale", texte:b => `Chaque joueur pioche ${Math.max(1, (b.piocheParTour || 5) - 1)} cartes par tour (au lieu de ${b.piocheParTour || 5}).`,
+    regle_en:"Freezing Mist", texte_en:b => `Each player draws ${Math.max(1, (b.piocheParTour || 5) - 1)} cards per turn (instead of ${b.piocheParTour || 5}).`},
+  muspelheim:{nom:"Muspelheim", de:"de Muspelheim", sym:"ᛋ", couleur:"#e0603a",
+    regle:"Brasier", texte:() => "Chaque joueur perd 1 PV au début de son tour.",
+    regle_en:"Blaze", texte_en:() => "Each player loses 1 HP at the start of their turn."},
+  helheim:{nom:"Helheim", de:"de Helheim", sym:"ᚺ", couleur:"#8a7fa8",
+    regle:"Royaume des morts", texte:() => "Quand une de vos créatures meurt, vous piochez une carte.",
+    regle_en:"Realm of the Dead", texte_en:() => "When one of your creatures dies, you draw a card."}
+};
+const regleMonde = m => { const M = MONDES[m]; return M ? (LANGUE==="en" ? M.regle_en : M.regle) : ""; };
+const texteMonde = m => { const M = MONDES[m]; return M ? (LANGUE==="en" ? M.texte_en : M.texte)(REGLES_BASE || REGLES) : ""; };
+// Règles d’une partie : celles du jeu, modifiées par le monde
+function reglesMonde(m){
+  const b = REGLES_BASE || REGLES;
+  if(!MONDES[m]) return b;
+  const r = {...b};
+  if(m==="asgard") r.seuilPouvoir = 6;
+  if(m==="vanaheim"){ r.mainDepart = (b.mainDepart ?? 5) + 1; r.mainPremier = (b.mainPremier ?? b.mainDepart ?? 5) + 1; }
+  if(m==="jotunheim") r.plateauMax = Math.min(b.plateauMax || 7, 4);
+  if(m==="niflheim") r.piocheParTour = Math.max(1, (b.piocheParTour || 5) - 1);
+  return r;
+}
+// Au début du tour de chaque joueur
+function debutTourMonde(j){
+  if(!S || !S.monde || S.vainqueur!==null || !j) return;
+  const i = S.joueurs.indexOf(j);
+  if(S.monde==="midgard"){
+    j.or -= 1;
+    log(`Corruption des hommes : ${j.nom} commence son tour avec 1 or en moins.`);
+  }
+  if(S.monde==="muspelheim"){
+    j.pv -= 1;
+    fxEvt({t:"brasier", j:i});
+    log(`Brasier : ${j.nom} perd 1 PV.`);
+    verifierVictoire();
+  }
+}
+// Libellé du monde dans la barre de la partie
+function htmlModeMonde(){
+  const M = MONDES[S.monde];
+  return `<span class="mode-monde" style="--cm:${M.couleur}" title="${esc(texteMonde(S.monde))}"><span class="rune-monde" aria-hidden="true">${M.sym}</span><b data-sans-trad>${esc(M.nom)}</b> · ${esc(regleMonde(S.monde))}<span class="regle-monde-barre"> : ${esc(texteMonde(S.monde))}</span></span>`;
+}
+// Encart d’un monde (choix du deck, quêtes de saison)
+function htmlEncartMonde(m, compact){
+  const M = MONDES[m]; if(!M) return "";
+  return `<div class="encart-monde ${compact ? "compact" : ""}" style="--cm:${M.couleur}">
+    <span class="rune-monde" aria-hidden="true">${M.sym}</span>
+    <div><b><span data-sans-trad>${esc(M.nom)}</span> · ${esc(regleMonde(m))}</b><span>${esc(texteMonde(m))}</span></div>
+  </div>`;
+}
+// Lancer un combat dans un monde : choix du deck et du niveau, comme une partie contre l’ordinateur
+function combattreMonde(m){
+  if(!MONDES[m]) return;
+  PROG.choixDeck = {mode:"ia", monde:m, d1:deckJouer() ? deckJouer().id : undefined};
+  PROG.saisonArchive = null; PROG.vueSaisons = false;
+  ui.ecran = "jeu"; S = null;
+}
+// Admin : quand on change le monde (ou le panthéon) d’une quête de saison, son texte suit tout de suite
+document.addEventListener("input", e => {
+  const el = e.target, ch = el && el.dataset && el.dataset.chemin;
+  if(!ch || ui.ecran!=="admin" || !/^saisons\..+\.quetes\.\d+\.param$/.test(ch)) return;
+  setTimeout(() => {
+    let o = CONFIG; for(const k of ch.split(".").slice(0, -1)) o = o && o[k];
+    if(o && o.type && TYPES_QUETES_SAISON[o.type]){ o.texte = texteQueteSaison(o); sauver(); renderAdmin(); }
+  }, 0);
+});
+
 function nouvellePartie(mode, decks, variantesJeu, opts = {}){
   compteurUid = 0;
-  S = {mode, joueurs:[nouveauJoueur("Joueur 1"), nouveauJoueur(mode==="ia" ? "Ordinateur" : "Joueur 2")],
+  REGLES = reglesMonde(opts.monde);
+  S = {mode, monde:MONDES[opts.monde] ? opts.monde : null, joueurs:[nouveauJoueur("Joueur 1"), nouveauJoueur(mode==="ia" ? "Ordinateur" : "Joueur 2")],
        courant: Math.random()<0.5 ? 0 : 1, tour:1, journal:[], vainqueur:null,
        marcheDeck:[], marche:[], bannirEnAttente:0};
   const listesJ = decks && decks[0] && decks[1] ? [decks[0], decks[1]] : [deckConstruit(), deckConstruit()];
@@ -4531,6 +4722,7 @@ function nouvellePartie(mode, decks, variantesJeu, opts = {}){
   if(mode==="ia") S.niveauIA = niveauIA();
   if(S.niveauIA==="expert") S.joueurs[1].nom = "Ordinateur (Expert)";
   log(`${S.joueurs[S.courant].nom} commence.`);
+  if(S.monde){ log(`Monde ${MONDES[S.monde].de} : ${MONDES[S.monde].regle}. ${MONDES[S.monde].texte(REGLES_BASE || REGLES)}`); debutTourMonde(S.joueurs[S.courant]); }
   // Bruitages : préchargés au début de la partie, puis le son d’ouverture (sans retarder la distribution)
   if(typeof prechargerBruitages==="function" && typeof window!=="undefined"){ prechargerBruitages(); SONS.file = []; SONS.vu = null; jouerSon("debut_partie", {fixe:true}); }
 }
@@ -4575,6 +4767,11 @@ function piocher(j, n, silencieux){
 }
 
 function creature(c){
+  const cr = creatureBase(c);
+  if(S && S.monde==="jotunheim"){ cr.atk += 1; cr.vieMax += 1; }
+  return cr;
+}
+function creatureBase(c){
   const d = def(c), mots = d.mots || [];
   return {uid:c.uid, id:c.id, v:c.v, deg:0, vieMax:d.vie, atk:d.attaque,
           bouclier:mots.includes("resistance"), peutAttaquer:mots.includes("rapidite"),
@@ -4744,6 +4941,7 @@ function nettoyer(){
       if(est2v2()) S.jauge[1 - S.joueurs[idx].eq]++;
       else { const ennemi = S.joueurs[1-idx]; if(ennemi) ennemi.morts = (ennemi.morts || 0) + 1; }
       if(d.echo){ log(`Echo de ${d.nom}.`); appliquer(idx, d.echo); }
+      if(S.monde==="helheim" && !d.jeton){ piocher(j, 1); log(`Royaume des morts : ${j.nom} pioche une carte.`); }
     });
   });
 }
@@ -4795,15 +4993,17 @@ function jouer(id, opts={}){
   if(d.type==="arme" && REGLES.armesHeros && !j.plateau.find(x => x.uid===opts.cible)){
     // Sans créature à équiper : l’équipement donne sa valeur en puissance au héros
     j.main.splice(k,1); j.joues.push(c);
-    j.combat += d.bonus || 0;
-    fxEvt({t:"puissance", j:i, v:d.bonus || 0, src:c.uid});
-    log(`${j.nom} utilise ${d.nom} : +${d.bonus} puissance.`);
+    const forge = S.monde==="svartalfheim" ? 1 : 0;
+    j.combat += (d.bonus || 0) + forge;
+    fxEvt({t:"puissance", j:i, v:(d.bonus || 0) + forge, src:c.uid});
+    log(`${j.nom} utilise ${d.nom} : +${(d.bonus || 0) + forge} puissance.`);
   } else if(d.type==="arme"){
     const cible = j.plateau.find(x => x.uid===opts.cible);
     if(!cible) return erreur("Choisissez une de vos créatures à équiper.");
     j.main.splice(k,1);
     if(cible.arme) j.defausse.push({uid:cible.arme.uid, id:cible.arme.id, v:cible.arme.v});
     cible.arme = {uid:c.uid, id:c.id, v:c.v, dur:d.durabilite};
+    if(S.monde==="svartalfheim"){ cible.atk += 1; cible.vieMax += 1; log(`Forges des nains : ${def(cible).nom} gagne +1/+1.`); }
     if(REGLES.armesVie){ cible.vieMax += d.bonus || 0; }                         // l’équipement renforce aussi la créature
     if(REGLES.armesImmediat){ j.combat += d.bonus || 0; fxEvt({t:"puissance", j:i, v:d.bonus || 0, src:c.uid}); }   // et donne sa valeur en puissance ce tour-ci
     fxEvt({t:"arme", j:i, src:c.uid, cible:cible.uid});
@@ -4825,6 +5025,11 @@ function jouer(id, opts={}){
       log(`${j.nom} joue ${d.nom}.`);
       appliquer(i, d.effet, c.uid);
     }
+  }
+  if(S.monde==="alfheim" && d.type==="sort" && !d.depart && !d.base && !d.jeton && S.vainqueur===null){
+    j.pv += 1; fxEvt({t:"soin", j:i, v:1, src:c.uid});
+    if(S.stats && S.stats[i]) S.stats[i].soins = (S.stats[i].soins || 0) + 1;
+    log(`Lumière des elfes : ${j.nom} récupère 1 PV.`);
   }
   j.tour.push({uid:c.uid, id:c.id, allieFait:false});
   if(S.stats && S.stats[i]){
@@ -4991,6 +5196,7 @@ function finTour(){
   n.plateau.forEach(c => { c.peutAttaquer = true; c.aAttaque = false; });
   log(`Tour de ${n.nom}.`);
   if(finJoueurFleau) apresTourJoueurFleau();
+  debutTourMonde(n);
 }
 
 /* ============================================================
@@ -6812,6 +7018,7 @@ function appliquerDosCarte(){
 }
 function render(){
   try { appliquerDosCarte(); } catch(e) {}
+  if(!S && REGLES_BASE && REGLES!==REGLES_BASE) REGLES = REGLES_BASE;
   const app = document.getElementById("app");
   if(typeof memoriserPartieLigne==="function") memoriserPartieLigne();
   document.body.classList.toggle("en-partie", !!S && ui.ecran==="jeu");
@@ -6847,8 +7054,9 @@ function render(){
   app.innerHTML = `
   <header class="barre-jeu">
     <span class="logo-mini">${NOM_JEU}</span>
-    <span class="mode">${S.fleau ? "Odyssée (test)" : S.mode==="ia" ? "Contre l’ordinateur" : enLigne() ? `En ligne, partie ${EN.code}` : "Deux joueurs sur cet écran"}</span>
+    <span class="mode">${S.fleau ? "Odyssée (test)" : S.monde ? htmlModeMonde() : S.mode==="ia" ? "Contre l’ordinateur" : enLigne() ? `En ligne, partie ${EN.code}` : "Deux joueurs sur cet écran"}</span>
     <span class="tour-info">Tour ${tourAffiche()}</span><span class="pastille-tour ${finAnnoncee() ? "" : S.courant===me || S.mode==="duo" ? "a-moi" : "adverse"}">${finAnnoncee() ? "Partie terminée" : S.mode==="duo" ? `Au tour de ${esc(S.joueurs[S.courant].nom)}` : S.courant===me ? "À vous de jouer" : S.fleau ? "Tour du Fléau" : S.mode==="ia" ? "Tour de l’ordinateur" : "Tour de l’adversaire"}</span>
+    ${S.monde ? `<span class="pastille-monde-compact" style="--cm:${MONDES[S.monde].couleur}" title="${esc(texteMonde(S.monde))}"><span class="rune-monde" aria-hidden="true">${MONDES[S.monde].sym}</span>${esc(regleMonde(S.monde))}</span>` : ""}
     ${htmlSon(false)}
     <button type="button" class="btn-discret bouton-glossaire-compact" data-act="glossaire" aria-label="Glossaire des symboles" title="Glossaire des symboles">📖</button>
     ${PROG.actif && PROG.pret && !S.tuto ? `<button type="button" class="btn-discret bouton-signal-jeu" data-signal="bug" aria-label="Signaler un bug" title="Signaler un bug">🐞</button>` : ""}
@@ -7878,7 +8086,7 @@ function saisonApercu(date){
   return {id, nom:x.nom, debut:x.debut, fin:fin(x) + "T00:00:00", a_venir:aVenir || undefined, finis:0, paliers:x.paliers || [], paliers_reclames:[],
     travaux:(x.travaux || []).map((t, k) => { const ouv = isoSaison(x, ouvertureJour(t, k)) + "T00:00:00", ouvert = !aVenir && new Date(ouv) <= maintenant;
       return {nom:t.nom, description:t.description, numero:k + 1, ouverture:ouv, ouvert, debloque:k===0, fini:false,
-        quetes:ouvert ? (t.quetes || []).map(q => ({id:q.id, texte:texteQueteSaison(q), progres:0, but:q.but, faite:false, recompense:q.recompense})) : []}; })};
+        quetes:ouvert ? (t.quetes || []).map(q => ({id:q.id, type:q.type, param:q.param, texte:texteQueteSaison(q), progres:0, but:q.but, faite:false, recompense:q.recompense})) : []}; })};
 }
 function lancerApercu(date){
   if(!dateValide(date)) return erreur("Choisissez une date.");
@@ -9468,7 +9676,8 @@ function htmlChoixDeck(){
     <div class="actions"><button type="button" class="btn" data-act="prog-decks">Mes decks</button><button type="button" class="btn second" data-act="choix-retour">Retour</button></div></div>`;
   c.d1 = v.some(d => d.id===c.d1) ? c.d1 : v[0].id;
   c.d2 = v.some(d => d.id===c.d2) ? c.d2 : v[0].id;
-  return `<div class="boite" role="dialog" aria-label="Choisir un deck"><h2>${c.mode==="2v2" ? "2 contre 2 : choisir votre deck" : `Choisir ${c.mode==="duo" ? "les decks" : "votre deck"}`}</h2>
+  return `<div class="boite ${c.monde ? "boite-monde" : ""}" role="dialog" aria-label="Choisir un deck"><h2>${c.monde && MONDES[c.monde] ? `${esc(T("Combat dans le monde"))} ${esc(LANGUE==="en" ? "of " + MONDES[c.monde].nom : MONDES[c.monde].de)}` : c.mode==="2v2" ? "2 contre 2 : choisir votre deck" : `Choisir ${c.mode==="duo" ? "les decks" : "votre deck"}`}</h2>
+    ${c.monde ? htmlEncartMonde(c.monde) : ""}
     <p>Les deux decks sont mélangés pour former le marché commun de la partie.</p>
     <label class="champ"><span>${c.mode==="duo" ? "Joueur 1" : "Votre deck"}</span>${selectDeck("d1", c.d1)}</label>
     ${c.mode==="duo" ? `<label class="champ" style="margin-top:10px"><span>Joueur 2</span>${selectDeck("d2", c.d2)}</label>` : `<p class="aide">L’ordinateur joue avec un deck tiré au hasard dans toutes les cartes.</p>`}
@@ -9480,7 +9689,7 @@ function lancerAvecDecks(){
   if(!d1) return;
   if(c.mode==="2v2") return lancer2v2(d1.cartes, PROG.prep2v2);
   if(c.mode==="ia") choisirDeckJouer(d1.id);
-  nouvellePartie(c.mode, [d1.cartes, c.mode==="duo" && d2 ? d2.cartes : deckConstruit()], [prefVariantes(), c.mode==="duo" ? prefVariantes() : null]);
+  nouvellePartie(c.mode, [d1.cartes, c.mode==="duo" && d2 ? d2.cartes : deckConstruit()], [prefVariantes(), c.mode==="duo" ? prefVariantes() : null], c.mode==="ia" && MONDES[c.monde] ? {monde:c.monde} : {});
   PROG.choixDeck = null; PROG.bienvenue = false;
   Object.assign(ui, {ecran:"jeu", attaquant:null, armeEnAttente:null, choixPierre:null, aiEnCours:false, couvert:c.mode==="duo"});
   apresAction();
@@ -9797,8 +10006,12 @@ function actionProg(act, id){
       return true;
     }
     case "prog-classement": ui.ecran = "classement"; PROG.classement = null; break;
-    case "prog-saison": ui.ecran = "saison"; chargerSaison().then(() => { if(ui.ecran==="saison") renderProg(); }); break;
-    case "saison-quete": action(async () => { const r = await rpc("reclamer_quete_saison", {p_quete:id}); if(r && r.erreur) throw new Error(r.erreur); await Promise.all([chargerSaison(), rafraichir()]); return r; }, r => `+${texteRecompenseSaison(r)} !`, true); return true;
+    case "prog-saison": ui.ecran = "saison"; PROG.saisonArchive = null; PROG.vueSaisons = false; Promise.all([chargerSaison(), chargerToutesSaisons()]).then(() => { if(ui.ecran==="saison") renderProg(); }); break;
+    case "saisons-toutes": PROG.vueSaisons = true; PROG.saisonArchive = null; chargerToutesSaisons().then(() => { if(ui.ecran==="saison") renderProg(); }); break;
+    case "saison-courante": PROG.vueSaisons = false; PROG.saisonArchive = null; break;
+    case "saison-voir": action(async () => { await ouvrirSaisonPassee(id); }, null, true); return true;
+    case "monde-combattre": combattreMonde(id); break;
+    case "saison-quete": action(async () => { const ar = PROG.saisonArchive; const r = ar ? await rpc("reclamer_quete_saison_passee", {p_saison:ar.id, p_quete:id}) : await rpc("reclamer_quete_saison", {p_quete:id}); if(r && r.erreur) throw new Error(r.erreur); await Promise.all([ar ? ouvrirSaisonPassee(ar.id) : chargerSaison(), chargerToutesSaisons(), rafraichir()]); return r; }, r => `+${texteRecompenseSaison(r)} !`, true); return true;
     case "saison-palier": action(async () => { const r = await rpc("reclamer_palier_saison", {p_index:Number(id)}); if(r && r.erreur) throw new Error(r.erreur); await Promise.all([chargerSaison(), chargerPaquetsOfferts(), rafraichir()]); return r; }, r => `Récompense obtenue : ${texteRecompenseSaison(r)} !`, true); return true;
     case "quete-jour-reclamer": action(async () => { const r = await rpc("reclamer_quete_jour", {p_id:id}); if(r && r.erreur) throw new Error(r.erreur); await chargerQuete(); await rafraichir(); return r.encre ? {encre:r.encre} : r.gain; }, g => g && g.encre ? `+${g.encre} encre : quête réussie !` : `+${g} or : quête réussie !`, true); return true;
     case "quete-remplacer": action(async () => { const r = await rpc("remplacer_quete", {p_id:id}); if(r && r.erreur) throw new Error(r.erreur); await chargerQuete(); }, "Quête remplacée."); return true;
@@ -10165,7 +10378,8 @@ function assurerTicket(){
   if(S.mode==="enligne" && EN.role!=="hote") return;   // l’hôte demande le ticket pour les deux joueurs
   S.ticketDemande = true;
   const id = S.idPartie;
-  rpc("commencer_partie", S.mode==="enligne" ? {p_mode:"enligne", p_invite:EN.inviteId} : {p_mode:S.mode})
+  (S.monde ? rpc("commencer_partie_monde", {p_monde:S.monde}).catch(e => { if(/commencer_partie_monde|schema cache|does not exist/i.test(e.message)) return rpc("commencer_partie", {p_mode:S.mode}); throw e; })
+    : rpc("commencer_partie", S.mode==="enligne" ? {p_mode:"enligne", p_invite:EN.inviteId} : {p_mode:S.mode}))
     .then(t => { if(!(S && S.idPartie===id)) return; if(!t){ S.ticketErreur = "le serveur a refusé d’ouvrir la partie (trop de parties en une heure ?)"; return; } S.ticket = t; if(enLigne() && EN.role==="hote") publier(); })
     .catch(e => { if(S && S.idPartie===id) S.ticketErreur = e.message; });
 }
@@ -10724,7 +10938,6 @@ function pageProfil(){
     <div class="page-profil">
       <section class="bloc-profil">
         <h2>Pseudo</h2>
-        ${PROG.profil && PROG.profil.titre ? `<p class="titre-joueur-profil">Titre : <b>${esc(PROG.profil.titre)}</b></p>` : ""}
         <p class="aide">Votre adversaire le voit pendant les parties en ligne.</p>
         <div class="ligne-pseudo"><input type="text" maxlength="20" data-prog="pseudo" value="${esc(f)}" placeholder="Choisissez un pseudo" aria-label="Pseudo">
           <button type="button" class="btn" data-act="pseudo-sauver" ${PROG.occupe ? "disabled" : ""}>Enregistrer</button></div>
@@ -11221,7 +11434,7 @@ function pageRegles(){
     ["saisons", "Les saisons", `<ul>
       <li>Une <b>saison</b> dure environ six semaines et propose une série d’étapes, ouvertes à intervalles réguliers (les travaux d’Héraclès, les mondes nordiques…). Elles s’enchaînent : une étape ne se débloque qu’une fois la précédente accomplie. Une étape ouverte le reste jusqu’à la fin de la saison : vous pouvez rattraper votre retard.</li>
       <li>Chaque étape compte plusieurs <b>quêtes</b>, qui rapportent un peu d’or ou d’encre. Elles comptent les parties jouées (contre l’ordinateur, en ligne ou en 2 contre 2) depuis le déblocage de l’étape. Une étape est accomplie quand toutes ses quêtes sont réclamées.</li>
-      <li>Des <b>paliers</b> récompensent le nombre d’étapes accomplies : cartes de saison, paquets offerts, illustrations exclusives, titres.</li>
+      <li>Des <b>paliers</b> récompensent le nombre d’étapes accomplies : cartes de saison, paquets offerts, illustrations exclusives.</li>
       <li>Les <b>cartes de saison</b> ne s’obtiennent qu’en accomplissant les étapes de la saison ; elles rejoignent ensuite les paquets.</li></ul>`],
     ["conseils", "Conseils pour bien débuter", `<ul>
       <li><b>Les créatures sont le cœur d’un deck.</b> Un sort sert une fois, puis part à la défausse ; une créature reste sur le plateau, attaque à chaque tour et protège votre héros, puisque l’adversaire doit la détruire avant de vous toucher. Un deck sans créatures perd presque toujours. Les sorts restent indispensables pour produire l’or et la puissance du tour : le meilleur deck mélange les deux, avec une majorité de créatures.</li>
@@ -11747,6 +11960,10 @@ function animerEvenement(ev){
     }
     case "soin": {
       const r = rectDe(`.medaillon[data-joueur="${ev.j}"]`); if(r) eclat(centre(r), "soin");
+      break;
+    }
+    case "brasier": {
+      const r = rectDe(`.medaillon[data-joueur="${ev.j}"]`); if(r) eclat(centre(r), "impact", 330);
       break;
     }
     case "achat": {
@@ -12993,6 +13210,7 @@ const ennemisVivants = i => ennemisDe(i).map(k => S.joueurs[k]).filter(j => !j.e
 const NOMS_EQUIPES = ["Équipe A", "Équipe B"];
 function nouvellePartie2v2(decks, opts = {}){
   compteurUid = 0;
+  REGLES = REGLES_BASE || REGLES;
   const R2 = {...REGLES_2V2_DEFAUT, ...((CONFIG && CONFIG.regles2v2) || {})};
   const noms = opts.noms || ["Joueur A1", "Joueur B1", "Joueur A2", "Joueur B2"];
   S = {format:"2v2", mode:opts.mode || "ia2v2", r2:R2, joueurs:[0, 1, 2, 3].map(k => {
@@ -13854,7 +14072,8 @@ const TYPES_QUETES_SAISON = {
   pouvoirs:["Utiliser le pouvoir", n => `Utiliser ${n} fois le pouvoir de votre divinité`],
   combos:["Déclencher des combos", n => `Déclencher ${n} combos`],
   equipements:["Jouer des équipements", n => `Jouer ${n} équipement${n>1 ? "s" : ""}`],
-  bannis:["Bannir des cartes", n => `Bannir ${n} cartes`]
+  bannis:["Bannir des cartes", n => `Bannir ${n} cartes`],
+  vic_monde:["Gagner dans un monde (contre l’ordinateur)", (n, p) => `Gagner ${n} combat${n>1 ? "s" : ""} dans le monde ${(MONDES[p] || {}).de || "?"}`, "monde"]
 };
 const texteQueteSaison = q => (TYPES_QUETES_SAISON[q.type] || ["", () => ""])[1](q.but, q.param);
 const ouvertureTravail = k => Math.floor(k/2)*7 + (k%2)*3;   // lundi et jeudi si la saison commence un lundi
@@ -13878,7 +14097,7 @@ function saisonNeufMondes(){
     travaux:T.map(([nom, description, qs], k) => ({nom, description, ouverture_jour:Math.floor(k * (d - 7) / (n - 1)),
       quetes:qs.map(([type, but, param], m) => { const q = {id:`m${k+1}q${m+1}`, type, but, recompense:m===1 ? {encre:10} : {or:20}}; if(param!==undefined) q.param = String(param); q.texte = texteQueteSaison(q); return q; })})),
     paliers:[{travaux:3, recompense:{paquets:["nor"]}}, {travaux:6, recompense:{paquets:["classique"], or:50}},
-             {travaux:8, recompense:{paquets:["classique"]}}, {travaux:9, recompense:{titre:"Explorateur des Neuf Mondes"}}]};
+             {travaux:8, recompense:{paquets:["classique"]}}]};
 }
 // Enchaînement avec les autres saisons : trou ou chevauchement entre deux saisons
 function htmlEnchainementSaisons(sid){
@@ -13911,7 +14130,7 @@ function saisonDouzeTravaux(){
     travaux:T.map(([nom, description, qs], k) => ({nom, description, ouverture_jour:ouvertureTravail(k),
       quetes:qs.map(([type, but, param], n) => { const q = {id:`t${k+1}q${n+1}`, type, but, recompense:n===1 ? {encre:10} : {or:20}}; if(param!==undefined) q.param = String(param); q.texte = texteQueteSaison(q); return q; })})),
     paliers:[{travaux:4, recompense:{paquets:["classique"]}}, {travaux:8, recompense:{paquets:["classique"], or:50}},
-             {travaux:11, recompense:{paquets:["classique"]}}, {travaux:12, recompense:{titre:"Héros de la saison 1"}}]};
+             {travaux:11, recompense:{paquets:["classique"]}}]};
 }
 // Date d’ouverture d’un travail (AAAA-MM-JJ) ↔ nombre de jours après le début de la saison
 const jourUTC = iso => { const [a, m, j] = String(iso || "").split("-").map(Number); return Date.UTC(a, (m || 1) - 1, j || 1) / 86400000; };
@@ -13926,7 +14145,6 @@ function htmlRecompenseAdmin(chemin, r){
     <label class="champ"><span>Carte offerte</span><select data-saison-liste="${chemin}.cartes"><option value="">Aucune</option>${cartes.map(k => `<option value="${k}" ${(r.cartes || [])[0]===k ? "selected" : ""}>${esc(CARTES[k].nom)}${CARTES[k].saisonFin ? " (carte de saison)" : ""}</option>`).join("")}</select></label>
     <label class="champ"><span>Paquet offert</span><select data-saison-liste="${chemin}.paquets"><option value="">Aucun</option><option value="classique" ${(r.paquets || [])[0]==="classique" ? "selected" : ""}>Paquet classique</option>${Object.entries(FACTIONS).map(([k, f]) => `<option value="${k}" ${(r.paquets || [])[0]===k ? "selected" : ""}>Paquet ${esc(f.m)}</option>`).join("")}</select></label>
     <label class="champ"><span>Illustration offerte</span><select data-saison-liste="${chemin}.variantes"><option value="">Aucune</option>${vars.map(([k, v]) => `<option value="${k}" ${(r.variantes || [])[0]===k ? "selected" : ""}>${esc((CARTES[v.carte] || {}).nom || v.carte)} : ${esc(v.nom || k)}</option>`).join("")}</select></label>
-    ${champTexte("Titre offert", chemin + ".titre", r.titre || "")}
   </div>`;
 }
 function admSaisons(){
@@ -14003,6 +14221,7 @@ function admSaisons(){
           <label class="champ"><span>Type</span><select data-saison-type="${base}">${Object.entries(TYPES_QUETES_SAISON).map(([v, [l]]) => `<option value="${v}" ${q.type===v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
           ${champNombre("Objectif", base + ".but", q.but)}
           ${tq[2]==="pantheon" ? `<label class="champ"><span>Panthéon</span><select data-chemin="${base}.param">${Object.entries(FACTIONS).map(([f, x]) => `<option value="${f}" ${q.param===f ? "selected" : ""}>${esc(x.nom)}</option>`).join("")}</select></label>`
+            : tq[2]==="monde" ? `<label class="champ"><span>Monde</span><select data-chemin="${base}.param">${Object.entries(MONDES).map(([m, x]) => `<option value="${m}" ${q.param===m ? "selected" : ""}>${esc(x.nom)} : ${esc(x.regle)}</option>`).join("")}</select></label>`
             : tq[2]==="nombre" ? champTexte(q.type==="vic_devotion" ? "Palier minimum" : q.type==="vic_pv" ? "PV minimum" : "Tours maximum", base + ".param", q.param || "") : ""}
           <label class="champ"><span>Récompense</span><select data-saison-rec="${base}.recompense"><option value="or" ${q.recompense && q.recompense.or!==undefined ? "selected" : ""}>Or</option><option value="encre" ${q.recompense && q.recompense.encre!==undefined ? "selected" : ""}>Encre</option></select></label>
           ${champNombre("Quantité", base + ".recompense." + (q.recompense && q.recompense.encre!==undefined ? "encre" : "or"), (q.recompense || {}).or ?? (q.recompense || {}).encre ?? 20)}
@@ -14066,7 +14285,7 @@ document.addEventListener("change", e => {
   const chemin = ds.saisonType || ds.saisonRec || ds.saisonListe, parts = chemin.split(".");
   let o = CONFIG; for(const k of parts.slice(0, -1)) o = o[k];
   const cle = parts[parts.length - 1];
-  if(ds.saisonType){ const q = o[cle]; q.type = el.value; if(TYPES_QUETES_SAISON[q.type][2]==="pantheon" && !FACTIONS[q.param]) q.param = Object.keys(FACTIONS)[0]; else if(!TYPES_QUETES_SAISON[q.type][2]) delete q.param; q.texte = texteQueteSaison(q); }
+  if(ds.saisonType){ const q = o[cle]; q.type = el.value; if(TYPES_QUETES_SAISON[q.type][2]==="pantheon" && !FACTIONS[q.param]) q.param = Object.keys(FACTIONS)[0]; else if(TYPES_QUETES_SAISON[q.type][2]==="monde" && !MONDES[q.param]) q.param = Object.keys(MONDES)[0]; else if(!TYPES_QUETES_SAISON[q.type][2]) delete q.param; q.texte = texteQueteSaison(q); }
   else if(ds.saisonRec){ const v = (o[cle] || {}).or ?? (o[cle] || {}).encre ?? 20; o[cle] = el.value==="encre" ? {encre:v} : {or:v}; }
   else { if(el.value) o[cle] = [el.value]; else delete o[cle]; }
   const t = el.closest("[data-travail]"); if(t) adm.travailOuvert = Number(t.dataset.travail);
@@ -14086,14 +14305,13 @@ function texteRecompenseSaison(r){
   (r.cartes || []).forEach(k => l.push(`la carte « ${CARTES[k] ? CARTES[k].nom : k} »`));
   (r.paquets || []).forEach(t => l.push(NOM_PAQUET(t)));
   (r.variantes || []).forEach(v => { const x = CONFIG.variantes && CONFIG.variantes[v]; l.push(x ? `l’illustration « ${x.nom || "alternative"} » (${(CARTES[x.carte] || {}).nom || ""})` : "une illustration exclusive"); });
-  if(r.titre) l.push(`le titre « ${r.titre} »`);
   return l.join(", ");
 }
 function recompensesSaisonEnAttente(){
   const s = PROG.saison; if(!s || s.a_venir) return 0;
   let n = 0;
   s.travaux.forEach(t => travailActif(t) && t.quetes.forEach(q => { if(!q.faite && q.progres>=q.but) n++; }));
-  (s.paliers || []).forEach((p, k) => { if(s.finis>=p.travaux && !(s.paliers_reclames || []).includes(String(k))) n++; });
+  (s.paliers || []).forEach((p, k) => { if(!palierVide(p) && s.finis>=p.travaux && !(s.paliers_reclames || []).includes(String(k))) n++; });
   return n;
 }
 
@@ -14348,7 +14566,6 @@ function htmlPodium(joueurs, gains){
         ${r===1 ? `<span class="couronne" aria-hidden="true"><svg viewBox="0 0 64 40"><path d="M4 34 8 8l14 14L32 2l10 20L56 8l4 26z" fill="url(#grad-couronne)" stroke="#7a4f0a" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="4" r="3.4" fill="#ff5a5a"/><circle cx="8" cy="8" r="3" fill="#5ab4ff"/><circle cx="56" cy="8" r="3" fill="#5ab4ff"/><defs><linearGradient id="grad-couronne" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#f2c043"/><stop offset="1" stop-color="#b07a12"/></linearGradient></defs></svg></span>` : ""}
         <span class="podium-medaillon">${htmlBlason(j.heros, r===1 ? 116 : 92)}<span class="podium-num">${r}</span></span>
         <span class="podium-pseudo"><span data-sans-trad>${esc(j.pseudo)}</span>${j.moi ? ` <span class="podium-vous">(vous)</span>` : ""}</span>
-        ${j.titre ? `<span class="podium-titre">${esc(j.titre)}</span>` : ""}
         <span class="podium-elo"><b>${nf(j.elo)}</b><small>Cote</small></span>
         <span class="podium-parties">${nf(j.parties)} partie${j.parties>1 ? "s" : ""}</span>
       </div>
@@ -14396,7 +14613,7 @@ function htmlTableClassement(joueurs, gains){
   const reste = (joueurs || []).filter(j => j.rang>3);
   if(!reste.length) return "";
   return `<div class="defile-tableau"><table class="tableau tableau-classement tableau-classement-v2"><thead><tr><th>Rang</th><th>Joueur</th><th>Cote</th><th>Parties</th>${gains ? "<th>Récompense</th>" : ""}</tr></thead><tbody>
-    ${reste.map(j => { const g = gains ? gainPourRang(gains, j.rang) : 0; return `<tr class="${j.moi ? "moi" : ""}"><td class="col-rang">${j.rang}</td><td><b data-sans-trad>${esc(j.pseudo)}</b>${j.titre ? ` <span class="aide">${esc(j.titre)}</span>` : ""}</td><td><b>${nf(j.elo)}</b></td><td>${nf(j.parties)}</td>${gains ? `<td>${g ? `<span class="puce-gain">${g} or</span>` : "–"}</td>` : ""}</tr>`; }).join("")}
+    ${reste.map(j => { const g = gains ? gainPourRang(gains, j.rang) : 0; return `<tr class="${j.moi ? "moi" : ""}"><td class="col-rang">${j.rang}</td><td><b data-sans-trad>${esc(j.pseudo)}</b></td><td><b>${nf(j.elo)}</b></td><td>${nf(j.parties)}</td>${gains ? `<td>${g ? `<span class="puce-gain">${g} or</span>` : "–"}</td>` : ""}</tr>`; }).join("")}
   </tbody></table></div>`;
 }
 // Colonne de droite : la suite du classement, qui défile dans sa boîte
@@ -14522,7 +14739,7 @@ async function defierAmi(id, pseudo){
 
 // ----- Pages
 const ligneJoueur = (j, boutons) => `<li class="ligne-ami"><span class="presence ${j.en_ligne ? "en-ligne" : ""}" title="${j.en_ligne ? "En ligne" : "Hors ligne"}"></span>
-  <span class="nom-ami"><b>${esc(j.pseudo)}${j.titre ? ` <span class="titre-joueur titre-ami">${esc(j.titre)}</span>` : ""}</b><small>cote ${nf(j.elo ?? 1200)}${j.en_ligne ? " · en ligne" : ""}</small></span><span class="boutons-ami">${boutons}</span></li>`;
+  <span class="nom-ami"><b>${esc(j.pseudo)}</b><small>cote ${nf(j.elo ?? 1200)}${j.en_ligne ? " · en ligne" : ""}</small></span><span class="boutons-ami">${boutons}</span></li>`;
 function pageAmis(){
   const A = SOC.amis;
   if(!A){ chargerAmis().then(() => { if(ui.ecran==="amis") renderProg(); }); return `${entete("Amis")}<p class="attente">Chargement…</p>`; }
@@ -14939,16 +15156,18 @@ function motsSaison(s){
 const imageTravail = (sid, k) => { const s = CONFIG.saisons && CONFIG.saisons[sid]; const t = s && (s.travaux || [])[k]; return t && t.image || ""; };
 const dernierJourSaison = s => new Date(new Date(s.fin).getTime() - 86400000 + 3600000);   // la veille de la « fin » à minuit
 const dateLongue = d => new Date(d).toLocaleDateString(LOC(), {weekday:"long", day:"numeric", month:"long"});
+const palierVide = p => { const r = (p && p.recompense) || {}; return !(r.or>0 || r.encre>0 || (r.cartes || []).length || (r.paquets || []).length || (r.variantes || []).length); };
 function htmlRecompensesSaison(s){
   const recu = k => (s.paliers_reclames || []).includes(String(k));
   return (s.paliers || []).map((p, k) => {
-    const r = p.recompense || {}, atteint = s.finis>=p.travaux && !s.a_venir;
+    if(palierVide(p)) return "";
+    const r = p.recompense || {}, atteint = s.finis>=p.travaux && !s.a_venir && !s.passee;
     const visuels = [
       ...(r.cartes || []).filter(c => CARTES[c]).map((c, n) => `<div class="lot-carte" style="--r:${(n%2 ? 5 : -6) + k*2}deg">${htmlCarte({id:c, uid:`rec-${k}-${n}`})}</div>`),
       ...(r.variantes || []).filter(v => CONFIG.variantes && CONFIG.variantes[v] && CARTES[CONFIG.variantes[v].carte]).map((v, n) =>
         `<div class="lot-carte lot-illustration" style="--r:${(n%2 ? -4 : 6)}deg">${htmlCarte({id:CONFIG.variantes[v].carte, v, uid:`recv-${k}-${n}`})}<span class="ruban">Illustration exclusive</span></div>`)
     ].join("");
-    const autres = [r.or ? `${r.or} or` : "", r.encre ? `${r.encre} encre` : "", ...(r.paquets || []).map(NOM_PAQUET), r.titre ? `Titre « ${r.titre} »` : ""].filter(Boolean);
+    const autres = [r.or ? `${r.or} or` : "", r.encre ? `${r.encre} encre` : "", ...(r.paquets || []).map(NOM_PAQUET)].filter(Boolean);
     return `<div class="lot-saison ${atteint ? "atteint" : ""} ${recu(k) ? "recu" : ""}" style="--decal:${k%2 ? 18 : 0}px">
       <div class="seuil-lot"><b>${p.travaux}</b><span>${esc(p.travaux>1 ? motsSaison(s).des : motsSaison(s).un)}</span></div>
       ${visuels ? `<div class="visuels-lot">${visuels}</div>` : ""}
@@ -14963,7 +15182,7 @@ function htmlColonneTravail(s, t, k){
   const actif = travailActif(t), attendPrecedent = t.ouvert && !actif;
   const img = imageTravail(s.id, k), etat = t.fini ? "fini" : actif ? "ouvert" : "ferme", jr = joursRestants(t.ouverture);
   const quetes = actif ? t.quetes.map(q => { const fini = q.progres>=q.but;
-    return `<li class="${q.faite ? "faite" : fini ? "finie" : ""}"><span class="texte-q">${esc(q.texte)}</span>
+    return `<li class="${q.faite ? "faite" : fini ? "finie" : ""} ${q.type==="vic_monde" ? "quete-monde" : ""}"><span class="texte-q">${esc(q.texte)}</span>${q.type==="vic_monde" ? htmlQueteMonde(q, !q.faite && !fini) : ""}
       <span class="barre"><span style="width:${Math.min(100, 100*q.progres/q.but)}%"></span></span>
       <span class="pied-q"><span class="prog-q">${q.faite ? "✓" : `${q.progres} / ${q.but}`}</span>${q.faite ? "" : fini ? `<button type="button" class="btn btn-rang" data-act="saison-quete" data-id="${esc(q.id)}">+${esc(texteRecompenseSaison(q.recompense))}</button>` : `<span class="aide">${esc(texteRecompenseSaison(q.recompense))}</span>`}</span></li>`; }).join("") : "";
   const M = motsSaison(s);
@@ -14990,32 +15209,103 @@ function indexSaison(s){
 const svgFleche = () => `<svg viewBox="0 0 40 40" aria-hidden="true"><path class="f-ext" d="M14 7 L28 20 L14 33" /><path class="f-int" d="M10 12 L19 20 L10 28" /></svg>`;
 document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest("[data-glisse]");
-  if(!b || !PROG.saison || !PROG.saisonVue) return;
+  if(!b || !saisonAffichee() || !PROG.saisonVue) return;
   e.preventDefault();
-  const s = PROG.saison, max = Math.max(0, s.travaux.length - TRAVAUX_VUS);
+  const s = saisonAffichee(), max = Math.max(0, s.travaux.length - TRAVAUX_VUS);
   PROG.saisonVue.i = Math.min(max, Math.max(0, PROG.saisonVue.i + Number(b.dataset.glisse)));
   const tc = document.querySelector(".travaux-colonnes"); if(tc) tc.style.setProperty("--i", PROG.saisonVue.i);
   const g = document.querySelector(".fleche-travaux.gauche"), d = document.querySelector(".fleche-travaux.droite");
   if(g) g.disabled = PROG.saisonVue.i<=0; if(d) d.disabled = PROG.saisonVue.i>=max;
   try { sonsActionProg("saison-glisse"); } catch(err) {}
 });
+/* ============================================================
+   SAISONS PASSÉES : la page « Toutes les saisons » (la plus récente à gauche)
+   Une saison terminée reste jouable : sa progression est gardée, ses quêtes rapportent
+   moitié moins, et ses paliers ne donnent plus rien (ses cartes sont dans les boosters).
+   ============================================================ */
+const saisonAffichee = () => PROG.saisonArchive || PROG.saison;
+async function chargerToutesSaisons(){
+  if(APERCU.date) return;
+  try { const l = await rpc("mes_saisons"); PROG.toutesSaisons = Array.isArray(l) ? l : null; }
+  catch(e) { PROG.toutesSaisons = null; }   // script supabase-saison2.sql pas encore exécuté : pas de page des saisons
+}
+async function ouvrirSaisonPassee(id){
+  const s = await rpc("saison_passee", {p_saison:id});
+  if(!s) throw new Error("Cette saison n’est pas encore terminée.");
+  PROG.saisonArchive = s; PROG.vueSaisons = false;
+}
+const saisonsPassees = () => (PROG.toutesSaisons || []).filter(x => x.passee);
+function htmlNavSaisons(){
+  if(!PROG.toutesSaisons || !PROG.toutesSaisons.length) return "";
+  if(PROG.vueSaisons) return PROG.saison ? `<button type="button" class="btn-discret nav-saisons" data-act="saison-courante">${esc(T("Saison en cours"))}</button>` : "";
+  if(PROG.saisonArchive) return `<button type="button" class="btn-discret nav-saisons" data-act="saisons-toutes">${esc(T("Toutes les saisons"))}</button>`;
+  return saisonsPassees().length ? `<button type="button" class="btn-discret nav-saisons" data-act="saisons-toutes">${esc(T("Toutes les saisons"))}${saisonsPassees().some(x => x.a_reclamer>0) ? `<span class="point-saisons" aria-label="${esc(T("Récompenses à réclamer"))}"></span>` : ""}</button>` : "";
+}
+const enteteSaison = () => `<header class="entete"><h1>${PROG.vueSaisons ? T("Saisons") : T("Saison")}</h1>${bourse()}<span class="nav-entete-saison">${htmlNavSaisons()}</span><button type="button" class="btn-discret" data-act="prog-accueil">${T("Retour à l’accueil")}</button></header>`;
+const dateSaisonCourte = d => new Date(d).toLocaleDateString(LOC(), {day:"numeric", month:"long", year:"numeric"});
+function pageToutesSaisons(){
+  const l = PROG.toutesSaisons || [];
+  const n = l.length, vus = 4;
+  if(!PROG.saisonsI || PROG.saisonsI > Math.max(0, n - vus)) PROG.saisonsI = 0;
+  const cartes = l.map(x => {
+    const conf = CONFIG.saisons && CONFIG.saisons[x.id], img = imageAccueilSaison(x.id), cadrage = conf && conf.accueilCadrage;
+    const coul = (FACTIONS[(conf && conf.pantheon) || "gre"] || {}).couleur || "#2d5fbf", M = motsSaison({id:x.id});
+    const total = x.total || 0, pc = total ? Math.round(100*x.finis/total) : 0;
+    return `<article class="carte-saison ${x.passee ? "passee" : "en-cours"}" style="--teinte:${coul}">
+      ${img ? `<img class="fond-carte-saison" src="${img}" alt="" loading="lazy" style="${styleCadrage(cadrage)}">` : `<span class="filigrane-carte-saison" aria-hidden="true">${esc((FACTIONS[(conf && conf.pantheon) || "gre"] || {}).sym || "Ω")}</span>`}
+      <div class="contenu-carte-saison">
+        <span class="statut-saison">${x.passee ? esc(T("Terminée")) : esc(T("En cours"))}</span>
+        <h2>${esc(x.nom)}</h2>
+        <p class="dates-saison">${dateSaisonCourte(x.debut + "T00:00:00")} – ${dateSaisonCourte(dernierJourSaison(x))}</p>
+        <div class="progres-carte-saison"><span class="barre"><span style="width:${pc}%"></span></span><span>${x.finis} / ${total} ${esc(M.des)} ${esc(M.faits)}</span></div>
+        ${x.a_reclamer>0 ? `<span class="pastille-recompense">${x.a_reclamer} ${esc(x.a_reclamer>1 ? T("récompenses à réclamer") : T("récompense à réclamer"))}</span>` : ""}
+        <button type="button" class="btn-saison" data-act="${x.passee ? "saison-voir" : "saison-courante"}" data-id="${esc(x.id)}">${x.passee ? esc(T("Revoir la saison")) : esc(M.continuer)}</button>
+      </div>
+    </article>`;
+  }).join("");
+  return `${enteteSaison()}
+    <div class="page-saison v2 page-toutes-saisons">
+      <p class="regle-saison regle-toutes">${esc(T("Les saisons terminées restent ouvertes : votre progression est gardée et leurs quêtes rapportent moitié moins. Leurs cartes de saison se trouvent désormais dans les boosters."))}</p>
+      <div class="fenetre-saisons" style="--vus:${vus}">
+        ${n > vus ? `<button type="button" class="fleche-travaux gauche" data-glisse-saisons="-1" aria-label="${esc(T("Précédent"))}" ${PROG.saisonsI<=0 ? "disabled" : ""}>${svgFleche()}</button>` : ""}
+        <section class="liste-saisons" style="--i:${PROG.saisonsI}" aria-label="${esc(T("Toutes les saisons"))}">${cartes || `<p class="aide">${esc(T("Aucune saison pour le moment."))}</p>`}</section>
+        ${n > vus ? `<button type="button" class="fleche-travaux droite" data-glisse-saisons="1" aria-label="${esc(T("Suivant"))}" ${PROG.saisonsI>=n - vus ? "disabled" : ""}>${svgFleche()}</button>` : ""}
+      </div>
+    </div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-glisse-saisons]");
+  if(!b || !PROG.toutesSaisons) return;
+  e.preventDefault();
+  const n = PROG.toutesSaisons.length, vus = 4;
+  PROG.saisonsI = Math.min(Math.max(0, n - vus), Math.max(0, (PROG.saisonsI || 0) + Number(b.dataset.glisseSaisons)));
+  renderProg();
+});
+// Ligne d’une quête « Gagner un combat dans le monde de … » : la règle du monde et le bouton Combattre
+function htmlQueteMonde(q, active){
+  const M = MONDES[q.param]; if(!M) return "";
+  return `<span class="ligne-quete-monde"><span class="regle-quete-monde" style="--cm:${M.couleur}" title="${esc(regleMonde(q.param) + " : " + texteMonde(q.param))}"><span class="rune-monde" aria-hidden="true">${M.sym}</span>${esc(regleMonde(q.param))}</span>${active ? `<button type="button" class="btn-combattre-monde" data-act="monde-combattre" data-id="${esc(q.param)}">⚔ ${esc(T("Combattre"))}</button>` : ""}</span>`;
+}
+
 function pageSaison(){
-  const s = PROG.saison;
-  if(!s) return `${entete("Saison")}<div class="page-saison"><p class="aide">Aucune saison n’est prévue pour le moment. Revenez bientôt !</p></div>`;
+  if(PROG.vueSaisons) return pageToutesSaisons();
+  const s = saisonAffichee();
+  if(!s) return `${enteteSaison()}<div class="page-saison"><p class="aide">Aucune saison n’est prévue pour le moment. Revenez bientôt !</p></div>`;
   const total = s.travaux.length, jrOuv = joursRestants(s.debut + "T00:00:00"), jrFin = joursRestants(s.fin), M = motsSaison(s);
-  return `${entete("Saison")}
-    <div class="page-saison v2" style="--teinte:${couleurSaison(s)}">
+  return `${enteteSaison()}
+    <div class="page-saison v2 ${s.passee ? "saison-passee" : ""}" style="--teinte:${couleurSaison(s)}">
       <section class="bandeau-saison">
-        <div class="titre-bandeau"><span class="sur-titre">${s.a_venir ? "Prochaine saison" : "Saison en cours"}</span><h2>${esc(s.nom)}</h2>
-          <p class="regle-saison">${esc(M.en ? `The ${M.des} open at regular intervals and follow one another: each one unlocks only once the previous one is ${M.fait}. Each offers a series of quests: finish them and the ${M.un} is ${M.fait}; reach the milestones to earn the rewards.`
+        <div class="titre-bandeau"><span class="sur-titre">${s.passee ? T("Saison terminée") : s.a_venir ? "Prochaine saison" : "Saison en cours"}</span><h2>${esc(s.nom)}</h2>
+          <p class="regle-saison">${s.passee ? esc(T("Cette saison est terminée, mais elle reste ouverte : votre progression est gardée et ses quêtes rapportent moitié moins. Ses cartes de saison sont désormais dans les boosters.")) : esc(M.en ? `The ${M.des} open at regular intervals and follow one another: each one unlocks only once the previous one is ${M.fait}. Each offers a series of quests: finish them and the ${M.un} is ${M.fait}; reach the milestones to earn the rewards.`
             : `Les ${M.des} s’ouvrent à intervalles réguliers et s’enchaînent : chacun ne se débloque qu’une fois le précédent ${M.fait}. Chacun propose une série de quêtes : terminez-les, et ${M.leUn} est ${M.fait} ; franchissez les paliers pour gagner les récompenses.`)}</p></div>
         <div class="compteurs-bandeau">
-          ${s.a_venir ? `<div><b>${jrOuv}</b><span>jour${jrOuv>1 ? "s" : ""} avant l’ouverture</span><small>${dateLongue(s.debut + "T00:00:00")}</small></div>`
+          ${s.passee ? `<div><b>${s.finis}</b><span>/ ${total} ${esc(M.des)} ${esc(M.faits)}</span></div><div class="compteur-termine"><b>✓</b><span>${esc(T("Terminée"))}</span><small>${dateLongue(dernierJourSaison(s))}</small></div>`
+            : s.a_venir ? `<div><b>${jrOuv}</b><span>jour${jrOuv>1 ? "s" : ""} avant l’ouverture</span><small>${dateLongue(s.debut + "T00:00:00")}</small></div>`
             : `<div><b>${s.finis}</b><span>/ ${total} ${esc(M.des)} ${esc(M.faits)}</span></div><div><b>${jrFin}</b><span>jour${jrFin>1 ? "s" : ""} restant${jrFin>1 ? "s" : ""}</span><small>fin le ${dateLongue(dernierJourSaison(s))}</small></div>`}
         </div>
       </section>
       <div class="corps-saison">
-        <aside class="recompenses-saison" aria-label="Récompenses à gagner"><h2>À gagner</h2>${htmlRecompensesSaison(s)}</aside>
+        ${s.passee ? "" : `<aside class="recompenses-saison" aria-label="Récompenses à gagner"><h2>À gagner</h2>${htmlRecompensesSaison(s)}</aside>`}
         <div class="fenetre-travaux">
           <button type="button" class="fleche-travaux gauche" data-glisse="-1" aria-label="${M.en ? "Previous" : "Précédent"}" ${indexSaison(s)<=0 ? "disabled" : ""}>${svgFleche()}</button>
           <section class="travaux-colonnes" style="--i:${indexSaison(s)}" aria-label="${esc((M.en ? "The " : "Les ") + M.des)}">${s.travaux.map((t, k) => htmlColonneTravail(s, t, k)).join("")}</section>
@@ -17038,7 +17328,7 @@ function vsDePartie(){
     return afficherVS(nous.map(camp), eux.map(camp), T("2 contre 2"));
   }
   const me = S.mode==="duo" ? 0 : vue();
-  const sous = S.mode==="ia" ? (S.niveauIA==="expert" ? T("Ordinateur · Expert") : T("Contre l’ordinateur")) : S.mode==="enligne" ? T("En ligne") : T("Deux joueurs sur cet écran");
+  const sous = S.monde ? `${MONDES[S.monde].nom} · ${regleMonde(S.monde)}` : S.mode==="ia" ? (S.niveauIA==="expert" ? T("Ordinateur · Expert") : T("Contre l’ordinateur")) : S.mode==="enligne" ? T("En ligne") : T("Deux joueurs sur cet écran");
   afficherVS([camp(me)], [camp(1 - me)], sous);
   if(S.mode==="enligne" && PROG.actif){ const id = S.idPartie; rpc("classement", {p_limite:1}).then(r => { if(r && r.moi && r.moi.rang) PROG.rangDebut = {id, rang:r.moi.rang}; }, () => {}); }
 }
