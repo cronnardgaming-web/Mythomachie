@@ -3397,6 +3397,48 @@ body:not(.compact) .page-saison.v2.saison-a-venir .fenetre-travaux,body:not(.com
 .apercu-lot{display:flex;flex-direction:column;gap:10px}
 .etiquette-apercu{display:block;margin-bottom:4px;font-size:13px;font-weight:700;color:var(--ink-2)}
 .etiquette-apercu.futur{color:#9a6b1f}
+/* ===== Administration sur toute la largeur ===== */
+body.en-admin #app{max-width:none}
+body.en-admin .adm-coque{max-width:none;width:100%;box-sizing:border-box}
+body.en-admin .adm-corps{grid-template-columns:220px minmax(0,1fr);gap:20px}
+body.en-admin .adm-menu{max-height:calc(100vh - 92px);overflow:auto;scrollbar-width:thin}
+/* Paragraphes d’aide : une longueur de ligne lisible */
+body.en-admin .adm-page{max-width:none}
+body.en-admin .adm-contenu p.aide{max-width:120ch}
+/* Pages de réglages : un bloc par titre, en colonnes */
+.blocs-adm{columns:520px;column-gap:18px;margin-top:6px}
+.bloc-col-adm{break-inside:avoid;display:flow-root;background:var(--table);border:1px solid var(--line);border-radius:10px;padding:10px 14px 12px;margin:0 0 18px}
+.bloc-col-adm > h2:first-child,.bloc-col-adm > h3:first-child{margin-top:0 !important}
+.bloc-col-adm > :last-child{margin-bottom:0}
+.page-blocs-adm > .adm-actions:last-child{margin-top:4px}
+/* Planning : les groupes de tâches restent dans l’ordre, sur 2 colonnes au plus */
+.adm-planning .blocs-adm{columns:2 700px}
+/* Panthéons, divinités, animations : des fiches en grille */
+.page-grille-adm{display:grid;grid-template-columns:repeat(auto-fill,minmax(560px,1fr));gap:0 16px;align-items:start}
+.page-grille-adm > :not(fieldset){grid-column:1/-1}
+.page-grille-adm > fieldset{margin-top:14px}
+/* Accueil : deux colonnes de blocs */
+@media (min-width:1650px){
+  body.en-admin .adm-accueil{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-items:start}
+  body.en-admin .adm-accueil > h2{grid-column:1/-1}
+  /* Boîte aux lettres : rédaction à gauche, envois programmés à droite */
+  body.en-admin .adm-messages{display:grid;grid-template-columns:minmax(0,980px) minmax(0,1fr);gap:0 24px;align-items:start}
+  body.en-admin .adm-messages > *{grid-column:1}
+  body.en-admin .adm-messages > .msgs-programmes{grid-column:2;grid-row:1/span 30;margin-top:0}
+  /* Carte : liste plus large, aperçu plus grand, formulaire sur deux colonnes */
+  body.en-admin .adm-cartes{grid-template-columns:340px minmax(0,1fr) 300px;gap:18px}
+  body.en-admin .adm-apercu .carte{--w:280px}
+  body.en-admin .adm-items{max-height:calc(100vh - 260px)}
+  .form-colonnes-adm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;align-items:start}
+  .form-col-adm{min-width:0}
+  .form-col-adm > :first-child{margin-top:14px}
+}
+/* Saison : accueil et paliers d’un côté, travaux de l’autre */
+.blocs-saison-adm > .blocs-adm{columns:2 620px;margin-top:14px}
+/* En-têtes de formulaires : pas de champs étirés sur toute la largeur */
+body.en-admin .page-blocs-adm > :not(.blocs-adm):not(h2):not(.adm-actions),
+body.en-admin .adm-beta > *, body.en-admin .adm-notes .editeur-note{max-width:1200px}
+
 </style>
 </head>
 <body>
@@ -7346,6 +7388,7 @@ function render(){
   const app = document.getElementById("app");
   if(typeof memoriserPartieLigne==="function") memoriserPartieLigne();
   document.body.classList.toggle("en-partie", !!S && ui.ecran==="jeu");
+  document.body.classList.toggle("en-admin", ui.ecran==="admin");
   queueMicrotask(apresRendu);
   if(typeof majBanniereDefi==="function" && S && ui.ecran==="jeu") majBanniereDefi();
   if(typeof majCompact==="function") majCompact();
@@ -7873,6 +7916,66 @@ const champTexte = (l, ch, v) => `<label class="champ"><span>${l}</span><input t
 const champNombre = (l, ch, v) => `<label class="champ"><span>${l}</span><input type="number" min="0" step="1" data-chemin="${ch}" value="${v ?? 0}"></label>`;
 const champSelect = (l, ch, v, opts) => `<label class="champ"><span>${l}</span><select data-chemin="${ch}">${opts.map(([k,t]) => `<option value="${esc(k)}" ${String(v)===String(k) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
 
+/* ============================================================
+   ADMIN EN PLEINE LARGEUR : mise en page des pages selon la place
+   - pages réglages : un bloc par titre, répartis en colonnes
+   - pages à fiches (panthéons, divinités, animations) : grille
+   - carte : formulaire sur deux colonnes (réglages | illustrations)
+   ============================================================ */
+const LARGE_ADMIN = 1650;   // largeur de fenêtre à partir de laquelle on passe en colonnes
+const PAGES_EN_BLOCS = new Set(["regles", "economie", "musiques", "bruitages", "donnees", "serveur", "boutique-payante", "achats", "sanctions", "don", "legal", "planning", "surveillance"]);
+const PAGES_EN_GRILLE = new Set(["factions", "heros", "animations"]);
+function organiserPageAdmin(contenu){
+  if(!contenu) return;
+  const page = contenu.firstElementChild;
+  if(!page) return;
+  if(adm.onglet==="cartes"){ organiserFormCarte(contenu); return; }
+  if(PAGES_EN_GRILLE.has(adm.onglet)){ page.classList.add("page-grille-adm"); return; }
+  if(adm.onglet==="saisons"){ const ed = page.querySelector(".editeur-saison"); if(ed && sectionnerAdmin(ed, false)) ed.classList.add("blocs-saison-adm"); return; }
+  if(!PAGES_EN_BLOCS.has(adm.onglet) || !page.classList.contains("adm-page")) return;
+  if(sectionnerAdmin(page, true)) page.classList.add("page-blocs-adm");
+}
+// Range les enfants d’un conteneur en blocs : un bloc par titre (h2 ou h3), dans l’ordre.
+// Ce qui précède le premier titre reste en tête, sur toute la largeur.
+function sectionnerAdmin(cont, titrePage){
+  const enfants = [...cont.children];
+  const titre = (e, k) => /^H[23]$/.test(e.tagName) && !(titrePage && k===0 && e.tagName==="H2");
+  const premier = enfants.findIndex(titre);
+  if(premier < 0) return false;
+  // Un seul bouton d’actions tout en bas : il vaut pour toute la page, il reste en pied
+  const actions = enfants.filter(e => e.classList.contains("adm-actions"));
+  const pied = titrePage && actions.length===1 && enfants[enfants.length - 1]===actions[0] ? actions[0] : null;
+  const blocs = document.createElement("div"); blocs.className = "blocs-adm";
+  let bloc = null;
+  enfants.slice(premier).forEach((e, k) => {
+    if(e===pied) return;
+    if(titre(e, premier + k) || !bloc){ bloc = document.createElement("section"); bloc.className = "bloc-col-adm"; blocs.appendChild(bloc); }
+    bloc.appendChild(e);
+  });
+  cont.insertBefore(blocs, pied);
+  return true;
+}
+function organiserFormCarte(contenu){
+  const form = contenu.querySelector(".adm-form");
+  if(!form || window.innerWidth < LARGE_ADMIN) return;
+  const g = document.createElement("div"), d = document.createElement("div"), cols = document.createElement("div");
+  cols.className = "form-colonnes-adm"; g.className = "form-col-adm"; d.className = "form-col-adm";
+  const aDroite = e => e.tagName==="FIELDSET" && /^(Illustration|Illustrations alternatives|Sortie)/.test((e.querySelector("legend") || {}).textContent || "");
+  const milieu = [...form.children].filter(e => !e.classList.contains("tete-form-adm") && !e.classList.contains("adm-actions") && !(e.classList.contains("champs") && !e.previousElementSibling?.matches(".champs, fieldset, details") && e===form.querySelector(":scope > .champs")));
+  if(!milieu.some(aDroite)) return;
+  const avant = milieu[0];
+  form.insertBefore(cols, avant);
+  milieu.forEach(e => (aDroite(e) ? d : g).appendChild(e));
+  cols.append(g, d);
+  form.classList.add("form-large-adm");
+}
+// Passage d’une largeur à l’autre : la page se remet en forme
+let largeAdmin = typeof window!=="undefined" && window.innerWidth >= LARGE_ADMIN;
+if(typeof window!=="undefined") window.addEventListener("resize", () => {
+  const l = window.innerWidth >= LARGE_ADMIN;
+  if(l!==largeAdmin){ largeAdmin = l; if(ui.ecran==="admin") renderAdmin(); }
+});
+
 function renderAdmin(){
   try { appliquerDosCarte(); } catch(e) {}
   queueMicrotask(() => { try { majAmbiance(); } catch(e) {} });   // pas de braises d’ambiance dans l’administration
@@ -7890,15 +7993,16 @@ function renderAdmin(){
   const nbAlertes = PROG.surv && PROG.surv.alertes ? PROG.surv.alertes.filter(a => !a.traite).length : 0;
   // Menu rangé par métier : le contenu du jeu, l’économie, les joueurs, les chiffres, l’habillage, la publication, la technique
   const groupes = [
-    ["Accueil", [["accueil","Tableau de bord"], ...(PROG.actif ? [["planning","Planning", tachesEnRetard()]] : [])]],
-    ["Contenu du jeu", [["cartes","Cartes"],["heros","Héros et divinités"],["factions","Panthéons"],["regles","Règles"],["odyssees","Odyssées"]]],
-    ["Économie et récompenses", [...(PROG.actif ? [["economie","Économie"]] : []), ["boosters","Boosters"],["saisons","Saisons"], ...(PROG.actif ? [["cadeaux-auto","Cadeaux automatiques"]] : [])]],
-    ...(PROG.actif ? [["Joueurs", [["stats-joueurs","Liste des joueurs"],["messages","Boîte aux lettres"],["surveillance","Surveillance", nbAlertes],["signalements","Signalements", adm.signalements ? adm.signalements.nouveaux : 0],["sanctions","Sanctions"],["parrainage","Parrainage"]]],
+    ["Pilotage", [["accueil","Tableau de bord"], ...(PROG.actif ? [["planning","Planning", tachesEnRetard()]] : [])]],
+    ["Contenu du jeu", [["cartes","Cartes"],["factions","Panthéons"],["heros","Héros et divinités"],["regles","Règles"]]],
+    ["Saisons et événements", [["saisons","Saisons"],["odyssees","Odyssées"]]],
+    ["Récompenses", [...(PROG.actif ? [["economie","Économie"]] : []), ["boosters","Boosters"], ...(PROG.actif ? [["cadeaux-auto","Cadeaux automatiques"],["parrainage","Parrainage"]] : [])]],
+    ["Communication", [...(PROG.actif ? [["messages","Boîte aux lettres"],["notes","Notes de mise à jour"]] : []), ["beta","Bêta test"]]],
+    ...(PROG.actif ? [["Joueurs et modération", [["stats-joueurs","Liste des joueurs"],["surveillance","Surveillance", nbAlertes],["signalements","Signalements", adm.signalements ? adm.signalements.nouveaux : 0],["sanctions","Sanctions"]]],
                       ["Statistiques", [["stats","Vue d’ensemble"],["stats-heros","Par divinité"],["stats-cartes","Par carte"]]]] : []),
-    ["Habillage", [["animations","Animations"],["musiques","Musiques"],["bruitages","Bruitages"],["traductions","Traductions"]]],
-    ["Communication", [...(PROG.actif ? [["notes","Notes de mise à jour"]] : []), ["beta","Bêta test"], ["legal","Informations légales"]]],
-    ["Finances", [["don","Soutenir le jeu"], ...(PROG.actif ? [["boutique-payante","Boutique payante"], ["achats","Achats et soutiens"]] : [])]],
-    ["Technique", [["donnees","Sauvegarde et publication"], ...(PROG.actif ? [["serveur","Serveur"]] : [])]]
+    ["Habillage et langues", [["animations","Animations"],["musiques","Musiques"],["bruitages","Bruitages"],["traductions","Traductions"]]],
+    ["Finances", [...(PROG.actif ? [["boutique-payante","Boutique payante"], ["achats","Achats et soutiens"]] : []), ["don","Soutenir le jeu"]]],
+    ["Technique et légal", [["donnees","Sauvegarde et publication"], ...(PROG.actif ? [["serveur","Serveur"]] : []), ["legal","Informations légales"]]]
   ];
   if(!groupes.some(([, l]) => l.some(([k]) => k===adm.onglet))) adm.onglet = "accueil";
   const titres = Object.fromEntries(groupes.flatMap(([, l]) => l.map(([k, t]) => [k, t])));
@@ -7928,6 +8032,7 @@ function renderAdmin(){
     </nav>
     <section class="adm-contenu" aria-label="${esc(titres[adm.onglet] || "")}">${pages[adm.onglet]()}</section>
   </div></div>`;
+  try { organiserPageAdmin(app.querySelector(".adm-contenu")); } catch(e) { console.error(e); }
   document.getElementById("couche").innerHTML = "";
   app.querySelectorAll(".adm-items, .adm-menu, .grille-choix").forEach((el, k) => { const v = defil[el.className + k]; if(v) el.scrollTop = v; });
   if(Math.abs(window.scrollY - yPage) > 1) window.scrollTo(0, yPage);
@@ -18663,7 +18768,7 @@ async function recyclerSurplusServeur(){
 }
 
 /* ----- Administration : tableau de bord ----- */
-const ICONES_ADMIN = {planning:"🗓", parrainage:"🤝", signalements:"🐞", sanctions:"⛔", legal:"⚖", "boutique-payante":"💳", economie:"🪙", animations:"🎬", accueil:"🏠", achats:"💶", beta:"🧪", don:"❤", traductions:"🌐", cartes:"🃏", heros:"👑", factions:"🏛", regles:"📜", boosters:"🎁", saisons:"🗓", "cadeaux-auto":"🎀",
+const ICONES_ADMIN = {planning:"🗓", parrainage:"🤝", signalements:"🐞", sanctions:"⛔", legal:"⚖", "boutique-payante":"💳", economie:"🪙", animations:"🎬", accueil:"🏠", achats:"💶", beta:"🧪", don:"❤", traductions:"🌐", cartes:"🃏", heros:"👑", factions:"🏛", regles:"📜", boosters:"🎁", saisons:"⏳", odyssees:"🗺", "cadeaux-auto":"🎀",
   "stats-joueurs":"👥", messages:"✉", surveillance:"🛡", stats:"📊", "stats-heros":"⚔", "stats-cartes":"📈", musiques:"🎵", bruitages:"🔊",
   notes:"📰", donnees:"💾", serveur:"🖥"};
 const marquerModifie = () => { try { localStorage.setItem("config-modifiee", String(Date.now())); } catch(e) {} };

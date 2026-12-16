@@ -690,3 +690,9 @@ Script : `supabase-equilibrage-programme.sql` (relançable).
 - Après la bascule : « Intégrer définitivement » copie les cartes et les règles du lot dans le jeu et supprime le lot. Puis exportez config.json.
 - **Statistiques** : période « Saison en cours » (depuis le premier jour de la saison) dans « Par divinité » et « Par carte ». Dans cette période, les cartes et les panthéons pas encore sortis ne sont pas affichés. « Par divinité » ajoute le tableau des 12 dieux (3 par panthéon, selon la Dévotion du deck) : parties, victoires, taux, tours moyens et taux contre chaque panthéon.
 - **Calcul de valeur des cartes** (indicateur de l’admin, d’après les simulations) : « Défausse » passe de 1,5 à 3 par carte défaussée, « Dégâts à chaque créature adverse » de 1,2 à 1,5 par point. Le reste ne change pas. Les cartes elles-mêmes ne changent pas.
+
+## Administration en pleine largeur
+
+- L’administration occupe toute la largeur de l’écran (le jeu, lui, ne change pas).
+- Sur grand écran (à partir de 1650 pixels de large), les pages se réorganisent : réglages en blocs sur plusieurs colonnes (Règles, Économie, Musiques, Bruitages, Sauvegarde, Serveur, Boutique, Achats, Sanctions, Planning…), fiches en grille (Panthéons, Héros et divinités : les 3 divinités d’un panthéon sur une ligne ; Animations), tableau de bord sur 2 colonnes, Boîte aux lettres avec les envois programmés à droite, Saison avec l’accueil et les paliers d’un côté et les travaux de l’autre, et fiche d’une carte sur 2 colonnes (réglages et effets | illustrations et sortie) avec un aperçu plus grand. Sur un écran plus petit, l’ordre et la présentation restent ceux d’avant.
+- Menu rangé par usage : Pilotage, Contenu du jeu, Saisons et événements, Récompenses (avec Parrainage), Communication (avec la Boîte aux lettres), Joueurs et modération, Statistiques, Habillage et langues, Finances, Technique et légal (avec les Informations légales). Odyssées a son icône.
