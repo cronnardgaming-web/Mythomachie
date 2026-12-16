@@ -8097,6 +8097,7 @@ function lancerApercu(date){
 }
 function quitterApercu(){
   APERCU.date = null;
+  PROG.saisonArchive = null; PROG.vueSaisons = false; PROG.toutesSaisons = null;
   if("saisonReelle" in PROG){ PROG.saison = PROG.saisonReelle; delete PROG.saisonReelle; }
   majBandeauApercu();
   if(PROG.admin){ ui.ecran = "admin"; adm.onglet = "accueil"; }
@@ -15224,13 +15225,27 @@ document.addEventListener("click", e => {
    moitié moins, et ses paliers ne donnent plus rien (ses cartes sont dans les boosters).
    ============================================================ */
 const saisonAffichee = () => PROG.saisonArchive || PROG.saison;
+// Aperçu de l’admin (« Voir le jeu comme un joueur à cette date ») : les saisons d’après la configuration, sans progression
+function listeSaisonsApercu(date){
+  const fin = x => isoSaison(x, x.duree_jours || 42);
+  return Object.entries(CONFIG.saisons || {}).filter(([, x]) => x.active && dateValide(x.debut) && x.debut <= date)
+    .sort((a, b) => a[1].debut < b[1].debut ? 1 : -1)
+    .map(([id, x]) => ({id, nom:x.nom, debut:x.debut, fin:fin(x) + "T00:00:00", passee:date >= fin(x), finis:0, total:(x.travaux || []).length, a_reclamer:0}));
+}
+function saisonPasseeApercu(id){
+  const x = (CONFIG.saisons || {})[id]; if(!x) return null;
+  const moitie = r => { const o = {...(r || {})}; if(o.or) o.or = Math.ceil(o.or/2); if(o.encre) o.encre = Math.ceil(o.encre/2); return o; };
+  return {id, nom:x.nom, debut:x.debut, fin:isoSaison(x, x.duree_jours || 42) + "T00:00:00", passee:true, finis:0, paliers:x.paliers || [], paliers_reclames:[],
+    travaux:(x.travaux || []).map((t, k) => ({nom:t.nom, description:t.description, numero:k + 1, ouverture:isoSaison(x, ouvertureJour(t, k)) + "T00:00:00", ouvert:true, debloque:k===0, fini:false,
+      quetes:(t.quetes || []).map(q => ({id:q.id, type:q.type, param:q.param, texte:texteQueteSaison(q), progres:0, but:q.but, faite:false, recompense:moitie(q.recompense)}))}))};
+}
 async function chargerToutesSaisons(){
-  if(APERCU.date) return;
+  if(APERCU.date){ PROG.toutesSaisons = listeSaisonsApercu(APERCU.date); return; }
   try { const l = await rpc("mes_saisons"); PROG.toutesSaisons = Array.isArray(l) ? l : null; }
   catch(e) { PROG.toutesSaisons = null; }   // script supabase-saison2.sql pas encore exécuté : pas de page des saisons
 }
 async function ouvrirSaisonPassee(id){
-  const s = await rpc("saison_passee", {p_saison:id});
+  const s = APERCU.date ? saisonPasseeApercu(id) : await rpc("saison_passee", {p_saison:id});
   if(!s) throw new Error("Cette saison n’est pas encore terminée.");
   PROG.saisonArchive = s; PROG.vueSaisons = false;
 }
