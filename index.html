@@ -3366,6 +3366,37 @@ body:not(.compact) .page-saison.v2.saison-a-venir .fenetre-travaux,body:not(.com
 .msgs-programmes details{margin-top:10px}
 .msgs-programmes summary{cursor:pointer;font-weight:700;margin-bottom:8px}
 
+.stats-dieux tr.debut-pantheon td{border-top:2px solid var(--line)}
+.stats-dieux td:first-child{white-space:nowrap}
+.note-programmee{color:var(--accent, #9a6b1f)}
+.date-note{max-width:360px}
+/* Lots d’équilibrage programmés (admin Cartes) */
+.barre-lots{margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--zone)}
+.barre-lots.lot-actif{border-color:#c99542;box-shadow:0 0 0 2px rgba(201,149,66,.25)}
+.ligne-lots{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.choix-lot{display:flex;align-items:center;gap:8px;font-weight:700}
+.choix-lot select{max-width:520px}
+.barre-lots .btn{width:auto}
+.panneau-lot{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.champs-lot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}
+.champs-lot .champ{min-width:240px}
+.refonte-lot{padding:8px 10px;border-radius:8px;background:rgba(201,149,66,.12)}
+.cartes-lot{display:flex;flex-wrap:wrap;gap:6px}
+.puce-lot{padding:3px 10px;border-radius:999px;border:1px solid #c99542;background:rgba(201,149,66,.12);font:inherit;font-size:13px;cursor:pointer}
+.puce-lot.actif{background:#c99542;color:#1c1406}
+.badge-lot{display:inline-block;padding:0 6px;border-radius:999px;background:#c99542;color:#1c1406;font-size:10.5px;font-weight:700;vertical-align:middle}
+.alerte-lot{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:rgba(214,120,40,.15);border:1px solid rgba(214,120,40,.5)}
+.note-lot{padding:8px 10px;border:1px dashed var(--line);border-radius:8px}
+.note-lot summary{cursor:pointer;font-weight:700}
+.etat-note{margin-left:8px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;background:var(--table)}
+.etat-note.ok{background:rgba(46,125,79,.18);color:#2e7d4f}
+.etat-note.a-revoir{background:rgba(214,120,40,.2);color:#a0521c}
+.actions-lot{margin-top:0}
+.bandeau-carte-lot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;padding:8px 10px;border-radius:8px;background:rgba(201,149,66,.14);border:1px solid rgba(201,149,66,.5)}
+.valeur-fixe{display:block;padding:8px 0;font-weight:700}
+.apercu-lot{display:flex;flex-direction:column;gap:10px}
+.etiquette-apercu{display:block;margin-bottom:4px;font-size:13px;font-weight:700;color:var(--ink-2)}
+.etiquette-apercu.futur{color:#9a6b1f}
 </style>
 </head>
 <body>
@@ -4163,7 +4194,7 @@ ajouterTraductions("en", {
   "Vous ne pouvez pas être votre propre parrain.":"You cannot refer yourself.", "Ce joueur est déjà votre filleul.":"This player is already your referral.",
   "Ce parrain a atteint la limite de 50 filleuls.":"This referrer has reached the limit of 50 referrals.",
   "Le code d’un parrain ne peut être saisi que dans les 72 heures après la création du compte.":"A referral code can only be entered within 72 hours of creating your account.",
-  "Inflige ce nombre de dégâts à une créature adverse choisie au hasard.":"Deals this much damage to a random enemy creature.", "Inflige ce nombre de dégâts à chaque créature adverse.":"Deals this much damage to each enemy creature.", "Vos créatures en jeu gagnent ce bonus d’attaque et de points de vie.":"Your creatures in play gain this attack and health bonus.", "Pose ce nombre de créatures sur votre plateau (des jetons : elles disparaissent à leur mort).":"Puts this many creatures on your board (tokens: they vanish when they die).", "Votre adversaire défausse ce nombre de cartes de sa main, de son choix.":"Your opponent discards this many cards of their choice from their hand.", "Équipe une de vos créatures : elle gagne ce bonus. Sans créature, votre héros gagne la puissance.":"Equips one of your creatures: it gains this bonus. Without a creature, your hero gains the power.", "Glossaire des symboles":"Symbol glossary", "Glossaire":"Glossary", "Tous les symboles des cartes":"Every symbol on the cards", "Ressources":"Resources", "Effets":"Effects", "Quand l’effet se déclenche":"When the effect triggers", "Capacités des créatures":"Creature abilities", "Sans symbole":"No symbol", "Effet immédiat quand vous jouez la carte.":"Immediate effect when you play the card.", "Bonus déclenché si une autre carte du panthéon indiqué par le symbole a été jouée ce tour.":"Bonus triggered if another card from the pantheon shown by the symbol was played this turn.", "Le chiffre à côté d’un symbole donne sa force :":"The number next to a symbol gives its strength:", "suivi du Courroux inflige 3 dégâts,":"followed by Wrath deals 3 damage,", "suivi du renfort donne +2 attaque et +1 PV.":"followed by reinforce gives +2 attack and +1 health.", "dure environ six semaines et propose une série d’étapes, ouvertes à intervalles réguliers (les travaux d’Héraclès, les mondes nordiques…). Elles s’enchaînent : une étape ne se débloque qu’une fois la précédente accomplie. Une étape ouverte le reste jusqu’à la fin de la saison : vous pouvez rattraper votre retard.":"lasts about six weeks and offers a series of stages, opening at regular intervals (the labours of Heracles, the Norse worlds…). They follow one another: a stage unlocks only once the previous one is completed. An opened stage stays open until the end of the season: you can catch up.", "Chaque étape compte plusieurs":"Each stage has several", ", qui rapportent un peu d’or ou d’encre. Elles comptent les parties jouées (contre l’ordinateur, en ligne ou en 2 contre 2) depuis le déblocage de l’étape. Une étape est accomplie quand toutes ses quêtes sont réclamées.":", which give a little gold or ink. They count games played (against the computer, online or in 2 vs 2) since the stage was unlocked. A stage is completed when all its quests are claimed.", "récompensent le nombre d’étapes accomplies : cartes de saison, paquets offerts, illustrations exclusives, titres.":"reward the number of stages completed: season cards, free packs, exclusive artwork, titles.", "récompensent le nombre d’étapes accomplies : cartes de saison, paquets offerts, illustrations exclusives.":"reward the number of stages completed: season cards, free packs, exclusive artwork.", "ne s’obtiennent qu’en accomplissant les étapes de la saison ; elles rejoignent ensuite les paquets.":"can only be earned by completing the season’s stages; they then join the packs.", ", accomplissez ses étapes pour gagner des cartes exclusives et une illustration unique.":", complete its stages to earn exclusive cards and a unique artwork.", "Vitesse":"Speed", "Rapide":"Fast", "Normale":"Normal", "Cinématique":"Cinematic", "Vitesse des animations":"Animation speed", "« Réduites » garde les éclats et les chiffres, sans objets qui volent. « Rapide » accélère les combats ; les grands moments (VS, pouvoir divin, coup fatal) gardent leur ampleur. Pendant une animation, un clic sur le plateau l’accélère.":"“Reduced” keeps sparks and numbers, without flying objects. “Fast” speeds up fights; big moments (VS, divine power, final blow) keep their full scale. During an animation, click the board to speed it up.", "Pouvoir divin":"Divine power", "Cote":"Rating", "Ordinateur · Expert":"Computer · Expert", "Travail accompli !":"Labour complete!", "Top 10 !":"Top 10!", "Classement :":"Rating:", "Nouvelle carte !":"New card!", "Nouvelle illustration !":"New artwork!", "Génial !":"Awesome!", "Suivante":"Next", "paquet":"pack", "paquets":"packs", "1 contre 1 · saison":"1 vs 1 · season", "1 contre 1 · depuis toujours":"1 vs 1 · all time", "cote de la saison":"season rating", "au classement":"in the ranking", "pas encore classé":"not ranked yet", "jours avant la fin de la saison":"days until the season ends", "Aucune saison en cours.":"No season in progress.", "Jouer une partie classée":"Play a ranked game", "Jouer !":"Play!", "Cote":"Rating", "Rang":"Rank", "Joueur":"Player", "Classement de la saison":"Season ranking", "Récompenses de fin de saison":"End-of-season rewards", "Pour les joueurs ayant terminé au moins une partie classée pendant la saison. À la fin de la saison, toutes les cotes repartent à 1200.":"For players who finished at least one ranked game during the season. At the end of the season, all ratings go back to 1200.", "Place libre":"Free spot", "(vous)":"(you)", "La suite du classement":"The rest of the ranking", "Récompense":"Reward", "Fin de saison aujourd’hui":"Season ends today", "Fin de saison demain":"Season ends tomorrow", "Pas encore classé cette saison : jouez une partie en ligne.":"Not ranked yet this season: play an online game.", "Personne n’est encore classé cette saison. Soyez le premier sur le podium !":"Nobody is ranked yet this season. Be the first on the podium!", "Personne n’est encore classé en 2 contre 2 : soyez le premier sur le podium !":"Nobody is ranked in 2 vs 2 yet: be the first on the podium!", "Terminez au moins une partie classée cette saison pour recevoir une récompense.":"Finish at least one ranked game this season to earn a reward.", "Champions de la saison":"Champions of the season", "Actuellement :":"Currently:", "J’ai compris":"Got it", "Partie perdue pendant votre absence":"Game lost while you were away", "Cote :":"Rating:", "Vous n’êtes pas revenu à temps dans votre partie contre":"You did not come back in time to your game against", "Vous n’avez plus joué pendant plusieurs tours dans votre partie contre":"You stopped playing for several turns in your game against", "Défaite : vous n’êtes pas revenu à temps et votre adversaire a été déclaré vainqueur.":"Defeat: you did not come back in time and your opponent was declared the winner.", "Votre partie vous attend !":"Your game is waiting for you!", "C’est à vous de jouer.":"It’s your turn.", "Revenir dans la partie":"Back to the game", "Connexion…":"Connecting…", "Votre adversaire doit aussi être connecté pour reprendre.":"Your opponent must also be online to resume.", "Vous êtes l’hôte : la partie reprend dès que vous revenez.":"You are the host: the game resumes as soon as you return.", "Cette partie n’est plus disponible.":"This game is no longer available.", "Cette partie est terminée ou n’est plus disponible.":"This game is over or no longer available.", "Contre":"Against", "Affichée":"Displayed", "Pas encore obtenue.":"Not obtained yet.", "À trouver dans :":"Found in:", "Afficher cette illustration":"Display this artwork", "Illustration d’origine.":"Original artwork.", "Comment l’obtenir :":"How to get it:", "1 contre 1":"1 vs 1", "victoires contre l’ordinateur":"wins against the computer", "victoires contre un joueur":"wins against a player", "Vous avez déjà 9 decks : supprimez-en un pour en créer un nouveau.":"You already have 9 decks: delete one to create a new one.",
+  "Inflige ce nombre de dégâts à une créature adverse choisie au hasard.":"Deals this much damage to a random enemy creature.", "Inflige ce nombre de dégâts à chaque créature adverse.":"Deals this much damage to each enemy creature.", "Vos créatures en jeu gagnent ce bonus d’attaque et de points de vie.":"Your creatures in play gain this attack and health bonus.", "équipe une de vos créatures : elle gagne son bonus d’attaque et de PV, tant qu’elle reste en vie. Sans créature, il donne son bonus d’attaque en puissance à votre héros.":"equips one of your creatures: it gains its attack and HP bonus, as long as it stays alive. Without a creature, it gives its attack bonus as power to your hero.", "Pose ce nombre de créatures sur votre plateau (des jetons : elles disparaissent à leur mort).":"Puts this many creatures on your board (tokens: they vanish when they die).", "Votre adversaire défausse ce nombre de cartes de sa main, de son choix.":"Your opponent discards this many cards of their choice from their hand.", "Équipe une de vos créatures : elle gagne ce bonus. Sans créature, votre héros gagne la puissance.":"Equips one of your creatures: it gains this bonus. Without a creature, your hero gains the power.", "Glossaire des symboles":"Symbol glossary", "Glossaire":"Glossary", "Tous les symboles des cartes":"Every symbol on the cards", "Ressources":"Resources", "Effets":"Effects", "Quand l’effet se déclenche":"When the effect triggers", "Capacités des créatures":"Creature abilities", "Sans symbole":"No symbol", "Effet immédiat quand vous jouez la carte.":"Immediate effect when you play the card.", "Bonus déclenché si une autre carte du panthéon indiqué par le symbole a été jouée ce tour.":"Bonus triggered if another card from the pantheon shown by the symbol was played this turn.", "Le chiffre à côté d’un symbole donne sa force :":"The number next to a symbol gives its strength:", "suivi du Courroux inflige 3 dégâts,":"followed by Wrath deals 3 damage,", "suivi du renfort donne +2 attaque et +1 PV.":"followed by reinforce gives +2 attack and +1 health.", "dure environ six semaines et propose une série d’étapes, ouvertes à intervalles réguliers (les travaux d’Héraclès, les mondes nordiques…). Elles s’enchaînent : une étape ne se débloque qu’une fois la précédente accomplie. Une étape ouverte le reste jusqu’à la fin de la saison : vous pouvez rattraper votre retard.":"lasts about six weeks and offers a series of stages, opening at regular intervals (the labours of Heracles, the Norse worlds…). They follow one another: a stage unlocks only once the previous one is completed. An opened stage stays open until the end of the season: you can catch up.", "Chaque étape compte plusieurs":"Each stage has several", ", qui rapportent un peu d’or ou d’encre. Elles comptent les parties jouées (contre l’ordinateur, en ligne ou en 2 contre 2) depuis le déblocage de l’étape. Une étape est accomplie quand toutes ses quêtes sont réclamées.":", which give a little gold or ink. They count games played (against the computer, online or in 2 vs 2) since the stage was unlocked. A stage is completed when all its quests are claimed.", "récompensent le nombre d’étapes accomplies : cartes de saison, paquets offerts, illustrations exclusives, titres.":"reward the number of stages completed: season cards, free packs, exclusive artwork, titles.", "récompensent le nombre d’étapes accomplies : cartes de saison, paquets offerts, illustrations exclusives.":"reward the number of stages completed: season cards, free packs, exclusive artwork.", "ne s’obtiennent qu’en accomplissant les étapes de la saison ; elles rejoignent ensuite les paquets.":"can only be earned by completing the season’s stages; they then join the packs.", ", accomplissez ses étapes pour gagner des cartes exclusives et une illustration unique.":", complete its stages to earn exclusive cards and a unique artwork.", "Vitesse":"Speed", "Rapide":"Fast", "Normale":"Normal", "Cinématique":"Cinematic", "Vitesse des animations":"Animation speed", "« Réduites » garde les éclats et les chiffres, sans objets qui volent. « Rapide » accélère les combats ; les grands moments (VS, pouvoir divin, coup fatal) gardent leur ampleur. Pendant une animation, un clic sur le plateau l’accélère.":"“Reduced” keeps sparks and numbers, without flying objects. “Fast” speeds up fights; big moments (VS, divine power, final blow) keep their full scale. During an animation, click the board to speed it up.", "Pouvoir divin":"Divine power", "Cote":"Rating", "Ordinateur · Expert":"Computer · Expert", "Travail accompli !":"Labour complete!", "Top 10 !":"Top 10!", "Classement :":"Rating:", "Nouvelle carte !":"New card!", "Nouvelle illustration !":"New artwork!", "Génial !":"Awesome!", "Suivante":"Next", "paquet":"pack", "paquets":"packs", "1 contre 1 · saison":"1 vs 1 · season", "1 contre 1 · depuis toujours":"1 vs 1 · all time", "cote de la saison":"season rating", "au classement":"in the ranking", "pas encore classé":"not ranked yet", "jours avant la fin de la saison":"days until the season ends", "Aucune saison en cours.":"No season in progress.", "Jouer une partie classée":"Play a ranked game", "Jouer !":"Play!", "Cote":"Rating", "Rang":"Rank", "Joueur":"Player", "Classement de la saison":"Season ranking", "Récompenses de fin de saison":"End-of-season rewards", "Pour les joueurs ayant terminé au moins une partie classée pendant la saison. À la fin de la saison, toutes les cotes repartent à 1200.":"For players who finished at least one ranked game during the season. At the end of the season, all ratings go back to 1200.", "Place libre":"Free spot", "(vous)":"(you)", "La suite du classement":"The rest of the ranking", "Récompense":"Reward", "Fin de saison aujourd’hui":"Season ends today", "Fin de saison demain":"Season ends tomorrow", "Pas encore classé cette saison : jouez une partie en ligne.":"Not ranked yet this season: play an online game.", "Personne n’est encore classé cette saison. Soyez le premier sur le podium !":"Nobody is ranked yet this season. Be the first on the podium!", "Personne n’est encore classé en 2 contre 2 : soyez le premier sur le podium !":"Nobody is ranked in 2 vs 2 yet: be the first on the podium!", "Terminez au moins une partie classée cette saison pour recevoir une récompense.":"Finish at least one ranked game this season to earn a reward.", "Champions de la saison":"Champions of the season", "Actuellement :":"Currently:", "J’ai compris":"Got it", "Partie perdue pendant votre absence":"Game lost while you were away", "Cote :":"Rating:", "Vous n’êtes pas revenu à temps dans votre partie contre":"You did not come back in time to your game against", "Vous n’avez plus joué pendant plusieurs tours dans votre partie contre":"You stopped playing for several turns in your game against", "Défaite : vous n’êtes pas revenu à temps et votre adversaire a été déclaré vainqueur.":"Defeat: you did not come back in time and your opponent was declared the winner.", "Votre partie vous attend !":"Your game is waiting for you!", "C’est à vous de jouer.":"It’s your turn.", "Revenir dans la partie":"Back to the game", "Connexion…":"Connecting…", "Votre adversaire doit aussi être connecté pour reprendre.":"Your opponent must also be online to resume.", "Vous êtes l’hôte : la partie reprend dès que vous revenez.":"You are the host: the game resumes as soon as you return.", "Cette partie n’est plus disponible.":"This game is no longer available.", "Cette partie est terminée ou n’est plus disponible.":"This game is over or no longer available.", "Contre":"Against", "Affichée":"Displayed", "Pas encore obtenue.":"Not obtained yet.", "À trouver dans :":"Found in:", "Afficher cette illustration":"Display this artwork", "Illustration d’origine.":"Original artwork.", "Comment l’obtenir :":"How to get it:", "1 contre 1":"1 vs 1", "victoires contre l’ordinateur":"wins against the computer", "victoires contre un joueur":"wins against a player", "Vous avez déjà 9 decks : supprimez-en un pour en créer un nouveau.":"You already have 9 decks: delete one to create a new one.",
   "Vous avez déjà le nombre maximum d’exemplaires.":"You already have the maximum number of copies.", "Vous avez déjà remplacé une quête aujourd’hui.":"You have already replaced a quest today.",
   "Vous ne pouvez défier que vos amis.":"You can only challenge your friends.", "Vous ne pouvez inviter que vos amis.":"You can only invite your friends.",
   "Vous n’avez pas de paquet offert de ce type.":"You have no free pack of this type.", "Vous n’êtes pas dans ce salon.":"You are not in this lobby.",
@@ -4423,6 +4454,240 @@ let CONFIG, CARTES, FACTIONS, MOTS, TERMES, REGLES, HEROS;
 
 // « Allié » s’appelle désormais « Combo » ; un nom personnalisé dans l’administration est conservé
 function renommerTermes(t){ if(t.allie==="Allié") t.allie = "Combo"; return t; }
+/* ============================================================
+   LOTS D’ÉQUILIBRAGE PROGRAMMÉS
+   Un lot = un nom, une date et heure de bascule, des cartes modifiées (copies complètes, sans les images)
+   et éventuellement des règles modifiées (refonte des équipements). Tant que la date n’est pas passée,
+   rien ne change pour les joueurs ; à la date, le jeu bascule tout seul. La note de mise à jour du lot
+   est générée automatiquement (cartes avant / après) et publiée à la même date.
+   ============================================================ */
+var LOTS_ACTIFS_CLE = "";
+const lotsConfig = (c = CONFIG) => (c && c.lots && typeof c.lots==="object") ? c.lots : {};
+const instantLots = () => APERCU && APERCU.date ? Date.parse(APERCU.date + "T12:00:00") : Date.now();
+function lotsActifs(c = CONFIG){
+  const t = instantLots();
+  return Object.entries(lotsConfig(c)).filter(([, l]) => l && !l.integre && l.bascule && Date.parse(l.bascule) <= t)
+    .sort((a, b) => Date.parse(a[1].bascule) - Date.parse(b[1].bascule));
+}
+const sansImages = d => { const c = copie(d); delete c.image; delete c.imageHD; return c; };
+// Appliqué à la fin de appliquerConfig : les cartes et règles des lots dont la date est passée remplacent les actuelles
+function appliquerLots(c){
+  const act = lotsActifs(c);
+  LOTS_ACTIFS_CLE = act.map(([k]) => k).join(",");
+  if(!act.length) return;
+  CARTES = {...c.cartes};
+  const r = {...c.regles};
+  for(const [, l] of act){
+    for(const [id, nv] of Object.entries(l.cartes || {})){
+      const base = c.cartes[id]; if(!base) continue;
+      const v = {...copie(nv)};
+      if(base.image) v.image = base.image; else delete v.image;
+      if(base.imageHD) v.imageHD = base.imageHD; else delete v.imageHD;
+      CARTES[id] = v;
+    }
+    Object.assign(r, l.regles || {});
+  }
+  REGLES = r;
+}
+// Bascule pendant que le jeu est ouvert (jamais au milieu d’une partie)
+setInterval(() => {
+  if(S || typeof CONFIG==="undefined" || !CONFIG) return;
+  const cle = lotsActifs().map(([k]) => k).join(",");
+  if(cle!==LOTS_ACTIFS_CLE){ appliquerConfig(); try { render(); } catch(e) {} }
+}, 20000);
+
+/* ----- Administration ----- */
+const lotEdite = () => adm.lot && lotsConfig()[adm.lot] ? lotsConfig()[adm.lot] : null;
+const reglesLot = l => ({...((CONFIG && CONFIG.regles) || REGLES), ...((l && l.regles) || {})});
+const versionLot = (l, id) => l && l.cartes && l.cartes[id] ? l.cartes[id] : null;
+const dateLot = l => l && l.bascule ? new Date(l.bascule).toLocaleString(LOC(), {weekday:"long", day:"numeric", month:"long", year:"numeric", hour:"2-digit", minute:"2-digit"}) : "date à choisir";
+const dateLotCourte = l => l && l.bascule ? new Date(l.bascule).toLocaleString(LOC(), {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}) : "sans date";
+const valeurLocale = iso => { if(!iso) return ""; const d = new Date(iso), p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
+const lotPasse = l => l && l.bascule && Date.parse(l.bascule) <= Date.now();
+// Une carte du lot : copie complète de la carte actuelle, faite à la première modification
+function carteLot(lid, id){
+  const L = lotsConfig()[lid]; if(!L || !CONFIG.cartes[id]) return null;
+  L.cartes = L.cartes || {};
+  if(!L.cartes[id]) L.cartes[id] = sansImages(CONFIG.cartes[id]);
+  return L.cartes[id];
+}
+function materialiserLot(chemin){
+  const parts = chemin.split(".");
+  if(parts[0]==="lots" && parts[2]==="cartes" && parts[3]) carteLot(parts[1], parts[3]);
+}
+function apresMajLot(parts){
+  const L = lotsConfig()[parts[1]]; if(!L) return;
+  L.modifie = Date.now();
+  if(parts[2]==="cartes" && parts[3] && L.cartes && L.cartes[parts[3]]){
+    const c = L.cartes[parts[3]], k = parts.at(-1);
+    if(parts.at(-2)==="invoque" && k==="id" && c[parts[4]] && c[parts[4]].invoque && c[parts[4]].invoque.id && !c[parts[4]].invoque.n) c[parts[4]].invoque.n = 1;
+    nettoyerCarte(c);
+  }
+}
+// Cartes dont la version du lot diffère vraiment de l’actuelle
+function cartesChangeesLot(L){
+  return Object.keys((L && L.cartes) || {}).filter(id => CONFIG.cartes[id] && JSON.stringify(sansImages(CONFIG.cartes[id]))!==JSON.stringify(L.cartes[id]));
+}
+const refonteEquipements = L => !!(L && L.regles && L.regles.armesImmediat===false && (CONFIG.regles.armesImmediat!==false));
+function htmlBarreLots(){
+  const lots = Object.entries(lotsConfig()).filter(([, l]) => !l.integre).sort((a, b) => (Date.parse(a[1].bascule) || 9e15) - (Date.parse(b[1].bascule) || 9e15));
+  const L = lotEdite();
+  const actifsNonIntegres = lotsActifs().filter(([k]) => !L || k!==adm.lot);
+  return `<section class="barre-lots ${L ? "lot-actif" : ""}" aria-label="Équilibrage programmé">
+    <div class="ligne-lots">
+      <label class="choix-lot"><span>Modifications</span>
+        <select data-lot-choix>
+          <option value="">Cartes actuelles (effet immédiat)</option>
+          ${lots.map(([k, l]) => `<option value="${esc(k)}" ${adm.lot===k ? "selected" : ""}>Lot programmé « ${esc(l.nom || "Sans nom")} » · ${esc(dateLotCourte(l))}${lotPasse(l) ? " (basculé)" : ""}</option>`).join("")}
+        </select></label>
+      <button type="button" class="btn second" data-act="lot-nouveau">＋ Nouveau lot programmé</button>
+      ${!L ? `<span class="aide">Préparez un rééquilibrage à l’avance : il s’active tout seul à la date choisie.</span>` : ""}
+    </div>
+    ${actifsNonIntegres.length ? `<p class="alerte-lot">⚠ ${actifsNonIntegres.map(([k, l]) => `Le lot « ${esc(l.nom || "Sans nom")} » est en jeu depuis le ${esc(dateLot(l))}.`).join(" ")} Intégrez-le pour reprendre la main sur ces cartes.
+      ${actifsNonIntegres.map(([k]) => `<button type="button" class="btn" data-act="lot-integrer" data-id="${esc(k)}">Intégrer définitivement</button>`).join(" ")}</p>` : ""}
+    ${L ? htmlPanneauLot(L) : ""}
+  </section>`;
+}
+function htmlPanneauLot(L){
+  const n = cartesChangeesLot(L), refonte = refonteEquipements(L), id = adm.lot;
+  const noteAJour = L.noteId && L.noteEnvoyee && (L.noteEnvoyee >= (L.modifie || 0));
+  return `<div class="panneau-lot">
+    <div class="champs-lot">
+      <label class="champ"><span>Nom du lot</span><input type="text" data-chemin="lots.${esc(id)}.nom" value="${esc(L.nom || "")}" maxlength="80"></label>
+      <label class="champ"><span>Bascule le (heure de cet ordinateur)</span><input type="datetime-local" data-lot-bascule="${esc(id)}" value="${esc(valeurLocale(L.bascule))}"></label>
+      <label class="case refonte-lot"><input type="checkbox" data-lot-refonte="${esc(id)}" ${L.regles && L.regles.armesImmediat===false ? "checked" : ""}> Refonte des équipements</label>
+    </div>
+    <p class="aide">${refonte ? "<b>Refonte des équipements :</b> à la bascule, un équipement donne +attaque/+PV à la créature équipée, tant qu’elle reste en vie ; sans créature à équiper, il donne son bonus d’attaque en puissance. Il ne donne plus de puissance immédiate en plus. " : ""}Sélectionnez une carte dans la liste et modifiez-la : la modification va dans ce lot, la carte actuelle ne change pas. Les cartes du lot portent l’étiquette <span class="badge-lot">lot</span>.</p>
+    <div class="cartes-lot">${n.length ? n.map(c => `<button type="button" class="puce-lot ${c===adm.sel ? "actif" : ""}" data-act="carte-sel" data-id="${esc(c)}">${esc(CONFIG.cartes[c].nom)}</button>`).join("") : `<span class="aide">Aucune carte modifiée pour l’instant.</span>`}</div>
+    <details class="note-lot" ${adm.noteLotOuverte ? "open" : ""}>
+      <summary>Note de mise à jour ${L.noteId ? (noteAJour ? `<span class="etat-note ok">programmée pour le ${esc(dateLotCourte(L))}</span>` : `<span class="etat-note a-revoir">à mettre à jour</span>`) : `<span class="etat-note">pas encore programmée</span>`}</summary>
+      <p class="aide">Générée automatiquement à partir du lot : chaque carte modifiée apparaît avec son dessin avant / après et ses changements${refonte ? ", ainsi que tous les équipements (nouvelle règle)" : ""}. Elle n’est visible des joueurs qu’à partir de la bascule. Vous pouvez changer le titre et le texte ici, ou la retoucher en détail dans « Notes de mise à jour » : vos textes par carte sont gardés quand vous la mettez à jour depuis le lot.</p>
+      <label class="champ"><span>Titre</span><input type="text" data-chemin="lots.${esc(id)}.note.titre" value="${esc((L.note && L.note.titre) || "")}" placeholder="${esc(titreNoteLot(L, true))}" maxlength="120"></label>
+      <label class="champ"><span>Texte</span><textarea data-chemin="lots.${esc(id)}.note.texte" rows="5" placeholder="${esc(texteNoteLot(L, true))}">${esc((L.note && L.note.texte) || "")}</textarea></label>
+      <div class="adm-actions"><button type="button" class="btn" data-act="lot-note-envoyer">${L.noteId ? "Mettre à jour la note programmée" : "Programmer la note"}</button></div>
+    </details>
+    <div class="adm-actions actions-lot">
+      ${lotPasse(L) ? `<button type="button" class="btn" data-act="lot-integrer" data-id="${esc(id)}">Intégrer définitivement</button>` : ""}
+      <button type="button" class="btn-discret" data-act="lot-supprimer" data-id="${esc(id)}">Supprimer le lot</button>
+    </div>
+  </div>`;
+}
+const titreNoteLot = (L, defaut) => (!defaut && L.note && L.note.titre) || `Équilibrage : ${L.nom || "nouvelle saison"}`;
+function texteNoteLot(L, defaut){
+  if(!defaut && L.note && L.note.texte) return L.note.texte;
+  const l = [`À partir du ${dateLot(L)}, plusieurs cartes évoluent pour mieux équilibrer les panthéons.`];
+  if(refonteEquipements(L)) l.push("", "**Refonte des équipements**", "- Un équipement donne son bonus d’attaque et de PV à la créature équipée, tant qu’elle reste en vie.", "- Sans créature à équiper, il donne son bonus d’attaque en puissance.", "- Il ne donne plus de puissance immédiate en plus.");
+  l.push("", "Voici les cartes modifiées :");
+  return l.join("\n");
+}
+// Version anglaise du texte généré (utilisée tant que le titre / le texte n’ont pas été réécrits à la main)
+const titreNoteLotEn = L => `Balance update: ${String(L.nom || "new season").replace(/^Saison\b/i, "Season")}`;
+function texteNoteLotEn(L){
+  const d = L.bascule ? new Date(L.bascule).toLocaleString("en-GB", {weekday:"long", day:"numeric", month:"long", year:"numeric", hour:"2-digit", minute:"2-digit"}).replace(/ at /, ", ") : "";
+  const l = [`Starting ${d}, several cards change to better balance the pantheons.`];
+  if(refonteEquipements(L)) l.push("", "**Equipment rework**", "- A piece of equipment gives its attack and HP bonus to the equipped creature, as long as it stays alive.", "- With no creature to equip, it gives its attack bonus as power.", "- It no longer gives immediate power on top of that.");
+  l.push("", "Here are the changed cards:");
+  return l.join("\n");
+}
+// Cartes de la note : avant = carte actuelle (règles actuelles), après = version du lot (règles du lot)
+function cartesNoteLot(L){
+  const rAvant = {}, rApres = {}, champs = ["armesImmediat", "armesHeros", "armesPermanentes", "armesVie"];
+  champs.forEach(k => { rAvant[k] = CONFIG.regles[k]; rApres[k] = reglesLot(L)[k]; });
+  const ids = new Set(cartesChangeesLot(L));
+  if(refonteEquipements(L)) Object.keys(CONFIG.cartes).filter(k => { const d = CONFIG.cartes[k]; return d.type==="arme" && !d.depart && !d.base && !d.jeton && !pasEncoreSortie(d); }).forEach(k => ids.add(k));
+  return trierCartes([...ids]).map(id => {
+    const b = CONFIG.cartes[id], v = L.cartes && L.cartes[id] ? {...L.cartes[id], image:b.image, imageHD:b.imageHD} : b;
+    const av = instantaneCarte(b), ap = instantaneCarte(v);
+    if(CONFIG.cartes[id].type==="arme"){ av._regles = rAvant; ap._regles = rApres; }
+    return {id, avant:av, apres:ap, lignes:""};
+  });
+}
+async function envoyerNoteLot(){
+  const L = lotEdite(); if(!L) return;
+  if(!L.bascule) return erreur("Choisissez d’abord la date de bascule du lot.");
+  const cartes = cartesNoteLot(L);
+  if(!cartes.length && !refonteEquipements(L)) return erreur("Le lot ne contient encore aucune carte modifiée.");
+  const E = {titre:titreNoteLot(L), texte:texteNoteLot(L), titre_en:(L.note && L.note.titre) ? "" : titreNoteLotEn(L), texte_en:(L.note && L.note.texte) ? "" : texteNoteLotEn(L)};
+  // Textes par carte retouchés à la main dans « Notes de mise à jour » : gardés
+  if(L.noteId){
+    try { const c = sbc(); const r = c ? await c.from("notes_maj").select("*").eq("id", L.noteId) : null; const ex = r && !r.error && r.data && r.data[0];
+      if(ex){ (ex.cartes || []).forEach(x => { const m = cartes.find(y => y.id===x.id); if(m && (x.lignes || "").trim()) m.lignes = x.lignes; });
+        if(ex.titre===titreNoteLot(L) && ex.titre_en) E.titre_en = ex.titre_en; if(ex.texte===texteNoteLot(L) && ex.texte_en) E.texte_en = ex.texte_en; } else L.noteId = null; } catch(e) {}
+  }
+  erreur("Programmation de la note…");
+  try {
+    const errTrad = await completerAnglais(E, [["titre", "titre_en"], ["texte", "texte_en"]]);
+    const id = await rpc("admin_maj_note", {p:{id:L.noteId ?? null, version:"", titre:E.titre, texte:E.texte, titre_en:E.titre_en || "", texte_en:E.texte_en || "", publie:true, publie_le:L.bascule, cartes}});
+    L.noteId = id; L.noteEnvoyee = Date.now(); sauver();
+    adm.notes = null; SOC.notes = null;
+    erreur(`Note programmée : visible des joueurs à partir du ${dateLot(L)}.${errTrad ? ` (Sans version anglaise : ${errTrad}.)` : ""}`);
+  } catch(e) { erreur(/publie_le|column|function/i.test(e.message) ? "Exécutez d’abord le script supabase-equilibrage-programme.sql dans Supabase (SQL Editor, puis Run)." : e.message); }
+  renderAdmin();
+}
+function actionLot(act, id){
+  if(act==="lot-nouveau"){
+    const k = idUnique("lot"); CONFIG.lots = CONFIG.lots || {};
+    CONFIG.lots[k] = {nom:"", bascule:null, cartes:{}, regles:{}, note:{}, cree:Date.now(), modifie:Date.now()};
+    adm.lot = k; sauver(); renderAdmin();
+    const c = document.querySelector(`[data-chemin="lots.${k}.nom"]`); if(c) c.focus();
+    return true;
+  }
+  if(act==="lot-supprimer"){
+    const L = lotsConfig()[id]; if(!L) return true;
+    if(!confirm(`Supprimer le lot « ${L.nom || "Sans nom"} » et ses ${cartesChangeesLot(L).length} carte(s) modifiée(s) ?${L.noteId ? " La note programmée restera dans « Notes de mise à jour » : supprimez-la là-bas si besoin." : ""}`)) return true;
+    delete CONFIG.lots[id]; if(adm.lot===id) adm.lot = ""; sauver(); appliquerConfig(); renderAdmin(); return true;
+  }
+  if(act==="lot-integrer"){
+    const L = lotsConfig()[id]; if(!L) return true;
+    if(!confirm(`Intégrer définitivement le lot « ${L.nom || "Sans nom"} » ? Ses cartes et ses règles remplacent les actuelles, et le lot disparaît.`)) return true;
+    for(const [cid, v] of Object.entries(L.cartes || {})){ const b = CONFIG.cartes[cid]; if(!b) continue; const n = copie(v); if(b.image) n.image = b.image; if(b.imageHD) n.imageHD = b.imageHD; CONFIG.cartes[cid] = n; }
+    Object.assign(CONFIG.regles, L.regles || {});
+    delete CONFIG.lots[id]; if(adm.lot===id) adm.lot = "";
+    sauver(); appliquerConfig(); erreur("Lot intégré. Exportez config.json pour publier."); renderAdmin(); return true;
+  }
+  if(act==="lot-carte-annuler"){
+    const L = lotEdite(); if(L && L.cartes && L.cartes[id]){ delete L.cartes[id]; L.modifie = Date.now(); sauver(); renderAdmin(); }
+    return true;
+  }
+  if(act==="lot-note-envoyer"){ envoyerNoteLot(); return true; }
+  return false;
+}
+document.addEventListener("change", e => {
+  const el = e.target; if(!el || !el.dataset || ui.ecran!=="admin") return;
+  if(el.matches("[data-lot-choix]")){ adm.lot = el.value; renderAdmin(); return; }
+  if(el.dataset.lotBascule){
+    const L = lotsConfig()[el.dataset.lotBascule]; if(!L) return;
+    const t = el.value ? new Date(el.value) : null;
+    L.bascule = t && !isNaN(t) ? t.toISOString() : null; L.modifie = Date.now();
+    sauver(); appliquerConfig(); renderAdmin(); return;
+  }
+  if(el.dataset.lotRefonte){
+    const L = lotsConfig()[el.dataset.lotRefonte]; if(!L) return;
+    L.regles = L.regles || {};
+    if(el.checked) L.regles.armesImmediat = false; else delete L.regles.armesImmediat;
+    L.modifie = Date.now(); sauver(); appliquerConfig(); renderAdmin();
+  }
+});
+// En-tête du formulaire d’une carte en mode lot
+function htmlTeteLot(id){
+  const L = lotEdite(); if(!L) return "";
+  const v = versionLot(L, id), change = cartesChangeesLot(L).includes(id);
+  return `<div class="bandeau-carte-lot">
+    <b>Version du ${esc(dateLotCourte(L))}</b> · lot « ${esc(L.nom || "Sans nom")} »
+    ${change ? `<button type="button" class="btn-discret" data-act="lot-carte-annuler" data-id="${esc(id)}">Annuler les modifications de cette carte</button>` : `<span class="aide">Identique à la carte actuelle.</span>`}
+  </div>`;
+}
+// Aperçu en mode lot : la carte actuelle et la future, côte à côte
+function htmlApercuLot(id){
+  const L = lotEdite(), d = CONFIG.cartes[id];
+  const ap = {...(versionLot(L, id) || sansImages(d)), _regles:reglesLot(L)};
+  return `<div class="apercu-lot">
+    <div><span class="etiquette-apercu">Actuelle</span>${htmlCarteInstantane(id, {...instantaneCarte(d), _regles:CONFIG.regles}, 150)}</div>
+    <div><span class="etiquette-apercu futur">${esc(dateLotCourte(L))}</span>${htmlCarteInstantane(id, ap, 220)}</div>
+  </div>`;
+}
+document.addEventListener("toggle", e => { if(e.target && e.target.classList && e.target.classList.contains("note-lot")) adm.noteLotOuverte = e.target.open; }, true);
+
 function fusionner(obj){
   const d = copie(DEFAUT);
   if(!obj || typeof obj!=="object" || !obj.cartes || !obj.factions) return d;
@@ -4464,6 +4729,7 @@ function fusionner(obj){
           traductions:(obj.traductions && typeof obj.traductions==="object") ? copie(obj.traductions) : {},
           apparencePaquets:(obj.apparencePaquets && typeof obj.apparencePaquets==="object") ? copie(obj.apparencePaquets) : {},
           dosCarte:(obj.dosCarte && typeof obj.dosCarte==="object") ? copie(obj.dosCarte) : {},
+          lots:(obj.lots && typeof obj.lots==="object") ? copie(obj.lots) : {},
           credits:{musiques:(obj.credits && Array.isArray(obj.credits.musiques)) ? copie(obj.credits.musiques) : copie(d.credits.musiques)},
           don:(obj.don && typeof obj.don==="object") ? copie(obj.don) : copie(d.don),
           beta:(obj.beta && typeof obj.beta==="object") ? copie(obj.beta) : {},
@@ -4512,7 +4778,7 @@ function encre(hex){
 var REGLES_BASE = null;   // règles du jeu ; REGLES peut être modifié le temps d’une partie dans un monde
 function appliquerConfig(cfg){
   const c = cfg || CONFIG;
-  CARTES = c.cartes; FACTIONS = c.factions; MOTS = c.mots; TERMES = c.termes; REGLES = c.regles; REGLES_BASE = c.regles; HEROS = c.heros || {};
+  CARTES = c.cartes; FACTIONS = c.factions; MOTS = c.mots; TERMES = c.termes; REGLES = c.regles; HEROS = c.heros || {}; appliquerLots(c); REGLES_BASE = REGLES;
   try { ajouterSonsPantheons(); } catch(e) {}   // (au tout premier chargement, la liste des sons n’existe pas encore)
   if(c===CONFIG && typeof majTraductionsConfig==="function") majTraductionsConfig();
   const css = Object.entries(FACTIONS).map(([k,f]) => `.f-${k}{--fc:${f.couleur};--fci:${encre(f.couleur)}}`).join("\n");
@@ -4554,17 +4820,17 @@ function decrireFR(e){
 }
 // Texte d’un équipement selon les réglages (par défaut : puissance immédiate et bonus permanent attaque + PV)
 function texteArme(d, html){
-  const b = d.bonus || 0, pu = html ? icone("puissance") : " puissance";
+  const b = d.bonus || 0, bv = d.bonusVie ?? b, pu = html ? icone("puissance") : " puissance";
   if(html){
-    // Symboles : la puissance immédiate et l’équipement (+X/+X)
-    const eq = REGLES.armesPermanentes ? (REGLES.armesVie ? `+${b}/+${b}` : `+${b}`) : `+${b} (${d.durabilite}×)`;
+    // Symboles : la puissance immédiate et l’équipement (+X/+Y)
+    const eq = REGLES.armesPermanentes ? (REGLES.armesVie ? `+${b}/+${bv}` : `+${b}`) : `+${b} (${d.durabilite}×)`;
     const parts = [];
     if(REGLES.armesImmediat || REGLES.armesHeros) parts.push(`+${b}${pu}`);
     parts.push(`${icone("equipement")}\u00a0${eq}`);
     return parts.map(x => `<span class="effet-part">${x}</span>`).join(" ");
   }
   const equipe = REGLES.armesPermanentes
-    ? (REGLES.armesVie ? `Équipe une créature : +${b}/+${b}.` : `Équipe une créature : +${b} attaque.`)
+    ? (REGLES.armesVie ? `Équipe une créature : +${b}/+${bv}.` : `Équipe une créature : +${b} attaque.`)
     : `Équipe une créature : +${b} attaque, ${d.durabilite} attaques.`;
   if(REGLES.armesImmediat) return html ? `<span class="effet-part">+${b}${pu}</span><br>${equipe}` : `+${b}${pu}. ${equipe}`;
   if(REGLES.armesHeros) return `${equipe} Sans créature : +${b}${pu}${html ? "" : "."}`;
@@ -5062,7 +5328,7 @@ function jouer(id, opts={}){
     if(cible.arme) j.defausse.push({uid:cible.arme.uid, id:cible.arme.id, v:cible.arme.v});
     cible.arme = {uid:c.uid, id:c.id, v:c.v, dur:d.durabilite};
     if(S.monde==="svartalfheim"){ cible.atk += 1; cible.vieMax += 1; log(`Forges des nains : ${def(cible).nom} gagne +1/+1.`); }
-    if(REGLES.armesVie){ cible.vieMax += d.bonus || 0; }                         // l’équipement renforce aussi la créature
+    if(REGLES.armesVie){ cible.vieMax += (d.bonusVie ?? d.bonus) || 0; }                         // l’équipement renforce aussi la créature
     if(REGLES.armesImmediat){ j.combat += d.bonus || 0; fxEvt({t:"puissance", j:i, v:d.bonus || 0, src:c.uid}); }   // et donne sa valeur en puissance ce tour-ci
     fxEvt({t:"arme", j:i, src:c.uid, cible:cible.uid});
     log(`${j.nom} équipe ${def(cible).nom} de ${d.nom}.`);
@@ -6933,7 +7199,7 @@ function htmlCarte(c, o={}){
   const stats = d.type==="creature"
     ? `<span class="atk" title="Attaque">${d.attaque}</span><span class="pv" title="Points de vie">${d.vie}</span>`
     : d.type==="arme"
-      ? `<span class="atk" title="Bonus d’attaque">+${d.bonus}</span>${REGLES.armesPermanentes ? (REGLES.armesVie ? `<span class="pv" title="Bonus de PV">+${d.bonus}</span>` : "") : `<span class="dur" title="Nombre d’attaques">${d.durabilite}</span>`}` : "";
+      ? `<span class="atk" title="Bonus d’attaque">+${d.bonus}</span>${REGLES.armesPermanentes ? (REGLES.armesVie ? `<span class="pv" title="Bonus de PV">+${d.bonusVie ?? d.bonus}</span>` : "") : `<span class="dur" title="Nombre d’attaques">${d.durabilite}</span>`}` : "";
   const act = (o.act ? `data-act="${o.act}" data-id="${o.id ?? c.uid}"` : "") + (c.uid ? ` data-uid="${c.uid}"` : "");
   const srcImg = imageAffichee(d, c, o.hd);
   return `<button type="button" class="carte f-${f} r-${d.rarete || "base"} ${classesVariante(c)} ${o.classes || ""}" ${act} ${o.style ? `style="${o.style}"` : ""}>
@@ -6955,7 +7221,7 @@ function htmlCrea(c, act, classes){
   if(aMot(c,"ethere") && !c.revele) puces.push(puce("ethere"));
   if(c.arme){ const da = CARTES[c.arme.id], b = da.bonus || 0;
     puces.push(REGLES.armesPermanentes
-      ? `<span class="puce" data-aide="carte" data-titre="${esc(da.nom)}" data-texte="+${b} attaque${REGLES.armesVie ? ` et +${b} PV` : ""}, tant qu’elle reste en vie.">⚔\u00a0+${b}</span>`
+      ? `<span class="puce" data-aide="carte" data-titre="${esc(da.nom)}" data-texte="+${b} attaque${REGLES.armesVie ? ` et +${da.bonusVie ?? b} PV` : ""}, tant qu’elle reste en vie.">⚔\u00a0+${b}</span>`
       : `<span class="puce" data-aide="carte" data-titre="${esc(da.nom)}" data-texte="+${b} attaque, encore ${c.arme.dur} attaque${c.arme.dur>1 ? "s" : ""}.">⚔\u00a0${c.arme.dur}</span>`); }
   const detail = texteCarte(d).join(" ").replace(/"/g,"");
   return `<button type="button" class="crea f-${f} r-${d.rarete || "base"} ${classesVariante(c)} ${classes}" data-act="${act}" data-id="${c.uid}" data-aide="carte" data-titre="${esc(d.nom)}" data-texte="${esc(detail)}">
@@ -7564,7 +7830,7 @@ function trierCartes(ids){
 }
 function listeCartes(ids){
   const item = id => `<li><button type="button" class="adm-item f-${CARTES[id].faction || "neutre"} ${id===adm.sel ? "actif" : ""}" data-act="carte-sel" data-id="${id}">
-    <span class="pastille"></span><span class="type-adm t-${CARTES[id].type}" aria-hidden="true">${ICONE_TYPE_ADM[CARTES[id].type] || "·"}</span><span>${esc(CARTES[id].nom)}${saisonVerrouillee(CARTES[id]) ? ` <small class="adm-a-venir adm-saison" title="Dans les paquets à partir du ${esc(CARTES[id].saisonFin)}">saison</small>` : ""}${pasEncoreSortie(CARTES[id]) ? ` <small class="adm-a-venir" title="Visible à partir du ${esc(CARTES[id].sortie)}">à venir</small>` : ""}</span>${badgeEcartAdm(CARTES[id])}<span class="adm-item-info" title="Prix en or">${CARTES[id].prix ?? "–"}</span></button></li>`;
+    <span class="pastille"></span><span class="type-adm t-${CARTES[id].type}" aria-hidden="true">${ICONE_TYPE_ADM[CARTES[id].type] || "·"}</span><span>${esc(CARTES[id].nom)}${saisonVerrouillee(CARTES[id]) ? ` <small class="adm-a-venir adm-saison" title="Dans les paquets à partir du ${esc(CARTES[id].saisonFin)}">saison</small>` : ""}${pasEncoreSortie(CARTES[id]) ? ` <small class="adm-a-venir" title="Visible à partir du ${esc(CARTES[id].sortie)}">à venir</small>` : ""}</span>${lotEdite() && cartesChangeesLot(lotEdite()).includes(id) ? ` <small class="badge-lot" title="Modifiée dans le lot">lot</small>` : ""}${lotEdite() ? badgeEcartAdm(versionLot(lotEdite(), id) || CONFIG.cartes[id] || CARTES[id], reglesLot(lotEdite())) : badgeEcartAdm(CARTES[id])}<span class="adm-item-info" title="Prix en or">${(lotEdite() && versionLot(lotEdite(), id) ? versionLot(lotEdite(), id).prix : CARTES[id].prix) ?? "–"}</span></button></li>`;
   if(adm.tri!=="faction") return ids.map(item).join("");
   let html = "", fCour = null, rCour = null;
   const compte = test => ids.filter(test).length;
@@ -7795,9 +8061,9 @@ document.addEventListener("keydown", e => {
   const b = document.querySelector(`.nav-carte-adm [data-id="${CSS.escape(cible)}"]`);
   if(b) b.click();
 });
-function badgeEcartAdm(d){
+function badgeEcartAdm(d, rg = REGLES){
   if(!avecBudgetAdm(d)) return "";
-  const e = valeurCarte(d).ecart, cl = Math.abs(e)<=0.5 ? "ok" : Math.abs(e)<=1.2 ? "proche" : e>0 ? "fort" : "faible";
+  const e = valeurCarte(d, rg).ecart, cl = Math.abs(e)<=0.5 ? "ok" : Math.abs(e)<=1.2 ? "proche" : e>0 ? "fort" : "faible";
   return `<span class="ecart-adm ${cl}" title="Écart valeur − budget">${signe1(e)}</span>`;
 }
 
@@ -7820,7 +8086,7 @@ function admCartes(){
   });
   const tries = trierCartes(ids);
   adm.ordre = tries;
-  return `${htmlStatsCartes()}<div class="adm-cartes">
+  return `${htmlStatsCartes()}${htmlBarreLots()}<div class="adm-cartes ${lotEdite() ? "en-mode-lot" : ""}">
     <div class="adm-liste">
       <div class="adm-outils">
         <input type="search" placeholder="Rechercher une carte" aria-label="Rechercher une carte" value="${esc(adm.recherche)}" data-adm="recherche">
@@ -7842,18 +8108,19 @@ function admCartes(){
       <ul class="adm-items">${listeCartes(tries)}</ul>
     </div>
     <div class="adm-form">${adm.sel ? formCarte(adm.sel) : "<p>Aucune carte. Créez-en une.</p>"}</div>
-    <div class="adm-apercu"><h2>Aperçu</h2>${adm.sel ? htmlCarte({id:adm.sel, uid:"apercu"}) : ""}</div>
+    <div class="adm-apercu"><h2>Aperçu</h2>${adm.sel ? (lotEdite() && CONFIG.cartes[adm.sel] ? htmlApercuLot(adm.sel) : htmlCarte({id:adm.sel, uid:"apercu"})) : ""}</div>
   </div>`;
 }
 
 function formCarte(id){
-  const d = CARTES[id], p = `cartes.${id}`;
+  const LOT = lotEdite() && CONFIG.cartes[id] ? lotEdite() : null, RG = LOT ? reglesLot(LOT) : REGLES;
+  const d = LOT ? (versionLot(LOT, id) || CONFIG.cartes[id]) : CARTES[id], p = LOT ? `lots.${adm.lot}.cartes.${id}` : `cartes.${id}`;
   const cat = d.depart ? "depart" : d.base ? "base" : d.jeton ? "jeton" : "marche";
   const creatures = Object.entries(CARTES).filter(([,c]) => c.type==="creature").map(([k,c]) => [k,c.nom]);
   const blocs = (BLOCS_PAR_TYPE[d.type] || []).map(cle => {
     const e = d[cle] || {}, pc = `${p}.${cle}`, rempli = Object.keys(e).length>0;
     const ouvert = rempli || adm.ouverts.has(id+"."+cle);
-    const choixCombo = cle==="allie" ? `<div class="champs" style="margin-top:10px">${champSelect("Faction à jouer pour déclencher le combo", `cartes.${id}.comboFaction`, d.comboFaction || "",
+    const choixCombo = cle==="allie" ? `<div class="champs" style="margin-top:10px">${champSelect("Faction à jouer pour déclencher le combo", `${p}.comboFaction`, d.comboFaction || "",
       [["", d.faction && FACTIONS[d.faction] ? `Sa propre faction (${FACTIONS[d.faction].nom})` : "Aucune (carte neutre : choisissez une faction)"], ...Object.entries(FACTIONS).filter(([k]) => k!==d.faction).map(([k,f]) => [k, f.nom])])}</div>` : "";
     return `<details class="effet" data-bloc="${id}.${cle}" ${ouvert ? "open" : ""}>
       <summary>${BLOCS[cle]}<span>${rempli ? esc(decrireFR(e)) : "Aucun effet"}</span></summary>${choixCombo}
@@ -7866,17 +8133,20 @@ function formCarte(id){
       </div></details>`;
   }).join("");
   return `<div class="tete-form-adm"><h2>${esc(d.nom)}</h2>${htmlNavCarte(id)}</div>
+    ${htmlTeteLot(id)}
     <div class="champs">
       ${champTexte("Nom", p+".nom", d.nom)}
-      ${champSelect("Type", p+".type", d.type, [["creature","Créature"],["sort","Sort"],["arme","Arme"]])}
-      ${champSelect("Faction", p+".faction", d.faction || "", [["","Aucune"], ...Object.entries(FACTIONS).map(([k,f]) => [k,f.nom])])}
-      ${champSelect("Catégorie", "cat:"+id, cat, [["marche","Achetable au marché"],["depart","Deck de départ"],["base","Carte de base"],["jeton","Jeton (invoqué seulement)"]])}
-      ${champSelect("Rareté", p+".rarete", d.rarete || "commune", RARETES)}
+      ${LOT ? "" : champSelect("Type", p+".type", d.type, [["creature","Créature"],["sort","Sort"],["arme","Arme"]])}
+      ${LOT ? "" : champSelect("Faction", p+".faction", d.faction || "", [["","Aucune"], ...Object.entries(FACTIONS).map(([k,f]) => [k,f.nom])])}
+      ${LOT ? "" : champSelect("Catégorie", "cat:"+id, cat, [["marche","Achetable au marché"],["depart","Deck de départ"],["base","Carte de base"],["jeton","Jeton (invoqué seulement)"]])}
+      ${LOT ? `<div class="champ"><span>Rareté</span><b class="valeur-fixe">${esc((RARETES.find(r => r[0]===(d.rarete || "commune")) || ["", d.rarete])[1])}</b></div>` : champSelect("Rareté", p+".rarete", d.rarete || "commune", RARETES)}
       ${champNombre("Prix en or", p+".prix", d.prix ?? 0)}
       ${d.type==="creature" ? champNombre("Attaque", p+".attaque", d.attaque ?? 0) + champNombre("Points de vie", p+".vie", d.vie ?? 1) : ""}
-      ${d.type==="arme" ? champNombre(REGLES.armesPermanentes ? "Bonus (puissance, attaque et PV)" : "Bonus d’attaque", p+".bonus", d.bonus ?? 0) + (REGLES.armesPermanentes ? "" : champNombre("Nombre d’attaques", p+".durabilite", d.durabilite ?? 1)) : ""}
+      ${d.type==="arme" ? (RG.armesPermanentes && RG.armesVie
+          ? champNombre(RG.armesImmediat ? "Bonus d’attaque (et puissance immédiate)" : "Bonus d’attaque (et puissance sans créature)", p+".bonus", d.bonus ?? 0) + champNombre("Bonus de PV", p+".bonusVie", d.bonusVie ?? d.bonus ?? 0)
+          : champNombre(RG.armesPermanentes ? "Bonus (puissance et attaque)" : "Bonus d’attaque", p+".bonus", d.bonus ?? 0)) + (RG.armesPermanentes ? "" : champNombre("Nombre d’attaques", p+".durabilite", d.durabilite ?? 1)) : ""}
     </div>
-    <fieldset data-depot="${id}"><legend>Illustration</legend>
+    ${LOT ? "" : `<fieldset data-depot="${id}"><legend>Illustration</legend>
       ${d.image ? `<img class="adm-illu" src="${d.image}" alt="Illustration de ${esc(d.nom)}">` : `<p class="aide">Aucune image pour cette carte.</p>`}
       <input type="file" accept="image/*" data-image="${id}" hidden>
       <div class="adm-actions">
@@ -7885,19 +8155,19 @@ function formCarte(id){
         ${d.image ? `<button type="button" class="btn second" data-act="image-suppr" data-id="${id}">Retirer l’image</button>` : ""}
       </div>
       <p class="aide">Depuis un site : clic droit sur l’image, « Copier l’image », puis Ctrl+V (Cmd+V sur Mac) sur cette page. Vous pouvez aussi glisser un fichier dans ce cadre. Format conseillé : 896 × 1152 pixels (portrait). Une image d’un autre format est recadrée automatiquement. ${ASSETS ? "Les images sont enregistrées sur le serveur du jeu." : "Les images sont enregistrées dans ce navigateur."}</p>
-    </fieldset>
-    ${htmlAdminDevotion(id)}
-    ${htmlAdminVariantes(id)}
-    ${htmlValeurCarte(d) ? `<fieldset class="budget-carte"><legend>Budget</legend>${htmlValeurCarte(d)}</fieldset>` : ""}
+    </fieldset>`}
+    ${LOT ? "" : htmlAdminDevotion(id)}
+    ${LOT ? "" : htmlAdminVariantes(id)}
+    ${htmlValeurCarte(d, RG) ? `<fieldset class="budget-carte"><legend>Budget${LOT ? " (règles du lot)" : ""}</legend>${htmlValeurCarte(d, RG)}</fieldset>` : ""}
     ${d.type==="creature" ? `<fieldset><legend>Mots-clés</legend><div class="mots">${Object.entries(MOTS).map(([k,l]) =>
-      `<label title="${esc(AIDE_MOTS[k] || "")}"><input type="checkbox" data-mot="${k}" data-carte="${id}" ${(d.mots || []).includes(k) ? "checked" : ""}> ${esc(l)}</label>`).join("")}</div></fieldset>` : ""}
+      `<label title="${esc(AIDE_MOTS[k] || "")}"><input type="checkbox" data-mot="${k}" data-carte="${id}" ${LOT ? `data-lot="${esc(adm.lot)}"` : ""} ${(d.mots || []).includes(k) ? "checked" : ""}> ${esc(l)}</label>`).join("")}</div></fieldset>` : ""}
     ${blocs}
-    <div class="adm-actions">
+    ${LOT ? "" : `<div class="adm-actions">
       <button type="button" class="btn second" data-act="carte-dupliquer" data-id="${id}">Dupliquer</button>
       ${adm.suppr===id
         ? `<button type="button" class="btn danger" data-act="carte-suppr-ok" data-id="${id}">Confirmer la suppression</button><button type="button" class="btn second" data-act="carte-suppr-non">Annuler</button>`
         : `<button type="button" class="btn second" data-act="carte-suppr" data-id="${id}">Supprimer</button>`}
-    </div>`;
+    </div>`}`;
 }
 
 function admRegles(){
@@ -8060,6 +8330,7 @@ function nettoyerCarte(c){
 }
 
 function majChemin(chemin, brut, nombre){
+  if(chemin.startsWith("lots.")) materialiserLot(chemin);
   if(chemin.startsWith("odyssees.")) materialiserOdyssee(chemin);
   if(chemin.startsWith("cat:")){
     const c = CARTES[chemin.slice(4)];
@@ -8093,6 +8364,7 @@ function majChemin(chemin, brut, nombre){
       }
       nettoyerCarte(c);
     }
+    if(parts[0]==="lots") apresMajLot(parts);
   }
   sauver(); appliquerConfig();
 }
@@ -8148,13 +8420,13 @@ function saisonApercu(date){
 }
 function lancerApercu(date){
   if(!dateValide(date)) return erreur("Choisissez une date.");
-  APERCU.date = date; adm.apercuDate = date;
+  APERCU.date = date; adm.apercuDate = date; appliquerConfig();
   if(!("saisonReelle" in PROG)) PROG.saisonReelle = PROG.saison;
   PROG.saison = saisonApercu(date);
   ui.ecran = "jeu"; S = null; render(); majBandeauApercu();
 }
 function quitterApercu(){
-  APERCU.date = null;
+  APERCU.date = null; appliquerConfig();
   PROG.saisonArchive = null; PROG.vueSaisons = false; PROG.toutesSaisons = null;
   if("saisonReelle" in PROG){ PROG.saison = PROG.saisonReelle; delete PROG.saisonReelle; }
   majBandeauApercu();
@@ -8180,6 +8452,7 @@ function actionAdmin(act, id, el){
   if(act.startsWith("pauto-")){ actionCadeauxAuto(act, id); return; }
   if(act.startsWith("offre-")){ actionBoutiquePayante(act, id); return; }
   if(act.startsWith("plan-")){ actionPlanning(act, id); return; }
+  if(act.startsWith("lot-") && actionLot(act, id)) return;
   if(act.startsWith("msg-") || act.startsWith("note-")){ actionCommunication(act, id); return; }
   if(act==="devotion-creer"){ const [b, f] = String(id).split("|"); creerVersionDevotion(b, f); return; }
   if(act==="son"){ basculerSon(); return renderAdmin(); }
@@ -8437,7 +8710,8 @@ document.addEventListener("change", e => {
   if(el.type==="color" && el.dataset.chemin){ majChemin(el.dataset.chemin, el.value, false); renderAdmin(); }
   if(el.type==="file" && el.dataset.image && el.files && el.files[0]) chargerImage(el.dataset.image, el.files[0]);
   if(el.type==="checkbox" && el.dataset.mot){
-    const c = CARTES[el.dataset.carte];
+    const c = el.dataset.lot ? carteLot(el.dataset.lot, el.dataset.carte) : CARTES[el.dataset.carte];
+    if(el.dataset.lot && lotsConfig()[el.dataset.lot]) lotsConfig()[el.dataset.lot].modifie = Date.now();
     const mots = new Set(c.mots || []);
     el.checked ? mots.add(el.dataset.mot) : mots.delete(el.dataset.mot);
     c.mots = [...mots]; if(!c.mots.length) delete c.mots;
@@ -9814,7 +10088,7 @@ function htmlCarteOuverte(d, id, vid){
   const img = imageAffichee(d, {v:vid}, true), sym = f!=="neutre" ? FACTIONS[f].sym : "";
   const lignes = lignesHTML(d);
   const stats = d.type==="creature" ? `<span class="z-atk" title="Attaque">${d.attaque}</span><span class="z-pv" title="Points de vie">${d.vie}</span>`
-    : d.type==="arme" ? `<span class="z-atk" title="Bonus d’attaque">+${d.bonus}</span>${REGLES.armesPermanentes ? (REGLES.armesVie ? `<span class="z-pv" title="Bonus de PV">+${d.bonus}</span>` : "") : `<span class="z-dur" title="Nombre d’attaques">${d.durabilite}</span>`}` : "";
+    : d.type==="arme" ? `<span class="z-atk" title="Bonus d’attaque">+${d.bonus}</span>${REGLES.armesPermanentes ? (REGLES.armesVie ? `<span class="z-pv" title="Bonus de PV">+${d.bonusVie ?? d.bonus}</span>` : "") : `<span class="z-dur" title="Nombre d’attaques">${d.durabilite}</span>`}` : "";
   return `<div class="carte-ouverte f-${f} r-${d.rarete || "base"} ${classesVariante({v:vid})}">
     <div class="z-illu ${img ? "" : "sans-image"}" data-sym="${sym}">${img ? `<img src="${img}" alt="Illustration de ${esc(d.nom)}">` : ""}</div>
     <div class="z-texte">
@@ -11055,8 +11329,13 @@ function messageScriptManquant(msg){
   return script ? `Il manque la fonction « ${nom} » sur le serveur : exécutez ${script} dans Supabase (SQL Editor, puis Run). Détail : ${t}`
                 : `Une fonction manque sur le serveur. Détail : ${t}`;
 }
+// Période « Saison en cours » : depuis le premier jour de la saison (à la journée près)
+const saisonStats = () => PROG.saison && !PROG.saison.a_venir && !PROG.saison.passee ? PROG.saison : null;
+const joursSaisonStats = () => { const s = saisonStats(); return s ? Math.max(1, Math.ceil((Date.now() - Date.parse(s.debut + "T00:00:00")) / 864e5)) : 30; };
 async function chargerAdminStats(){
-  const jours = (PROG.adminStats && PROG.adminStats.jours) || 30;
+  if(PROG.adminStats && PROG.adminStats.periode==="saison" && !saisonStats()) PROG.adminStats.periode = null;
+  const choisis = (PROG.adminStats && PROG.adminStats.jours) || 30;
+  const jours = PROG.adminStats && PROG.adminStats.periode==="saison" ? joursSaisonStats() : choisis;
   try {
     const [resume, joueurs, heros, cartes] = await Promise.all([
       rpc("admin_resume"), rpc("admin_joueurs"),
@@ -11067,9 +11346,9 @@ async function chargerAdminStats(){
           return rpc(f, p);   // ancien serveur, sans le filtre des simulations
         });
         return [essai("admin_stats_heros", {p_jours:jours}), essai("admin_stats_cartes", {p_jours:jours})]; })()]);
-    PROG.adminStats = {...(PROG.adminStats || {}), resume, joueurs, heros, cartes, jours, quand:Date.now(), erreur:null};
+    PROG.adminStats = {...(PROG.adminStats || {}), resume, joueurs, heros, cartes, jours:choisis, quand:Date.now(), erreur:null};
   } catch(e) {
-    PROG.adminStats = {...(PROG.adminStats || {}), jours, erreur:messageScriptManquant(e.message)};
+    PROG.adminStats = {...(PROG.adminStats || {}), jours:choisis, erreur:messageScriptManquant(e.message)};
   }
   if(ui.ecran==="admin" && String(adm.onglet).startsWith("stats")) renderAdmin();
 }
@@ -11083,6 +11362,22 @@ function ilYa(date){
 }
 const nomJoueur = j => j.pseudo || j.email || "Invité " + String(j.id).slice(0, 6);
 function trier(liste, cle, sens){ return [...liste].sort((a,b) => { const x = a[cle] ?? -Infinity, y = b[cle] ?? -Infinity; return (x>y ? 1 : x<y ? -1 : 0) * sens; }); }
+function htmlStatsDieux(A, facs, couleurTaux){
+  const D = A.heros && A.heros.dieux;
+  if(!Array.isArray(D)) return `<p class="aide">Pour les statistiques de chaque dieu (les 3 versions de chaque panthéon), exécutez le script supabase-equilibrage-programme.sql dans Supabase.</p>`;
+  const [s1, s2] = seuilsDevotion(), etiquette = ["moins de " + s1 + " cartes", s1 + " cartes ou plus", s2 + " cartes"];
+  const dd = A.heros.duels_dieux || [];
+  const lignes = facs.flatMap(f => [0, 1, 2].map(pal => {
+    const x = D.find(y => y.heros===f && Number(y.palier)===pal) || {parties:0, victoires:0}, t = x.parties ? x.victoires/x.parties : null;
+    return `<tr class="${pal===0 ? "debut-pantheon" : ""}"><td><span class="pastille f-${f}"></span> <b>${esc(heroDe({heros:f, palier:pal}).nom)}</b> <span class="aide">${esc(FACTIONS[f].nom)} · ${etiquette[pal]}</span></td>
+      <td>${nf(x.parties)}</td><td>${nf(x.victoires)}</td><td class="${x.parties>=20 ? couleurTaux(t) : ""}">${pct(x.victoires, x.parties)}</td><td>${x.tours!=null ? Number(x.tours).toLocaleString(LOC()) : "–"}</td>
+      ${facs.map(g => { const d = dd.find(y => y.heros===f && Number(y.palier)===pal && y.contre===g); const u = d && d.parties ? d.victoires/d.parties : null;
+        return `<td class="${d && d.parties>=10 ? couleurTaux(u) : ""}">${d ? `${pct(d.victoires, d.parties)} <span class="aide">(${d.parties})</span>` : "–"}</td>`; }).join("")}</tr>`;
+  })).join("");
+  return `<h3>Par dieu (les 3 divinités de chaque panthéon)</h3>
+    <p class="aide">Le dieu d’une partie dépend de la Dévotion du deck : nombre de cartes du panthéon. Les couleurs ne s’affichent qu’à partir de 20 parties (10 pour un duel).</p>
+    <div class="tableau-defile"><table class="tableau stats-dieux"><thead><tr><th>Dieu</th><th>Parties</th><th>Victoires</th><th>Taux</th><th>Tours moyens</th>${facs.map(g => `<th>contre ${esc(FACTIONS[g].nom)}</th>`).join("")}</tr></thead><tbody>${lignes}</tbody></table></div>`;
+}
 function admStats(vueStats = "resume"){
   if(!PROG.actif || !PROG.pret) return `<div class="adm-page"><p>Les statistiques sont disponibles sur votre site GitHub.</p></div>`;
   const A = PROG.adminStats;
@@ -11095,16 +11390,17 @@ function admStats(vueStats = "resume"){
   const tri = A.tri || {cle:"derniere_vue", sens:-1}, triC = A.triCartes || {cle:"jouee", sens:-1};
   const th = (cle, l, quoi) => { const t = quoi==="c" ? triC : tri; return `<th><button type="button" class="tri ${t.cle===cle ? "actif" : ""}" data-act="stats-tri${quoi==="c" ? "-c" : ""}" data-id="${cle}">${l}${t.cle===cle ? (t.sens>0 ? " ▲" : " ▼") : ""}</button></th>`; };
   const joueurs = trier(visibles.map(j => ({...j, nom:nomJoueur(j), taux:j.parties ? j.victoires/j.parties : null})), tri.cle, tri.sens);
-  const facs = Object.keys(FACTIONS);
+  // « Saison en cours » : un panthéon dont aucune carte n’est encore sortie n’apparaît pas
+  const facs = Object.keys(FACTIONS).filter(f => A.periode!=="saison" || Object.values(CARTES).some(c => c.faction===f && !pasEncoreSortie(c)));
   const hs = Object.fromEntries((A.heros.heros || []).map(x => [x.heros, x]));
   const duel = (a, b) => (A.heros.duels || []).find(d => d.heros===a && d.contre===b);
   const couleurTaux = t => t==null ? "" : t>=0.6 ? "taux-haut" : t<=0.4 ? "taux-bas" : "";
   const facFiltre = A.facCartes || "toutes";
-  const cartes = trier(A.cartes.filter(c => CARTES[c.carte] && (facFiltre==="toutes" || CARTES[c.carte].faction===facFiltre))
+  const cartes = trier(A.cartes.filter(c => CARTES[c.carte] && (facFiltre==="toutes" || CARTES[c.carte].faction===facFiltre) && !(A.periode==="saison" && pasEncoreSortie(CARTES[c.carte])))
     .map(c => ({...c, nom:CARTES[c.carte].nom, rarete:CARTES[c.carte].rarete, prix:CARTES[c.carte].prix, taux:c.parties ? c.victoires/c.parties : null})), triC.cle, triC.sens);
   return `<div class="adm-page adm-stats">
     <div class="adm-actions" style="margin-top:0;align-items:center">
-      <label class="champ" style="flex-direction:row;align-items:center;gap:8px"><span>Période</span><select data-stats="jours">${[[7,"7 derniers jours"],[30,"30 derniers jours"],[365,"12 derniers mois"]].map(([v,l]) => `<option value="${v}" ${A.jours==v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+      <label class="champ" style="flex-direction:row;align-items:center;gap:8px"><span>Période</span><select data-stats="jours">${saisonStats() ? `<option value="saison" ${A.periode==="saison" ? "selected" : ""}>Saison en cours (depuis le ${new Date(saisonStats().debut + "T00:00:00").toLocaleDateString(LOC(), {day:"numeric", month:"long"})})</option>` : ""}${[[7,"7 derniers jours"],[30,"30 derniers jours"],[365,"12 derniers mois"]].map(([v,l]) => `<option value="${v}" ${A.periode!=="saison" && A.jours==v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
       <button type="button" class="btn second" data-act="stats-rafraichir">Actualiser</button>
 
       <span class="aide">Mis à jour ${ilYa(new Date(A.quand).toISOString())}. Actualisation automatique toutes les 30 secondes.</span>
@@ -11130,6 +11426,7 @@ ${vueStats==="heros" ? `    <h2>Héros</h2>
       ${facs.map(k => { const x = hs[k] || {parties:0, victoires:0}; const t = x.parties ? x.victoires/x.parties : null;
         return `<tr><td><span class="pastille f-${k}"></span> ${esc(heroDe({heros:k}).nom)}</td><td>${nf(x.parties)}</td><td>${nf(x.victoires)}</td><td class="${couleurTaux(t)}">${pct(x.victoires, x.parties)}</td><td>${x.tours!=null ? Number(x.tours).toLocaleString(LOC()) : "–"}</td></tr>`; }).join("")}
     </tbody></table></div>
+    ${htmlStatsDieux(A, facs, couleurTaux)}
     <h3>Duels (taux de victoire du héros en ligne contre celui en colonne)</h3>
     <div class="tableau-defile"><table class="tableau duels"><thead><tr><th></th>${facs.map(k => `<th>${esc(heroDe({heros:k}).nom)}</th>`).join("")}</tr></thead><tbody>
       ${facs.map(a => `<tr><th>${esc(heroDe({heros:a}).nom)}</th>${facs.map(b => { const d = duel(a, b); const t = d && d.parties ? d.victoires/d.parties : null;
@@ -11166,7 +11463,7 @@ document.addEventListener("input", e => {
 document.addEventListener("change", e => {
   const k = e.target.dataset && e.target.dataset.stats;
   if(!k || !PROG.adminStats) return;
-  if(k==="jours"){ PROG.adminStats.jours = Number(e.target.value); chargerAdminStats(); }
+  if(k==="jours"){ if(e.target.value==="saison") PROG.adminStats.periode = "saison"; else { PROG.adminStats.periode = null; PROG.adminStats.jours = Number(e.target.value); } chargerAdminStats(); }
   if(k==="fac"){ PROG.adminStats.facCartes = e.target.value; renderAdmin(); }
   if(k==="invites"){
     try { localStorage.setItem("stats-sans-invites", e.target.checked ? "1" : "0"); } catch(err) {}
@@ -11461,7 +11758,7 @@ function pageRegles(){
       <li>Quand deux créatures se battent, elles s’infligent leurs dégâts <b>en même temps</b>.</li>
       <li><b>Votre héros</b> attaque avec votre puissance. S’il frappe une créature, il subit sa <b>riposte</b> (l’attaque de la créature). S’il frappe le héros adverse, il ne subit rien.</li>
       <li><b>Pour viser le héros adverse, il faut d’abord détruire toutes ses créatures visibles.</b> Les créatures avec ${symMot("provocation")} Provocation doivent être visées en premier, et celles avec ${symMot("ethere")} Ethéré ne peuvent pas être visées tant qu’elles n’ont pas attaqué (elles ne protègent pas leur héros).</li>
-      <li>Un <b>équipement</b> donne immédiatement sa valeur en puissance à votre héros. Si vous avez une créature, vous l’équipez en plus : elle gagne autant d’attaque et de PV, tant qu’elle reste en vie. Sans créature, l’équipement reste donc utile.</li>
+      ${R.armesImmediat===false ? `<li>Un <b>équipement</b> équipe une de vos créatures : elle gagne son bonus d’attaque et de PV, tant qu’elle reste en vie. Sans créature, il donne son bonus d’attaque en puissance à votre héros.</li>` : `<li>Un <b>équipement</b> donne immédiatement sa valeur en puissance à votre héros. Si vous avez une créature, vous l’équipez en plus : elle gagne autant d’attaque et de PV, tant qu’elle reste en vie. Sans créature, l’équipement reste donc utile.</li>`}
       <li>Le plateau d’un joueur ne peut pas contenir plus de ${R.plateauMax} créatures. Une créature détruite part dans la défausse de son propriétaire.</li></ul>`],
     ["heros", "Les héros et leurs pouvoirs", `<p>Le pouvoir d’un héros se charge à chaque créature ennemie détruite. Après <b>${R.seuilPouvoir || 10} créatures ennemies</b>, il est prêt : cliquez sur votre médaillon pour l’activer. Il se recharge ensuite.</p>
       <p>Chaque panthéon a trois divinités, selon le nombre de cartes de ce panthéon dans votre deck (voir Dévotion) :</p>
@@ -14751,12 +15048,17 @@ async function chargerBoite(){
   if(avant!=null && SOC.boite && SOC.boite.non_lus > avant) jouerSon("notification");
 }
 async function chargerNotes(){
-  try { const c = sbc(); const r = c ? await c.from("notes_maj").select("*").eq("publie", true).order("cree", {ascending:false}).limit(30) : null; SOC.notes = r && !r.error ? r.data : null; }
+  try { const c = sbc(); const r = c ? await c.from("notes_maj").select("*").eq("publie", true).order("cree", {ascending:false}).limit(30) : null; SOC.notes = r && !r.error ? notesVisibles(r.data) : null; }
   catch(e) { SOC.notes = null; }
 }
 async function chargerDefis(){ try { SOC.defis = (await rpc("mes_defis")) || []; } catch(e) { SOC.defis = []; } majBanniereDefi(); }
 async function chargerSocial(){ await Promise.all([chargerAmis(), chargerBoite(), chargerNotes(), chargerDefis()]); }
-const notesNonLues = () => { if(!SOC.notes || !SOC.notes.length) return 0; let vu = 0; try { vu = Number(localStorage.getItem("notes-vues") || 0); } catch(e) {} return SOC.notes.filter(n => n.id>vu).length; };
+// Une note programmée n’apparaît qu’à sa date ; les plus récentes (par date de publication) en premier
+const dateNote = n => Date.parse(n.publie_le || n.cree) || 0;
+const notesVisibles = l => (l || []).filter(n => !n.publie_le || Date.parse(n.publie_le) <= Date.now()).sort((a, b) => dateNote(b) - dateNote(a));
+// Non lue : plus récente que la dernière lue, ou publiée (à sa date) depuis la dernière visite des Nouveautés
+const notesNonLues = () => { if(!SOC.notes || !SOC.notes.length) return 0; let vu = 0, le = 0; try { vu = Number(localStorage.getItem("notes-vues") || 0); le = Number(localStorage.getItem("notes-vues-le") || 0); } catch(e) {}
+  return SOC.notes.filter(n => n.id>vu || (n.publie_le && Date.parse(n.publie_le) > le)).length; };
 const demandesAmis = () => SOC.amis ? (SOC.amis.recues || []).length : 0;
 // Rafraîchissement : défis toutes les 8 secondes, le reste toutes les 40 secondes (hors partie)
 let tickSocial = 0;
@@ -14845,10 +15147,10 @@ function pageBoite(){
 function pageNouveautes(){
   const N = SOC.notes;
   if(!N){ chargerNotes().then(() => { if(ui.ecran==="nouveautes") renderProg(); }); return `${entete("Nouveautés")}<p class="attente">Chargement…</p>`; }
-  try { if(N.length) localStorage.setItem("notes-vues", String(Math.max(...N.map(n => n.id)))); } catch(e) {}
+  try { if(N.length) localStorage.setItem("notes-vues", String(Math.max(...N.map(n => n.id)))); localStorage.setItem("notes-vues-le", String(Date.now())); } catch(e) {}
   return `${entete("Nouveautés")}
     <div class="page-nouveautes">${N.length ? N.map(n => `<article class="note-maj">
-      <header>${n.version ? `<span class="version">${esc(n.version)}</span>` : ""}<h2>${esc(enLangue(n, "titre"))}</h2><span class="quand">${new Date(n.cree).toLocaleDateString(LOC(), {day:"numeric", month:"long", year:"numeric"})}</span></header>
+      <header>${n.version ? `<span class="version">${esc(n.version)}</span>` : ""}<h2>${esc(enLangue(n, "titre"))}</h2><span class="quand">${new Date(dateNote(n)).toLocaleDateString(LOC(), {day:"numeric", month:"long", year:"numeric"})}</span></header>
       <div class="corps-note">${enHtml(enLangue(n, "texte"))}</div>${htmlEquilibrage(n)}</article>`).join("") : `<p class="aide">Aucune note de mise à jour pour le moment.</p>`}</div>`;
 }
 document.addEventListener("toggle", e => {
@@ -14960,7 +15262,7 @@ function admMessages(){
   </div>`;
 }
 /* ===== Notes de mise à jour : cartes modifiées (avant / après) ===== */
-const CHAMPS_EQ = [["prix", "Prix", "Cost", -1], ["attaque", "Attaque", "Attack", 1], ["vie", "PV", "HP", 1], ["bonus", "Bonus", "Bonus", 1], ["durabilite", "Attaques", "Uses", 1]];
+const CHAMPS_EQ = [["prix", "Prix", "Cost", -1], ["attaque", "Attaque", "Attack", 1], ["vie", "PV", "HP", 1], ["bonus", "Bonus d’attaque", "Attack bonus", 1], ["bonusVie", "Bonus de PV", "HP bonus", 1], ["durabilite", "Attaques", "Uses", 1]];
 const BLOCS_EQ = [["effet", "Effet", "Effect"], ["conjuration", "Arrivée", "On arrival"], ["allie", "Combo", "Combo"], ["echo", "Écho", "Echo"], ["sacrifice", "Sacrifice", "Sacrifice"]];
 // Copie d’une carte pour l’annonce (sans les images stockées dans le navigateur, trop lourdes)
 function instantaneCarte(d){
@@ -14974,16 +15276,26 @@ function versionPubliee(id){
 }
 // Dessine une carte à partir de sa copie, sans toucher durablement aux cartes du jeu
 function htmlCarteInstantane(id, snap, w){
-  const vrai = CARTES[id];
-  CARTES[id] = Object.assign({}, vrai || {}, snap || {}, {image:(snap && snap.image) || (vrai && vrai.image), imageHD:(snap && snap.imageHD) || (vrai && vrai.imageHD)});
+  const vrai = CARTES[id], rVrai = REGLES;
+  // Copie complète (avec son type) : elle remplace la carte, pour qu’un mot-clé retiré n’y revienne pas
+  CARTES[id] = Object.assign({}, snap && snap.type ? {} : (vrai || {}), snap || {}, {image:(snap && snap.image) || (vrai && vrai.image), imageHD:(snap && snap.imageHD) || (vrai && vrai.imageHD)});
+  delete CARTES[id]._regles;
+  if(snap && snap._regles) REGLES = {...REGLES, ...snap._regles};
   try { return `<div class="eq-dessin" style="--w:${w}px">${htmlCarte({id})}</div>`; }
   catch(e) { return `<div class="eq-dessin vide" style="--w:${w}px"></div>`; }
-  finally { if(vrai) CARTES[id] = vrai; else delete CARTES[id]; }
+  finally { REGLES = rVrai; if(vrai) CARTES[id] = vrai; else delete CARTES[id]; }
 }
 const texteEffetEq = e => { try { return e && Object.keys(e).length ? decrireFR(e) : ""; } catch(x) { return ""; } };
 function differencesCarte(avant, apres){
   const en = LANGUE==="en", l = [];
   if(!avant) return [{t:en ? "New card" : "Nouvelle carte", s:"plus"}];
+  // Équipements : le bonus de PV vaut le bonus d’attaque s’il n’est pas précisé ; règle de la puissance immédiate
+  const norm = x => x && x.type==="arme" ? {...x, bonusVie:x.bonusVie ?? x.bonus} : x;
+  avant = norm(avant); apres = norm(apres);
+  if(avant.type==="arme" && avant._regles && apres._regles && avant._regles.armesImmediat!==apres._regles.armesImmediat)
+    l.push(apres._regles.armesImmediat===false
+      ? {t:en ? "No longer gives power when played: its bonus goes to the equipped creature" : "Ne donne plus de puissance en la jouant : son bonus va à la créature équipée", s:""}
+      : {t:en ? "Now also gives its bonus as power when played" : "Donne aussi son bonus en puissance en la jouant", s:""});
   for(const [k, fr, ang, sens] of CHAMPS_EQ){
     const a = avant[k], b = apres[k];
     if((a ?? null)===(b ?? null) || (a==null && b==null)) continue;
@@ -15108,9 +15420,10 @@ function admNotes(){
         <p class="aide">Vide : les joueurs anglophones voient le texte français. Nécessite le script supabase-langues.sql.</p></details>
       ${htmlEditeurEquilibrage(E)}
       <label class="case"><input type="checkbox" data-note="publie" ${E.publie ? "checked" : ""}> Publiée (visible des joueurs)</label>
+      <label class="champ date-note"><span>Publication programmée (laissez vide pour publier tout de suite)</span><input type="datetime-local" data-note="publie_local" value="${esc(E.publie_local ?? valeurLocale(E.publie_le))}"></label>
       <div class="adm-actions"><button type="button" class="btn" data-act="note-enregistrer">Enregistrer</button><button type="button" class="btn-discret" data-act="note-annuler">Annuler</button></div>
     </div>` : `<div class="adm-actions"><button type="button" class="btn" data-act="note-nouvelle">Nouvelle note</button></div>`}
-    <div class="liste-notes">${(adm.notes || []).map(n => `<div class="ligne-note"><span class="version">${esc(n.version || "–")}</span><b>${esc(n.titre)}</b><span class="aide">${new Date(n.cree).toLocaleDateString(LOC())} · ${n.publie ? "publiée" : "brouillon"}</span>
+    <div class="liste-notes">${(adm.notes || []).map(n => `<div class="ligne-note"><span class="version">${esc(n.version || "–")}</span><b>${esc(n.titre)}</b><span class="aide">${new Date(n.cree).toLocaleDateString(LOC())} · ${n.publie ? (n.publie_le && Date.parse(n.publie_le) > Date.now() ? `<b class="note-programmee">programmée pour le ${new Date(n.publie_le).toLocaleString(LOC(), {day:"numeric", month:"long", hour:"2-digit", minute:"2-digit"})}</b>` : "publiée") : "brouillon"}</span>
       <button type="button" class="btn-discret" data-act="note-modifier" data-id="${n.id}">Modifier</button><button type="button" class="btn-discret" data-act="note-supprimer" data-id="${n.id}">Supprimer</button></div>`).join("") || `<p class="aide">Aucune note.</p>`}</div>
   </div>`;
 }
@@ -15166,7 +15479,7 @@ function actionCommunication(act, id){
     case "note-annuler": adm.noteEdit = null; break;
     case "note-enregistrer": {
       const E = adm.noteEdit; if(!E || !(E.titre || "").trim()) return erreur("Donnez un titre à la note.");
-      completerAnglais(E, [["titre", "titre_en"], ["texte", "texte_en"]]).then(errTrad => { if(errTrad) erreur(`Note enregistrée sans version anglaise : ${errTrad}.`); return rpc("admin_maj_note", {p:{id:E.id ?? null, version:E.version, titre:E.titre, texte:E.texte, titre_en:E.titre_en || "", texte_en:E.texte_en || "", publie:!!E.publie, cartes:E.cartes || []}}); }).then(() => { adm.noteEdit = null; adm.notes = null; SOC.notes = null; erreur("Note enregistrée."); renderAdmin(); },
+      completerAnglais(E, [["titre", "titre_en"], ["texte", "texte_en"]]).then(errTrad => { if(errTrad) erreur(`Note enregistrée sans version anglaise : ${errTrad}.`); return rpc("admin_maj_note", {p:{id:E.id ?? null, version:E.version, titre:E.titre, texte:E.texte, titre_en:E.titre_en || "", texte_en:E.texte_en || "", publie:!!E.publie, cartes:E.cartes || [], publie_le:E.publie_local!==undefined ? (E.publie_local ? new Date(E.publie_local).toISOString() : null) : (E.publie_le || null)}}); }).then(() => { adm.noteEdit = null; adm.notes = null; SOC.notes = null; erreur("Note enregistrée."); renderAdmin(); },
         e => erreur(/function|does not exist|schema cache/i.test(e.message) ? "Exécutez d’abord le script supabase-social.sql dans Supabase." : e.message));
       return;
     }
@@ -15191,7 +15504,7 @@ function valeurEffet(e, notes){
   Object.keys(e).filter(k => !connus.has(k) && e[k]).forEach(k => notes.add(k));
   return v;
 }
-function valeurCarte(d){
+function valeurCarte(d, rg = REGLES){
   const notes = new Set(), detail = [];
   let v = 0;
   const ajout = (l, x) => { if(x){ v += x; detail.push(`${l} ${x.toFixed(2).replace(".", ",")}`); } };
@@ -15200,16 +15513,21 @@ function valeurCarte(d){
     ajout("attaque", (d.attaque || 0) * 0.6); ajout("vie", (d.vie || 0) * 0.25); ajout("mots-clés", (d.mots || []).reduce((s, m) => s + (m==="resistance" ? 1.5 : 0.5), 0));
     ajout("arrivée", valeurEffet(d.conjuration, notes));
   } else if(d.type==="arme"){
-    ajout("puissance", (d.bonus || 0) * 1); ajout("équipement (60 %)", (d.bonus || 0) * 0.85 * 0.6);
+    // Équipement : +attaque/+PV sur une créature (comptés comme ses stats, 60 % du temps) ;
+    // sans créature, le bonus d’attaque en puissance ; et la puissance immédiate si la règle la donne encore
+    const X = d.bonus || 0, Y = rg.armesVie ? (d.bonusVie ?? X) : 0;
+    if(rg.armesImmediat) ajout("puissance immédiate", X * 1);
+    ajout("équipement (60 %)", (X * 0.6 + Y * 0.25) * 0.6);
+    if(!rg.armesImmediat && rg.armesHeros) ajout("puissance sans créature (40 %)", X * 0.4);
   } else ajout("effet", valeurEffet(d.effet, notes));
   ajout("combo (60 %)", valeurEffet(d.allie, notes) * 0.6);
   if(d.echo) ajout("écho (50 %)", valeurEffet(d.echo, notes) * 0.5);
   const budget = 1.5 + 0.95 * (d.prix || 0) + (BONUS_RARETE[d.rarete || "commune"] || 0);
   return {valeur:v, budget, ecart:v - budget, detail, notes:[...notes]};
 }
-function htmlValeurCarte(d){
+function htmlValeurCarte(d, rg = REGLES){
   if(!d || d.depart || d.base || d.jeton) return "";
-  const r = valeurCarte(d), e = r.ecart, f = x => x.toFixed(2).replace(".", ",");
+  const r = valeurCarte(d, rg), e = r.ecart, f = x => x.toFixed(2).replace(".", ",");
   const etat = Math.abs(e)<=0.5 ? ["equilibree", "équilibrée"] : Math.abs(e)<=1.2 ? ["proche", e>0 ? "un peu forte" : "un peu faible"] : ["ecartee", e>0 ? "forte" : "faible"];
   return `<div class="valeur-carte ${etat[0]}" role="status">
     <div class="chiffres-valeur"><span>Valeur estimée <b>${f(r.valeur)}</b></span><span>Budget <b>${f(r.budget)}</b></span><span>Écart <b>${e>=0 ? "+" : ""}${f(e)}</b> : ${etat[1]}</span></div>
@@ -16120,6 +16438,8 @@ function texteLegalEn(k){
     [/^Recycler (\d+) exemplaires? en trop pour (\d+) encre \? Vous gardez toujours le maximum utile de chaque carte pour vos decks\.$/, (n, e) => `Recycle ${pl(n, "extra copy", "extra copies")} for ${e} ink? You always keep the useful maximum of each card for your decks.`],
     [/^([\d  ,.]+) exemplaires? recyclés? : \+([\d  ,.]+) encre !$/, (n, e) => `${pl(n, "copy", "copies")} recycled: +${e} ink!`],
     // Partie
+    [/^Équipe une créature : \+(\d+)\/\+(\d+)\. Sans créature : \+(\d+) puissance\.$/, (a, b, c) => `Equips a creature: +${a}/+${b}. Without a creature: +${c} power.`],
+    [/^Équipe une créature : \+(\d+) attaque\. Sans créature : \+(\d+) puissance\.$/, (a, c) => `Equips a creature: +${a} attack. Without a creature: +${c} power.`],
     [/^Équipe une créature : \+(\d+)\/\+(\d+)\.$/, (a, b) => `Equips a creature: +${a}/+${b}.`], [/^Équipe une créature : \+(\d+) attaque\.$/, a => `Equips a creature: +${a} attack.`],
     [/^Équipe une créature : \+(\d+) attaque, (\d+) attaques\.$/, (a, b) => `Equips a creature: +${a} attack, ${b} attacks.`],
     [/^Cartes bannies : (\d+)$/, n => `Banished cards: ${n}`], [/^Dévotion (.+) : palier (\d)$/, (f, p) => `${adj(f)} Devotion: tier ${p}`],
