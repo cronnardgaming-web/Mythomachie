@@ -15494,10 +15494,10 @@ function valeurEffet(e, notes){
   if(!e || typeof e!=="object") return 0;
   let v = 0;
   v += (e.or || 0) * 1 + (e.combat || 0) * 1 + (e.soin || 0) * 0.6 + (e.pioche || 0) * 2 + (e.bannir || 0) * 1.5;
-  v += (e.degatsHasard || 0) * 0.7 + (e.degatsTous || 0) * 1.2;
+  v += (e.degatsHasard || 0) * 0.7 + (e.degatsTous || 0) * 1.5;
   // Défausse : une carte de moins dans la main adverse ; Recyclage : tri de la main ;
   // Prophétie : la carte achetée sert dès le tour suivant ; Résurgence : une bonne carte garantie dans la prochaine main
-  v += (e.defausse || 0) * 1.5 + (e.recyclage || 0) * 0.8 + (e.prophetie || 0) * 1 + (e.resurgence || 0) * 1.2;
+  v += (e.defausse || 0) * 3 + (e.recyclage || 0) * 0.8 + (e.prophetie || 0) * 1 + (e.resurgence || 0) * 1.2;
   if(e.renfort) v += (e.renfort.atk || 0) * 0.6 + (e.renfort.vie || 0) * 0.25;       // environ une autre créature
   if(e.invoque && e.invoque.id){ const t = CARTES[e.invoque.id] || {}; v += ((t.attaque || 0) * 0.6 + (t.vie || 0) * 0.25 + (t.mots || []).length * 0.5) * Math.max(1, e.invoque.n || 1); }
   const connus = new Set(["or","combat","soin","pioche","bannir","degatsHasard","degatsTous","renfort","invoque","defausse","recyclage","prophetie","resurgence"]);
