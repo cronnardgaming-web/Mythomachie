@@ -3310,6 +3310,62 @@ body.compact .carte-saison .btn-saison{padding:6px 10px;font-size:12px;min-heigh
 body.compact .statut-saison{font-size:9.5px;padding:2px 8px}
 body.compact .progres-carte-saison{font-size:11px}
 
+/* Planning : modèles Nouvelle saison / Nouveau panthéon */
+.plan-modeles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 12px}
+.plan-modele-form{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:var(--zone);border:1px dashed var(--line);border-radius:10px}
+.plan-modele-form #plan-modele-nom{flex:1 1 320px;min-width:220px}
+.plan-modele-date{display:flex;align-items:center;gap:6px;font-size:13px}
+.plan-modele-liste{flex-basis:100%;margin:2px 0 0;font-size:12.5px;line-height:1.45}
+.plan-modele-form input{font:inherit;font-size:15px;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--table);color:var(--ink)}
+.plan-modele-form .btn,.plan-modeles .btn{width:auto}
+.plan-modele-date span{color:var(--ink-2)}
+
+/* ===== Accueil : bannière de la prochaine saison ===== */
+.hall-quete.avec-annonce{flex-direction:column;gap:10px;min-height:0}
+.hall-quete.avec-annonce .bloc-quetes-jour{display:flex;flex:1 1 auto;min-height:0}
+.hall-quete.avec-annonce .quete{justify-content:center;gap:4px;padding:10px 14px}
+.hall-quete.avec-annonce .titre-quetes{font-size:17px;margin-bottom:2px}
+.hall-quete.avec-annonce .titre-quetes .aide{display:none}
+.hall-quete.avec-annonce .ligne-quete{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"t t t" "b p a";column-gap:8px;row-gap:3px;align-items:center;padding:3px 0}
+.hall-quete.avec-annonce .ligne-quete .texte-quete{grid-area:t}
+.hall-quete.avec-annonce .ligne-quete .barre{grid-area:b;width:auto;margin:0}
+.hall-quete.avec-annonce .ligne-quete .progres-quete{grid-area:p}
+.hall-quete.avec-annonce .ligne-quete > :last-child{grid-area:a}
+.hall-quete.avec-annonce .texte-quete{font-size:14px;line-height:1.25}
+.hall-quete.avec-annonce .ligne-quete .btn-discret,.hall-quete.avec-annonce .ligne-quete .btn{padding:4px 10px;min-height:0;font-size:13px}
+.annonce-saison{position:relative;flex:0 0 auto;min-height:128px;overflow:hidden;border-radius:12px;display:flex;align-items:flex-end;gap:10px;padding:14px 14px 14px 16px;
+  background:linear-gradient(135deg, color-mix(in srgb, var(--teinte) 70%, #0a1330), color-mix(in srgb, var(--teinte) 25%, #060b1a));
+  border:1px solid color-mix(in srgb, var(--teinte) 50%, #e9c46a);box-shadow:0 10px 26px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.12)}
+.annonce-saison::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg, rgba(6,12,30,.05) 0%, rgba(6,12,30,.35) 40%, rgba(5,10,24,.9) 100%)}
+.annonce-saison::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg, transparent 35%, rgba(255,236,180,.22) 50%, transparent 65%);transform:translateX(-120%);animation:reflet-annonce 6s ease-in-out 1.2s infinite}
+@keyframes reflet-annonce{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
+@media (prefers-reduced-motion: reduce){.annonce-saison::after{animation:none;display:none}}
+.fond-annonce-saison{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.filigrane-annonce{position:absolute;right:10px;top:-10px;font-size:130px;line-height:1;color:rgba(255,255,255,.08);font-family:Cinzel,serif}
+.contenu-annonce-saison{position:relative;z-index:2;flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;color:#f3ead5}
+.annonce-saison .sur-titre{align-self:flex-start;padding:3px 9px;border-radius:999px;font:700 10.5px/1.2 Cinzel,serif;letter-spacing:.16em;text-transform:uppercase;color:#1c1406;background:linear-gradient(180deg,#f3d58c,#c99542);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.annonce-saison h2{margin:4px 0 0;font-family:Cinzel,serif;font-size:clamp(16px,1.35vw,21px);line-height:1.15;color:#f6e3ad !important;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.date-annonce{margin:0;font-size:13px;color:#e5dbc4;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.date-annonce b{font-family:Cinzel,serif;font-size:16px;color:#f3d58c}
+.annonce-saison .btn-annonce{position:relative;z-index:2;flex:none;align-self:flex-end;width:auto;height:auto;min-height:0;padding:8px 14px;font-size:13px}
+body.compact .annonce-saison{min-height:110px;padding:10px 12px}
+/* Page d’une saison à venir : les colonnes fermées suivent la hauteur donnée par ajusterSaison, comme pendant la saison */
+body:not(.compact) .page-saison.v2.saison-a-venir .fenetre-travaux,body:not(.compact) .page-saison.v2.saison-a-venir .travaux-colonnes{height:100%}
+
+/* Boîte aux lettres : messages programmés */
+.envoi-message{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.envoi-message .date-envoi{flex-basis:100%;max-width:340px}
+.envoi-message .aide{flex-basis:100%;margin:0}
+.msgs-programmes{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.msgs-programmes h3{margin:0 0 8px}
+.msgs-programmes ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.msg-prog{display:flex;align-items:center;gap:14px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--zone)}
+.msg-prog-quand{flex:0 0 250px;font-weight:700;font-size:14px}
+.msg-prog.envoye .msg-prog-quand{color:var(--ok, #2e7d4f)}
+.msg-prog-corps{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.msgs-programmes details{margin-top:10px}
+.msgs-programmes summary{cursor:pointer;font-weight:700;margin-bottom:8px}
+
 </style>
 </head>
 <body>
@@ -3870,6 +3926,8 @@ ajouterGabarits("en", {
   "Un héros à # PV":"A hero at # HP", "En # contre #, la":"In # vs #, the", "au tour # commence la Fin des Temps. Les soins faiblissent et chaque héros s’épuise un peu plus à chaque tour, jusqu’à ce qu’une équipe tombe.":"on turn # the End of Days begins. Healing weakens and each hero wears down a little more every turn, until a team falls.",
   "votre première victoire en # contre #":"your first # vs # win", "# · Vous":"# · You", "# · Votre allié":"# · Your ally", "# · Adversaire":"# · Opponent"
 });
+// Accueil : annonce de la prochaine saison
+ajouterTraductions("en", {"Ouverture demain":"Opens tomorrow", "Ouverture aujourd’hui":"Opens today", "jours avant l’ouverture":"days before opening", "Découvrir":"Discover"}, []);
 // Saison 2 : saisons passées et mondes
 ajouterTraductions("en", {"Toutes les saisons":"All seasons", "Saisons":"Seasons", "Saison terminée":"Season ended", "Terminée":"Ended", "En cours":"In progress",
   "Récompenses à réclamer":"Rewards to claim", "récompenses à réclamer":"rewards to claim", "récompense à réclamer":"reward to claim",
@@ -10012,6 +10070,7 @@ function actionProg(act, id){
     case "saison-courante": PROG.vueSaisons = false; PROG.saisonArchive = null; break;
     case "saison-voir": action(async () => { await ouvrirSaisonPassee(id); }, null, true); return true;
     case "monde-combattre": combattreMonde(id); break;
+    case "saison-prochaine": if(PROG.saisonProchaine){ ui.ecran = "saison"; PROG.vueSaisons = false; PROG.saisonArchive = PROG.saisonProchaine; Promise.all([chargerToutesSaisons()]).then(() => { if(ui.ecran==="saison"){ renderProg(); requestAnimationFrame(() => { try { ajusterSaison(); } catch(e) {} }); } }); } break;
     case "saison-quete": action(async () => { const ar = PROG.saisonArchive; const r = ar ? await rpc("reclamer_quete_saison_passee", {p_saison:ar.id, p_quete:id}) : await rpc("reclamer_quete_saison", {p_quete:id}); if(r && r.erreur) throw new Error(r.erreur); await Promise.all([ar ? ouvrirSaisonPassee(ar.id) : chargerSaison(), chargerToutesSaisons(), rafraichir()]); return r; }, r => `+${texteRecompenseSaison(r)} !`, true); return true;
     case "saison-palier": action(async () => { const r = await rpc("reclamer_palier_saison", {p_index:Number(id)}); if(r && r.erreur) throw new Error(r.erreur); await Promise.all([chargerSaison(), chargerPaquetsOfferts(), rafraichir()]); return r; }, r => `Récompense obtenue : ${texteRecompenseSaison(r)} !`, true); return true;
     case "quete-jour-reclamer": action(async () => { const r = await rpc("reclamer_quete_jour", {p_id:id}); if(r && r.erreur) throw new Error(r.erreur); await chargerQuete(); await rafraichir(); return r.encre ? {encre:r.encre} : r.gain; }, g => g && g.encre ? `+${g.encre} encre : quête réussie !` : `+${g} or : quête réussie !`, true); return true;
@@ -12912,7 +12971,7 @@ function htmlHall(){
         </div>
       </section>
       ${htmlHallSaison()}
-      <section class="hall-quete" aria-label="Quêtes du jour">${htmlQuetesJour()}</section>
+      ${htmlAnnonceSaison() ? `<div class="hall-quete avec-annonce"><section class="bloc-quetes-jour" aria-label="Quêtes du jour">${htmlQuetesJour()}</section>${htmlAnnonceSaison()}</div>` : `<section class="hall-quete" aria-label="Quêtes du jour">${htmlQuetesJour()}</section>`}
       <nav class="hall-tuiles" aria-label="Ma collection">
         ${tuile("prog-collection", "collection", "Collection", `${possedees} / ${total} cartes`)}
         ${tuile("prog-decks", "decks", "Decks", `${PROG.decks.length} / 9 decks`)}
@@ -14829,6 +14888,45 @@ function actionSociale(act, id, el){
 
 /* ----- Administration : boîte aux lettres et notes de mise à jour ----- */
 adm.msg = adm.msg || {dest:"tous", choix:[], filtre:"", titre:"", texte:"", or:0, encre:0, carte:"", paquet:"", variante:""};
+/* ===== Boîte aux lettres : messages programmés (envoyés tout seuls à la date choisie) ===== */
+async function chargerProgrammes(){
+  adm.programmesCharge = true;
+  try { adm.programmes = (await rpc("admin_messages_programmes")) || []; adm.programmesErreur = null; }
+  catch(e) { adm.programmes = []; adm.programmesErreur = /function|does not exist|schema cache/i.test(e.message) ? "Exécutez d’abord le script supabase-messages-programmes.sql dans Supabase (SQL Editor, puis Run) pour programmer des messages." : e.message; }
+  if(ui.ecran==="admin" && adm.onglet==="messages") renderAdmin();
+}
+const dateHeureLongue = d => new Date(d).toLocaleString(LOC(), {weekday:"long", day:"numeric", month:"long", year:"numeric", hour:"2-digit", minute:"2-digit"});
+// Valeur par défaut du champ : demain à minuit (heure de l’ordinateur)
+function demainMinuit(){ const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(0, 0, 0, 0); const p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T00:00`; }
+function htmlEnvoiMessage(M){
+  const prog = M.quand==="programmer";
+  return `<fieldset class="envoi-message"><legend>Envoi</legend>
+      <label class="case"><input type="radio" name="msg-quand" data-msg="quand" value="maintenant" ${prog ? "" : "checked"}> Maintenant</label>
+      <label class="case"><input type="radio" name="msg-quand" data-msg="quand" value="programmer" ${prog ? "checked" : ""}> Programmer l’envoi</label>
+      ${prog ? `<label class="champ date-envoi"><span>Date et heure d’envoi (heure de cet ordinateur)</span><input type="datetime-local" data-msg="envoi_le" value="${esc(M.envoi_le || "")}"></label>
+        <p class="aide">Le message part tout seul à cette heure : il arrive dans la boîte aux lettres des joueurs connectés en moins d’une minute, et des autres dès leur prochaine connexion. « Tous les joueurs » comprend les comptes créés d’ici là.</p>` : ""}
+    </fieldset>`;
+}
+function htmlListeProgrammes(){
+  if(!adm.programmesCharge && PROG.pret) chargerProgrammes();
+  const L = adm.programmes;
+  if(!L) return "";
+  const aVenir = L.filter(m => !m.envoye_le), envoyes = L.filter(m => m.envoye_le);
+  const dest = m => Array.isArray(m.dest) ? `${m.dest.length} joueur${m.dest.length>1 ? "s" : ""}` : "tous les joueurs";
+  const ligne = m => `<li class="msg-prog ${m.envoye_le ? "envoye" : ""}">
+      <div class="msg-prog-quand">${m.envoye_le ? `✓ Envoyé ${dateHeureLongue(m.envoye_le)}` : `🕒 ${dateHeureLongue(m.envoi_le)}`}</div>
+      <div class="msg-prog-corps"><b>${esc(m.titre)}</b>
+        <span class="aide">${m.cadeau ? `🎁 ${esc(texteRecompenseSaison(m.cadeau))} · ` : ""}${m.envoye_le ? `reçu par ${m.nb ?? 0} joueur${(m.nb ?? 0)>1 ? "s" : ""}` : `pour ${dest(m)}`}</span></div>
+      ${m.envoye_le ? "" : `<button type="button" class="btn-discret" data-act="msg-prog-annuler" data-id="${m.id}">Annuler</button>`}
+    </li>`;
+  return `<section class="msgs-programmes">
+    <h3>Messages programmés</h3>
+    ${adm.programmesErreur ? `<p style="color:var(--danger)">${esc(adm.programmesErreur)}</p>` : ""}
+    ${aVenir.length ? `<ul>${aVenir.map(ligne).join("")}</ul>` : adm.programmesErreur ? "" : `<p class="aide">Aucun message en attente.</p>`}
+    ${envoyes.length ? `<details><summary>Déjà envoyés (${envoyes.length})</summary><ul>${envoyes.map(ligne).join("")}</ul></details>` : ""}
+  </section>`;
+}
+
 function admMessages(){
   const M = adm.msg, J = (PROG.adminStats && PROG.adminStats.joueurs) || null;
   if(!J && PROG.pret && !adm.joueursDemandes){ adm.joueursDemandes = true; chargerAdminStats().then(() => { if(adm.onglet==="messages") renderAdmin(); }).finally(() => setTimeout(() => { adm.joueursDemandes = false; }, 15000)); }
@@ -14856,7 +14954,9 @@ function admMessages(){
       <label class="champ"><span>Paquet</span><select data-msg="paquet"><option value="">Aucun</option><option value="classique" ${M.paquet==="classique" ? "selected" : ""}>Paquet classique</option>${Object.entries(FACTIONS).map(([k, x]) => `<option value="${k}" ${M.paquet===k ? "selected" : ""}>Paquet ${esc(x.m)}</option>`).join("")}${Object.entries(CONFIG.boosters || {}).filter(([, b]) => b.cadeau).map(([k, b]) => `<option value="b:${k}" ${M.paquet==="b:" + k ? "selected" : ""}>Booster cadeau : ${esc(b.nom || k)}</option>`).join("")}</select></label>
       <label class="champ"><span>Illustration</span><select data-msg="variante"><option value="">Aucune</option>${Object.entries(CONFIG.variantes || {}).map(([k, v]) => `<option value="${k}" ${M.variante===k ? "selected" : ""}>${esc((CARTES[v.carte] || {}).nom || v.carte)} : ${esc(v.nom || k)}</option>`).join("")}</select></label>
     </fieldset>
-    <div class="adm-actions"><button type="button" class="btn" data-act="msg-envoyer">Envoyer</button></div>
+    ${htmlEnvoiMessage(M)}
+    <div class="adm-actions"><button type="button" class="btn" data-act="msg-envoyer">${M.quand==="programmer" ? "Programmer l’envoi" : "Envoyer"}</button></div>
+    ${htmlListeProgrammes()}
   </div>`;
 }
 /* ===== Notes de mise à jour : cartes modifiées (avant / après) ===== */
@@ -15016,7 +15116,7 @@ function admNotes(){
 }
 document.addEventListener("input", e => {
   const ds = e.target.dataset || {};
-  if(ds.msg){ adm.msg[ds.msg] = e.target.type==="number" ? Number(e.target.value) || 0 : e.target.value; if(ds.msg==="filtre" || ds.msg==="dest") { const pos = e.target.selectionStart; renderAdmin(); const el = document.querySelector(`[data-msg="${ds.msg}"]`); if(el && ds.msg==="filtre"){ el.focus(); try { el.setSelectionRange(pos, pos); } catch(err) {} } } }
+  if(ds.msg){ adm.msg[ds.msg] = e.target.type==="number" ? Number(e.target.value) || 0 : e.target.value; if(ds.msg==="filtre" || ds.msg==="dest" || ds.msg==="quand") { if(ds.msg==="quand" && adm.msg.quand==="programmer" && !adm.msg.envoi_le) adm.msg.envoi_le = demainMinuit(); const pos = e.target.selectionStart; renderAdmin(); const el = document.querySelector(`[data-msg="${ds.msg}"]`); if(el && ds.msg==="filtre"){ el.focus(); try { el.setSelectionRange(pos, pos); } catch(err) {} } } }
   if(ds.note && adm.noteEdit) adm.noteEdit[ds.note] = e.target.type==="checkbox" ? e.target.checked : e.target.value;
 });
 document.addEventListener("change", e => {
@@ -15035,12 +15135,19 @@ function actionCommunication(act, id){
       if(M.or>0) cadeau.or = M.or; if(M.encre>0) cadeau.encre = M.encre;
       if(M.carte) cadeau.cartes = [M.carte]; if(M.paquet) cadeau.paquets = [M.paquet]; if(M.variante) cadeau.variantes = [M.variante];
       const qui = M.dest==="tous" ? "tous les joueurs" : `${M.choix.length} joueur${M.choix.length>1 ? "s" : ""}`;
-      if(!confirm(`Envoyer « ${M.titre} »${Object.keys(cadeau).length ? ` avec ${texteRecompenseSaison(cadeau)}` : ""} à ${qui} ?`)) return;
+      const prog = M.quand==="programmer", quand = prog && M.envoi_le ? new Date(M.envoi_le) : null;
+      if(prog && (!quand || isNaN(quand))) return erreur("Choisissez la date et l’heure d’envoi.");
+      if(prog && quand <= new Date()) return erreur("Choisissez une date d’envoi dans le futur.");
+      if(!confirm(`${prog ? "Programmer" : "Envoyer"} « ${M.titre} »${Object.keys(cadeau).length ? ` avec ${texteRecompenseSaison(cadeau)}` : ""} ${prog ? "pour" : "à"} ${qui}${prog ? `, envoi le ${dateHeureLongue(quand)}` : ""} ?`)) return;
       erreur("Traduction automatique en anglais…");
       completerAnglais(M, [["titre", "titre_en"], ["texte", "texte_en"]]).then(errTrad => {
       if(errTrad) erreur(`Envoi sans version anglaise : ${errTrad}.`);
       const base = {p_dest:M.dest==="tous" ? null : M.choix, p_titre:M.titre, p_texte:M.texte, p_cadeau:Object.keys(cadeau).length ? cadeau : null};
       const avecEn = (M.titre_en || "").trim() || (M.texte_en || "").trim();
+      if(prog) return rpc("admin_programmer_message", {...base, p_envoi:quand.toISOString(), p_titre_en:M.titre_en || "", p_texte_en:M.texte_en || ""}).then(() => {
+        erreur(`Message programmé : envoi le ${dateHeureLongue(quand)}.`);
+        adm.msg = {dest:"tous", choix:[], filtre:"", titre:"", texte:"", or:0, encre:0, carte:"", paquet:"", variante:""}; adm.programmesCharge = false; renderAdmin();
+      }, e => erreur(/function|does not exist|schema cache/i.test(e.message) ? "Exécutez d’abord le script supabase-messages-programmes.sql dans Supabase (SQL Editor, puis Run)." : e.message));
       return rpc("admin_envoyer_message", avecEn ? {...base, p_titre_en:M.titre_en || "", p_texte_en:M.texte_en || ""} : base).catch(err => {
         if(avecEn && /function|does not exist|schema cache/i.test(err.message)) throw new Error("Exécutez d’abord le script supabase-langues.sql dans Supabase pour envoyer la version anglaise.");
         throw err;
@@ -15052,6 +15159,8 @@ function actionCommunication(act, id){
       return;
     }
     case "msg-joueur": adm.msg = {...adm.msg, dest:"selection", choix:[id]}; adm.onglet = "messages"; PROG.fiche = null; break;
+    case "msg-prog-annuler": { const m = (adm.programmes || []).find(x => String(x.id)===String(id)); if(!m || !confirm(`Annuler l’envoi programmé de « ${m.titre} » ?`)) return;
+      rpc("admin_annuler_message_programme", {p_id:Number(id)}).then(ok => { erreur(ok ? "Envoi annulé." : "Ce message est déjà parti."); adm.programmesCharge = false; renderAdmin(); }, e => erreur(e.message)); return; }
     case "note-nouvelle": adm.noteEdit = {version:"", titre:"", texte:"", publie:false}; break;
     case "note-modifier": adm.noteEdit = JSON.parse(JSON.stringify((adm.notes || []).find(n => String(n.id)===String(id)) || {})); break;
     case "note-annuler": adm.noteEdit = null; break;
@@ -15132,7 +15241,7 @@ document.addEventListener("change", async e => {
    SAISON : page des joueurs (bandeau, récompenses, colonnes des travaux)
    ============================================================ */
 async function chargerSaison(){
-  if(APERCU.date){ PROG.saison = saisonApercu(APERCU.date); PROG.saisonQuand = Date.now(); return; }
+  if(APERCU.date){ PROG.saison = saisonApercu(APERCU.date); PROG.saisonQuand = Date.now(); await chargerSaisonProchaine(); return; }
   let s = null;
   try { s = await rpc("ma_saison"); } catch(e) {}
   if(!s) { try { s = await rpc("saison_a_venir"); } catch(e) {} }
@@ -15140,6 +15249,7 @@ async function chargerSaison(){
   if(s && s.a_venir){ const c = CONFIG.saisons && CONFIG.saisons[s.id]; if(c && !(dateValide(c.annonce) && jourActuel() >= c.annonce)) s = null; }
   PROG.saison = s || null;
   PROG.saisonQuand = Date.now();
+  await chargerSaisonProchaine();
 }
 const ROMAINS = ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI"];
 // Les mots d’une saison : « travail / travaux / accompli » (Héraclès), « monde / mondes / exploré » (les Neuf Mondes)…
@@ -15251,8 +15361,10 @@ async function ouvrirSaisonPassee(id){
 }
 const saisonsPassees = () => (PROG.toutesSaisons || []).filter(x => x.passee);
 function htmlNavSaisons(){
+  if(PROG.saisonArchive && PROG.saisonArchive.a_venir && PROG.saison) return `<button type="button" class="btn-discret nav-saisons" data-act="saison-courante">${esc(T("Saison en cours"))}</button>`;
   if(!PROG.toutesSaisons || !PROG.toutesSaisons.length) return "";
   if(PROG.vueSaisons) return PROG.saison ? `<button type="button" class="btn-discret nav-saisons" data-act="saison-courante">${esc(T("Saison en cours"))}</button>` : "";
+  if(PROG.saisonArchive && PROG.saisonArchive.a_venir) return PROG.saison ? `<button type="button" class="btn-discret nav-saisons" data-act="saison-courante">${esc(T("Saison en cours"))}</button>` : "";
   if(PROG.saisonArchive) return `<button type="button" class="btn-discret nav-saisons" data-act="saisons-toutes">${esc(T("Toutes les saisons"))}</button>`;
   return saisonsPassees().length ? `<button type="button" class="btn-discret nav-saisons" data-act="saisons-toutes">${esc(T("Toutes les saisons"))}${saisonsPassees().some(x => x.a_reclamer>0) ? `<span class="point-saisons" aria-label="${esc(T("Récompenses à réclamer"))}"></span>` : ""}</button>` : "";
 }
@@ -15308,7 +15420,7 @@ function pageSaison(){
   if(!s) return `${enteteSaison()}<div class="page-saison"><p class="aide">Aucune saison n’est prévue pour le moment. Revenez bientôt !</p></div>`;
   const total = s.travaux.length, jrOuv = joursRestants(s.debut + "T00:00:00"), jrFin = joursRestants(s.fin), M = motsSaison(s);
   return `${enteteSaison()}
-    <div class="page-saison v2 ${s.passee ? "saison-passee" : ""}" style="--teinte:${couleurSaison(s)}">
+    <div class="page-saison v2 ${s.passee ? "saison-passee" : ""} ${s.a_venir ? "saison-a-venir" : ""}" style="--teinte:${couleurSaison(s)}">
       <section class="bandeau-saison">
         <div class="titre-bandeau"><span class="sur-titre">${s.passee ? T("Saison terminée") : s.a_venir ? "Prochaine saison" : "Saison en cours"}</span><h2>${esc(s.nom)}</h2>
           <p class="regle-saison">${s.passee ? esc(T("Cette saison est terminée, mais elle reste ouverte : votre progression est gardée et ses quêtes rapportent moitié moins. Ses cartes de saison sont désormais dans les boosters.")) : esc(M.en ? `The ${M.des} open at regular intervals and follow one another: each one unlocks only once the previous one is ${M.fait}. Each offers a series of quests: finish them and the ${M.un} is ${M.fait}; reach the milestones to earn the rewards.`
@@ -15333,6 +15445,47 @@ function pageSaison(){
 /* ----- Accueil : le bloc Saison, presque aussi important que « Jouer » ----- */
 const pantheonSaison = s => { const c = s && CONFIG.saisons && CONFIG.saisons[s.id]; return (c && c.pantheon) || "gre"; };
 const couleurSaison = s => (FACTIONS[pantheonSaison(s)] || {}).couleur || "#2d5fbf";
+/* ===== Accueil : bannière de la prochaine saison (entre sa date d’annonce et son ouverture) =====
+   Le bloc des quêtes du jour se resserre pour lui laisser la place ; la saison en cours garde le bloc central. */
+function saisonAnnonceeVisible(s){
+  if(!s || !s.a_venir) return false;
+  const c = CONFIG.saisons && CONFIG.saisons[s.id];
+  return !c || (dateValide(c.annonce) && jourActuel() >= c.annonce);   // rien avant la date d’annonce
+}
+// Aperçu de l’admin : la saison annoncée à cette date (d’après la configuration)
+function saisonProchaineApercu(date, courante){
+  const l = Object.entries(CONFIG.saisons || {}).filter(([id, x]) => x.active && dateValide(x.debut) && x.debut > date && dateValide(x.annonce) && x.annonce <= date && (!courante || id!==courante.id))
+    .sort((a, b) => a[1].debut < b[1].debut ? -1 : 1);
+  if(!l.length) return null;
+  const [id, x] = l[0];
+  return {id, nom:x.nom, debut:x.debut, fin:isoSaison(x, x.duree_jours || 42) + "T00:00:00", a_venir:true, finis:0, paliers:x.paliers || [], paliers_reclames:[],
+    travaux:(x.travaux || []).map((t, k) => ({nom:t.nom, description:t.description, numero:k + 1, ouverture:isoSaison(x, ouvertureJour(t, k)) + "T00:00:00", ouvert:false, fini:false, quetes:[]}))};
+}
+async function chargerSaisonProchaine(){
+  const cour = PROG.saison;
+  if(!cour || cour.a_venir){ PROG.saisonProchaine = null; return; }   // pas de saison en cours : la prochaine occupe déjà le bloc central
+  if(APERCU.date){ PROG.saisonProchaine = saisonProchaineApercu(APERCU.date, cour); return; }
+  let s = null;
+  try { s = await rpc("saison_a_venir"); } catch(e) {}
+  PROG.saisonProchaine = s && s.id!==cour.id && saisonAnnonceeVisible(s) ? s : null;
+}
+function htmlAnnonceSaison(){
+  const s = PROG.saisonProchaine;
+  if(!s || !PROG.saison || PROG.saison.a_venir) return "";
+  const conf = (CONFIG.saisons || {})[s.id] || {}, img = imageAccueilSaison(s.id);
+  const jr = Math.max(0, joursRestants(s.debut + "T00:00:00"));
+  const sym = (FACTIONS[pantheonSaison(s)] || {}).sym || "Ω";
+  return `<section class="annonce-saison" style="--teinte:${couleurSaison(s)}" aria-labelledby="titre-annonce-saison">
+    ${img ? `<img class="fond-annonce-saison" src="${img}" alt="" style="${styleCadrage(conf.accueilCadrage)}">` : `<span class="filigrane-annonce" aria-hidden="true">${esc(sym)}</span>`}
+    <div class="contenu-annonce-saison">
+      <span class="sur-titre">${esc(T("Prochaine saison"))}</span>
+      <h2 id="titre-annonce-saison">${esc(s.nom)}</h2>
+      <p class="date-annonce">${jr<=1 ? esc(T(jr===1 ? "Ouverture demain" : "Ouverture aujourd’hui")) : `<b>${jr}</b> ${esc(T("jours avant l’ouverture"))}`} · ${esc(dateLongue(s.debut + "T00:00:00"))}</p>
+    </div>
+    <button type="button" class="btn-saison btn-annonce" data-act="saison-prochaine">${esc(T("Découvrir"))}</button>
+  </section>`;
+}
+
 function htmlHallSaison(){
   const s = PROG.saison; if(!s) return "";
   const img = imageAccueilSaison(s.id), cadrageAccueil = (CONFIG.saisons && CONFIG.saisons[s.id] && CONFIG.saisons[s.id].accueilCadrage) || null;
@@ -16229,6 +16382,63 @@ function htmlTache(t){
     </div>
   </li>`;
 }
+/* ----- Planning : modèles « Nouvelle saison » et « Nouveau panthéon » -----
+   Un clic crée la tâche principale et ses sous-tâches. Avec une date (début de la saison, sortie du panthéon),
+   chaque sous-tâche reçoit une échéance calculée à rebours (nombre de jours avant la date). */
+const MODELES_PLANNING = {
+  saison:{bouton:"Nouvelle saison", categorie:"Saisons", prefixe:"Saison", champNom:"Nom de la saison, ex. Saison 3 : Le Voyage d’Ulysse", champDate:"Début de la saison",
+    sous:[["Choisir le panthéon mis en avant", -42], ["Écrire le thème et les noms des étapes", -38], ["Créer les illustrations des étapes", -30],
+          ["Créer les quêtes des étapes", -24], ["Créer les cartes du panthéon (récompenses de saison)", -21], ["Créer l’illustration alternative", -18],
+          ["Créer les autres cartes", -18], ["Définir les récompenses des paliers", -14], ["Test d’équilibrage (simulations)", -11],
+          ["Traductions anglaises", -9], ["Créer la saison dans l’admin et l’envoyer au serveur", -8], ["Exporter config.json et le publier sur GitHub", -7],
+          ["Rédiger l’annonce (notes de mise à jour)", -7], ["Devlog itch.io et réseaux sociaux", 0]]},
+  pantheon:{bouton:"Nouveau panthéon", categorie:"Panthéons", prefixe:"Panthéon", champNom:"Nom du panthéon, ex. Japonais", champDate:"Date de sortie",
+    sous:[["Choisir le panthéon et son identité (style de jeu, couleur, symbole)", -60], ["Créer les 3 dieux et leurs Ultimes", -52], ["Créer les illustrations des dieux", -45],
+          ["Créer les cartes (créatures, sorts, équipements)", -38], ["Créer les illustrations des cartes", -28], ["Créer le paquet du panthéon (boutique)", -21],
+          ["Test d’équilibrage contre les autres panthéons (simulations)", -16], ["Ajuster les cartes après les tests", -12], ["Traductions anglaises", -9],
+          ["Régler la date de sortie des cartes", -8], ["Exporter config.json et le publier sur GitHub", -7], ["Rédiger l’annonce (notes de mise à jour)", -7],
+          ["Devlog itch.io et réseaux sociaux", 0]]}
+};
+const dateDecalee = (iso, j) => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + j); return d.toISOString().slice(0, 10); };
+function htmlModelesPlanning(){
+  const m = MODELES_PLANNING[adm.planModele];
+  return `<div class="plan-modeles">
+    <span class="aide">Créer à partir d’un modèle :</span>
+    ${Object.entries(MODELES_PLANNING).map(([k, x]) => `<button type="button" class="btn ${adm.planModele===k ? "" : "second"}" data-act="plan-modele" data-id="${k}" aria-expanded="${adm.planModele===k}">＋ ${x.bouton}</button>`).join("")}
+    ${m ? `<div class="plan-modele-form">
+      <input type="text" id="plan-modele-nom" placeholder="${esc(m.champNom)}" maxlength="250" aria-label="${esc(m.champNom)}">
+      <label class="plan-modele-date"><span>${esc(m.champDate)}</span><input type="date" id="plan-modele-date"></label>
+      <button type="button" class="btn" data-act="plan-modele-creer" data-id="${adm.planModele}">Créer la tâche et ses ${m.sous.length} sous-tâches</button>
+      <button type="button" class="btn-discret" data-act="plan-modele" data-id="${adm.planModele}">Annuler</button>
+      <p class="aide plan-modele-liste">Sous-tâches : ${m.sous.map(s => esc(s[0])).join(" · ")}. Avec une date, chacune reçoit une échéance avant cette date ; sans date, elles restent sans échéance. Vous pourrez ensuite les modifier, en supprimer ou en ajouter.</p>
+    </div>` : ""}
+  </div>`;
+}
+async function creerDepuisModele(k){
+  const m = MODELES_PLANNING[k]; if(!m) return;
+  const champ = document.getElementById("plan-modele-nom"), nom = champ.value.trim(), date = document.getElementById("plan-modele-date").value || null;
+  if(!nom){ erreur("Donnez un nom."); champ.focus(); return; }
+  if(adm.planCreation) return;
+  adm.planCreation = true;
+  try {
+    const titre = /^(saison|panth[ée]on)\b/i.test(nom) ? nom : `${m.prefixe} : ${nom}`;
+    const principale = {titre, echeance:null, categorie:m.categorie, notes:date ? `${m.champDate} : ${new Date(date + "T12:00:00").toLocaleDateString(LOC(), {weekday:"long", day:"numeric", month:"long", year:"numeric"})}` : ""};
+    const pid = await rpc("admin_planning_maj", {p:principale});
+    const ajoutees = [{...principale, id:pid, fait:false, parent:null}];
+    for(const [t, j] of m.sous){
+      const s = {titre:t, echeance:date ? dateDecalee(date, j) : null, categorie:m.categorie, notes:"", parent:pid};
+      const id = await rpc("admin_planning_maj", {p:s});
+      ajoutees.push({...s, id, fait:false});
+    }
+    adm.planning = [...(adm.planning || []), ...ajoutees];
+    adm.planModele = null; adm.planReplie = {...(adm.planReplie || {}), [pid]:false};
+    erreur(`« ${titre} » créée avec ${m.sous.length} sous-tâches.`);
+  } catch(e) {
+    erreur(/column|parent/i.test(e.message) ? "Exécutez d’abord le script supabase-planning-sous-taches.sql dans Supabase (SQL Editor, puis Run)." : e.message);
+    await chargerPlanning();
+  } finally { adm.planCreation = false; renderAdmin(); }
+}
+
 function admPlanning(){
   if(!adm.planningCharge && PROG.pret) chargerPlanning();
   if(!adm.planning) return `<div class="adm-page"><h2>Planning</h2><p class="attente">Chargement…</p></div>`;
@@ -16250,6 +16460,7 @@ function admPlanning(){
       <input type="text" id="plan-nouv-cat" placeholder="Catégorie" list="plan-categories" maxlength="60" aria-label="Catégorie" value="${esc(filtre)}">
       <button type="button" class="btn" data-act="plan-ajouter">Ajouter</button>
     </div>
+    ${htmlModelesPlanning()}
     <datalist id="plan-categories">${cats.map(c => `<option value="${esc(c)}">`).join("")}</datalist>
     <div class="plan-filtres">
       ${["", ...cats].map(c => `<button type="button" class="btn ${filtre===c ? "" : "second"}" data-act="plan-filtre" data-id="${esc(c)}">${c ? esc(c) : "Toutes"}</button>`).join("")}
@@ -16286,6 +16497,8 @@ function ajouterSousTache(pid){
   }, e => erreur(/column|parent/i.test(e.message) ? "Exécutez d’abord le script supabase-planning-sous-taches.sql dans Supabase (SQL Editor, puis Run)." : e.message));
 }
 function actionPlanning(act, id){
+  if(act=="plan-modele"){ adm.planModele = adm.planModele===id ? null : id; renderAdmin(); const c = document.getElementById("plan-modele-nom"); if(c) c.focus(); return; }
+  if(act=="plan-modele-creer"){ creerDepuisModele(id); return; }
   const L = adm.planning || [], t = L.find(x => memeId(x.id, id));
   if(act==="plan-ajouter"){
     const v = k => document.getElementById(k).value.trim();
@@ -16353,6 +16566,7 @@ document.addEventListener("change", e => {
 document.addEventListener("keydown", e => {
   if(e.key!=="Enter" || !e.target.closest) return;
   if(e.target.closest(".plan-ajout")){ e.preventDefault(); actionPlanning("plan-ajouter"); return; }
+  if(e.target.closest(".plan-modele-form")){ e.preventDefault(); if(adm.planModele) creerDepuisModele(adm.planModele); return; }
   const sa = e.target.closest(".sous-ajout"); if(sa){ e.preventDefault(); ajouterSousTache(sa.dataset.parent); return; }
   if(e.target.matches && e.target.matches('input[data-plan-champ]')){ e.preventDefault(); e.target.blur(); }
 });
