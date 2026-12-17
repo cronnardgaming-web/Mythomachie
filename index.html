@@ -7215,7 +7215,10 @@ function choisirOdy(run, i){
   const sc = sceneRun(run), c = sc && (sc.choix || [])[i];
   if(!c || run.attente.length) return;
   run.historique.push({scene:run.scene, choix:i});
+  const n = run.attente.length;
   appliquerConsequencesOdy(run, c.conseq);
+  // Texte propre à ce choix : lu avant les runes et points gagnés, puis la scène suivante
+  if(String(c.apres || "").trim()) run.attente.splice(n, 0, {t:"texte", titre:sc.titre || "", texte:c.apres});
   allerSceneOdy(run, [c.suite, c.suite2]);
 }
 function victoireCombatOdy(run){
@@ -7223,7 +7226,10 @@ function victoireCombatOdy(run){
   if(!sc || sc.type!=="combat") return;
   run.historique.push({scene:run.scene, victoire:true});
   if(sc.fleau && !run.vaincus.includes(sc.fleau)) run.vaincus.push(sc.fleau);
+  const n = run.attente.length;
   appliquerConsequencesOdy(run, sc.conseq);
+  // Texte après la victoire : lu avant les récompenses à choisir, puis la scène suivante
+  if(String(sc.apres || "").trim()) run.attente.splice(n, 0, {t:"texte", titre:sc.titre || "", texte:sc.apres, victoire:true});
   allerSceneOdy(run, [sc.suite]);
 }
 // Runes : cartes du marché qui peuvent la recevoir
@@ -7234,6 +7240,7 @@ function poserRuneOdy(run, k){
   const e = run.marche[k];
   if(e && !e.mods && modsValidesOdy(CARTES[e.id], RUNES_ODY[a.r].mods)){ e.mods = {...RUNES_ODY[a.r].mods}; run.attente.shift(); noteRun(run, `Rune ${RUNES_ODY[a.r].nom} posée sur ${nomCarteOdy(e.id)}`); }
 }
+function lireTexteOdy(run){ if(run.attente[0] && run.attente[0].t==="texte") run.attente.shift(); }
 function perdreRuneOdy(run){ const a = run.attente[0]; if(a && a.t==="rune"){ run.attente.shift(); noteRun(run, `Rune ${RUNES_ODY[a.r].nom} perdue : aucune carte ne peut la recevoir`); } }
 // Points de pouvoir : +1 niveau de Compétence, +1 niveau de Capacité ou +5 PV max
 function optionsPointOdy(run){
@@ -7396,6 +7403,7 @@ function htmlSceneOdy(h, sid){
   const corps = sc.type==="combat"
     ? `<div class="champs">${hSel("Fléau", `${p}.fleau`, sc.fleau, [["", "— Choisir —"], ...Object.entries(FLEAUX).map(([k, f]) => [k, `${f.rang || ""} · ${f.nom}`])])}
          ${hSel("Après la victoire", `${p}.suite`, sc.suite, optsScenesOdy(h, true))}</div>
+       ${hZone("Texte après la victoire (facultatif)", `${p}.apres`, sc.apres, 4, "Ce que lit le joueur après avoir vaincu le Fléau…")}
        <h4>Récompenses de la victoire</h4>${htmlConseqOdy(h, `${p}.conseq`, sc.conseq)}
        <p class="aide">Défaite : le joueur recommence le combat, sans rien perdre. Son héros commence chaque combat avec tous ses PV.</p>`
     : sc.type==="fin" ? `<p class="aide">Dernière scène : l’histoire se termine ici et l’Artéfact est forgé.</p>`
@@ -7405,6 +7413,7 @@ function htmlSceneOdy(h, sid){
           <button type="button" class="btn-discret" data-act="ody-h-choix-suppr" data-id="${sid}|${i}" aria-label="Supprimer ce choix">✕</button></div></div>
         <div class="champs petits">${hSel("Mène à", `${p}.choix.${i}.suite`, c.suite, optsScenesOdy(h, true))}${hSel("Ou au hasard à", `${p}.choix.${i}.suite2`, c.suite2, [["", "— (pas de hasard)"], ...optsScenesOdy(h, true).slice(1)])}
           ${hSel("Seulement si le drapeau", `${p}.choix.${i}.si`, c.si, optsDrap)}${hSel("Sauf si le drapeau", `${p}.choix.${i}.sauf`, c.sauf, optsDrap)}</div>
+        ${hZone("Texte après ce choix (facultatif)", `${p}.choix.${i}.apres`, c.apres, 3, "Ce qui se passe quand le joueur fait ce choix…")}
         ${htmlConseqOdy(h, `${p}.choix.${i}.conseq`, c.conseq)}</li>`).join("")}</ol>
       ${(sc.choix || []).length < 4 ? `<button type="button" class="btn second" data-act="ody-h-choix-ajout" data-id="${sid}">＋ Ajouter un choix</button>` : ""}
       <p class="aide">Le joueur ne voit pas les conséquences de ses choix. « Ou au hasard à » : la suite est tirée au sort entre les deux scènes.</p>`;
@@ -7433,11 +7442,11 @@ function htmlVueEnsembleOdy(h){
   const cols = h.etapes.map((e, i) => {
     const sc = Object.entries(h.scenes).filter(([, s]) => Number(s.etape)===i);
     return `<div class="hist-col"><h4>${esc(e.nom)}</h4>${sc.map(([sid, s]) => {
-      const sorties = s.type==="combat" ? [{t:"Victoire", s:s.suite}] : (s.choix || []).map((c, k) => ({t:c.texte || `Choix ${k + 1}`, s:c.suite, s2:c.suite2, q:(c.conseq || []).length}));
+      const sorties = s.type==="combat" ? [{t:"Victoire", s:s.suite, a:!!String(s.apres || "").trim()}] : (s.choix || []).map((c, k) => ({t:c.texte || `Choix ${k + 1}`, s:c.suite, s2:c.suite2, q:(c.conseq || []).length, a:!!String(c.apres || "").trim()}));
       return `<button type="button" class="hist-bloc t-${s.type} ${adm.histScene===sid ? "actif" : ""} ${vus.has(sid) ? "" : "isole"} ${h.debut===sid ? "debut" : ""}" data-act="ody-h-scene" data-id="${sid}" data-scene="${sid}">
         <span class="hist-bloc-type">${s.type==="combat" ? "⚔ Combat" : s.type==="fin" ? "☀ Fin" : "✎ Récit"}${h.debut===sid ? " · départ" : ""}</span>
         <b>${esc(s.titre || "Sans titre")}</b>${s.type==="combat" && FLEAUX[s.fleau] && FLEAUX[s.fleau].nom!==s.titre ? `<small>${esc(FLEAUX[s.fleau].nom)}</small>` : ""}
-        ${sorties.map((o, k) => `<span class="hist-sortie" data-vers="${esc(o.s || "")}" ${o.s2 ? `data-vers2="${esc(o.s2)}"` : ""} data-de="${sid}">${esc(String(o.t).replace(/^\[|\]$/g, "").slice(0, 46))}${o.q ? ` <i>${o.q}✦</i>` : ""}${o.s==="fin" ? " → fin" : ""}</span>`).join("")}
+        ${sorties.map((o, k) => `<span class="hist-sortie" data-vers="${esc(o.s || "")}" ${o.s2 ? `data-vers2="${esc(o.s2)}"` : ""} data-de="${sid}">${esc(String(o.t).replace(/^\[|\]$/g, "").slice(0, 46))}${o.a ? ` <i title="Texte après ce choix">✎</i>` : ""}${o.q ? ` <i>${o.q}✦</i>` : ""}${o.s==="fin" ? " → fin" : ""}</span>`).join("")}
         ${s.type==="combat" && (s.conseq || []).length ? `<span class="hist-recomp">${(s.conseq || []).length} récompense${(s.conseq || []).length>1 ? "s" : ""}</span>` : ""}
       </button>`;
     }).join("")}<button type="button" class="btn-discret hist-plus" data-act="ody-h-scene-ajout" data-id="${i}">＋ Scène</button></div>`;
@@ -7505,7 +7514,10 @@ function htmlTestOdy(h){
     <button type="button" class="btn" data-act="ody-h-tester">▶ Tester depuis le début</button>`;
   const sc = sceneRun(run), a = run.attente[0];
   let centre;
-  if(a && a.t==="rune"){
+  if(a && a.t==="texte"){
+    centre = `<div class="hist-jeu-scene"><p class="hist-etape">${a.victoire ? "Victoire" : esc(a.titre)}</p>${a.victoire ? `<h3>${esc(a.titre)}</h3>` : ""}<p class="hist-texte">${esc(a.texte)}</p>
+      <div class="hist-jeu-choix"><button type="button" class="btn" data-act="ody-h-lu">Continuer</button></div></div>`;
+  } else if(a && a.t==="rune"){
     const l = ciblesRuneOdy(run, a.r);
     centre = `<div class="hist-jeu-scene"><h3>Rune gagnée : ${esc(RUNES_ODY[a.r].nom)}</h3><p>${esc(RUNES_ODY[a.r].texte)}. Choisissez la carte de votre marché qui la reçoit : elle sera forgée pour toute la suite.</p>
       ${l.length ? `<div class="hist-cibles">${l.map(({e, k}) => `<button type="button" class="hist-cible" data-act="ody-h-rune" data-id="${k}">${htmlCarte({id:e.id, uid:"cible-" + k}).replace(/\sdata-(uid|act|id)="[^"]*"/g, "")}</button>`).join("")}</div>`
@@ -7589,6 +7601,7 @@ function actionHistoireOdy(act, id){
     case "ody-h-choisir": if(adm.histRun){ adm.histPrec = copie(adm.histRun); choisirOdy(adm.histRun, Number(id)); } break;
     case "ody-h-annuler": if(adm.histPrec){ adm.histRun = adm.histPrec; adm.histPrec = null; } break;
     case "ody-h-rune": if(adm.histRun) poserRuneOdy(adm.histRun, Number(id)); break;
+    case "ody-h-lu": if(adm.histRun) lireTexteOdy(adm.histRun); break;
     case "ody-h-rune-perdue": if(adm.histRun) perdreRuneOdy(adm.histRun); break;
     case "ody-h-point": if(adm.histRun) choisirPointOdy(adm.histRun, id); break;
     case "ody-h-victoire": if(adm.histRun){ adm.histPrec = copie(adm.histRun); victoireCombatOdy(adm.histRun); } break;

@@ -744,3 +744,4 @@ Odyssées → **Histoires** (nouvel onglet).
 - **Squelette de l’Odyssée égyptienne** (bouton) : 12 heures, les 9 combats et les embranchements A/B déjà reliés, les récits à écrire (choix entre crochets), un point de pouvoir après la 1re, la 5e et la 9e heure, l’allié final selon le combat de la 9e heure.
 - Pouvoirs du héros (Odyssées → Panthéons) : autant de niveaux que voulu (« ＋ Ajouter un niveau »).
 - À venir : la partie joueur (carte de l’Odyssée, sauvegarde sur le serveur, rejouer, Bestiaire) puis l’Artéfact en 31e carte.
+- Textes de suite : chaque choix peut avoir son « Texte après ce choix », et chaque combat son « Texte après la victoire ». Le joueur le lit (bouton Continuer) avant les runes ou points de pouvoir gagnés, puis passe à la scène suivante. Dans la vue d’ensemble, ✎ signale un texte de suite.
