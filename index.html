@@ -3487,6 +3487,10 @@ body.compact .fl-identite{gap:0}
 body.compact .fl-zoom-carte{width:clamp(110px, 34vh * 63 / 88, 170px)}
 body.compact .fl-zoom-quoi, body.compact .fl-zoom-sym{font-size:12px;padding:6px 10px}
 
+.ody-cartes-propres{margin-top:12px}
+.ody-cartes-propres ul{list-style:none;margin:6px 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ody-cartes-propres li{display:flex;align-items:center;gap:8px}
+.ody-cartes-propres .ody-nom{flex:1;min-width:0}
 </style>
 </head>
 <body>
@@ -6076,7 +6080,8 @@ function poserSbireFleau(k, n, jeton){
 function preparerCreatureFleau(c, src){
   const f = defFleau();
   if(f.regle && f.regle.feu && src && src.t==="sbire") c.bouclier = true;
-  if(f.regle && f.regle.serpents && src && src.t==="sbire") c.peutAttaquer = true;
+  // Les créatures du Fléau n’ont pas de mal d’invocation : elles attaquent dès leur arrivée
+  c.peutAttaquer = true;
   if(src && src.scorpion) c.scorpion = true;
   if(src && src.scorpion && S.fleau.scorpAtk) c.atk += S.fleau.scorpAtk;
 }
@@ -6359,7 +6364,7 @@ async function tourFleau(){
     }
     if(S.vainqueur===null){
       const v = fureurFleau();
-      if(v>0){ const cb = cibleFleau(v); log(`Épée du Fléau : ${v} dégât${v>1 ? "s" : ""}.`); recit("fureur", `{épée} ${v} dégât${v>1 ? "s" : ""} à ${nomCible(cb)}.`); S.fleau.source = "fureur"; degatsFleau(v, cb); S.fleau.source = null; nettoyer(); verifierVictoire(); render(); await p(500); }
+      if(v>0){ const cb = cibleFleau(v); log(`Épée du Fléau : ${v} dégât${v>1 ? "s" : ""}.`); recit("fureur", `Épée : ${v} dégât${v>1 ? "s" : ""} à ${nomCible(cb)}.`); S.fleau.source = "fureur"; degatsFleau(v, cb); S.fleau.source = null; nettoyer(); verifierVictoire(); render(); await p(500); }
     }
     const palierAvant = S.fleau.palier;
     if(S.vainqueur===null) verifierPalierFleau();
@@ -6507,7 +6512,7 @@ function htmlRecitFleau(){
   if(!l.length) return "";
   const vu = S.fleau.recitVu || 0, enCours = S.courant===1 && S.vainqueur===null;
   const html = `<div class="fl-recit" aria-live="polite"><b>${enCours ? "Le Fléau joue" : "Son dernier tour"}${!enCours && S.fleau.degatsTour ? ` · ${S.fleau.degatsTour} dégât${S.fleau.degatsTour>1 ? "s" : ""} à votre héros` : ""}</b>
-    <ol>${l.map(r => `<li class="r-${r.t} ${r.n > vu ? "nouveau" : ""}"><i aria-hidden="true">${r.t==="fureur" ? EPEE_FLEAU() : ICONES_RECIT[r.t] || "•"}</i>${avecEpee(r.txt)}</li>`).join("")}</ol></div>`;
+    <ol>${l.map(r => `<li class="r-${r.t} ${r.n > vu ? "nouveau" : ""}"><i aria-hidden="true">${r.t==="fureur" ? EPEE_FLEAU() : ICONES_RECIT[r.t] || "•"}</i><span>${avecEpee(r.txt)}</span></li>`).join("")}</ol></div>`;
   S.fleau.recitVu = l[l.length - 1].n;
   return html;
 }
@@ -6782,6 +6787,14 @@ function odyListeComptes(p, zone, conf, filtre, titre, cible){
       <span class="ody-compte"><button type="button" class="btn-discret" data-act="ody-pan-moins" data-id="${p}|${zone}|${id}" aria-label="Une de moins">−</button><b>${n}</b><button type="button" class="btn-discret" data-act="ody-pan-plus" data-id="${p}|${zone}|${id}" aria-label="Une de plus">+</button></span></li>`; }).join("")}</ul>
     <select data-ody-pan-ajout="${p}|${zone}" aria-label="Ajouter une carte"><option value="">+ Ajouter une carte…</option>${choix.map(([id, d]) => `<option value="${id}">${esc(d.nom)} (${d.prix ?? 0} or${d.faction && FACTIONS[d.faction] ? ", " + esc(FACTIONS[d.faction].nom) : ""})</option>`).join("")}</select></div>`;
 }
+// Cartes créées pour les Odyssées d’un panthéon (catégorie « Odyssée » dans Cartes)
+function htmlCartesOdyssee(p){
+  const l = Object.entries(CARTES).filter(([, d]) => d.odyssee && d.faction===p).sort((a, b) => a[1].nom.localeCompare(b[1].nom, "fr"));
+  return `<div class="ody-cartes-propres"><h4>Cartes d’Odyssée · ${esc(FACTIONS[p].nom)} <span class="aide">${l.length} carte${l.length>1 ? "s" : ""}</span></h4>
+    <p class="aide">Cartes propres aux Odyssées : deck de départ, futures évolutions et trésors. Elles se modifient dans Cartes, comme les autres (image, effets, combo…), mais n’apparaissent jamais dans le jeu normal.</p>
+    ${l.length ? `<ul>${l.map(([id, d]) => `<li>${imgMini(d.image, d.nom)}<span class="ody-nom">${esc(d.nom)}</span><span class="aide">${esc({creature:"Créature", sort:"Sort", arme:"Équipement"}[d.type] || d.type)}</span><button type="button" class="btn-discret" data-act="ody-carte-ouvrir" data-id="${id}">Modifier</button></li>`).join("")}</ul>` : ""}
+    <div class="adm-actions"><button type="button" class="btn second" data-act="ody-carte-nouvelle" data-id="${p}">＋ Créer une carte d’Odyssée</button></div></div>`;
+}
 function odyPantheons(){
   const r = odyRegles();
   const blocs = Object.entries(FACTIONS).map(([p, fa]) => {
@@ -6791,9 +6804,10 @@ function odyPantheons(){
       <div class="ody-heros">${imgMini(h.image, h.nom)}<label class="champ"><span>Héros des Odyssées</span><select data-chemin="odyssees.pantheons.${p}.heros">${herosCles.map(k => `<option value="${k}" ${k===conf.heros ? "selected" : ""}>${esc(HEROS[k].nom)}</option>`).join("")}</select></label>
         <span class="aide">Son portrait se règle dans « Héros et divinités ».</span></div>
       <div class="ody-deux">
-        ${odyListeComptes(p, "deckDepart", conf, d => !d.jeton && (d.depart || d.base || d.versionDe || d.faction===p), "Deck de départ", 0)}
+        ${odyListeComptes(p, "deckDepart", conf, d => !d.jeton && (d.odyssee ? !d.faction || d.faction===p : d.depart || d.base || d.versionDe || d.faction===p), "Deck de départ", 0)}
         ${odyListeComptes(p, "marche", conf, d => !d.jeton && !d.depart && !d.base && d.faction===p && d.prix>0, "Deck de marché personnel", 15)}
-      </div></section>`;
+      </div>
+      ${htmlCartesOdyssee(p)}</section>`;
   }).join("");
   return `<p class="aide">Chaque panthéon a son deck de départ et son deck de marché personnel (15 cartes choisies), présent à chaque combat. Les cartes proposées pour l’Égypte sont une base : changez-les librement. L’histoire pourra en ajouter ou en retirer.</p>
     <div class="ody-options">${champNombreLibre("PV du héros en Odyssée", "odyssees.regles.pvHeros", r.pvHeros)}${champNombreLibre("Cartes aléatoires ajoutées au marché", "odyssees.regles.aleatoire", r.aleatoire)}${champNombreLibre("Nombre de panthéons tirés au hasard", "odyssees.regles.nbPantheons", r.nbPantheons)}</div>
@@ -7020,6 +7034,9 @@ function actionOdyssee(act, id){
     case "ody-palier-suppr": { const f = fleauModifiable(id), n = f.paliers.length; if(n<=1) break; f.paliers.pop(); f.fureur.length = n - 1; f.plateauMax.length = n - 1; f.maitrises.length = n - 2; ["frappe", "ruse", "essor"].forEach(s => { f.cap[s].e.length = Math.min(f.cap[s].e.length, n - 1); }); sauver(); break; }
     case "ody-pan-plus": case "ody-pan-moins": { const p = pantheonModifiable(a); if(!p[b]) p[b] = {}; p[b][c] = Math.max(0, (Number(p[b][c]) || 0) + (act==="ody-pan-plus" ? 1 : -1)); if(!p[b][c]) delete p[b][c]; sauver(); break; }
     case "ody-sim": lancerSimulationOdyssees(); return;
+    case "ody-carte-nouvelle": { if(!FACTIONS[a]) break; const nid = idUnique("carte"); CARTES[nid] = {nom:"Nouvelle carte d’Odyssée", type:"sort", faction:a, depart:true, odyssee:true, effet:{or:1}};
+      sauver(); adm.onglet = "cartes"; adm.filtre = "odyssee"; adm.recherche = ""; adm.sel = nid; return renderAdmin(); }
+    case "ody-carte-ouvrir": { if(!CARTES[a]) break; adm.onglet = "cartes"; adm.filtre = "odyssee"; adm.recherche = ""; adm.sel = a; return renderAdmin(); }
   }
   renderAdmin();
 }
@@ -7350,7 +7367,7 @@ function htmlCarte(c, o={}){
   return `<button type="button" class="carte f-${f} r-${d.rarete || "base"} ${classesVariante(c)} ${o.classes || ""}" ${act} ${o.style ? `style="${o.style}"` : ""}>
     <span class="cadre">
       <span class="art ${srcImg ? "" : "sans-image"}" data-sym="${sym}">${srcImg ? `<img class="illu" src="${srcImg}" alt="" ${o.hd ? "" : `loading="lazy" decoding="async"`}>` : ""}<span class="nom-bande ${tailleNom(d.nom)}"><span class="nom-texte">${d.nom}</span>${tamponEdition(c)}</span>${lignes.length ? `<span class="texte">${texte}</span>` : ""}</span>
-      <span class="pied" title="${typeLigne(d)}"><span aria-hidden="true">${sym}</span><span class="type">${d.typeAffiche || (d.depart ? "Départ" : d.base ? "Base" : d.jeton ? "Jeton" : {creature:"Créature", sort:"Sort", arme:"Arme"}[d.type])}</span>${NOMS_RARETE[d.rarete] && !d.depart && !d.base && !d.jeton ? `<span class="gemme" title="${NOMS_RARETE[d.rarete]}"></span>` : ""}</span>
+      <span class="pied" title="${typeLigne(d)}"><span aria-hidden="true">${sym}</span><span class="type">${d.typeAffiche || (d.odyssee ? {creature:"Créature", sort:"Sort", arme:"Arme"}[d.type] : d.depart ? "Départ" : d.base ? "Base" : d.jeton ? "Jeton" : {creature:"Créature", sort:"Sort", arme:"Arme"}[d.type])}</span>${NOMS_RARETE[d.rarete] && !d.depart && !d.base && !d.jeton ? `<span class="gemme" title="${NOMS_RARETE[d.rarete]}"></span>` : ""}</span>
       ${d.fl && d.fl.sym ? badgeSymFleau(d) : d.prix!=null && !d.depart ? `<span class="prix" title="Prix en or">${d.prix}</span>` : ""}
       ${stats}${o.extra || ""}
     </span></button>`;
@@ -7958,9 +7975,9 @@ function apresAction(){
    PANNEAU D’ADMINISTRATION
    ============================================================ */
 const adm = {onglet:"accueil", sel:null, recherche:"", filtre:"toutes", tri:"faction", suppr:null, reset:false, ouverts:new Set()};
-const ORDRE_RARETE = [["commune","Communes"],["rare","Rares"],["epique","Épiques"],["legendaire","Légendaires"],["base","Départ et base"],["jeton","Jetons"]];
+const ORDRE_RARETE = [["commune","Communes"],["rare","Rares"],["epique","Épiques"],["legendaire","Légendaires"],["base","Départ et base"],["odyssee","Odyssée"],["jeton","Jetons"]];
 const ORDRE_TYPE = {creature:0, sort:1, arme:2};
-const groupeRarete = d => d.jeton ? "jeton" : (d.depart || d.base) ? "base" : (d.rarete || "commune");
+const groupeRarete = d => d.jeton ? "jeton" : d.odyssee ? "odyssee" : (d.depart || d.base) ? "base" : (d.rarete || "commune");
 function trierCartes(ids){
   const fac = Object.keys(FACTIONS);
   const rangF = d => d.faction && fac.includes(d.faction) ? fac.indexOf(d.faction) : fac.length;
@@ -8145,7 +8162,7 @@ function renderAdmin(){
   }
 }
 
-const FILTRES_SPECIAUX = ["toutes", "aucune", "saison", "avenir", "illustrations"];
+const FILTRES_SPECIAUX = ["toutes", "aucune", "saison", "avenir", "illustrations", "odyssee"];
 /* ===== Admin des cartes : équilibre des panthéons (temps réel) et atelier ===== */
 const STATS_ADM = (() => { try { return Object.assign({ouvert:true, sansAVenir:false, perimetre:"marche"}, JSON.parse(localStorage.getItem("adm-stats") || "{}")); } catch(e) { return {ouvert:true, sansAVenir:false, perimetre:"marche"}; } })();
 const sauverStatsAdm = () => { try { localStorage.setItem("adm-stats", JSON.stringify(STATS_ADM)); } catch(e) {} };
@@ -8287,6 +8304,7 @@ function admCartes(){
     if(adm.filtre==="aucune" && d.faction) return false;
     if(adm.filtre==="saison" && !saisonVerrouillee(d)) return false;
     if(adm.filtre==="avenir" && !pasEncoreSortie(d)) return false;
+    if(adm.filtre==="odyssee" && !d.odyssee) return false;
     if(adm.filtre==="illustrations" && !Object.values(CONFIG.variantes || {}).some(v => v && v.carte===id)) return false;
     if(!FILTRES_SPECIAUX.includes(adm.filtre) && d.faction!==adm.filtre) return false;
     if(adm.filtreType && adm.filtreType!=="tous" && d.type!==adm.filtreType) return false;
@@ -8305,6 +8323,7 @@ function admCartes(){
           <option value="saison" ${adm.filtre==="saison" ? "selected" : ""}>Cartes de saison</option>
           <option value="avenir" ${adm.filtre==="avenir" ? "selected" : ""}>Cartes à venir</option>
           <option value="illustrations" ${adm.filtre==="illustrations" ? "selected" : ""}>Avec illustration alternative</option>
+          <option value="odyssee" ${adm.filtre==="odyssee" ? "selected" : ""}>Cartes d’Odyssée</option>
         </select>
         <select data-adm="tri" aria-label="Trier les cartes">
           ${[["faction","Par faction puis rareté"],["prix","Par prix"],["nom","Par nom"],["creation","Ordre de création"]].map(([k,l]) => `<option value="${k}" ${adm.tri===k ? "selected" : ""}>${l}</option>`).join("")}
@@ -8323,7 +8342,7 @@ function admCartes(){
 function formCarte(id){
   const LOT = lotEdite() && CONFIG.cartes[id] ? lotEdite() : null, RG = LOT ? reglesLot(LOT) : REGLES;
   const d = LOT ? (versionLot(LOT, id) || CONFIG.cartes[id]) : CARTES[id], p = LOT ? `lots.${adm.lot}.cartes.${id}` : `cartes.${id}`;
-  const cat = d.depart ? "depart" : d.base ? "base" : d.jeton ? "jeton" : "marche";
+  const cat = d.odyssee ? "odyssee" : d.depart ? "depart" : d.base ? "base" : d.jeton ? "jeton" : "marche";
   const creatures = Object.entries(CARTES).filter(([,c]) => c.type==="creature").map(([k,c]) => [k,c.nom]);
   const blocs = (BLOCS_PAR_TYPE[d.type] || []).map(cle => {
     const e = d[cle] || {}, pc = `${p}.${cle}`, rempli = Object.keys(e).length>0;
@@ -8346,7 +8365,7 @@ function formCarte(id){
       ${champTexte("Nom", p+".nom", d.nom)}
       ${LOT ? "" : champSelect("Type", p+".type", d.type, [["creature","Créature"],["sort","Sort"],["arme","Arme"]])}
       ${LOT ? "" : champSelect("Faction", p+".faction", d.faction || "", [["","Aucune"], ...Object.entries(FACTIONS).map(([k,f]) => [k,f.nom])])}
-      ${LOT ? "" : champSelect("Catégorie", "cat:"+id, cat, [["marche","Achetable au marché"],["depart","Deck de départ"],["base","Carte de base"],["jeton","Jeton (invoqué seulement)"]])}
+      ${LOT ? "" : champSelect("Catégorie", "cat:"+id, cat, [["marche","Achetable au marché"],["depart","Deck de départ"],["base","Carte de base"],["jeton","Jeton (invoqué seulement)"],["odyssee","Odyssée (decks d’Odyssée seulement)"]])}
       ${LOT ? `<div class="champ"><span>Rareté</span><b class="valeur-fixe">${esc((RARETES.find(r => r[0]===(d.rarete || "commune")) || ["", d.rarete])[1])}</b></div>` : champSelect("Rareté", p+".rarete", d.rarete || "commune", RARETES)}
       ${champNombre("Prix en or", p+".prix", d.prix ?? 0)}
       ${d.type==="creature" ? champNombre("Attaque", p+".attaque", d.attaque ?? 0) + champNombre("Points de vie", p+".vie", d.vie ?? 1) : ""}
@@ -8542,8 +8561,9 @@ function majChemin(chemin, brut, nombre){
   if(chemin.startsWith("odyssees.")) materialiserOdyssee(chemin);
   if(chemin.startsWith("cat:")){
     const c = CARTES[chemin.slice(4)];
-    delete c.depart; delete c.base; delete c.jeton;
-    if(brut!=="marche") c[brut] = true;
+    delete c.depart; delete c.base; delete c.jeton; delete c.odyssee;
+    if(brut==="odyssee"){ c.depart = true; c.odyssee = true; if(REGLES.deckDepart) delete REGLES.deckDepart[chemin.slice(4)]; }
+    else if(brut!=="marche") c[brut] = true;
     if(brut==="depart" && REGLES.deckDepart[chemin.slice(4)]==null) REGLES.deckDepart[chemin.slice(4)] = 1;
   } else {
     const parts = chemin.split(".");
@@ -8738,7 +8758,7 @@ function actionAdmin(act, id, el){
     case "carte-nouvelle": {
       const nid = idUnique("carte");
       const f = !FILTRES_SPECIAUX.includes(adm.filtre) ? adm.filtre : Object.keys(FACTIONS)[0];
-      CARTES[nid] = {nom:"Nouvelle carte", type:"sort", prix:2, rarete:"commune", effet:{or:1}};
+      CARTES[nid] = adm.filtre==="odyssee" ? {nom:"Nouvelle carte d’Odyssée", type:"sort", depart:true, odyssee:true, effet:{or:1}} : {nom:"Nouvelle carte", type:"sort", prix:2, rarete:"commune", effet:{or:1}};
       if(f) CARTES[nid].faction = f;
       adm.sel = nid; adm.recherche = ""; sauver(); break;
     }

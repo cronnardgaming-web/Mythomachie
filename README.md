@@ -709,3 +709,10 @@ Script : `supabase-equilibrage-programme.sql` (relançable).
 - Le symbole (Frappe ⚔ rouge, Ruse ☾ violet, Essor ▲ vert, ★ pour le symbole favori) remplace le prix en or sur les cartes du Fléau, et se voit aussi sur ses créatures en jeu.
 - Les trois effets de symbole sont rangés à l’horizontale, sous l’image et le nom du Fléau.
 - La « Fureur » devient le compteur d’Épée : une épée (la même que pour la puissance) à la place du mot, dans le compteur, le récit du tour et « Son prochain tour ». L’admin Odyssées dit aussi « Épée ».
+- Les créatures du Fléau n’ont plus de mal d’invocation : sbires, élites et créatures posées par un effet attaquent dès leur arrivée, au tour même où elles sont révélées.
+
+## Cartes d’Odyssée
+
+- Nouvelle catégorie de carte « Odyssée (decks d’Odyssée seulement) » dans Cartes. Une carte d’Odyssée se crée et se modifie comme les autres (image, type, stats, mots-clés, effets, combo, écho), mais elle n’apparaît jamais dans le jeu normal : ni au marché, ni dans les paquets, ni dans la collection, la fabrication, les decks, le deck de départ classique ou l’équilibre des panthéons. Le serveur la range comme une carte de départ (non achetable).
+- Liste des cartes : groupe « Odyssée » et filtre « Cartes d’Odyssée ». Avec ce filtre, « Nouvelle carte » crée directement une carte d’Odyssée.
+- Odyssées → Panthéons : chaque panthéon a un bloc « Cartes d’Odyssée » (liste, bouton Modifier, bouton « ＋ Créer une carte d’Odyssée »). Le menu « + Ajouter une carte… » du deck de départ propose les cartes d’Odyssée de ce panthéon (et pas celles des autres).
