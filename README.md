@@ -702,3 +702,10 @@ Script : `supabase-equilibrage-programme.sql` (relançable).
 - Une version de Dévotion (par exemple le Trésor japonais) n’apparaît plus dans la collection des joueurs avant sa sortie : avant, elle s’affichait dans les « Versions de Dévotion » même si son panthéon n’était pas encore sorti.
 - Sa fiche dans l’admin a un bloc « Sortie » avec une date. Sans date, la version sort avec son panthéon. Avec une date plus tardive, c’est elle qui compte.
 - Sur la carte de base (Trésor, Vagabon), la liste des versions indique « à venir le … » pour celles qui ne sont pas encore sorties.
+
+## Odyssées : comprendre ce que joue le Fléau
+
+- Chaque carte révélée par le Fléau s’affiche en grand au centre de l’écran, avec dessous ce qu’elle fait (sbire posé, action, danger, Maîtrise) et l’effet déclenché par son symbole. Elle reste environ 3 secondes ; un clic (ou Entrée, Échap, Espace) passe à la suite. Au palier 2, les deux cartes s’affichent l’une après l’autre.
+- Le symbole (Frappe ⚔ rouge, Ruse ☾ violet, Essor ▲ vert, ★ pour le symbole favori) remplace le prix en or sur les cartes du Fléau, et se voit aussi sur ses créatures en jeu.
+- Les trois effets de symbole sont rangés à l’horizontale, sous l’image et le nom du Fléau.
+- La « Fureur » devient le compteur d’Épée : une épée (la même que pour la puissance) à la place du mot, dans le compteur, le récit du tour et « Son prochain tour ». L’admin Odyssées dit aussi « Épée ».

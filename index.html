@@ -3439,6 +3439,54 @@ body.en-admin .adm-contenu p.aide{max-width:120ch}
 body.en-admin .page-blocs-adm > :not(.blocs-adm):not(h2):not(.adm-actions),
 body.en-admin .adm-beta > *, body.en-admin .adm-notes .editeur-note{max-width:1200px}
 
+/* ===== Odyssées : symboles, compteur d’Épée, carte révélée en grand ===== */
+:root{--sym-frappe:#c0392b;--sym-ruse:#6a4fb3;--sym-essor:#2e7d4f;--sym-fav:#c99542}
+/* Le symbole d’une carte du Fléau, à la place du prix */
+.carte .prix.sym-fl{background:var(--s, #555);color:#fff;border-color:rgba(255,255,255,.75);font-size:1.05em;line-height:1;display:flex;align-items:center;justify-content:center;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.sym-fl.s-frappe{--s:var(--sym-frappe)} .sym-fl.s-ruse{--s:var(--sym-ruse)} .sym-fl.s-essor{--s:var(--sym-essor)}
+.sym-fl.fav{box-shadow:0 0 0 2px var(--sym-fav), 0 0 10px color-mix(in srgb, var(--sym-fav) 70%, transparent)}
+.sym-fl small{position:absolute;right:-5px;top:-6px;font-size:.62em;color:var(--sym-fav);text-shadow:0 0 2px #000}
+.crea .sym-crea{position:absolute;top:3px;right:3px;z-index:3;width:22px;height:22px;border-radius:50%;background:var(--s, #555);color:#fff;border:1.5px solid rgba(255,255,255,.8);
+  display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+/* Compteur d’Épée : l’épée remplace le mot */
+.fl-jeton.fureur{justify-content:center}
+.fl-jeton.fureur .ico-epee{width:20px;height:20px;margin-top:1px}
+.ico-epee{width:1.15em;height:1.15em;vertical-align:-.22em;display:inline-block}
+.fl-recit li i .ico-epee{width:14px;height:14px}
+/* Capacités : à l’horizontale, sous l’image et le nom */
+.fl-identite{display:flex;flex-direction:column;gap:8px;min-width:0;max-width:560px}
+.fl-identite .fl-caps{flex-direction:row;max-width:none;gap:6px}
+.fl-identite .fl-cap{flex:1 1 0;min-width:0;grid-template-columns:22px 1fr;align-content:start}
+.fl-cap i.sym-fl{grid-row:span 2;width:20px;height:20px;border-radius:50%;background:var(--s);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;align-self:start;margin-top:1px}
+.fl-cap.fav{border-color:var(--sym-fav);box-shadow:inset 0 0 0 1px var(--sym-fav)}
+body.compact .fl-identite{gap:0}
+/* La carte révélée, en grand */
+.fl-zoom{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;background:rgba(8,6,14,.62);backdrop-filter:blur(2px);cursor:pointer;animation:fl-zoom-in .22s ease-out}
+.fl-zoom.sort{animation:fl-zoom-out .18s ease-in forwards}
+.fl-zoom.sans-anim, .fl-zoom.sans-anim.sort{animation:none}
+@keyframes fl-zoom-in{from{opacity:0}to{opacity:1}}
+@keyframes fl-zoom-out{to{opacity:0}}
+.fl-zoom-boite{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:min(560px, 92vw)}
+.fl-zoom-titre{margin:0;font-family:var(--titre, inherit);font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#e8d6a8;text-shadow:0 1px 3px #000}
+.fl-zoom-carte{width:clamp(150px, min(30vh * 63 / 88, 26vw), 270px);animation:fl-zoom-carte .32s cubic-bezier(.2,.8,.3,1.15)}
+.fl-zoom.sans-anim .fl-zoom-carte{animation:none}
+@keyframes fl-zoom-carte{from{transform:scale(.6) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
+.fl-zoom-carte .carte{width:100%;pointer-events:none;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.fl-zoom-effets{display:flex;flex-direction:column;gap:8px;width:100%}
+.fl-zoom-quoi, .fl-zoom-sym{display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:12px;background:rgba(20,15,30,.92);border:1px solid rgba(232,214,168,.35);color:#f3ead6;font-size:15px;line-height:1.35}
+.fl-zoom-genre{flex:none;padding:2px 9px;border-radius:9px;background:#e8d6a8;color:#24180c;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.fl-zoom-sym{border-color:var(--s);box-shadow:0 0 0 1px var(--s), 0 6px 22px color-mix(in srgb, var(--s) 40%, transparent);animation:fl-zoom-sym .5s .35s both}
+.fl-zoom-sym.s-frappe{--s:var(--sym-frappe)} .fl-zoom-sym.s-ruse{--s:var(--sym-ruse)} .fl-zoom-sym.s-essor{--s:var(--sym-essor)}
+.fl-zoom.sans-anim .fl-zoom-sym{animation:none}
+@keyframes fl-zoom-sym{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.fl-zoom-sym > span:last-child{display:flex;flex-direction:column;gap:2px}
+.fl-zoom-sym b{font-size:16px;color:#fff}
+.fl-zoom-rond{position:relative;flex:none;width:40px;height:40px;border-radius:50%;background:var(--s);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.85)}
+.fl-zoom-sym .ico-epee{width:18px;height:18px}
+.fl-zoom-suite{margin:0;font-size:12px;color:rgba(243,234,214,.65)}
+body.compact .fl-zoom-carte{width:clamp(110px, 34vh * 63 / 88, 170px)}
+body.compact .fl-zoom-quoi, body.compact .fl-zoom-sym{font-size:12px;padding:6px 10px}
+
 </style>
 </head>
 <body>
@@ -5739,6 +5787,16 @@ function odyPantheon(f){
 const listeDepuisCompte = o => Object.entries(o || {}).flatMap(([id, n]) => CARTES[id] ? Array.from({length:Math.max(0, Number(n) || 0)}, () => id) : []);
 const NOMS_SYM_FLEAU = {frappe:"Frappe", ruse:"Ruse", essor:"Essor"};
 const ICONES_SYM_FLEAU = {frappe:"⚔", ruse:"☾", essor:"▲", fav:"★"};
+// Compteur d’Épée du Fléau (dégâts infligés à la fin de chacun de ses tours) : même épée que la puissance
+const EPEE_FLEAU = () => `<svg class="ico-epee" viewBox="0 0 24 24" aria-hidden="true">${ICONES.puissance}</svg>`;
+const avecEpee = t => esc(t).replace(/\{épée\}/g, EPEE_FLEAU());
+const sansEpee = t => String(t).replace(/\{épée\} ?/g, "Épée ");
+// Symbole d’une carte du Fléau, à la place du prix
+function badgeSymFleau(d, cls){
+  if(!d || !d.fl || !d.fl.sym || !FLEAUX[d.fl.cle]) return "";
+  const f = FLEAUX[d.fl.cle], fav = d.fl.sym==="fav", s = fav ? f.fav : d.fl.sym;
+  return `<span class="${cls || "prix"} sym-fl s-${s} ${fav ? "fav" : ""}" title="Symbole : ${esc(nomSymbole(d.fl.sym, f))}">${ICONES_SYM_FLEAU[s] || "?"}${fav ? "<small>★</small>" : ""}</span>`;
+}
 
 // ----- Identifiants et textes
 const idFleau = (cle, k, jeton, sym) => `fl_${cle}_${k}${jeton ? "_j" : ""}${sym ? "~" + sym : ""}`;
@@ -5765,7 +5823,7 @@ function texteEffetFleau(e, cle){
   if(e.atkTemp) l.push(`${e.atkTemp.cible==="tous" ? "vos créatures ont" : "votre créature la plus forte a"} -${e.atkTemp.v} attaque pendant votre prochain tour`);
   if(e.perdProvoc) l.push(e.perdProvoc==="toutes" ? "vos créatures perdent Provocation pendant votre prochain tour (sauf l’allié)" : "votre créature avec Provocation la plus faible la perd pendant votre prochain tour (sauf l’allié)");
   if(e.malediction) l.push(`ajoute ${e.malediction>1 ? e.malediction + " Malédictions" : "une Malédiction"} dans votre deck`);
-  if(e.fureur) l.push(`Fureur +${e.fureur}`);
+  if(e.fureur) l.push(`Épée +${e.fureur}`);
   if(e.biereSurcout) l.push(`les Bières rouges coûtent ${e.biereSurcout} or de plus pendant votre prochain tour`);
   if(e.bannitMarche) l.push("bannit la carte la plus chère du marché");
   if(e.renouveleMarche) l.push("renouvelle le marché");
@@ -5812,10 +5870,10 @@ function texteCarteFleau(c, cle, symUnique){
   let t = "";
   if(c.t==="danger") t = `Danger. ${texteDangerFleau(c.d)}. Payez ${textePrixDanger(c.prix)} pendant votre tour pour l’enlever.`;
   else if(c.t==="action") t = `Action du Fléau : ${texteEffetFleau(c.e, cle)}.`;
-  else if(c.t==="maitrise") t = `Maîtrise : ${c.m.fureur ? `+${c.m.fureur} Fureur` : `ses sbires ont +${c.m.sbireAtk} attaque`} tant qu’elle est attachée ; compte vers le palier suivant.`;
+  else if(c.t==="maitrise") t = `Maîtrise : ${c.m.fureur ? `Épée +${c.m.fureur}` : `ses sbires ont +${c.m.sbireAtk} attaque`} tant qu’elle est attachée ; compte vers le palier suivant.`;
   else if(c.t==="elite") t = `Élite du Fléau.${c.chaqueTour ? ` À chaque tour du Fléau : ${min1(texteEffetFleau(c.chaqueTour, cle))}.` : ""}`;
   else if(c.t==="sbire") t = "Sbire du Fléau.";
-  else if(c.t==="marche") t = "Apaise Sekhmet : à l’achat, sa Fureur baisse de 2. La 3e achetée l’apaise.";
+  else if(c.t==="marche") t = "Apaise Sekhmet : à l’achat, son Épée baisse de 2. La 3e achetée l’apaise.";
   return t + (sym ? (symUnique ? ` Symbole : ${sym}.` : ` Symboles : ${sym}.`) : "");
 }
 
@@ -6060,7 +6118,7 @@ function executerEffetFleau(e){
     l.forEach(c => { c.motsMoins = ["provocation"]; log(`${def(c).nom} perd Provocation jusqu’au prochain tour du Fléau.`); });
   }
   if(e.malediction) for(let i=0;i<e.malediction;i++){ j.defausse.push(inst("fl_malediction")); log("Une Malédiction rejoint votre défausse."); }
-  if(e.fureur){ S.fleau.colere += e.fureur; log(`La Fureur du Fléau monte de ${e.fureur}.`); }
+  if(e.fureur){ S.fleau.colere += e.fureur; log(`L’Épée du Fléau monte de ${e.fureur}.`); }
   if(e.biereSurcout) S.fleau.tmp.biere += e.biereSurcout;
   if(e.bannitMarche && S.marche.length){
     const k = S.marche.reduce((m, c, i) => (def(c).prix || 0) > (def(S.marche[m]).prix || 0) ? i : m, 0);
@@ -6091,7 +6149,7 @@ function renouvelerMarcheFleau(){
   log("Le marché est renouvelé.");
 }
 
-// ----- Fureur, Maîtrises, paliers
+// ----- Épée (ex-Fureur), Maîtrises, paliers
 function fureurFleau(){
   const f = defFleau(), o = FF();
   let v = f.fureur[Math.min(S.fleau.palier, f.fureur.length - 1)] + S.fleau.colere;
@@ -6123,9 +6181,10 @@ function revelerFleau(){
   }
   const c = o.deck.pop(), d = def(c), src = f.cartes[d.fl.k];
   S.fleau.revelees.push({uid:c.uid, id:c.id});
+  const info = {uid:c.uid, id:c.id, t:src.t};
   log(`Le Fléau révèle ${d.nom}.`);
   if(src.t==="sbire" || src.t==="elite"){
-    if(o.plateau.length>=plateauMaxFleau()){ o.defausse.push(c); log(`Plateau du Fléau plein : ${d.nom} retourne dans sa défausse.`); recit("revele", `Révèle ${d.nom}, mais son plateau est plein : la carte est défaussée.`); }
+    if(o.plateau.length>=plateauMaxFleau()){ info.plein = true; o.defausse.push(c); log(`Plateau du Fléau plein : ${d.nom} retourne dans sa défausse.`); recit("revele", `Révèle ${d.nom}, mais son plateau est plein : la carte est défaussée.`); }
     else { const cr = creature(c); preparerCreatureFleau(cr, src); o.plateau.push(cr); fxEvt({t:"carte", j:1, uid:c.uid, type:"creature"}); }
   } else if(src.t==="danger"){
     o.dangers.push(c);
@@ -6147,6 +6206,7 @@ function revelerFleau(){
       : src.t==="maitrise" ? `gagne la Maîtrise ${d.nom} (${o.maitrises.length} / ${besoinPalier() || o.maitrises.length})`
       : `joue ${d.nom} : ${min1(texteEffetFleau(src.e))}`;
     recit(src.t==="maitrise" ? "maitrise" : src.t==="danger" ? "danger" : "revele", `Révèle une carte et ${quoi}.`);
+    info.quoi = info.plein ? `pose ${d.nom}, mais son plateau est plein : la carte est défaussée` : quoi;
   }
   const symR = d.fl.sym;
   if(symR && S.vainqueur===null){
@@ -6155,9 +6215,11 @@ function revelerFleau(){
     recit("cap", `${symR==="fav" ? "★ " : ""}${NOMS_SYM_FLEAU[s]} : ${cap.nom}. ${texteEffetFleau(e)}.`);
     log(`${symR==="fav" ? "★ " : ""}${NOMS_SYM_FLEAU[s]} : ${cap.nom}.`);
     S.fleau.derniereCap = {s, fav:symR==="fav", n:(S.fleau.derniereCap ? S.fleau.derniereCap.n : 0) + 1};
+    Object.assign(info, {sym:symR, s, cap:cap.nom, capTexte:texteEffetFleau(e)});
     executerEffetFleau(e);
   }
   nettoyer(); verifierVictoire();
+  return info;
 }
 
 // ----- Attaques des créatures du Fléau
@@ -6190,7 +6252,7 @@ function debutTourFleau(){
   j.plateau.forEach(c => { c.malusTemp = 0; c.motsMoins = null; });
   S.fleau.tmp.biere = 0;
   o.plateau.forEach(c => { c.peutAttaquer = true; c.aAttaque = false; });
-  if(f.regle && f.regle.colere){ S.fleau.colere += 1; log(`La colère grandit : Fureur ${fureurFleau()}.`); recit("lieu", `La colère grandit : Fureur ${fureurFleau()}.`); }
+  if(f.regle && f.regle.colere){ S.fleau.colere += 1; log(`La colère grandit : Épée ${fureurFleau()}.`); recit("lieu", `La colère grandit : {épée} ${fureurFleau()}.`); }
   if(f.regle && f.regle.eaux){ const [c] = selection("plusFaible"); if(c){ recit("lieu", `Les eaux : ${f.regle.eaux} dégât à ${def(c).nom}.`); degatsFleau(f.regle.eaux, c); } }
   const dh = sommeDangers("degHeros"); if(dh){ recit("danger", `Vos dangers : ${dh} dégât${dh>1 ? "s" : ""} à votre héros.`); S.fleau.source = "dangers"; degatsFleau(dh, "face"); S.fleau.source = null; }
   o.plateau.forEach(c => { const src = def(c).fl && f.cartes[def(c).fl.k]; if(src && src.chaqueTour && S.vainqueur===null){ recit("elite", `${def(c).nom} : ${min1(texteEffetFleau(src.chaqueTour))}.`); executerEffetFleau(src.chaqueTour); } });
@@ -6289,7 +6351,7 @@ async function tourFleau(){
     await p(600);
     debutTourFleau(); render(); await p(450);
     const n = S.fleau.palier>=1 ? 2 : 1;
-    for(let k=0;k<n && S.vainqueur===null;k++){ revelerFleau(); render(); await p(650); }
+    for(let k=0;k<n && S.vainqueur===null;k++){ const info = revelerFleau(); if(info) await montrerRevelationFleau(info, partie); if(S!==partie) throw "partie-quittee"; render(); await p(650); }
     for(const c of [...FF().plateau]){
       if(S.vainqueur!==null) break;
       if(!FF().plateau.includes(c) || !c.peutAttaquer || c.aAttaque || atkTotal(c)<=0) continue;
@@ -6297,7 +6359,7 @@ async function tourFleau(){
     }
     if(S.vainqueur===null){
       const v = fureurFleau();
-      if(v>0){ const cb = cibleFleau(v); log(`Fureur du Fléau : ${v}.`); recit("fureur", `Fureur : ${v} dégât${v>1 ? "s" : ""} à ${nomCible(cb)}.`); S.fleau.source = "fureur"; degatsFleau(v, cb); S.fleau.source = null; nettoyer(); verifierVictoire(); render(); await p(500); }
+      if(v>0){ const cb = cibleFleau(v); log(`Épée du Fléau : ${v} dégât${v>1 ? "s" : ""}.`); recit("fureur", `{épée} ${v} dégât${v>1 ? "s" : ""} à ${nomCible(cb)}.`); S.fleau.source = "fureur"; degatsFleau(v, cb); S.fleau.source = null; nettoyer(); verifierVictoire(); render(); await p(500); }
     }
     const palierAvant = S.fleau.palier;
     if(S.vainqueur===null) verifierPalierFleau();
@@ -6306,6 +6368,47 @@ async function tourFleau(){
   } catch(e) { if(e!=="partie-quittee") throw e; }
   finally { if(S===partie || !S){ ui.aiEnCours = false; if(S) render(); } }
 }
+// La carte que le Fléau vient de révéler, en grand au centre de l’écran, avec ce qu’elle fait
+// et l’effet déclenché par son symbole. Elle reste le temps de la lire (un clic ou une touche pour continuer).
+function montrerRevelationFleau(info, partie){
+  if(!S || S.simulation || !CARTES[info.id]) return Promise.resolve();
+  const d = CARTES[info.id], f = defFleau();
+  const maj = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : "";
+  const genre = {sbire:"Sbire", elite:"Élite", danger:"Danger", action:"Action", maitrise:"Maîtrise"}[info.t] || "Carte";
+  const symHTML = info.sym ? `<div class="fl-zoom-sym s-${info.s} ${info.sym==="fav" ? "fav" : ""}">
+      <span class="fl-zoom-rond sym-fl s-${info.s}" aria-hidden="true">${ICONES_SYM_FLEAU[info.s]}${info.sym==="fav" ? "<small>★</small>" : ""}</span>
+      <span><b>${info.sym==="fav" ? "★ " : ""}${esc(NOMS_SYM_FLEAU[info.s] || info.s)} · ${esc(info.cap)}</b><span>${avecEpee(maj(info.capTexte) || "Aucun effet")}.</span></span></div>` : "";
+  const el = document.createElement("div");
+  el.className = "fl-zoom" + (niveauAnim() ? "" : " sans-anim");
+  el.setAttribute("role", "dialog"); el.setAttribute("aria-label", `${f.nom} révèle ${d.nom}`);
+  el.innerHTML = `<div class="fl-zoom-boite">
+      <p class="fl-zoom-titre">${esc(f.nom)} révèle</p>
+      <div class="fl-zoom-carte">${htmlCarte({id:info.id, uid:"flz-" + info.uid}).replace(/\sdata-(uid|act|id)="[^"]*"/g, "")}</div>
+      <div class="fl-zoom-effets">
+        <div class="fl-zoom-quoi"><span class="fl-zoom-genre">${genre}</span><span>${esc(maj(info.quoi || ""))}.</span></div>
+        ${symHTML}
+      </div>
+      <p class="fl-zoom-suite">Cliquez pour continuer</p>
+    </div>`;
+  document.body.appendChild(el);
+  return new Promise(fin => {
+    let fini = false;
+    const terminer = () => {
+      if(fini) return; fini = true;
+      document.removeEventListener("keydown", touche, true);
+      el.classList.add("sort");
+      setTimeout(() => { el.remove(); fin(); }, niveauAnim() ? 180 : 0);
+    };
+    const touche = e => { if(["Escape", "Enter", " "].includes(e.key)){ e.preventDefault(); terminer(); } };
+    el.addEventListener("click", terminer);
+    document.addEventListener("keydown", touche, true);
+    // Assez long pour lire la carte et l’effet du symbole ; plus court si le joueur accélère l’animation
+    minuteur(terminer, (info.sym ? 3400 : 2600) / (SCENE.accel || 1));
+    // Sécurité : la partie a été quittée entre-temps
+    const garde = setInterval(() => { if(S!==partie){ clearInterval(garde); terminer(); } else if(fini) clearInterval(garde); }, 200);
+  });
+}
+
 // Version instantanée, pour les simulations
 function tourFleauInstantane(){
   debutTourFleau();
@@ -6358,7 +6461,7 @@ function apresAchatFleau(c){
   if(def(c).fleauBiere){
     S.fleau.bieres++;
     S.fleau.colere = Math.max(-(defFleau().fureur[0]), S.fleau.colere - 2);
-    log(`Bière rouge ${S.fleau.bieres} / ${defFleau().objectif.bieres} : la Fureur de Sekhmet baisse de 2.`);
+    log(`Bière rouge ${S.fleau.bieres} / ${defFleau().objectif.bieres} : l’Épée de Sekhmet baisse de 2.`);
     verifierVictoire();
   }
 }
@@ -6376,7 +6479,7 @@ function styleDecorFleau(){
 function htmlCapFleau(s){
   const f = defFleau(), cap = f.cap[s], e = cap.e[Math.min(S.fleau.palier, cap.e.length - 1)];
   const fav = f.fav===s;
-  return `<li class="fl-cap ${fav ? "fav" : ""}"><i aria-hidden="true">${ICONES_SYM_FLEAU[s]}</i><b>${NOMS_SYM_FLEAU[s]}${fav ? " ★" : ""} · ${esc(cap.nom)}</b><span>${esc(texteEffetFleau(e))}</span></li>`;
+  return `<li class="fl-cap s-${s} ${fav ? "fav" : ""}"><i class="sym-fl s-${s}" aria-hidden="true">${ICONES_SYM_FLEAU[s]}</i><b>${NOMS_SYM_FLEAU[s]}${fav ? " ★" : ""} · ${esc(cap.nom)}</b><span>${avecEpee(texteEffetFleau(e))}</span></li>`;
 }
 function objectifTexteFleau(){
   const f = defFleau(), ob = f.objectif || {type:"vaincre"}, o = FF();
@@ -6394,7 +6497,7 @@ function intentionFleau(){
   const cb = v>0 ? cibleFleau(v) : null;
   const l = [`révèle ${n} carte${n>1 ? "s" : ""}`];
   if(prets) l.push(`${prets} créature${prets>1 ? "s" : ""} attaque${prets>1 ? "nt" : ""}`);
-  if(v>0) l.push(`Fureur ${v} sur ${nomCible(cb)}`);
+  if(v>0) l.push(`{épée} ${v} sur ${nomCible(cb)}`);
   const dh = sommeDangers("degHeros"); if(dh) l.push(`vos dangers : ${dh} dégât${dh>1 ? "s" : ""}`);
   return `Son prochain tour : ${l.join(", ")}.`;
 }
@@ -6404,7 +6507,7 @@ function htmlRecitFleau(){
   if(!l.length) return "";
   const vu = S.fleau.recitVu || 0, enCours = S.courant===1 && S.vainqueur===null;
   const html = `<div class="fl-recit" aria-live="polite"><b>${enCours ? "Le Fléau joue" : "Son dernier tour"}${!enCours && S.fleau.degatsTour ? ` · ${S.fleau.degatsTour} dégât${S.fleau.degatsTour>1 ? "s" : ""} à votre héros` : ""}</b>
-    <ol>${l.map(r => `<li class="r-${r.t} ${r.n > vu ? "nouveau" : ""}"><i aria-hidden="true">${ICONES_RECIT[r.t] || "•"}</i>${esc(r.txt)}</li>`).join("")}</ol></div>`;
+    <ol>${l.map(r => `<li class="r-${r.t} ${r.n > vu ? "nouveau" : ""}"><i aria-hidden="true">${r.t==="fureur" ? EPEE_FLEAU() : ICONES_RECIT[r.t] || "•"}</i>${avecEpee(r.txt)}</li>`).join("")}</ol></div>`;
   S.fleau.recitVu = l[l.length - 1].n;
   return html;
 }
@@ -6414,21 +6517,21 @@ function htmlPanneauFleau(inter, cible){
   const pct = Math.max(0, Math.min(1, o.pv / f.pv));
   const pips = b ? Array.from({length:b}, (_, k) => `<span class="${k < o.maitrises.length ? "plein" : ""}"></span>`).join("") : "";
   const etapes = f.paliers.map((nom, k) => `<span class="fl-etape ${k < S.fleau.palier ? "passe" : k===S.fleau.palier ? "actuel" : ""}" title="Palier ${k + 1} : ${esc(nom)}">${k + 1}</span>`).join('<span class="fl-trait"></span>');
-  return `<div class="medaillon-bloc adv fleau-bloc">
+  return `<div class="fl-identite"><div class="medaillon-bloc adv fleau-bloc">
     <button type="button" data-act="face" aria-label="Viser ${esc(f.nom)}" class="medaillon f-neutre fleau-medaillon ${cible ? "cible" : ""}" data-joueur="1" style="--p:${pct.toFixed(3)}" data-aide="carte" data-titre="${esc(f.nom)}" data-texte="${esc(`${f.lieu}, ${f.heure}. ${f.regleTexte || ""}`)}">
       <span class="anneau" aria-hidden="true"></span><span class="visage ${f.image ? "portrait-heros" : ""}" aria-hidden="true">${f.image ? `<img src="${f.image}" alt="">` : "☥"}</span><span class="pv-ecu" title="Points de vie">${o.pv}</span>
     </button>
     <div class="plaque fleau-plaque"><b>${esc(f.nom)}</b>
       <span class="fl-paliers" title="Paliers du Fléau">${etapes}<em>${esc(f.paliers[S.fleau.palier])}</em></span>
       <span class="fl-jetons">
-        <span class="fl-jeton fureur" title="Fureur : dégâts infligés à la fin de chacun de ses tours"><b>${fureurFleau()}</b>Fureur</span>
+        <span class="fl-jeton fureur" title="Épée : dégâts que le Fléau inflige à la fin de chacun de ses tours" aria-label="Épée : ${fureurFleau()} dégâts à la fin de son tour"><b>${fureurFleau()}</b>${EPEE_FLEAU()}</span>
         ${b ? `<span class="fl-jeton maitrises" title="Maîtrises révélées : à ${b}, il passe au palier ${S.fleau.palier + 2}"><span class="fl-pips">${pips}</span>Maîtrises</span>` : `<span class="fl-jeton maitrises" title="Dernier palier atteint"><b>MAX</b>Palier</span>`}
         <span class="fl-jeton deck" title="Cartes restantes dans son deck, et dans sa défausse"><b>${o.deck.length}</b>Deck</span>
       </span>
       ${f.objectif ? `<span class="fl-obj-mini">${esc(objectifTexteFleau())}</span>` : ""}
     </div>
   </div>
-  <ul class="fl-caps" aria-label="Capacités du Fléau">${["frappe", "ruse", "essor"].map(htmlCapFleau).join("")}</ul>`;
+  <ul class="fl-caps" aria-label="Capacités du Fléau">${["frappe", "ruse", "essor"].map(htmlCapFleau).join("")}</ul></div>`;
 }
 function htmlBandeauFleau(){
   const f = defFleau(), rev = S.fleau.revelees.filter(r => CARTES[r.id]), it = intentionFleau();
@@ -6436,7 +6539,7 @@ function htmlBandeauFleau(){
     <span class="fl-objectif">${esc(objectifTexteFleau())}</span>
     ${f.regleTexte ? `<span class="fl-regle" data-aide="carte" data-titre="Règle du lieu : ${esc(f.lieu || "")}" data-texte="${esc(f.regleTexte)}">☁ ${esc(f.regleTexte)}</span>` : ""}
     ${S.fleau.annonce ? `<span class="fl-annonce">${esc(S.fleau.annonce)}</span>` : ""}
-    ${it ? `<span class="fl-intention">${esc(it)}</span>` : ""}
+    ${it ? `<span class="fl-intention">${avecEpee(it)}</span>` : ""}
     ${S.fleau.replique ? `<span class="fl-replique">« ${esc(S.fleau.replique)} »</span>` : ""}
   </div>`;
 }
@@ -6470,7 +6573,7 @@ const ODY_TYPES_CARTE = [["sbire", "Sbire"], ["elite", "Élite"], ["danger", "Da
 const ODY_SYMBOLES = [["", "Aucun"], ["frappe", "Frappe"], ["ruse", "Ruse"], ["essor", "Essor"], ["fav", "★ Favorite"]];
 const ODY_MOTS = [["provocation", "Provocation"], ["rapidite", "Rapidité"], ["resistance", "Résistance"], ["ethere", "Éthéré"]];
 const ODY_OBJECTIFS = [["vaincre", "Vaincre le Fléau"], ["survivre", "Survivre N tours"], ["proteger", "Protéger un allié N tours"], ["detruire", "Détruire des élites"], ["apaiser", "Apaiser (Bières ou N tours)"]];
-const ODY_REGLES_LIEU = [["", "Aucune"], ["eaux", "Les eaux : dégâts à votre créature la plus faible"], ["feu", "Le feu : sbires avec Résistance"], ["sables", "Les sables : or en moins après un mélange"], ["venin", "Le venin : créatures blessées -1 PV"], ["serpents", "Les serpents : sbires avec Rapidité"], ["chaos", "Le chaos : marché renouvelé à chaque palier"], ["colere", "La colère : Fureur +1 par tour (maximum)"], ["tenebres", "Les ténèbres : marché à moitié caché"]];
+const ODY_REGLES_LIEU = [["", "Aucune"], ["eaux", "Les eaux : dégâts à votre créature la plus faible"], ["feu", "Le feu : sbires avec Résistance"], ["sables", "Les sables : or en moins après un mélange"], ["venin", "Le venin : créatures blessées -1 PV"], ["serpents", "Les serpents : sbires avec Rapidité"], ["chaos", "Le chaos : marché renouvelé à chaque palier"], ["colere", "La colère : Épée +1 par tour (maximum)"], ["tenebres", "Les ténèbres : marché à moitié caché"]];
 const CIB_DEG = [["", "selon le ciblage"], ["heros", "au héros"], ["plusChere", "créature la plus chère"], ["plusForte", "créature la plus forte"], ["plusFaible", "créature la plus faible"], ["tous", "toutes les créatures"], ["allie", "l’allié protégé"]];
 // Catalogue des effets : v = valeur, c = cible, carte = sbire posé, v2 = second nombre
 const ODY_EFFETS = {
@@ -6486,7 +6589,7 @@ const ODY_EFFETS = {
     atkTemp:{nom:"Attaque en moins au prochain tour", v:"attaque", c:[["plusForte", "la plus forte"], ["tous", "toutes"]]},
     perdProvoc:{nom:"Retire la Provocation", c:[["plusFaible", "la plus faible"], ["toutes", "toutes"]]},
     malediction:{nom:"Malédictions dans le deck", v:"nombre"},
-    fureur:{nom:"Fureur en plus", v:"Fureur"},
+    fureur:{nom:"Épée en plus (dégâts de fin de tour)", v:"Épée"},
     biereSurcout:{nom:"Surcoût des Bières rouges", v:"or"},
     bannitMarche:{nom:"Bannit la carte la plus chère du marché"},
     renouveleMarche:{nom:"Renouvelle le marché"},
@@ -6505,7 +6608,7 @@ const ODY_EFFETS = {
     interditPlusChere:{nom:"Carte la plus chère du marché interdite"},
     soinAllieInterdit:{nom:"L’allié protégé ne peut pas être soigné"}},
   maitrise:{
-    fureur:{nom:"Fureur en plus", v:"Fureur"},
+    fureur:{nom:"Épée en plus (dégâts de fin de tour)", v:"Épée"},
     sbireAtk:{nom:"Attaque en plus pour ses sbires", v:"attaque"}}
 };
 const SANS_VALEUR = new Set(["plusChereBloquee", "interditPlusChere", "soinAllieInterdit", "renouveleMarche", "bannitMarche", "detruit", "retourMain", "perdProvoc"]);
@@ -6668,7 +6771,7 @@ function odyCombats(){
       <label>Difficulté ${sel("ody-difficulte", o.difficulte, [["heroique","Héroïque : vous commencez"],["divin","Divin : le Fléau commence"]])}</label>
       <label>Allié contre Apophis ${sel("ody-allie", o.allie, Object.keys(ALLIES_DEFAUT).map(k => [k, ALLIES_FINAUX[k].nom]))}</label>
     </div>
-    <div class="tableau-defile"><table class="tableau ody-table"><thead><tr><th></th><th>#</th><th>Fléau</th><th>PV</th><th>Paliers</th><th>Fureur</th><th>Deck</th><th>Objectif</th><th></th></tr></thead><tbody>${lignes}</tbody></table></div>`;
+    <div class="tableau-defile"><table class="tableau ody-table"><thead><tr><th></th><th>#</th><th>Fléau</th><th>PV</th><th>Paliers</th><th>Épée</th><th>Deck</th><th>Objectif</th><th></th></tr></thead><tbody>${lignes}</tbody></table></div>`;
 }
 function odyListeComptes(p, zone, conf, filtre, titre, cible){
   const ent = Object.entries(conf[zone] || {}).filter(([id, n]) => CARTES[id] && Number(n) > 0);
@@ -6701,7 +6804,7 @@ function odyPersonnages(){
   const f = FLEAUX[cle], P = `odyssees.fleaux.${cle}`, n = f.paliers.length, ob = f.objectif || {type:"vaincre"};
   const elites = Object.entries(f.cartes).filter(([, c]) => c.t==="elite");
   const lignesPaliers = f.paliers.map((nom, i) => `<tr><td><b>${i + 1}</b></td><td><input type="text" data-chemin="${P}.paliers.${i}" value="${esc(nom)}" aria-label="Nom du palier ${i + 1}"></td>
-    <td><input type="number" min="0" step="1" data-chemin="${P}.fureur.${i}" value="${f.fureur[i] ?? 0}" aria-label="Fureur au palier ${i + 1}"></td>
+    <td><input type="number" min="0" step="1" data-chemin="${P}.fureur.${i}" value="${f.fureur[i] ?? 0}" aria-label="Épée au palier ${i + 1}"></td>
     <td><input type="number" min="1" step="1" data-chemin="${P}.plateauMax.${i}" value="${Array.isArray(f.plateauMax) ? (f.plateauMax[i] ?? f.plateauMax.at(-1)) : (f.plateauMax || REGLES.plateauMax)}" aria-label="Créatures en jeu au plus au palier ${i + 1}"></td>
     <td>${i < n - 1 ? `<input type="number" min="0" step="1" data-chemin="${P}.maitrises.${i}" value="${f.maitrises[i] ?? 0}" aria-label="Maîtrises pour passer au palier ${i + 2}">` : "—"}</td>
     <td>${i > 0 ? `<input type="text" data-chemin="${P}.repl.palier.${i - 1}" value="${esc(((f.repl || {}).palier || [])[i - 1] || "")}" aria-label="Réplique au palier ${i + 1}">` : "—"}</td></tr>`).join("");
@@ -6720,7 +6823,7 @@ function odyPersonnages(){
           ${champSelect("Capacité favorite (★)", `${P}.fav`, f.fav, [["frappe","Frappe"],["ruse","Ruse"],["essor","Essor"]])}</div></div></section>
       <section><h3>Paliers</h3>
         <p class="aide">Le Fléau change de palier quand il a révélé assez de Maîtrises (vérifié à la fin de son tour). Leur place dans le deck (réglage « Maîtrises dans les premiers % du deck ») décide du moment.</p>
-        <div class="tableau-defile"><table class="tableau ody-paliers"><thead><tr><th>#</th><th>Nom</th><th>Fureur</th><th>Créatures au plus</th><th>Maîtrises pour passer</th><th>Réplique en y entrant</th></tr></thead><tbody>${lignesPaliers}</tbody></table></div>
+        <div class="tableau-defile"><table class="tableau ody-paliers"><thead><tr><th>#</th><th>Nom</th><th title="Dégâts infligés à la fin de chacun de ses tours">Épée</th><th>Créatures au plus</th><th>Maîtrises pour passer</th><th>Réplique en y entrant</th></tr></thead><tbody>${lignesPaliers}</tbody></table></div>
         <div class="adm-actions"><button type="button" class="btn second" data-act="ody-palier-ajout" data-id="${cle}">+ Palier</button>${n > 1 ? `<button type="button" class="btn second" data-act="ody-palier-suppr" data-id="${cle}">Retirer le dernier palier</button>` : ""}</div></section>
       <section><h3>Capacités</h3><div class="ody-caps">${caps}</div></section>
       <section><h3>Objectif de la rencontre</h3><div class="ody-champs">
@@ -6784,7 +6887,7 @@ function odyDecors(){
     return `<section class="ody-decor"><div class="ody-identite">${blocImage(`odydecor:${cle}`, f.decor, f.lieu)}
       <div class="ody-champs"><p><b>${esc(f.nom)}</b></p>${champTexte("Rang", `${P}.rang`, f.rang || "")}${champTexte("Lieu", `${P}.lieu`, f.lieu || "")}${champTexte("Heure", `${P}.heure`, f.heure || "")}
         <label class="champ"><span>Règle du lieu</span><select data-ody-regle="${cle}|k">${ODY_REGLES_LIEU.map(([k, t]) => `<option value="${k}" ${k===rk ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
-        ${["eaux", "sables", "colere"].includes(rk) ? `<label class="champ"><span>${rk==="colere" ? "Fureur maximum" : rk==="eaux" ? "Dégâts" : "Or en moins"}</span><input type="number" min="0" step="1" value="${rv}" data-ody-regle="${cle}|v"></label>` : ""}
+        ${["eaux", "sables", "colere"].includes(rk) ? `<label class="champ"><span>${rk==="colere" ? "Épée maximum" : rk==="eaux" ? "Dégâts" : "Or en moins"}</span><input type="number" min="0" step="1" value="${rv}" data-ody-regle="${cle}|v"></label>` : ""}
         <label class="champ large"><span>Texte de la règle (affiché en combat)</span><input type="text" data-chemin="${P}.regleTexte" value="${esc(f.regleTexte || "")}"></label></div></div></section>`;
   }).join("");
   return `<p class="aide">Chaque rencontre a un décor : son lieu, son heure, sa règle et une image affichée en fond du plateau pendant le combat (format paysage, 16:9).</p>${lignes}`;
@@ -7248,7 +7351,7 @@ function htmlCarte(c, o={}){
     <span class="cadre">
       <span class="art ${srcImg ? "" : "sans-image"}" data-sym="${sym}">${srcImg ? `<img class="illu" src="${srcImg}" alt="" ${o.hd ? "" : `loading="lazy" decoding="async"`}>` : ""}<span class="nom-bande ${tailleNom(d.nom)}"><span class="nom-texte">${d.nom}</span>${tamponEdition(c)}</span>${lignes.length ? `<span class="texte">${texte}</span>` : ""}</span>
       <span class="pied" title="${typeLigne(d)}"><span aria-hidden="true">${sym}</span><span class="type">${d.typeAffiche || (d.depart ? "Départ" : d.base ? "Base" : d.jeton ? "Jeton" : {creature:"Créature", sort:"Sort", arme:"Arme"}[d.type])}</span>${NOMS_RARETE[d.rarete] && !d.depart && !d.base && !d.jeton ? `<span class="gemme" title="${NOMS_RARETE[d.rarete]}"></span>` : ""}</span>
-      ${d.prix!=null && !d.depart ? `<span class="prix" title="Prix en or">${d.prix}</span>` : ""}
+      ${d.fl && d.fl.sym ? badgeSymFleau(d) : d.prix!=null && !d.depart ? `<span class="prix" title="Prix en or">${d.prix}</span>` : ""}
       ${stats}${o.extra || ""}
     </span></button>`;
 }
@@ -7269,7 +7372,7 @@ function htmlCrea(c, act, classes){
   return `<button type="button" class="crea f-${f} r-${d.rarete || "base"} ${classesVariante(c)} ${classes}" data-act="${act}" data-id="${c.uid}" data-aide="carte" data-titre="${esc(d.nom)}" data-texte="${esc(detail)}">
     <span class="cadre">
       <span class="art ${imageAffichee(d, c) ? "" : "sans-image"}" data-sym="${sym}">${imageAffichee(d, c) ? `<img class="illu" src="${imageAffichee(d, c)}" alt="">` : ""}<span class="nom-bande ${tailleNom(d.nom)}"><span class="nom-texte">${d.nom}</span></span>${puces.length ? `<span class="puces">${puces.join("")}</span>` : ""}</span>
-      <span class="pied"></span>
+      <span class="pied"></span>${d.fl && d.fl.sym ? badgeSymFleau(d, "sym-crea") : ""}
       <span class="atk" title="Attaque">${atkTotal(c)}</span><span class="pv ${c.deg>0 ? "blesse" : ""}" title="Points de vie">${vieRestante(c)}</span>
     </span></button>`;
 }
@@ -12562,6 +12665,7 @@ const FANTOMES = new Map();   // créatures mortes encore visibles jusqu’à le
 const TYPES_CAUSE = new Set(["carte", "attaque", "frappe", "pouvoir", "achat", "arme", "sacrifice"]);
 function seraRevelee(ev, niveau){
   if(!S || S.simulation || S.mode==="duo" || ev.j===vue() || !niveau) return false;
+  if(S.fleau && ev.j===1) return false;
   if(est2v2() && typeof allieDe==="function" && ev.j===allieDe(vue())) return false;
   return true;
 }
@@ -19785,6 +19889,7 @@ function trouverCarteUid(j, uid){
 }
 function revelerCarteJouee(ev, niveau){
   if(!S || S.simulation || S.mode==="duo" || ev.j===vue() || !niveau) return;
+  if(S.fleau && ev.j===1) return;   // le Fléau a sa propre présentation (montrerRevelationFleau)
   // En 2 contre 2, seules les cartes des adversaires sont montrées (pas celles de votre allié)
   if(est2v2() && typeof allieDe==="function" && ev.j===allieDe(vue())) return;
   const c = trouverCarteUid(ev.j, ev.uid); if(!c) return;
