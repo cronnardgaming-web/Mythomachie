@@ -6005,17 +6005,30 @@ function construireDeckFleau(cle){
     if(c.t==="marche") continue;
     for(const [sym, n] of Object.entries(symsCarte(c))) for(let i=0;i<n;i++) (c.t==="maitrise" ? maitrises : autres).push(inst(idFleau(cle, k, false, sym)));
   }
-  // Les Maîtrises sont réparties dans la première partie du deck (zoneMaitrises, en %), une par pile :
-  // le Fléau atteint ses paliers pendant le combat, pas après
-  const m = melange(maitrises), a = melange(autres), total = m.length + a.length;
-  const zone = Math.max(0.1, Math.min(1, (Number(f.zoneMaitrises) || 50) / 100));
-  const tete = Math.min(total, Math.max(m.length, Math.round(total * zone)));
-  const devant = a.slice(0, tete - m.length), reste = a.slice(tete - m.length);
-  const nb = Math.max(1, m.length), piles = Array.from({length:nb}, () => []);
-  devant.forEach((c, i) => piles[i % nb].push(c));
-  m.forEach((c, i) => piles[i].push(c));
-  const ordre = [...piles.flatMap(p => melange(p)), ...melange(reste)];   // ordre[0] est révélée en premier
-  return ordre.reverse();                                                 // le deck se lit par la fin (pop)
+  return ordreDeckFleau([...maitrises, ...autres]);
+}
+// Ordre du deck du Fléau, à la construction comme à chaque mélange de sa défausse.
+// Les Maîtrises ont des places fixes : l’une est toujours la dernière carte du deck ; avec 2 Maîtrises,
+// l’autre est toujours à la moitié du deck ; avec 3, aux tiers (33 % et 66 %). Ex. : 15 cartes et 2 Maîtrises → 8e et 15e ;
+// 30 cartes et 3 Maîtrises → 10e, 20e et 30e. Toutes les autres cartes sont mélangées au hasard.
+const estMaitriseFleau = c => { const d = CARTES[c.id]; return !!(d && d.fl && FLEAUX[d.fl.cle] && (FLEAUX[d.fl.cle].cartes[d.fl.k] || {}).t==="maitrise"); };
+function placesMaitrisesFleau(n, m){
+  const pris = new Set(), places = [];
+  for(let i=1;i<=m;i++){
+    let pos = i===m ? n : Math.max(1, Math.round(n * i / m));   // 1 = première carte révélée, n = dernière
+    while(pris.has(pos) && pos>1) pos--;
+    while(pris.has(pos) && pos<n) pos++;
+    pris.add(pos); places.push(pos);
+  }
+  return places;
+}
+function ordreDeckFleau(cartes){
+  const m = melange(cartes.filter(estMaitriseFleau)), a = melange(cartes.filter(c => !estMaitriseFleau(c))), n = m.length + a.length;
+  const ordre = new Array(n);                                            // ordre[0] est révélée en premier
+  placesMaitrisesFleau(n, m.length).forEach((pos, i) => { ordre[pos - 1] = m[i]; });
+  let k = 0;
+  for(let i=0;i<n;i++) if(!ordre[i]) ordre[i] = a[k++];
+  return ordre.reverse();                                                // le deck se lit par la fin (pop)
 }
 
 // ----- Marché de rencontre : 20 cartes au hasard dans 4 panthéons au plus
@@ -6264,7 +6277,7 @@ function revelerFleau(){
   const o = FF(), f = defFleau();
   if(!o.deck.length){
     if(!o.defausse.length) return;
-    o.deck = melange(o.defausse); o.defausse = [];
+    o.deck = ordreDeckFleau(o.defausse); o.defausse = [];
     log(`Le Fléau mélange sa défausse.`);
   }
   const c = o.deck.pop(), d = def(c), src = f.cartes[d.fl.k];
@@ -7089,7 +7102,6 @@ function odyPersonnages(){
         <div class="ody-identite">${blocImage(`odyfleau:${cle}`, f.image, f.nom)}
         <div class="ody-champs">${champTexte("Nom", `${P}.nom`, f.nom)}${champSelect("Panthéon de l’histoire", `${P}.pantheon`, f.pantheon || "egy", Object.entries(FACTIONS).map(([k, x]) => [k, x.nom]))}
           ${champNombre("Points de vie", `${P}.pv`, f.pv)}${champNombreLibre("PV minimum (0 : peut mourir)", `${P}.pvMin`, f.pvMin || 0)}
-          ${champNombreLibre("Maîtrises dans les premiers % du deck", `${P}.zoneMaitrises`, f.zoneMaitrises || 50)}
           ${champSelect("Capacité favorite (★)", `${P}.fav`, f.fav, [["frappe","Frappe"],["ruse","Ruse"],["essor","Essor"]])}</div></div></section>
       <section><h3>Paliers</h3>
         <p class="aide">Le Fléau change de palier quand il a révélé assez de Maîtrises (vérifié à la fin de son tour). Leur place dans le deck (réglage « Maîtrises dans les premiers % du deck ») décide du moment.</p>
