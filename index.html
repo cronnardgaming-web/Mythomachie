@@ -3573,6 +3573,93 @@ body.compact .fe-titre{font-size:28px}
 body.compact .fe-replique, body.compact .fe-changes li{font-size:12px}
 body.compact .fe-scene{gap:8px}
 
+/* ===== Odyssées : éditeur d’histoires ===== */
+.hist-barre{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin:6px 0 12px}
+.hist-barre .champ{min-width:280px}
+.hist-barre .btn{width:auto}
+.hist-onglets{margin-bottom:12px}
+.hist-pb{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:rgba(214,120,40,.13);border:1px solid rgba(214,120,40,.5)}
+.hist-pb summary{cursor:pointer;font-weight:700}
+.hist-pb ul{margin:6px 0 0;padding-left:20px;font-size:13px}
+.hist-ok{margin:0 0 10px;color:#2e7d4f;font-weight:600}
+/* Vue d’ensemble */
+.hist-carte-wrap{position:relative;overflow:auto;max-height:62vh;padding:4px 4px 18px;border:1px solid var(--line);border-radius:12px;background:var(--zone)}
+.hist-fleches{position:absolute;left:0;top:0;pointer-events:none;z-index:0}
+.hist-fleches path{fill:none;stroke:#c99542;stroke-width:1.6;opacity:.75;marker-end:url(#hist-pointe)}
+.hist-fleches path.retour{stroke:#8a6ac9}
+.hist-fleches path.hasard{stroke-dasharray:5 4}
+.hist-fleches marker path{fill:#c99542;stroke:none}
+.hist-colonnes{position:relative;z-index:1;display:grid;grid-auto-flow:column;grid-auto-columns:210px;gap:46px;align-items:start;padding:6px}
+.hist-col{display:flex;flex-direction:column;gap:12px}
+.hist-col h4{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+.hist-bloc{display:flex;flex-direction:column;gap:4px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--table);color:inherit;font:inherit;text-align:left;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.hist-bloc:hover{border-color:#c99542}
+.hist-bloc.actif{border-color:#c99542;box-shadow:0 0 0 2px rgba(201,149,66,.4)}
+.hist-bloc.isole{border-style:dashed;opacity:.75}
+.hist-bloc.debut{border-left:4px solid #2e7d4f}
+.hist-bloc.t-combat{background:color-mix(in srgb, var(--table) 85%, #c0392b)}
+.hist-bloc.t-fin{background:color-mix(in srgb, var(--table) 85%, #e2b43c)}
+.hist-bloc-type{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+.hist-bloc b{font-size:14px;line-height:1.2}
+.hist-bloc small{font-size:12px;color:var(--ink-2)}
+.hist-sortie{display:block;font-size:12px;line-height:1.25;padding:3px 7px;border-radius:7px;background:var(--zone);border:1px solid var(--line)}
+.hist-sortie i{font-style:normal;color:#c99542}
+.hist-recomp{font-size:11px;color:#c99542}
+.hist-plus{align-self:flex-start;font-size:13px}
+/* Fiche d’une scène */
+.hist-scene{margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.hist-scene .tete-form-adm h3{margin:0}
+.hist-scene-grille{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+.badge-debut{padding:4px 10px;border-radius:999px;background:rgba(46,125,79,.18);color:#2e7d4f;font-weight:700;font-size:13px}
+.champ-large{grid-column:1/-1}
+.champ-large textarea{width:100%;resize:vertical;font:inherit}
+.hist-choix{margin:6px 0;padding-left:22px;display:flex;flex-direction:column;gap:12px}
+.hist-choix > li{padding:8px 10px;border-radius:10px;background:var(--table)}
+.hist-choix-tete{display:flex;gap:8px;align-items:flex-start}
+.hist-choix-tete .champ{flex:1}
+.hist-choix-boutons{display:flex;gap:4px;padding-top:20px}
+.hist-conseqs{list-style:none;margin:6px 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.hist-conseq{position:relative;padding:6px 34px 6px 10px;border-left:3px solid #c99542;border-radius:6px;background:var(--zone)}
+.hist-conseq > b{font-size:13px}
+.hist-suppr{position:absolute;top:4px;right:6px}
+.hist-ajout{max-width:320px}
+.hist-marques{display:flex;flex-direction:column;gap:6px;grid-column:1/-1}
+.hist-marque{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.btn.petit{padding:4px 10px;font-size:13px;width:auto}
+/* Artéfact */
+.hist-art-grille{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
+.hist-art-marques{list-style:none;margin:6px 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.hist-art-marques li{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:6px 10px;border-radius:8px;background:var(--table)}
+.hist-art-marques label{display:flex;gap:8px;align-items:flex-start}
+.hist-artefact{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.hist-artefact-carte{width:150px;flex:none}
+.hist-artefact-carte .carte{width:100%;pointer-events:none}
+.hist-artefact-texte{display:flex;flex-direction:column;gap:4px;font-size:13px}
+/* Test */
+.hist-test{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+.hist-jeu-scene{padding:16px 18px;border-radius:14px;background:var(--table);border:1px solid var(--line);margin-bottom:12px}
+.hist-jeu-scene h3{margin:2px 0 6px}
+.hist-jeu-image{width:100%;max-height:280px;object-fit:cover;border-radius:10px;margin-bottom:8px}
+.hist-etape{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#c99542}
+.hist-perso{margin:0 0 4px;font-weight:700;font-style:italic}
+.hist-texte{white-space:pre-line;line-height:1.5}
+.hist-jeu-choix{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.hist-jeu-choix .btn{width:100%;text-align:left;display:flex;flex-direction:column;gap:2px}
+.hist-jeu-choix .btn small{font-weight:400;opacity:.8}
+.hist-cibles{display:flex;flex-wrap:wrap;gap:10px}
+.hist-cible{width:120px;padding:0;border:2px solid transparent;border-radius:10px;background:none;cursor:pointer}
+.hist-cible:hover{border-color:#c99542}
+.hist-cible .carte{width:100%;pointer-events:none}
+.hist-etat{padding:12px 14px;border-radius:12px;border:1px solid var(--line);font-size:13px}
+.hist-etat h4{margin:10px 0 4px}
+.hist-etat p{margin:4px 0}
+.hist-journal{margin:0;padding-left:18px}
+.hist-etapes{padding-left:22px}
+.hist-etapes li{display:flex;gap:10px;align-items:center;margin-bottom:4px}
+@media (max-width:1300px){ .hist-scene-grille, .hist-art-grille, .hist-test{grid-template-columns:1fr} }
+.hist-marques > .btn{align-self:flex-start}
+.hist-choix .champs.petits, .hist-conseq .champs.petits{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+
 </style>
 </head>
 <body>
@@ -6034,11 +6121,11 @@ function ordreDeckFleau(cartes){
 // ----- Marché de rencontre : 20 cartes au hasard dans 4 panthéons au plus
 function deckMarcheFleau(cle, pantheon){
   const f = FLEAUX[cle], r = odyRegles();
-  const perso = [...listeDepuisCompte(odyPantheon(pantheon).marche), ...((S.fleau && S.fleau.bonusMarche) || [])];
+  const perso = [...(S.fleau && S.fleau.opts.histoire ? idsMarcheRun(S.fleau.opts.histoire) : listeDepuisCompte(odyPantheon(pantheon).marche)), ...((S.fleau && S.fleau.bonusMarche) || [])];
   const autres = melange(Object.keys(FACTIONS).filter(x => x!==pantheon)).slice(0, Math.max(0, Number(r.nbPantheons) || 3));
   const pool = [];
   for(const [id, d] of Object.entries(CARTES)){
-    if(d.depart || d.base || d.jeton || !autres.includes(d.faction) || !(d.prix>0)) continue;
+    if(d.depart || d.base || d.jeton || d.forgee || !autres.includes(d.faction) || !(d.prix>0)) continue;
     if(typeof saisonVerrouillee==="function" && saisonVerrouillee(d)) continue;
     if(typeof pasEncoreSortie==="function" && pasEncoreSortie(d)) continue;
     const n = d.rarete==="legendaire" ? 1 : 2;
@@ -6073,7 +6160,7 @@ function lancerFleau(cle, opts = {}){
   // Le héros du panthéon de l’histoire (Osiris pour l’Égypte) : pas de pouvoir de divinité, mais ses deux pouvoirs d’Odyssée
   const pan = f.pantheon || "egy", conf = odyPantheon(pan), hk = String(conf.heros || pan + "-0"), mh = hk.match(/-(\d)$/);
   j.heros = pan; j.palier = mh ? Number(mh[1]) : 2; j.morts = 0; j.nbDevotion = 0;
-  j.deck = melange(listeDepuisCompte(conf.deckDepart).map(inst));
+  j.deck = melange((opts.histoire ? opts.histoire.deck.filter(id => CARTES[id]) : listeDepuisCompte(conf.deckDepart)).map(inst));
   if(!j.deck.length) j.deck = deckDepart();
   // Progression simulée : cartes gagnées dans le deck (modestes, 4 or au plus) et dans le deck de marché
   const prog = progressionOdyssee(cle, opts);
@@ -6084,7 +6171,7 @@ function lancerFleau(cle, opts = {}){
     j.deck = melange(j.deck);
   }
   S.fleau.bonusMarche = prog.marche ? Array.from({length:prog.marche}, () => { const l = cartesPan(7); return l[Math.floor(Math.random()*l.length)]; }).filter(Boolean) : [];
-  j.main = []; j.defausse = []; j.plateau = []; j.joues = []; j.bannies = []; j.or = 0; j.combat = 0; j.pv = Number(odyRegles().pvHeros) || REGLES.pvDepart;
+  j.main = []; j.defausse = []; j.plateau = []; j.joues = []; j.bannies = []; j.or = 0; j.combat = 0; j.pv = (Number(odyRegles().pvHeros) || REGLES.pvDepart) + (opts.histoire ? Number(opts.histoire.pvBonus) || 0 : 0);
   // Le Fléau
   Object.assign(o, {nom:f.nom, heros:null, palier:0, pv:f.pv, deck:construireDeckFleau(cle), main:[], defausse:[], plateau:[], joues:[], bannies:[], dangers:[], maitrises:[], or:0, combat:0, morts:0});
   if(f.objectif && f.objectif.type==="detruire") for(let i=0;i<f.objectif.n;i++) o.plateau.push(creature(inst(idFleau(cle, f.objectif.carte, true))));
@@ -6715,16 +6802,18 @@ function htmlFinFleau(){
     <h2>${gagne ? "Victoire !" : "Défaite"}</h2>
     <p>${esc(S.fleau.raison || "")}</p>
     ${gagne && (f.repl || {}).defaite ? `<p class="fl-replique">« ${esc(f.repl.defaite)} »</p>` : ""}
-    <p class="aide">${esc(f.nom)} : ${Math.max(0, FF().pv)} / ${f.pv} PV, palier ${S.fleau.palier + 1}. Vous : ${Math.max(0, FJ().pv)} PV, en ${S.fleau.tours} tour${S.fleau.tours>1 ? "s" : ""}. Combat de test : rien n’est enregistré.</p>
-    <div class="actions"><button type="button" class="btn" data-act="ody-rejouer">Rejouer ce combat</button>
-      <button type="button" class="btn second" data-act="ody-admin">Retour à l’administration</button></div></div>`;
+    <p class="aide">${esc(f.nom)} : ${Math.max(0, FF().pv)} / ${f.pv} PV, palier ${S.fleau.palier + 1}. Vous : ${Math.max(0, FJ().pv)} PV, en ${S.fleau.tours} tour${S.fleau.tours>1 ? "s" : ""}. ${S.fleau.opts.histoire ? (gagne ? "" : "Vous recommencez le combat sans rien perdre.") : "Combat de test : rien n’est enregistré."}</p>
+    ${S.fleau.opts.histoire ? `<div class="actions">${gagne ? `<button type="button" class="btn" data-act="ody-hist-suite">Continuer l’histoire</button>` : `<button type="button" class="btn" data-act="ody-rejouer">Recommencer le combat</button>`}
+      <button type="button" class="btn second" data-act="ody-hist-retour">${gagne ? "Rejouer plus tard (retour à l’éditeur)" : "Retour à l’éditeur"}</button></div>`
+    : `<div class="actions"><button type="button" class="btn" data-act="ody-rejouer">Rejouer ce combat</button>
+      <button type="button" class="btn second" data-act="ody-admin">Retour à l’administration</button></div>`}</div>`;
 }
 
 
 // ----- Administration « Odyssées » : combats, panthéons, personnages, cartes, décors, simulation
 // Tout ce qui est modifié ici est rangé dans CONFIG.odyssees (exporté avec config.json).
 // Un Fléau n’est copié dans la configuration qu’à sa première modification : sinon, il suit les valeurs proposées.
-const ODY_VUES = [["combats", "Combats"], ["pantheons", "Panthéons"], ["personnages", "Personnages"], ["cartes", "Cartes"], ["decors", "Décors"], ["simulation", "Simulation"]];
+const ODY_VUES = [["histoires", "Histoires"], ["combats", "Combats"], ["pantheons", "Panthéons"], ["personnages", "Personnages"], ["cartes", "Cartes"], ["decors", "Décors"], ["simulation", "Simulation"]];
 const ODY_TYPES_CARTE = [["sbire", "Sbire"], ["elite", "Élite"], ["danger", "Danger"], ["action", "Action"], ["maitrise", "Maîtrise"], ["marche", "Carte de marché"]];
 const ODY_SYMBOLES = [["", "Aucun"], ["frappe", "Frappe"], ["ruse", "Ruse"], ["essor", "Essor"], ["fav", "★ Favorite"]];
 const ODY_MOTS = [["provocation", "Provocation"], ["rapidite", "Rapidité"], ["resistance", "Résistance"], ["ethere", "Éthéré"]];
@@ -6855,6 +6944,8 @@ function materialiserOdyssee(chemin){
 function cibleImageOdyssee(type, id){
   const portrait = obj => ({obj, focusY:0.3, formats:[{cle:"image", L:600, H:600, q:0.88, hd:true}]});
   if(type==="odyfleau") return portrait(fleauModifiable(id));
+  if(type==="odyscene"){ const [hid, sid] = id.split("|"), hh = histoireMod(hid); return {obj:hh && hh.scenes[sid], focusY:0.5, formats:[{cle:"image", L:1280, H:720, q:0.85, hd:true}]}; }
+  if(type==="odyartefact"){ const hh = histoireMod(id); if(hh && !hh.artefact) hh.artefact = {}; return {obj:hh && hh.artefact, focusY:0.5, formats:[{cle:"imageHD", L:896, H:1152, q:0.9, hd:true}, {cle:"image", L:448, H:576, q:0.85}]}; }
   if(type==="odyprotege"){ const f = fleauModifiable(id); return {obj:f && f.objectif && f.objectif.allie, focusY:0.5, formats:[{cle:"imageHD", L:896, H:1152, q:0.9, hd:true}, {cle:"image", L:448, H:576, q:0.85}]}; }
   if(type==="odyallie") return portrait(allieModifiable(id));
   if(type==="odydecor"){ const f = fleauModifiable(id); return {obj:f, focusY:0.5, formats:[{cle:"decor", L:1600, H:900, q:0.82, hd:true}]}; }
@@ -6897,14 +6988,18 @@ function effetPouvoirOdy(e){
 function pouvoirsOdy(p){
   const d = ODY_POUVOIRS_DEFAUT[p] || {}, c = ((odyConf().pantheons || {})[p] || {}).pouvoirs || {};
   const un = k => ({...(d[k] || {nom:"", niveaux:[{}, {}, {}]}), ...(c[k] || {})});
-  return {niveau:Math.min(3, Math.max(1, Number(c.niveau ?? d.niveau) || 1)), competence:un("competence"), capacite:un("capacite")};
+  const P = {competence:un("competence"), capacite:un("capacite")};
+  const max = Math.max(1, ...["competence", "capacite"].map(k => (P[k].niveaux || []).length));
+  return {niveau:Math.min(max, Math.max(1, Number(c.niveau ?? d.niveau) || 1)), max, ...P};
 }
 // Ce que le héros du combat en cours peut utiliser
 function pouvoirOdyActif(k){
   if(!S || !S.fleau) return null;
   const j = S.joueurs[0], P = pouvoirsOdy(j.heros), x = P[k];
   if(!x || !String(x.nom || "").trim()) return null;
-  const n = Math.min(3, Math.max(1, Number(S.fleau.niveauPouvoirs) || P.niveau));
+  // Niveau : celui de la partie d’histoire, sinon celui choisi pour les tests
+  const hist = S.fleau.opts && S.fleau.opts.histoire, max = Math.max(1, (x.niveaux || []).length);
+  const n = Math.min(max, Math.max(1, Number(hist ? hist.niveaux[k] : (S.fleau.niveauPouvoirs || P.niveau)) || 1));
   const e = effetPouvoirOdy((x.niveaux || [])[n - 1]);
   if(!Object.keys(e).length) return null;
   return {k, nom:x.nom, e, n, cout:k==="competence" ? Math.max(0, Number(x.cout ?? 2)) : 0};
@@ -6941,7 +7036,7 @@ function htmlPouvoirsOdy(){
   if(!l.length) return `<span class="charge">Odyssée : pas de pouvoir pour ce héros</span>`;
   return `<div class="pouvoirs-ody">${l.map(x => {
     const quand = x.k==="competence" ? `${x.cout} or · 1 fois par tour` : "1 fois par combat";
-    const aide = `${decrire(x.e)} ${x.k==="competence" ? `Coûte ${x.cout} or, une fois par tour.` : "Une seule fois par combat."} Niveau ${x.n} / 3.`;
+    const aide = `${decrire(x.e)} ${x.k==="competence" ? `Coûte ${x.cout} or, une fois par tour.` : "Une seule fois par combat."} Niveau ${x.n} / ${Math.max(1, (pouvoirsOdy(S.joueurs[0].heros)[x.k].niveaux || []).length)}.`;
     return `<button type="button" class="pouvoir-ody ${x.k} ${x.dispo ? "dispo" : ""}" data-act="pouvoir-ody" data-id="${x.k}" ${x.dispo ? "" : "disabled"}
       data-aide="carte" data-titre="${esc(x.nom)}" data-texte="${esc(aide)}" aria-label="${esc(x.nom)} : ${esc(decrire(x.e))} (${quand})${x.raison ? `. ${esc(x.raison)}` : ""}">
       <span class="po-tete">${x.k==="competence" ? `<span class="po-cout">${x.cout}</span>` : `<span class="po-cout unique" aria-hidden="true">1×</span>`}<b>${esc(x.nom)}</b><span class="po-niv" aria-hidden="true">${"✦".repeat(x.n)}</span></span>
@@ -6967,7 +7062,7 @@ function htmlAdminPouvoirsOdy(p){
   const creatures = Object.entries(CARTES).filter(([, c]) => c.type==="creature").map(([k, c]) => [k, c.nom]);
   const bloc = k => {
     const x = P[k], pc = `${base}.${k}`;
-    const niveaux = [0, 1, 2].map(i => {
+    const niveaux = (x.niveaux && x.niveaux.length ? x.niveaux : [{}]).map((_, i) => {
       const e = (x.niveaux || [])[i] || {}, pe = `${pc}.niveaux.${i}`, res = effetPouvoirOdy(e);
       return `<div class="po-adm-niv ${i + 1===P.niveau ? "courant" : ""}"><h5>Niveau ${i + 1}${i + 1===P.niveau ? " <span class=\"aide\">(utilisé en test)</span>" : ""}</h5>
         <div class="champs petits">
@@ -6981,11 +7076,13 @@ function htmlAdminPouvoirsOdy(p){
     }).join("");
     return `<details class="po-adm" ${String(x.nom || "").trim() ? "open" : ""}><summary><b>${k==="competence" ? "Compétence" : "Capacité"}</b> <span class="aide">${k==="competence" ? "se paie en or, une fois par tour" : "une fois par combat"}</span>${x.nom ? ` · ${esc(x.nom)}` : ""}</summary>
       <div class="champs">${champTexte("Nom (vide = pas de pouvoir)", `${pc}.nom`, x.nom || "")}${k==="competence" ? champNombre("Coût en or", `${pc}.cout`, x.cout ?? 2) : ""}</div>
-      <div class="po-adm-niveaux">${niveaux}</div></details>`;
+      <div class="po-adm-niveaux">${niveaux}</div>
+      <div class="adm-actions"><button type="button" class="btn second" data-act="ody-po-niv-plus" data-id="${p}|${k}">＋ Ajouter un niveau</button>
+        ${(x.niveaux || []).length > 1 ? `<button type="button" class="btn second" data-act="ody-po-niv-moins" data-id="${p}|${k}">Retirer le dernier niveau</button>` : ""}</div></details>`;
   };
   return `<div class="po-adm-bloc"><h4>Pouvoirs du héros</h4>
-    <p class="aide">Deux pouvoirs propres aux Odyssées, qui évolueront au fil de l’aventure (3 niveaux). En attendant la progression, choisissez le niveau utilisé dans les combats de test.</p>
-    <div class="champs">${champSelect("Niveau utilisé en test", `${base}.niveau`, P.niveau, [["1", "Niveau 1"], ["2", "Niveau 2"], ["3", "Niveau 3"]])}</div>
+    <p class="aide">Deux pouvoirs propres aux Odyssées, qui évoluent au fil de l’aventure (points de pouvoir gagnés après certains combats). Autant de niveaux que vous voulez. Le niveau ci-dessous sert aux combats de test lancés depuis « Combats » ; dans une histoire, c’est le niveau atteint par le joueur.</p>
+    <div class="champs">${champSelect("Niveau utilisé en test", `${base}.niveau`, P.niveau, Array.from({length:P.max}, (_, i) => [String(i + 1), `Niveau ${i + 1}`]))}</div>
     ${bloc("competence")}${bloc("capacite")}</div>`;
 }
 
@@ -7012,11 +7109,534 @@ function htmlEffets(cle, chemin, genre, f){
     ${resume ? `<p class="aide ody-resume">${esc(resume)}.</p>` : ""}</div>`;
 }
 
+/* ============================================================
+   ODYSSÉES : HISTOIRES À EMBRANCHEMENTS
+   Une histoire = des étapes (les heures), des scènes (récit, combat, fin),
+   des choix, et leurs conséquences (marché, trésors, runes, pouvoirs, Artéfact…).
+   Tout ce qui se passe dans l’histoire reste dans l’histoire, sauf l’Artéfact.
+   Les données vivent dans CONFIG.odyssees.histoires (exportées dans config.json).
+   ============================================================ */
+const HEURES_ODY = ["1re heure", "2e heure", "3e heure", "4e heure", "5e heure", "6e heure", "7e heure", "8e heure", "9e heure", "10e heure", "11e heure", "12e heure"];
+// Runes : ce qu’elles font, et sur quelles cartes du marché d’Odyssée elles peuvent se poser
+const RUNES_ODY = {
+  pv11:{nom:"+1/+1", texte:"Donne +1/+1 à une créature", mods:{atk:1, vie:1}},
+  atk1:{nom:"+1/-1", texte:"Donne +1/-1 à une créature", mods:{atk:1, vie:-1}},
+  cout:{nom:"-1 pièce", texte:"Réduit le coût de la carte d’1 pièce", mods:{prix:-1}},
+  rapidite:{nom:"Rapidité", texte:"Donne Rapidité à une créature", mods:{mot:"rapidite"}},
+  puissance:{nom:"+1 puissance", texte:"Donne +1 puissance à la carte", mods:{combat:1}}
+};
+const TYPES_CONSEQ_ODY = [
+  ["marche", "Ajouter une carte au marché"], ["deck", "Trésor : carte en plus dans le deck"], ["evolution", "Trésor : évolution (remplace une carte de base)"],
+  ["rune", "Rune (le joueur choisit la carte)"], ["modif", "Modifier une carte du marché (choisie ici)"], ["point", "Point de pouvoir"],
+  ["artefact", "Marque d’Artéfact"], ["allie", "Allié du combat final"], ["drapeau", "Drapeau (pour les conditions)"]
+];
+const nouvelIdOdy = p => p + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+const histoiresOdy = () => odyConf().histoires || {};
+function histoireMod(hid){
+  const o = confOdy();
+  if(!o.histoires) o.histoires = {};
+  return o.histoires[hid];
+}
+const nomCarteOdy = id => CARTES[id] ? CARTES[id].nom : id ? `(carte introuvable : ${id})` : "—";
+const sceneNom = (h, sid) => sid==="fin" ? "Fin de l’histoire" : h.scenes[sid] ? `${(h.etapes[h.scenes[sid].etape] || {}).nom || "?"} · ${h.scenes[sid].titre || "Sans titre"}` : "—";
+
+// ----- Cartes modifiées par les runes (forgées : elles ne changent plus)
+function modsValidesOdy(d, mods){
+  if(!d) return false;
+  const cr = d.type==="creature";
+  if((mods.atk || mods.vie || mods.mot==="rapidite") && !cr) return false;
+  if(cr && (d.vie ?? 1) + (mods.vie || 0) < 1) return false;          // jamais 0 PV
+  if(cr && (d.attaque ?? 0) + (mods.atk || 0) < 0) return false;
+  if(mods.prix && (d.prix ?? 0) + mods.prix < 1) return false;        // 1 pièce minimum
+  if(mods.mot && (d.mots || []).includes(mods.mot)) return false;     // pas deux fois le même mot-clé
+  if(mods.combat && d.type==="arme") return false;
+  if(mods.combat && mods.combat < 0){ const e = cr ? d.conjuration : d.effet; if(!e || (e.combat || 0) + mods.combat < 0) return false; }
+  return true;
+}
+function defForgeeOdy(id, mods){
+  const b = CARTES[id];
+  if(!b || !mods) return b;
+  const d = copie(b);
+  if(mods.atk) d.attaque = (d.attaque ?? 0) + mods.atk;
+  if(mods.vie) d.vie = (d.vie ?? 1) + mods.vie;
+  if(mods.prix) d.prix = Math.max(1, (d.prix ?? 0) + mods.prix);
+  if(mods.mot) d.mots = [...new Set([...(d.mots || []), mods.mot])];
+  if(mods.combat){ const k = d.type==="creature" ? "conjuration" : "effet"; d[k] = {...(d[k] || {})}; d[k].combat = Math.max(0, (d[k].combat || 0) + mods.combat); if(!d[k].combat) delete d[k].combat; }
+  d.forgee = true;
+  return d;
+}
+const texteModsOdy = m => [m.atk ? `${m.atk>0 ? "+" : ""}${m.atk} attaque` : "", m.vie ? `${m.vie>0 ? "+" : ""}${m.vie} PV` : "", m.prix ? `${m.prix>0 ? "+" : ""}${m.prix} pièce` : "",
+  m.mot ? ((ODY_MOTS.find(x => x[0]===m.mot) || [0, m.mot])[1]) : "", m.combat ? `${m.combat>0 ? "+" : ""}${m.combat} puissance` : ""].filter(Boolean).join(", ") || "aucun changement";
+
+// ----- Partie d’histoire (état du joueur)
+function nouvellePartieHistoire(hid, depuis){
+  const h = histoiresOdy()[hid];
+  if(!h) return null;
+  const conf = odyPantheon(h.pantheon || "egy");
+  return {hid, scene:depuis || h.debut, historique:[], drapeaux:{}, deck:listeDepuisCompte(conf.deckDepart), marche:listeDepuisCompte(conf.marche).map(id => ({id})),
+          niveaux:{competence:1, capacite:1}, pvBonus:0, allie:null, artefact:[], attente:[], vaincus:[], fini:false, journal:[]};
+}
+const sceneRun = run => { const h = histoiresOdy()[run.hid]; return h && h.scenes[run.scene]; };
+function choixVisiblesOdy(run, sc){
+  return (sc.choix || []).map((c, i) => ({c, i})).filter(({c}) => (!c.si || run.drapeaux[c.si]) && (!c.sauf || !run.drapeaux[c.sauf]));
+}
+function noteRun(run, t){ run.journal.push(t); }
+function appliquerConsequencesOdy(run, liste){
+  for(const q of liste || []){
+    if(q.t==="marche" && CARTES[q.id]){ const n = Math.max(1, Number(q.n) || 1); for(let i=0;i<n;i++) run.marche.push({id:q.id}); noteRun(run, `Marché : +${n} ${nomCarteOdy(q.id)}`); }
+    else if(q.t==="deck" && CARTES[q.id]){ run.deck.push(q.id); noteRun(run, `Trésor : ${nomCarteOdy(q.id)} rejoint le deck`); }
+    else if(q.t==="evolution" && CARTES[q.vers]){
+      const k = run.deck.indexOf(q.de);
+      if(k>=0){ run.deck[k] = q.vers; noteRun(run, `Évolution : ${nomCarteOdy(q.de)} devient ${nomCarteOdy(q.vers)}`); }
+      else noteRun(run, `Évolution impossible : pas de ${nomCarteOdy(q.de)} dans le deck`);
+    }
+    else if(q.t==="rune" && RUNES_ODY[q.r]){ run.attente.push({t:"rune", r:q.r}); noteRun(run, `Rune gagnée : ${RUNES_ODY[q.r].nom}`); }
+    else if(q.t==="modif" && CARTES[q.id]){
+      const e = run.marche.find(x => x.id===q.id && !x.mods);
+      const m = {atk:Number(q.atk) || 0, vie:Number(q.vie) || 0, prix:Number(q.prix) || 0, combat:Number(q.combat) || 0, mot:q.mot || ""};
+      Object.keys(m).forEach(k => { if(!m[k]) delete m[k]; });
+      if(e && modsValidesOdy(CARTES[q.id], m)){ e.mods = m; noteRun(run, `${nomCarteOdy(q.id)} est forgée : ${texteModsOdy(m)}`); }
+      else noteRun(run, `${nomCarteOdy(q.id)} : modification impossible (absente du marché, déjà forgée ou interdite)`);
+    }
+    else if(q.t==="point"){ const n = Math.max(1, Number(q.n) || 1); for(let i=0;i<n;i++) run.attente.push({t:"point"}); noteRun(run, `Point${n>1 ? "s" : ""} de pouvoir : ${n}`); }
+    else if(q.t==="artefact" && (q.mods || []).length){ run.artefact.push(...q.mods.map(m => ({...m}))); noteRun(run, "L’Artéfact prend forme"); }
+    else if(q.t==="allie" && q.id){ run.allie = q.id; noteRun(run, `Allié du combat final : ${(ALLIES_FINAUX[q.id] || {}).nom || q.id}`); }
+    else if(q.t==="drapeau" && q.cle){ run.drapeaux[q.cle] = true; }
+  }
+}
+function allerSceneOdy(run, suites){
+  const l = (suites || []).filter(Boolean);
+  const s = l.length>1 ? l[Math.floor(Math.random() * l.length)] : l[0];
+  if(!s || s==="fin" || !histoiresOdy()[run.hid].scenes[s]){ run.fini = true; run.scene = "fin"; return; }
+  run.scene = s;
+  if(sceneRun(run).type==="fin") run.fini = true;
+}
+function choisirOdy(run, i){
+  const sc = sceneRun(run), c = sc && (sc.choix || [])[i];
+  if(!c || run.attente.length) return;
+  run.historique.push({scene:run.scene, choix:i});
+  appliquerConsequencesOdy(run, c.conseq);
+  allerSceneOdy(run, [c.suite, c.suite2]);
+}
+function victoireCombatOdy(run){
+  const sc = sceneRun(run);
+  if(!sc || sc.type!=="combat") return;
+  run.historique.push({scene:run.scene, victoire:true});
+  if(sc.fleau && !run.vaincus.includes(sc.fleau)) run.vaincus.push(sc.fleau);
+  appliquerConsequencesOdy(run, sc.conseq);
+  allerSceneOdy(run, [sc.suite]);
+}
+// Runes : cartes du marché qui peuvent la recevoir
+const ciblesRuneOdy = (run, r) => run.marche.map((e, k) => ({e, k})).filter(({e}) => !e.mods && modsValidesOdy(CARTES[e.id], RUNES_ODY[r].mods));
+function poserRuneOdy(run, k){
+  const a = run.attente[0];
+  if(!a || a.t!=="rune") return;
+  const e = run.marche[k];
+  if(e && !e.mods && modsValidesOdy(CARTES[e.id], RUNES_ODY[a.r].mods)){ e.mods = {...RUNES_ODY[a.r].mods}; run.attente.shift(); noteRun(run, `Rune ${RUNES_ODY[a.r].nom} posée sur ${nomCarteOdy(e.id)}`); }
+}
+function perdreRuneOdy(run){ const a = run.attente[0]; if(a && a.t==="rune"){ run.attente.shift(); noteRun(run, `Rune ${RUNES_ODY[a.r].nom} perdue : aucune carte ne peut la recevoir`); } }
+// Points de pouvoir : +1 niveau de Compétence, +1 niveau de Capacité ou +5 PV max
+function optionsPointOdy(run){
+  const h = histoiresOdy()[run.hid], P = pouvoirsOdy(h.pantheon || "egy"), l = [];
+  for(const k of ["competence", "capacite"]){
+    const x = P[k];
+    if(String(x.nom || "").trim() && run.niveaux[k] < (x.niveaux || []).length) l.push({k, nom:`${x.nom} niveau ${run.niveaux[k] + 1}`, texte:decrire(effetPouvoirOdy(x.niveaux[run.niveaux[k]]))});
+  }
+  l.push({k:"pv", nom:"+5 PV max", texte:`Votre héros commence chaque combat avec 5 PV de plus (${(Number(odyRegles().pvHeros) || 60) + run.pvBonus + 5} PV).`});
+  return l;
+}
+function choisirPointOdy(run, k){
+  const a = run.attente[0];
+  if(!a || a.t!=="point" || !optionsPointOdy(run).some(o => o.k===k)) return;
+  if(k==="pv") run.pvBonus += 5; else run.niveaux[k]++;
+  run.attente.shift();
+  noteRun(run, k==="pv" ? "+5 PV max" : `${pouvoirsOdy(histoiresOdy()[run.hid].pantheon || "egy")[k].nom} : niveau ${run.niveaux[k]}`);
+}
+// Cartes du marché d’une partie d’histoire : les cartes forgées ont leur propre définition
+// Cartes temporaires (cartes forgées d’un combat d’histoire, aperçus) : jamais envoyées au serveur
+const carteTemporaireOdy = k => /^(odyforge|artefact)~/.test(k);
+const nettoyerCartesForgeesOdy = () => Object.keys(CARTES).forEach(k => { if(carteTemporaireOdy(k)) delete CARTES[k]; });
+function idsMarcheRun(run){
+  return run.marche.map((e, k) => {
+    if(!e.mods) return e.id;
+    const id = `odyforge~${e.id}~${k}`;
+    CARTES[id] = defForgeeOdy(e.id, e.mods);
+    return id;
+  }).filter(id => CARTES[id]);
+}
+
+// ----- Artéfact : carte de base + marques des choix
+function carteArtefactOdy(h, marques, pseudo){
+  const a = h.artefact || {};
+  const d = {nom:String(a.nom || "Artéfact de {pseudo}").replace(/\{pseudo\}/g, pseudo || "Joueur"), type:"sort", prix:Number(a.prix) || 0, effet:{...(a.effet || {})}, bonus:{...(a.bonus || {})},
+             image:a.image, imageHD:a.imageHD, artefact:true, typeAffiche:"Artéfact"};
+  for(const m of marques || []){
+    const v = Number(m.v) || 0;
+    if(m.c==="prix") d.prix += v;
+    else if((m.c==="effet" || m.c==="bonus") && m.k){ d[m.c][m.k] = (d[m.c][m.k] || 0) + v; }
+  }
+  d.prix = Math.max(1, d.prix);
+  for(const c of ["effet", "bonus"]) Object.keys(d[c]).forEach(k => { if(!(d[c][k] > 0)) delete d[c][k]; });
+  return d;
+}
+function htmlArtefactOdy(h, marques, pseudo){
+  const d = carteArtefactOdy(h, marques, pseudo);
+  CARTES["artefact~apercu"] = {...d};
+  const carte = htmlCarte({id:"artefact~apercu", uid:"art-apercu"}).replace(/\sdata-(uid|act|id)="[^"]*"/g, "");
+  delete CARTES["artefact~apercu"];
+  return `<div class="hist-artefact"><div class="hist-artefact-carte">${carte}</div>
+    <div class="hist-artefact-texte"><b>${esc(d.nom)}</b><span>Coût : ${d.prix} or</span>
+      <span>Effet : ${Object.keys(d.effet).length ? esc(decrireFR(d.effet)) : "aucun"}</span>
+      <span>Bonus quand son propriétaire le joue : ${Object.keys(d.bonus).length ? esc(decrireFR(d.bonus)) : "aucun"}</span>
+      <span class="aide">Déclenche les Combos de tous les panthéons, ne compte pour aucune Dévotion. 31e carte d’un deck.</span></div></div>`;
+}
+
+// ----- Vérifications de l’histoire (vue d’ensemble)
+function verifierHistoireOdy(h){
+  const pb = [], vus = new Set(), file = [h.debut].filter(Boolean);
+  if(!h.debut || !h.scenes[h.debut]) pb.push("Aucune scène de départ.");
+  while(file.length){
+    const s = file.shift(); if(vus.has(s) || !h.scenes[s]) continue; vus.add(s);
+    const sc = h.scenes[s];
+    if(sc.type==="combat") file.push(sc.suite); else (sc.choix || []).forEach(c => file.push(c.suite, c.suite2));
+  }
+  for(const [sid, sc] of Object.entries(h.scenes)){
+    const n = `« ${sc.titre || "Sans titre"} » (${(h.etapes[sc.etape] || {}).nom || "étape ?"})`;
+    if(!vus.has(sid)) pb.push(`${n} : aucun chemin n’y mène.`);
+    if(sc.type==="combat"){ if(!FLEAUX[sc.fleau]) pb.push(`${n} : combat sans Fléau.`); if(!sc.suite) pb.push(`${n} : pas de scène après la victoire (l’histoire s’arrêterait).`); }
+    if(sc.type==="recit"){
+      if(!(sc.choix || []).length) pb.push(`${n} : aucun choix.`);
+      (sc.choix || []).forEach((c, i) => { if(!c.suite) pb.push(`${n}, choix ${i + 1} : ne mène nulle part (l’histoire s’arrêterait).`); else if(c.suite!=="fin" && !h.scenes[c.suite]) pb.push(`${n}, choix ${i + 1} : mène à une scène supprimée.`); });
+    }
+  }
+  return {pb, vus};
+}
+
+// ----- Squelette de l’Odyssée égyptienne (12 heures, combats en place, récits à écrire)
+function squeletteEgypteOdy(){
+  const etapes = HEURES_ODY.map(n => ({nom:n})), scenes = {};
+  const sc = (id, o) => { scenes[id] = {titre:"", texte:"", choix:[], ...o}; return id; };
+  const choix = (texte, suite, conseq = []) => ({texte, suite, conseq});
+  const combat = (id, etape, fleau, suite, conseq = []) => sc(id, {etape, type:"combat", titre:FLEAUX[fleau] ? FLEAUX[fleau].nom : fleau, fleau, suite, conseq});
+  const point = [{t:"point", n:1}];
+  combat("h1", 0, "ames", "h2a", point);
+  sc("h2a", {etape:1, type:"recit", titre:"Mahaf, le passeur", personnage:"Mahaf", choix:[choix("[Payer le passeur]", "h2b"), choix("[Le menacer]", "h2b"), choix("[Lui raconter votre mort]", "h2b")]});
+  sc("h2b", {etape:1, type:"recit", titre:"Le partage des eaux", choix:[choix("[Suivre le courant vers les marais noirs]", "h3a"), choix("[Accoster sur les sables de Sokar]", "h3b"), choix("[Demander conseil à Thot]", "h2c")]});
+  sc("h2c", {etape:1, type:"recit", titre:"Le conseil de Thot", personnage:"Thot", choix:[choix("[Écouter Thot : les marais]", "h3a"), choix("[Ignorer Thot : les sables]", "h3b")]});
+  combat("h3a", 2, "crocodile", "h4a"); combat("h3b", 2, "scorpions", "h4a");
+  sc("h4a", {etape:3, type:"recit", titre:"La salle des deux Vérités", choix:[choix("[Avouer une faute]", "h4b"), choix("[Mentir aux juges]", "h4b"), choix("[Garder le silence]", "h4b")]});
+  sc("h4b", {etape:3, type:"recit", titre:"Ammit attend", personnage:"Ammit", choix:[choix("[Prendre le chemin du lac de feu]", "h5a"), choix("[Descendre dans la caverne de Sokar]", "h5b"), choix("[Nourrir Ammit]", "h5a")]});
+  combat("h5a", 4, "gardien", "h6", point); combat("h5b", 4, "serket", "h6", point);
+  combat("h6", 5, "enfants", "h7a");
+  sc("h7a", {etape:6, type:"recit", titre:"La caverne d’Osiris", choix:[choix("[Toucher votre propre corps]", "h7b"), choix("[Réciter le Livre des Morts]", "h7b"), choix("[Appeler Isis]", "h7b")]});
+  sc("h7b", {etape:6, type:"recit", titre:"L’union avec Rê", personnage:"Rê", choix:[choix("[Offrir votre force]", "h8a"), choix("[Offrir votre mémoire]", "h8a"), choix("[Ne rien offrir]", "h8a")]});
+  sc("h8a", {etape:7, type:"recit", titre:"Le village des dieux", choix:[choix("[Rejoindre la forteresse rouge de Seth]", "h9a"), choix("[Rejoindre le temple de la lionne]", "h9b"), choix("[Rester avec les dieux une heure de plus]", "h8b")]});
+  sc("h8b", {etape:7, type:"recit", titre:"La nuit des dieux", choix:[choix("[Partir vers Seth]", "h9a"), choix("[Partir vers Sekhmet]", "h9b")]});
+  combat("h9a", 8, "seth", "h10a", [...point, {t:"allie", id:"seth"}]); combat("h9b", 8, "sekhmet", "h10a", [...point, {t:"allie", id:"sekhmet"}]);
+  sc("h10a", {etape:9, type:"recit", titre:"Les eaux de Noun", choix:[choix("[Plonger dans les eaux]", "h11a"), choix("[Remonter le courant]", "h11a"), choix("[Attendre l’aube]", "h11a")]});
+  sc("h11a", {etape:10, type:"recit", titre:"Le serpent s’éveille", choix:[choix("[Préparer la barque]", "h12"), choix("[Prier les dieux]", "h12"), choix("[Affronter seul les ténèbres]", "h12")]});
+  combat("h12", 11, "apophis", "fin1");
+  sc("fin1", {etape:11, type:"fin", titre:"L’aube", texte:""});
+  return {nom:"Le voyage d’Osiris", pantheon:"egy", etapes, scenes, debut:"h1", artefact:{nom:"Artéfact de {pseudo}", prix:3, effet:{or:1}, bonus:{soin:2}}};
+}
+
+// ----- Administration : Odyssées → Histoires
+// Champs : data-h="chemin dans l’histoire" et data-hk = txt | num (entier, négatif permis) | sel
+function ecrireCheminOdy(o, chemin, v){
+  const p = chemin.split(".");
+  let x = o;
+  for(let i=0;i<p.length - 1;i++){
+    if(x[p[i]]==null || typeof x[p[i]]!=="object") x[p[i]] = /^\d+$/.test(p[i + 1]) ? [] : {};
+    x = x[p[i]];
+  }
+  const k = p[p.length - 1];
+  if(v===undefined) { if(Array.isArray(x)) x[k] = undefined; else delete x[k]; }
+  else x[k] = v;
+}
+const hTxt = (l, ch, v, ph) => `<label class="champ"><span>${l}</span><input type="text" data-h="${ch}" data-hk="txt" value="${esc(v ?? "")}" ${ph ? `placeholder="${esc(ph)}"` : ""}></label>`;
+const hNum = (l, ch, v, min) => `<label class="champ"><span>${l}</span><input type="number" step="1" ${min!=null ? `min="${min}"` : ""} data-h="${ch}" data-hk="num" value="${Number(v) || 0}"></label>`;
+const hSel = (l, ch, v, opts) => `<label class="champ"><span>${l}</span><select data-h="${ch}" data-hk="sel">${opts.map(([k, t]) => `<option value="${esc(k)}" ${String(v ?? "")===String(k) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
+const hZone = (l, ch, v, lignes, ph) => `<label class="champ champ-large"><span>${l}</span><textarea data-h="${ch}" data-hk="txt" rows="${lignes || 4}" ${ph ? `placeholder="${esc(ph)}"` : ""}>${esc(v ?? "")}</textarea></label>`;
+const optsCartesOdy = filtre => [["", "Choisir une carte…"], ...Object.entries(CARTES).filter(([k, d]) => !k.includes("~") && !d.jeton && filtre(d)).sort((a, b) => a[1].nom.localeCompare(b[1].nom, "fr")).map(([k, d]) => [k, `${d.nom}${d.faction && FACTIONS[d.faction] ? ` (${FACTIONS[d.faction].nom})` : ""}${d.odyssee ? " · Odyssée" : ""}`])];
+function optsScenesOdy(h, avecFin){
+  const l = Object.entries(h.scenes).sort((a, b) => (a[1].etape - b[1].etape) || String(a[1].titre).localeCompare(String(b[1].titre), "fr")).map(([k]) => [k, sceneNom(h, k)]);
+  return [["", "— Choisir —"], ...(avecFin ? [["fin", "Fin de l’histoire"]] : []), ...l];
+}
+const EFFETS_ARTEFACT = () => EFFETS.filter(([k]) => k!=="prophetie");
+
+function htmlConseqOdy(h, base, liste){
+  const lignes = (liste || []).map((q, i) => {
+    const p = `${base}.${i}`;
+    let champs = "";
+    if(q.t==="marche") champs = hSel("Carte (existante)", `${p}.id`, q.id, optsCartesOdy(d => !d.depart && !d.base && d.prix>0)) + hNum("Exemplaires", `${p}.n`, q.n || 1, 1);
+    else if(q.t==="deck") champs = hSel("Carte ajoutée au deck", `${p}.id`, q.id, optsCartesOdy(d => true));
+    else if(q.t==="evolution") champs = hSel("Remplace…", `${p}.de`, q.de, optsCartesOdy(d => d.depart || d.odyssee)) + hSel("…par", `${p}.vers`, q.vers, optsCartesOdy(d => d.odyssee || d.depart));
+    else if(q.t==="rune") champs = hSel("Rune", `${p}.r`, q.r, Object.entries(RUNES_ODY).map(([k, r]) => [k, `${r.nom} — ${r.texte}`]));
+    else if(q.t==="modif") champs = hSel("Carte du marché", `${p}.id`, q.id, optsCartesOdy(d => !d.depart && !d.base && d.prix>0)) + hNum("Attaque", `${p}.atk`, q.atk) + hNum("PV", `${p}.vie`, q.vie) + hNum("Coût", `${p}.prix`, q.prix) + hNum("Puissance", `${p}.combat`, q.combat)
+      + hSel("Mot-clé ajouté", `${p}.mot`, q.mot, [["", "Aucun"], ...ODY_MOTS]);
+    else if(q.t==="point") champs = hNum("Points", `${p}.n`, q.n || 1, 1);
+    else if(q.t==="artefact") champs = `<div class="hist-marques">${(q.mods || []).map((m, j) => `<div class="hist-marque">${hSel("Sur", `${p}.mods.${j}.c`, m.c, [["effet", "Effet"], ["bonus", "Bonus du propriétaire"], ["prix", "Coût"]])}
+        ${m.c==="prix" ? "" : hSel("Effet", `${p}.mods.${j}.k`, m.k, EFFETS_ARTEFACT())}${hNum("Valeur (+/-)", `${p}.mods.${j}.v`, m.v)}
+        <button type="button" class="btn-discret" data-act="ody-h-marque-suppr" data-id="${p}|${j}" aria-label="Retirer cette marque">✕</button></div>`).join("")}
+        <button type="button" class="btn second petit" data-act="ody-h-marque-ajout" data-id="${p}">＋ Changement</button></div>`;
+    else if(q.t==="allie") champs = hSel("Allié", `${p}.id`, q.id, Object.keys(ALLIES_DEFAUT).concat(Object.keys(odyConf().allies || {})).filter((k, i, l) => l.indexOf(k)===i).map(k => [k, (ALLIES_FINAUX[k] || {}).nom || k]));
+    else if(q.t==="drapeau") champs = hTxt("Nom du drapeau", `${p}.cle`, q.cle, "ex. : a_aide_anubis");
+    return `<li class="hist-conseq"><b>${esc((TYPES_CONSEQ_ODY.find(x => x[0]===q.t) || ["", q.t])[1])}</b><div class="champs petits">${champs}</div>
+      <button type="button" class="btn-discret hist-suppr" data-act="ody-h-conseq-suppr" data-id="${base}|${i}" aria-label="Retirer cette conséquence">✕</button></li>`;
+  }).join("");
+  return `<ul class="hist-conseqs">${lignes}</ul>
+    <label class="champ hist-ajout"><select data-h-ajout="${base}"><option value="">＋ Ajouter une conséquence…</option>${TYPES_CONSEQ_ODY.map(([k, t]) => `<option value="${k}">${t}</option>`).join("")}</select></label>`;
+}
+
+function htmlSceneOdy(h, sid){
+  const sc = h.scenes[sid];
+  if(!sc) return `<p class="aide">Cliquez sur une scène de la vue d’ensemble pour la modifier.</p>`;
+  const p = `scenes.${sid}`, drapeaux = drapeauxHistoire(h);
+  const optsDrap = [["", "—"], ...drapeaux.map(d => [d, d])];
+  const corps = sc.type==="combat"
+    ? `<div class="champs">${hSel("Fléau", `${p}.fleau`, sc.fleau, [["", "— Choisir —"], ...Object.entries(FLEAUX).map(([k, f]) => [k, `${f.rang || ""} · ${f.nom}`])])}
+         ${hSel("Après la victoire", `${p}.suite`, sc.suite, optsScenesOdy(h, true))}</div>
+       <h4>Récompenses de la victoire</h4>${htmlConseqOdy(h, `${p}.conseq`, sc.conseq)}
+       <p class="aide">Défaite : le joueur recommence le combat, sans rien perdre. Son héros commence chaque combat avec tous ses PV.</p>`
+    : sc.type==="fin" ? `<p class="aide">Dernière scène : l’histoire se termine ici et l’Artéfact est forgé.</p>`
+    : `<h4>Choix (de 1 à 4)</h4><ol class="hist-choix">${(sc.choix || []).map((c, i) => `<li>
+        <div class="hist-choix-tete">${hZone(`Choix ${i + 1}`, `${p}.choix.${i}.texte`, c.texte, 2, "Ce que lit le joueur")}
+          <div class="hist-choix-boutons"><button type="button" class="btn-discret" data-act="ody-h-choix-monter" data-id="${sid}|${i}" ${i ? "" : "disabled"} aria-label="Monter">▲</button>
+          <button type="button" class="btn-discret" data-act="ody-h-choix-suppr" data-id="${sid}|${i}" aria-label="Supprimer ce choix">✕</button></div></div>
+        <div class="champs petits">${hSel("Mène à", `${p}.choix.${i}.suite`, c.suite, optsScenesOdy(h, true))}${hSel("Ou au hasard à", `${p}.choix.${i}.suite2`, c.suite2, [["", "— (pas de hasard)"], ...optsScenesOdy(h, true).slice(1)])}
+          ${hSel("Seulement si le drapeau", `${p}.choix.${i}.si`, c.si, optsDrap)}${hSel("Sauf si le drapeau", `${p}.choix.${i}.sauf`, c.sauf, optsDrap)}</div>
+        ${htmlConseqOdy(h, `${p}.choix.${i}.conseq`, c.conseq)}</li>`).join("")}</ol>
+      ${(sc.choix || []).length < 4 ? `<button type="button" class="btn second" data-act="ody-h-choix-ajout" data-id="${sid}">＋ Ajouter un choix</button>` : ""}
+      <p class="aide">Le joueur ne voit pas les conséquences de ses choix. « Ou au hasard à » : la suite est tirée au sort entre les deux scènes.</p>`;
+  return `<div class="hist-scene">
+    <div class="tete-form-adm"><h3>${esc(sc.titre || "Sans titre")}</h3>
+      <div class="adm-actions">${h.debut===sid ? `<span class="badge-debut">Scène de départ</span>` : `<button type="button" class="btn second" data-act="ody-h-debut" data-id="${sid}">Faire commencer l’histoire ici</button>`}
+        <button type="button" class="btn second" data-act="ody-h-tester-ici" data-id="${sid}">Tester depuis ici</button>
+        <button type="button" class="btn second danger" data-act="ody-h-scene-suppr" data-id="${sid}">Supprimer la scène</button></div></div>
+    <div class="hist-scene-grille">
+      <div><div class="champs">${hTxt("Titre", `${p}.titre`, sc.titre)}${hSel("Étape", `${p}.etape`, sc.etape, h.etapes.map((e, i) => [String(i), e.nom]))}
+        ${hSel("Type", `${p}.type`, sc.type, [["recit", "Récit avec choix"], ["combat", "Combat"], ["fin", "Fin de l’histoire"]])}${sc.type!=="combat" ? hTxt("Personnage qui parle (facultatif)", `${p}.personnage`, sc.personnage) : ""}</div>
+        ${hZone(sc.type==="combat" ? "Texte avant le combat (facultatif)" : "Texte de la scène", `${p}.texte`, sc.texte, 6, "Écrivez ici le récit…")}
+        ${corps}</div>
+      <div class="hist-scene-image">${blocImage(`odyscene:${adm.hist}|${sid}`, sc.image, sc.titre)}</div>
+    </div></div>`;
+}
+function drapeauxHistoire(h){
+  const s = new Set();
+  Object.values(h.scenes).forEach(sc => [...(sc.conseq || []), ...(sc.choix || []).flatMap(c => c.conseq || [])].forEach(q => { if(q && q.t==="drapeau" && q.cle) s.add(q.cle); }));
+  return [...s].sort();
+}
+
+// Vue d’ensemble : une colonne par étape, une carte par scène, des flèches pour les choix
+function htmlVueEnsembleOdy(h){
+  const {pb, vus} = verifierHistoireOdy(h);
+  const cols = h.etapes.map((e, i) => {
+    const sc = Object.entries(h.scenes).filter(([, s]) => Number(s.etape)===i);
+    return `<div class="hist-col"><h4>${esc(e.nom)}</h4>${sc.map(([sid, s]) => {
+      const sorties = s.type==="combat" ? [{t:"Victoire", s:s.suite}] : (s.choix || []).map((c, k) => ({t:c.texte || `Choix ${k + 1}`, s:c.suite, s2:c.suite2, q:(c.conseq || []).length}));
+      return `<button type="button" class="hist-bloc t-${s.type} ${adm.histScene===sid ? "actif" : ""} ${vus.has(sid) ? "" : "isole"} ${h.debut===sid ? "debut" : ""}" data-act="ody-h-scene" data-id="${sid}" data-scene="${sid}">
+        <span class="hist-bloc-type">${s.type==="combat" ? "⚔ Combat" : s.type==="fin" ? "☀ Fin" : "✎ Récit"}${h.debut===sid ? " · départ" : ""}</span>
+        <b>${esc(s.titre || "Sans titre")}</b>${s.type==="combat" && FLEAUX[s.fleau] && FLEAUX[s.fleau].nom!==s.titre ? `<small>${esc(FLEAUX[s.fleau].nom)}</small>` : ""}
+        ${sorties.map((o, k) => `<span class="hist-sortie" data-vers="${esc(o.s || "")}" ${o.s2 ? `data-vers2="${esc(o.s2)}"` : ""} data-de="${sid}">${esc(String(o.t).replace(/^\[|\]$/g, "").slice(0, 46))}${o.q ? ` <i>${o.q}✦</i>` : ""}${o.s==="fin" ? " → fin" : ""}</span>`).join("")}
+        ${s.type==="combat" && (s.conseq || []).length ? `<span class="hist-recomp">${(s.conseq || []).length} récompense${(s.conseq || []).length>1 ? "s" : ""}</span>` : ""}
+      </button>`;
+    }).join("")}<button type="button" class="btn-discret hist-plus" data-act="ody-h-scene-ajout" data-id="${i}">＋ Scène</button></div>`;
+  }).join("");
+  return `${pb.length ? `<details class="hist-pb" ${pb.length<6 ? "open" : ""}><summary>⚠ ${pb.length} point${pb.length>1 ? "s" : ""} à vérifier</summary><ul>${pb.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>` : `<p class="hist-ok">✓ Tous les chemins mènent quelque part.</p>`}
+    <div class="hist-carte-wrap"><svg class="hist-fleches" aria-hidden="true"></svg><div class="hist-colonnes">${cols}</div></div>`;
+}
+// Flèches entre les sorties et les scènes (dessinées après l’affichage)
+function dessinerFlechesOdy(){
+  const wrap = document.querySelector(".hist-carte-wrap"), svg = wrap && wrap.querySelector(".hist-fleches");
+  if(!svg) return;
+  const W = wrap.scrollWidth, H = wrap.scrollHeight, r0 = wrap.getBoundingClientRect();
+  svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const pos = el => { const r = el.getBoundingClientRect(); return {x:r.left - r0.left + wrap.scrollLeft, y:r.top - r0.top + wrap.scrollTop, w:r.width, h:r.height}; };
+  let d = "";
+  wrap.querySelectorAll(".hist-sortie").forEach(s => {
+    [s.dataset.vers, s.dataset.vers2].filter(v => v && v!=="fin").forEach((v, n) => {
+      const cible = wrap.querySelector(`.hist-bloc[data-scene="${CSS.escape(v)}"]`);
+      if(!cible) return;
+      const a = pos(s), b = pos(cible);
+      const x1 = a.x + a.w, y1 = a.y + a.h / 2, x2 = b.x, y2 = b.y + 16;
+      if(x2 > x1) d += `<path d="M${x1},${y1} C${x1 + 40},${y1} ${x2 - 40},${y2} ${x2},${y2}" class="${n ? "hasard" : ""}"/>`;
+      else { const yb = Math.max(a.y + a.h, b.y + b.h) + 12; d += `<path d="M${x1},${y1} C${x1 + 30},${y1} ${x1 + 30},${yb} ${(x1 + x2) / 2},${yb} S${x2 - 30},${y2} ${x2},${y2}" class="retour ${n ? "hasard" : ""}"/>`; }
+    });
+  });
+  svg.innerHTML = `<defs><marker id="hist-pointe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>${d}`;
+}
+
+function htmlArtefactAdminOdy(h){
+  const a = h.artefact || {}, p = "artefact";
+  const marques = [];
+  Object.entries(h.scenes).forEach(([sid, sc]) => [...(sc.choix || []).map((c, i) => ({c, i}))].forEach(({c, i}) => (c.conseq || []).forEach((q, j) => {
+    if(q.t==="artefact") marques.push({cle:`${sid}|${i}|${j}`, sid, sc, c, q});
+  })));
+  const sel = adm.histArtSel || (adm.histArtSel = {});
+  const actives = marques.filter(m => sel[m.cle]).flatMap(m => m.q.mods || []);
+  return `<div class="hist-art-grille"><div>
+      <h4>Carte de base</h4>
+      <div class="champs">${hTxt("Nom ({pseudo} = pseudo du joueur)", `${p}.nom`, a.nom, "ex. : Ankh de {pseudo}")}${hNum("Coût en or", `${p}.prix`, a.prix, 1)}</div>
+      <p class="aide">Se joue comme un sort. Son effet bonus se déclenche seulement quand son propriétaire le joue. Il déclenche les Combos de tous les panthéons et ne compte pour aucune Dévotion.</p>
+      <h4>Effet</h4><div class="champs petits">${EFFETS_ARTEFACT().map(([k, l]) => hNum(l, `${p}.effet.${k}`, (a.effet || {})[k], 0)).join("")}</div>
+      <h4>Bonus quand son propriétaire le joue</h4><div class="champs petits">${EFFETS_ARTEFACT().map(([k, l]) => hNum(l, `${p}.bonus.${k}`, (a.bonus || {})[k], 0)).join("")}</div>
+      <h4>Marques posées par les choix</h4>
+      ${marques.length ? `<p class="aide">Cochez des marques pour voir l’Artéfact qu’elles donnent.</p><ul class="hist-art-marques">${marques.map(m => `<li><label><input type="checkbox" data-h-art="${m.cle}" ${sel[m.cle] ? "checked" : ""}>
+          <span><b>${esc(m.sc.titre || "Sans titre")}</b> · ${esc(String(m.c.texte || "").slice(0, 60))}<br><small>${esc((m.q.mods || []).map(x => `${x.c==="prix" ? "Coût" : `${x.c==="bonus" ? "Bonus" : "Effet"} ${(EFFETS.find(e => e[0]===x.k) || ["", x.k])[1]}`} ${x.v>0 ? "+" : ""}${x.v}`).join(", "))}</small></span></label>
+          <button type="button" class="btn-discret" data-act="ody-h-scene" data-id="${m.sid}">Voir</button></li>`).join("")}</ul>`
+        : `<p class="aide">Aucun choix ne marque encore l’Artéfact : ajoutez la conséquence « Marque d’Artéfact » à des choix.</p>`}
+    </div>
+    <div><h4>Aperçu</h4>${htmlArtefactOdy(h, actives, "Pseudo")}${blocImage(`odyartefact:${adm.hist}`, a.image, a.nom)}</div></div>`;
+}
+
+function htmlReglagesHistoireOdy(h){
+  return `<div class="champs">${hTxt("Nom de l’histoire", "nom", h.nom)}${hSel("Panthéon (héros, deck de départ, marché)", "pantheon", h.pantheon || "egy", Object.entries(FACTIONS).map(([k, f]) => [k, f.nom]))}</div>
+    ${hZone("Présentation (facultatif)", "description", h.description, 3)}
+    <h4>Étapes</h4><ol class="hist-etapes">${h.etapes.map((e, i) => `<li>${hTxt("", `etapes.${i}.nom`, e.nom)}<span class="aide">${Object.values(h.scenes).filter(s => Number(s.etape)===i).length} scène(s)</span>
+      ${Object.values(h.scenes).some(s => Number(s.etape)===i) ? "" : `<button type="button" class="btn-discret" data-act="ody-h-etape-suppr" data-id="${i}">Supprimer</button>`}</li>`).join("")}</ol>
+    <button type="button" class="btn second" data-act="ody-h-etape-ajout">＋ Ajouter une étape</button>
+    <div class="adm-actions"><button type="button" class="btn second danger" data-act="ody-h-suppr">Supprimer cette histoire</button></div>`;
+}
+
+// Test jouable : l’histoire comme le joueur la vivra (sans rien enregistrer côté serveur)
+function htmlTestOdy(h){
+  const run = adm.histRun && adm.histRun.hid===adm.hist ? adm.histRun : null;
+  if(!run) return `<p class="aide">Jouez l’histoire du début, ou depuis une scène (bouton « Tester depuis ici » d’une scène). Les combats se lancent pour de vrai, avec le deck et le marché de la partie.</p>
+    <button type="button" class="btn" data-act="ody-h-tester">▶ Tester depuis le début</button>`;
+  const sc = sceneRun(run), a = run.attente[0];
+  let centre;
+  if(a && a.t==="rune"){
+    const l = ciblesRuneOdy(run, a.r);
+    centre = `<div class="hist-jeu-scene"><h3>Rune gagnée : ${esc(RUNES_ODY[a.r].nom)}</h3><p>${esc(RUNES_ODY[a.r].texte)}. Choisissez la carte de votre marché qui la reçoit : elle sera forgée pour toute la suite.</p>
+      ${l.length ? `<div class="hist-cibles">${l.map(({e, k}) => `<button type="button" class="hist-cible" data-act="ody-h-rune" data-id="${k}">${htmlCarte({id:e.id, uid:"cible-" + k}).replace(/\sdata-(uid|act|id)="[^"]*"/g, "")}</button>`).join("")}</div>`
+        : `<p>Aucune carte de votre marché ne peut la recevoir.</p><button type="button" class="btn" data-act="ody-h-rune-perdue">Continuer</button>`}</div>`;
+  } else if(a && a.t==="point"){
+    centre = `<div class="hist-jeu-scene"><h3>Point de pouvoir</h3><p>Choisissez ce que gagne votre héros.</p>
+      <div class="hist-jeu-choix">${optionsPointOdy(run).map(o => `<button type="button" class="btn second" data-act="ody-h-point" data-id="${o.k}"><b>${esc(o.nom)}</b><small>${esc(o.texte)}</small></button>`).join("")}</div></div>`;
+  } else if(run.fini || !sc){
+    centre = `<div class="hist-jeu-scene"><h3>${esc(sc ? sc.titre || "Fin" : "Fin de l’histoire")}</h3>${sc && sc.texte ? `<p class="hist-texte">${esc(sc.texte)}</p>` : ""}
+      <p>L’histoire est terminée. L’Artéfact forgé par vos choix :</p>${htmlArtefactOdy(h, run.artefact, "Pseudo")}</div>`;
+  } else if(sc.type==="combat"){
+    centre = `<div class="hist-jeu-scene"><p class="hist-etape">${esc((h.etapes[sc.etape] || {}).nom || "")}</p><h3>⚔ ${esc(sc.titre || (FLEAUX[sc.fleau] || {}).nom || "Combat")}</h3>
+      ${sc.texte ? `<p class="hist-texte">${esc(sc.texte)}</p>` : ""}
+      <div class="hist-jeu-choix"><button type="button" class="btn" data-act="ody-h-combat" ${FLEAUX[sc.fleau] ? "" : "disabled"}>Lancer le combat</button>
+        <button type="button" class="btn second" data-act="ody-h-victoire">Victoire immédiate (test)</button></div></div>`;
+  } else {
+    centre = `<div class="hist-jeu-scene">${sc.image ? `<img class="hist-jeu-image" src="${sc.image}" alt="">` : ""}<p class="hist-etape">${esc((h.etapes[sc.etape] || {}).nom || "")}</p>
+      <h3>${esc(sc.titre || "")}</h3>${sc.personnage ? `<p class="hist-perso">${esc(sc.personnage)}</p>` : ""}<p class="hist-texte">${esc(sc.texte || "(texte à écrire)")}</p>
+      <div class="hist-jeu-choix">${choixVisiblesOdy(run, sc).map(({c, i}) => `<button type="button" class="btn second" data-act="ody-h-choisir" data-id="${i}">${esc(c.texte || `Choix ${i + 1}`)}</button>`).join("") || "<p>Aucun choix possible ici.</p>"}</div></div>`;
+  }
+  const P = pouvoirsOdy(h.pantheon || "egy");
+  const forgees = run.marche.filter(e => e.mods);
+  return `<div class="hist-test">
+    <div>${centre}<div class="adm-actions"><button type="button" class="btn second" data-act="ody-h-tester">Recommencer du début</button>
+      ${run.historique.length ? `<button type="button" class="btn second" data-act="ody-h-annuler">Annuler le dernier choix</button>` : ""}</div></div>
+    <aside class="hist-etat"><h4>État de la partie</h4>
+      <p><b>Héros :</b> ${(Number(odyRegles().pvHeros) || 60) + run.pvBonus} PV · ${esc(P.competence.nom || "Compétence")} niv. ${run.niveaux.competence} · ${esc(P.capacite.nom || "Capacité")} niv. ${run.niveaux.capacite}${run.allie ? ` · Allié : ${esc((ALLIES_FINAUX[run.allie] || {}).nom || run.allie)}` : ""}</p>
+      <p><b>Deck (${run.deck.length}) :</b> ${esc(Object.entries(run.deck.reduce((o, id) => (o[id] = (o[id] || 0) + 1, o), {})).map(([id, n]) => `${nomCarteOdy(id)}${n>1 ? ` ×${n}` : ""}`).join(", "))}</p>
+      <p><b>Marché (${run.marche.length}) :</b> ${esc(Object.entries(run.marche.filter(e => !e.mods).reduce((o, e) => (o[e.id] = (o[e.id] || 0) + 1, o), {})).map(([id, n]) => `${nomCarteOdy(id)}${n>1 ? ` ×${n}` : ""}`).join(", "))}</p>
+      ${forgees.length ? `<p><b>Cartes forgées :</b> ${forgees.map(e => `${esc(nomCarteOdy(e.id))} (${esc(texteModsOdy(e.mods))})`).join(", ")}</p>` : ""}
+      ${Object.keys(run.drapeaux).length ? `<p><b>Drapeaux :</b> ${esc(Object.keys(run.drapeaux).join(", "))}</p>` : ""}
+      ${run.vaincus.length ? `<p><b>Fléaux vaincus :</b> ${esc(run.vaincus.map(k => (FLEAUX[k] || {}).nom || k).join(", "))}</p>` : ""}
+      <h4>Journal</h4><ol class="hist-journal">${run.journal.slice(-12).map(t => `<li>${esc(t)}</li>`).join("") || "<li>—</li>"}</ol>
+      <h4>Artéfact en cours</h4>${htmlArtefactOdy(h, run.artefact, "Pseudo")}</aside></div>`;
+}
+
+function odyHistoires(){
+  const hs = histoiresOdy(), ids = Object.keys(hs);
+  if(!hs[adm.hist]) adm.hist = ids[0];
+  const h = hs[adm.hist];
+  const tete = `<div class="hist-barre">${ids.length ? `<label class="champ"><span>Histoire</span><select data-h-choix>${ids.map(k => `<option value="${k}" ${k===adm.hist ? "selected" : ""}>${esc(hs[k].nom || k)} · ${esc((FACTIONS[hs[k].pantheon] || {}).nom || "")}</option>`).join("")}</select></label>` : ""}
+    <button type="button" class="btn second" data-act="ody-h-nouvelle">＋ Nouvelle histoire</button>
+    ${Object.values(hs).some(x => x.modele==="egypte") ? "" : `<button type="button" class="btn second" data-act="ody-h-squelette">＋ Squelette de l’Odyssée égyptienne (12 heures)</button>`}</div>`;
+  if(!h) return `${tete}<p class="aide">Une histoire se déroule en étapes (les heures). Chaque étape a ses scènes : récits avec choix, combats, fin. Les choix ont des conséquences cachées : cartes au marché, trésors, runes, points de pouvoir, marques d’Artéfact… Commencez par le squelette égyptien : les 9 combats et les embranchements sont déjà en place, il reste à écrire les récits.</p>`;
+  const sous = adm.histOnglet || "carte";
+  const onglets = [["carte", "Vue d’ensemble"], ["artefact", "Artéfact"], ["test", "Tester"], ["reglages", "Réglages"]];
+  return `${tete}
+    <nav class="ody-onglets hist-onglets">${onglets.map(([k, t]) => `<button type="button" class="${k===sous ? "actif" : ""}" data-act="ody-h-onglet" data-id="${k}">${t}</button>`).join("")}</nav>
+    ${sous==="carte" ? `${htmlVueEnsembleOdy(h)}${adm.histScene && h.scenes[adm.histScene] ? htmlSceneOdy(h, adm.histScene) : `<p class="aide">Cliquez sur une scène pour la modifier, ou « ＋ Scène » dans une étape pour en créer une.</p>`}`
+      : sous==="artefact" ? htmlArtefactAdminOdy(h) : sous==="test" ? htmlTestOdy(h) : htmlReglagesHistoireOdy(h)}`;
+}
+
+function actionHistoireOdy(act, id){
+  const h = histoireMod(adm.hist), [a, b] = String(id || "").split("|");
+  const sc = h && h.scenes[a];
+  switch(act){
+    case "ody-h-nouvelle": {
+      const k = nouvelIdOdy("hist"), s = nouvelIdOdy("sc");
+      confOdy().histoires = confOdy().histoires || {};
+      confOdy().histoires[k] = {nom:"Nouvelle histoire", pantheon:"egy", etapes:HEURES_ODY.map(n => ({nom:n})), scenes:{[s]:{etape:0, type:"recit", titre:"Première scène", texte:"", choix:[{texte:"", suite:"", conseq:[]}]}}, debut:s, artefact:{nom:"Artéfact de {pseudo}", prix:3, effet:{}, bonus:{}}};
+      adm.hist = k; adm.histScene = s; adm.histOnglet = "carte"; break;
+    }
+    case "ody-h-squelette": { const k = nouvelIdOdy("hist"); confOdy().histoires = confOdy().histoires || {}; confOdy().histoires[k] = {...squeletteEgypteOdy(), modele:"egypte"}; adm.hist = k; adm.histScene = "h2a"; adm.histOnglet = "carte"; break; }
+    case "ody-h-suppr": if(h && confirm(`Supprimer l’histoire « ${h.nom} » et toutes ses scènes ?`)){ delete confOdy().histoires[adm.hist]; adm.hist = null; adm.histRun = null; } break;
+    case "ody-h-onglet": adm.histOnglet = id; break;
+    case "ody-h-scene": adm.histScene = id; adm.histOnglet = "carte"; break;
+    case "ody-h-scene-ajout": { const s = nouvelIdOdy("sc"); h.scenes[s] = {etape:Number(id) || 0, type:"recit", titre:"Nouvelle scène", texte:"", choix:[{texte:"", suite:"", conseq:[]}]}; if(!h.debut) h.debut = s; adm.histScene = s; break; }
+    case "ody-h-scene-suppr": if(sc && confirm(`Supprimer la scène « ${sc.titre || "Sans titre"} » ? Les choix qui y menaient ne mèneront plus nulle part.`)){ delete h.scenes[a]; if(h.debut===a) h.debut = Object.keys(h.scenes)[0] || ""; adm.histScene = null; } break;
+    case "ody-h-debut": if(sc) h.debut = a; break;
+    case "ody-h-choix-ajout": if(sc){ sc.choix = sc.choix || []; if(sc.choix.length < 4) sc.choix.push({texte:"", suite:"", conseq:[]}); } break;
+    case "ody-h-choix-suppr": if(sc && confirm("Supprimer ce choix ?")) sc.choix.splice(Number(b), 1); break;
+    case "ody-h-choix-monter": if(sc && Number(b) > 0){ const i = Number(b); [sc.choix[i - 1], sc.choix[i]] = [sc.choix[i], sc.choix[i - 1]]; } break;
+    case "ody-h-conseq-suppr": { const l = lireChemin(h, a); if(Array.isArray(l)) l.splice(Number(b), 1); break; }
+    case "ody-h-marque-ajout": { const q = lireChemin(h, a); if(q){ q.mods = q.mods || []; q.mods.push({c:"effet", k:"combat", v:1}); } break; }
+    case "ody-h-marque-suppr": { const q = lireChemin(h, a); if(q && q.mods) q.mods.splice(Number(b), 1); break; }
+    case "ody-h-etape-ajout": h.etapes.push({nom:`Étape ${h.etapes.length + 1}`}); break;
+    case "ody-h-etape-suppr": { const i = Number(id); if(!Object.values(h.scenes).some(s => Number(s.etape)===i)){ h.etapes.splice(i, 1); Object.values(h.scenes).forEach(s => { if(s.etape > i) s.etape--; }); } break; }
+    // Test
+    case "ody-h-tester": adm.histRun = nouvellePartieHistoire(adm.hist); adm.histOnglet = "test"; break;
+    case "ody-h-tester-ici": adm.histRun = nouvellePartieHistoire(adm.hist, a); adm.histOnglet = "test"; break;
+    case "ody-h-choisir": if(adm.histRun){ adm.histPrec = copie(adm.histRun); choisirOdy(adm.histRun, Number(id)); } break;
+    case "ody-h-annuler": if(adm.histPrec){ adm.histRun = adm.histPrec; adm.histPrec = null; } break;
+    case "ody-h-rune": if(adm.histRun) poserRuneOdy(adm.histRun, Number(id)); break;
+    case "ody-h-rune-perdue": if(adm.histRun) perdreRuneOdy(adm.histRun); break;
+    case "ody-h-point": if(adm.histRun) choisirPointOdy(adm.histRun, id); break;
+    case "ody-h-victoire": if(adm.histRun){ adm.histPrec = copie(adm.histRun); victoireCombatOdy(adm.histRun); } break;
+    case "ody-h-combat": if(adm.histRun) return lancerCombatHistoireOdy(adm.histRun);
+  }
+  sauverTestOdy();
+  return false;
+}
+function sauverTestOdy(){ try { if(adm.histRun) localStorage.setItem("ody-test-histoire", JSON.stringify(adm.histRun)); else localStorage.removeItem("ody-test-histoire"); } catch(e) {} }
+function lancerCombatHistoireOdy(run){
+  const sc = sceneRun(run);
+  if(!sc || sc.type!=="combat" || !FLEAUX[sc.fleau]) return;
+  lancerFleau(sc.fleau, {histoire:run, bonus:0, bonusMarche:0, difficulte:"heroique", allie:run.allie || undefined});
+  return true;
+}
+// Champs de l’éditeur
+document.addEventListener("change", e => {
+  const el = e.target;
+  if(!el || !el.dataset || typeof adm==="undefined" || adm.onglet!=="odyssees") return;
+  if(el.dataset.hChoix!==undefined){ adm.hist = el.value; adm.histScene = null; adm.histRun = null; return renderAdmin(); }
+  if(el.dataset.hArt){ (adm.histArtSel = adm.histArtSel || {})[el.dataset.hArt] = el.checked; return renderAdmin(); }
+  const h = histoireMod(adm.hist);
+  if(!h) return;
+  if(el.dataset.hAjout){
+    if(!el.value) return;
+    const l = lireChemin(h, el.dataset.hAjout);
+    const q = {t:el.value};
+    if(q.t==="rune") q.r = "pv11"; if(q.t==="point") q.n = 1; if(q.t==="artefact") q.mods = [{c:"effet", k:"combat", v:1}]; if(q.t==="marche") q.n = 1;
+    if(Array.isArray(l)) l.push(q); else ecrireCheminOdy(h, el.dataset.hAjout, [q]);
+    sauver(); return renderAdmin();
+  }
+  if(!el.dataset.h) return;
+  const k = el.dataset.hk;
+  let v = el.value;
+  if(k==="num"){ v = Math.trunc(Number(v)) || 0; if(el.min!=="" && v < Number(el.min)) v = Number(el.min); }
+  if(k==="sel" && el.dataset.h.endsWith(".etape")) v = Number(v);
+  if((k==="sel" || k==="txt") && v==="" && !/\.(texte|titre|nom)$/.test(el.dataset.h)) v = undefined;
+  ecrireCheminOdy(h, el.dataset.h, v);
+  sauver();
+  renderAdmin();
+});
+
 // ----- Pages
 function admOdyssees(){
   const vue = adm.odyVue || "combats";
   Object.keys(FLEAUX).forEach(enregistrerCartesFleau);
-  const pages = {combats:odyCombats, pantheons:odyPantheons, personnages:odyPersonnages, cartes:odyCartes, decors:odyDecors, simulation:odySimulation};
+  if(adm.histRun===undefined){ try { adm.histRun = JSON.parse(localStorage.getItem("ody-test-histoire") || "null"); } catch(e) { adm.histRun = null; } }
+  const pages = {histoires:odyHistoires, combats:odyCombats, pantheons:odyPantheons, personnages:odyPersonnages, cartes:odyCartes, decors:odyDecors, simulation:odySimulation};
   return `<div class="adm-page adm-odyssees">
     <h2>Odyssées</h2>
     <p class="aide">Mode solo en préparation, visible par vous seul. Ce que vous modifiez ici est enregistré dans la configuration (exportez config.json pour le publier). Les combats de test n’enregistrent rien côté serveur.</p>
@@ -7289,11 +7909,22 @@ function actionOdyssee(act, id){
     return lancerFleau(id, {bonus:o.bonus, difficulte:o.difficulte, allie:o.allie});
   }
   if(act==="ody-rejouer" && S && S.fleau){ const {cle, opts} = S.fleau; return lancerFleau(cle, opts); }
+  // Combat d’une histoire : victoire → suite de l’histoire ; sinon retour à l’éditeur sans rien changer
+  if((act==="ody-hist-suite" || act==="ody-hist-retour") && S && S.fleau && S.fleau.opts.histoire){
+    const run = S.fleau.opts.histoire, gagne = S.vainqueur===FJ().nom;
+    if(act==="ody-hist-suite" && gagne){ adm.histPrec = copie(run); victoireCombatOdy(run); }
+    adm.histRun = run; adm.hist = run.hid; adm.histOnglet = "test"; sauverTestOdy();
+    S = null; nettoyerCartesForgeesOdy(); ui.ecran = "admin"; adm.onglet = "odyssees"; adm.odyVue = "histoires"; return render();
+  }
   if(act==="ody-admin"){ S = null; ui.ecran = "admin"; adm.onglet = "odyssees"; return render(); }
   if(!accesAdmin()) return;
+  if(act.startsWith("ody-h-")){ if(actionHistoireOdy(act, id)) return; sauver(); return renderAdmin(); }
   const [a, b, c] = String(id || "").split("|");
   switch(act){
     case "ody-vue": adm.odyVue = id; break;
+    case "ody-po-niv-plus": case "ody-po-niv-moins": { const pan = pantheonModifiable(a); pan.pouvoirs = copie(pouvoirsOdy(a)); delete pan.pouvoirs.max; const x = pan.pouvoirs[b], l = x.niveaux = x.niveaux || [{}];
+      if(act==="ody-po-niv-plus") l.push(copie(l[l.length - 1] || {})); else if(l.length > 1) l.pop();
+      sauver(); break; }
     case "ody-reinit": if(confirm("Revenir aux valeurs proposées pour ce Fléau ? Vos modifications et ses images seront perdues.")){ delete confOdy().fleaux[id]; sauver(); } break;
     case "ody-carte": adm.odyCarte = adm.odyCarte===id ? "" : id; break;
     case "ody-carte-ajout": { const f = fleauModifiable(id), k = "c" + Date.now().toString(36); f.cartes[k] = {nom:"Nouvelle carte", t:"sbire", atk:1, vie:1, n:1, syms:{frappe:1}}; adm.odyCarte = `${id}|${k}`; sauver(); break; }
@@ -8401,7 +9032,7 @@ function renderAdmin(){
     PROG.catalogueServeur = null;
     rpc("cartes_du_catalogue").then(l => { PROG.catalogueServeur = new Set(l || []); if(ui.ecran==="admin") renderAdmin(); }, () => {});
   }
-  const absentes = PROG.catalogueServeur ? Object.keys(CARTES).filter(k => !PROG.catalogueServeur.has(k)) : [];
+  const absentes = PROG.catalogueServeur ? Object.keys(CARTES).filter(k => !carteTemporaireOdy(k) && !PROG.catalogueServeur.has(k)) : [];
   app.innerHTML = `<div class="adm-coque">
   ${absentes.length ? `<div class="alerte-catalogue" role="alert">
     <b>${absentes.length} carte${absentes.length>1 ? "s" : ""} manque${absentes.length>1 ? "nt" : ""} au catalogue du serveur</b>
@@ -8423,6 +9054,7 @@ function renderAdmin(){
     <section class="adm-contenu" aria-label="${esc(titres[adm.onglet] || "")}">${pages[adm.onglet]()}</section>
   </div></div>`;
   try { organiserPageAdmin(app.querySelector(".adm-contenu")); } catch(e) { console.error(e); }
+  if(adm.onglet==="odyssees" && adm.odyVue==="histoires") requestAnimationFrame(() => { try { dessinerFlechesOdy(); } catch(e) { console.error(e); } });
   document.getElementById("couche").innerHTML = "";
   app.querySelectorAll(".adm-items, .adm-menu, .grille-choix").forEach((el, k) => { const v = defil[el.className + k]; if(v) el.scrollTop = v; });
   if(Math.abs(window.scrollY - yPage) > 1) window.scrollTo(0, yPage);
@@ -10959,7 +11591,7 @@ async function actionServeur(act){
   switch(act){
     case "srv-copier": { const t = document.getElementById("sql-admin"); t.select(); try { await navigator.clipboard.writeText(t.value); erreur("Ligne copiée."); } catch(e) { document.execCommand("copy"); erreur("Ligne copiée."); } return; }
     case "srv-catalogue": try {
-      const n = await rpc("admin_maj_catalogue", {cartes:Object.fromEntries(Object.entries(CARTES).map(([k, d]) => { const so = sortieEffective(d); return [k, so ? {...d, sortie:so} : d]; }))});
+      const n = await rpc("admin_maj_catalogue", {cartes:Object.fromEntries(Object.entries(CARTES).filter(([k]) => !carteTemporaireOdy(k)).map(([k, d]) => { const so = sortieEffective(d); return [k, so ? {...d, sortie:so} : d]; }))});
       const vars = Object.fromEntries(Object.entries(CONFIG.variantes || {}).map(([k, v]) => [k, {carte:v.carte}]));
       let suite = "";
       try { const r = await rpc("admin_maj_contenu", {p_variantes:vars, p_boosters:CONFIG.boosters || {}}); suite = `, ${r.variantes} illustrations alternatives et ${r.boosters} boosters spéciaux`; }
