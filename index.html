@@ -3491,6 +3491,30 @@ body.compact .fl-zoom-quoi, body.compact .fl-zoom-sym{font-size:12px;padding:6px
 .ody-cartes-propres ul{list-style:none;margin:6px 0;padding:0;display:flex;flex-direction:column;gap:4px}
 .ody-cartes-propres li{display:flex;align-items:center;gap:8px}
 .ody-cartes-propres .ody-nom{flex:1;min-width:0}
+/* ===== Odyssées : pouvoirs du héros ===== */
+.pouvoirs-ody{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+.pouvoir-ody{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;max-width:220px;padding:5px 9px 6px;border-radius:10px;border:1.5px solid var(--line);background:var(--table);color:inherit;font:inherit;text-align:left;cursor:pointer;opacity:.72}
+.pouvoir-ody.dispo{opacity:1;border-color:#c99542;box-shadow:0 0 0 1px rgba(201,149,66,.35), 0 0 12px rgba(201,149,66,.28)}
+.pouvoir-ody.dispo:hover{transform:translateY(-1px);box-shadow:0 0 0 1px #c99542, 0 0 16px rgba(201,149,66,.45)}
+.pouvoir-ody:disabled{cursor:default}
+.po-tete{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.15}
+.po-cout{flex:none;width:20px;height:20px;border-radius:50%;background:#e2b43c;color:#3a2a05;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -1px 0 rgba(0,0,0,.25)}
+.po-cout.unique{background:#7a4fb3;color:#fff;font-size:10px}
+.po-niv{color:#c99542;font-size:10px;letter-spacing:1px}
+.po-effet{font-size:12px;line-height:1.25}
+.po-etat{font-size:11px;color:var(--ink-2)}
+body.compact .pouvoir-ody{padding:3px 6px;max-width:150px}
+body.compact .po-effet{display:none}
+/* Admin */
+.po-adm-bloc{margin-top:14px}
+.po-adm{margin-top:8px;padding:8px 12px;border:1px solid var(--line);border-radius:10px}
+.po-adm summary{cursor:pointer}
+.po-adm-niveaux{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:8px}
+.po-adm-niv{padding:8px;border-radius:8px;background:var(--table)}
+.po-adm-niv.courant{box-shadow:inset 0 0 0 2px #c99542}
+.po-adm-niv h5{margin:0 0 6px}
+.po-resume{margin:6px 0 0}
+
 </style>
 </head>
 <body>
@@ -5786,7 +5810,7 @@ const ODY_REGLES_DEFAUT = {aleatoire:20, nbPantheons:3, pvHeros:60};
 const odyRegles = () => ({...ODY_REGLES_DEFAUT, ...(odyConf().regles || {})});
 function odyPantheon(f){
   const d = ODY_PANTHEONS_DEFAUT[f] || {heros:f + "-0", marche:{}}, c = (odyConf().pantheons || {})[f] || {};
-  return {heros:c.heros || d.heros, deckDepart:c.deckDepart || {...(REGLES.deckDepart || {})}, marche:c.marche || {...d.marche}};
+  return {heros:c.heros || d.heros, deckDepart:c.deckDepart || {...(REGLES.deckDepart || {})}, marche:c.marche || {...d.marche}, pouvoirs:c.pouvoirs || (typeof ODY_POUVOIRS_DEFAUT!=="undefined" && ODY_POUVOIRS_DEFAUT[f] ? copie(ODY_POUVOIRS_DEFAUT[f]) : undefined)};
 }
 const listeDepuisCompte = o => Object.entries(o || {}).flatMap(([id, n]) => CARTES[id] ? Array.from({length:Math.max(0, Number(n) || 0)}, () => id) : []);
 const NOMS_SYM_FLEAU = {frappe:"Frappe", ruse:"Ruse", essor:"Essor"};
@@ -5971,10 +5995,11 @@ function lancerFleau(cle, opts = {}){
   enregistrerCartesFleau(cle);
   nouvellePartie("ia");
   S.fleau = {cle, palier:0, colere:(f.regle && f.regle.colere) ? -1 : 0, tmp:{or:0, pioche:0, biere:0}, tours:0, bieres:0, achatsTour:0, sablesMalus:false,
-             revelees:[], replique:(f.repl || {}).debut || "", annonce:null, opts:{...opts}, allieFinal:f.allieChoix ? (opts.allie || "seth") : null};
+             revelees:[], replique:(f.repl || {}).debut || "", annonce:null, opts:{...opts}, allieFinal:f.allieChoix ? (opts.allie || "seth") : null,
+             pouvoirs:{}, niveauPouvoirs:opts.niveauPouvoirs || null};
   S.niveauIA = "normal";
   const j = FJ(), o = FF();
-  // Le héros du panthéon de l’histoire (Osiris pour l’Égypte), sans pouvoir de divinité
+  // Le héros du panthéon de l’histoire (Osiris pour l’Égypte) : pas de pouvoir de divinité, mais ses deux pouvoirs d’Odyssée
   const pan = f.pantheon || "egy", conf = odyPantheon(pan), hk = String(conf.heros || pan + "-0"), mh = hk.match(/-(\d)$/);
   j.heros = pan; j.palier = mh ? Number(mh[1]) : 2; j.morts = 0; j.nbDevotion = 0;
   j.deck = melange(listeDepuisCompte(conf.deckDepart).map(inst));
@@ -6696,7 +6721,7 @@ function allieModifiable(k){
 function materialiserOdyssee(chemin){
   const p = chemin.split(".");
   if(p[1]==="fleaux" && p[2]) fleauModifiable(p[2]);
-  else if(p[1]==="pantheons" && p[2]) pantheonModifiable(p[2]);
+  else if(p[1]==="pantheons" && p[2]){ const pan = pantheonModifiable(p[2]); if(p[3]==="pouvoirs") pan.pouvoirs = copie(pouvoirsOdy(p[2])); }
   else if(p[1]==="allies" && p[2]) allieModifiable(p[2]);
   else confOdy();
 }
@@ -6720,6 +6745,123 @@ function blocImage(cleImg, src, libelle){
       ${src ? `<button type="button" class="btn second" data-act="image-suppr" data-id="${cleImg}">Retirer</button>` : ""}</div></div>`;
 }
 const champNombreLibre = (l, ch, v) => `<label class="champ"><span>${l}</span><input type="number" min="0" step="1" data-chemin="${ch}" value="${v ?? ""}"></label>`;
+
+/* ============================================================
+   ODYSSÉES : POUVOIRS DU HÉROS
+   - Compétence : se paie en or (2 par défaut), une fois par tour
+   - Capacité : une fois par combat
+   Chacun a 3 niveaux, qui évolueront au fil de l’aventure.
+   ============================================================ */
+const ODY_POUVOIRS_DEFAUT = {
+  egy:{niveau:1,
+    competence:{nom:"Pesée du cœur", cout:2, niveaux:[{soin:2}, {soin:2, combat:1}, {soin:3, combat:2}]},
+    capacite:{nom:"Renaissance d’Osiris", niveaux:[{soin:5, invoque:{id:"momie", n:1}}, {soin:7, invoque:{id:"momie", n:2}}, {soin:10, pioche:1, invoque:{id:"momie", n:2}}]}}
+};
+const odyEffetsPouvoir = () => EFFETS.filter(([k]) => k!=="defausse" && k!=="prophetie");
+// Effet nettoyé : sans les valeurs à 0 ni l’invocation vide
+function effetPouvoirOdy(e){
+  const r = {};
+  for(const [k, v] of Object.entries(e || {})){
+    if(k==="renfort"){ if(v && ((Number(v.atk) || 0) || (Number(v.vie) || 0))) r.renfort = {atk:Number(v.atk) || 0, vie:Number(v.vie) || 0}; }
+    else if(k==="invoque"){ if(v && CARTES[v.id] && Number(v.n) > 0) r.invoque = {id:v.id, n:Number(v.n)}; }
+    else if(Number(v) > 0) r[k] = Number(v);
+  }
+  return r;
+}
+function pouvoirsOdy(p){
+  const d = ODY_POUVOIRS_DEFAUT[p] || {}, c = ((odyConf().pantheons || {})[p] || {}).pouvoirs || {};
+  const un = k => ({...(d[k] || {nom:"", niveaux:[{}, {}, {}]}), ...(c[k] || {})});
+  return {niveau:Math.min(3, Math.max(1, Number(c.niveau ?? d.niveau) || 1)), competence:un("competence"), capacite:un("capacite")};
+}
+// Ce que le héros du combat en cours peut utiliser
+function pouvoirOdyActif(k){
+  if(!S || !S.fleau) return null;
+  const j = S.joueurs[0], P = pouvoirsOdy(j.heros), x = P[k];
+  if(!x || !String(x.nom || "").trim()) return null;
+  const n = Math.min(3, Math.max(1, Number(S.fleau.niveauPouvoirs) || P.niveau));
+  const e = effetPouvoirOdy((x.niveaux || [])[n - 1]);
+  if(!Object.keys(e).length) return null;
+  return {k, nom:x.nom, e, n, cout:k==="competence" ? Math.max(0, Number(x.cout ?? 2)) : 0};
+}
+function etatPouvoirOdy(k){
+  const x = pouvoirOdyActif(k);
+  if(!x) return null;
+  const j = S.joueurs[0], u = S.fleau.pouvoirs || {};
+  const monTour = S.courant===0 && S.vainqueur===null;
+  const raison = k==="competence"
+    ? (u.competenceTour===S.tour ? "Déjà utilisée ce tour" : j.or < x.cout ? `Il faut ${x.cout} or` : "")
+    : (u.capacite ? "Déjà utilisée dans ce combat" : "");
+  return {...x, dispo:monTour && !raison && !choixEnAttente(), raison};
+}
+function activerPouvoirOdy(k){
+  const x = etatPouvoirOdy(k);
+  if(!x) return false;
+  if(S.courant!==0) return erreur("Ce n’est pas votre tour.");
+  if(x.raison) return erreur(`${x.nom} : ${x.raison.toLowerCase()}.`);
+  if(choixEnAttente()) return erreur("Terminez d’abord votre choix en cours.");
+  const j = S.joueurs[0];
+  S.fleau.pouvoirs = S.fleau.pouvoirs || {};
+  if(k==="competence"){ j.or -= x.cout; S.fleau.pouvoirs.competenceTour = S.tour; }
+  else S.fleau.pouvoirs.capacite = true;
+  fxEvt({t:"pouvoir", j:0});
+  log(`${heroDe(j).nom} utilise ${x.nom}${x.cout ? ` (${x.cout} or)` : ""} : ${decrireFR(x.e).replace(/\.$/, "")}.`);
+  appliquer(0, x.e, "heros");
+  verifierVictoire();
+  return true;
+}
+// Les deux boutons, sous le nom du héros
+function htmlPouvoirsOdy(){
+  const l = ["competence", "capacite"].map(etatPouvoirOdy).filter(Boolean);
+  if(!l.length) return `<span class="charge">Odyssée : pas de pouvoir pour ce héros</span>`;
+  return `<div class="pouvoirs-ody">${l.map(x => {
+    const quand = x.k==="competence" ? `${x.cout} or · 1 fois par tour` : "1 fois par combat";
+    const aide = `${decrire(x.e)} ${x.k==="competence" ? `Coûte ${x.cout} or, une fois par tour.` : "Une seule fois par combat."} Niveau ${x.n} / 3.`;
+    return `<button type="button" class="pouvoir-ody ${x.k} ${x.dispo ? "dispo" : ""}" data-act="pouvoir-ody" data-id="${x.k}" ${x.dispo ? "" : "disabled"}
+      data-aide="carte" data-titre="${esc(x.nom)}" data-texte="${esc(aide)}" aria-label="${esc(x.nom)} : ${esc(decrire(x.e))} (${quand})${x.raison ? `. ${esc(x.raison)}` : ""}">
+      <span class="po-tete">${x.k==="competence" ? `<span class="po-cout">${x.cout}</span>` : `<span class="po-cout unique" aria-hidden="true">1×</span>`}<b>${esc(x.nom)}</b><span class="po-niv" aria-hidden="true">${"✦".repeat(x.n)}</span></span>
+      <span class="po-effet">${htmlEffetCourt(x.e)}</span>
+      <span class="po-etat">${x.raison ? esc(x.raison) : quand}</span></button>`;
+  }).join("")}</div>`;
+}
+// Effet en icônes compactes (or, puissance, soin, pioche…)
+function htmlEffetCourt(e){
+  const t = decrire(e);
+  return esc(t);
+}
+// Bot des simulations : capacité quand le héros est en danger, compétence avec l’or restant
+function botPouvoirsOdy(apresAchats){
+  const j = S.joueurs[0], pvMax = Number(odyRegles().pvHeros) || REGLES.pvDepart;
+  if(!apresAchats){ const c = etatPouvoirOdy("capacite"); if(c && c.dispo && j.pv <= pvMax * 0.4) activerPouvoirOdy("capacite"); return; }
+  const c = etatPouvoirOdy("competence"); if(c && c.dispo) activerPouvoirOdy("competence");
+}
+
+// ----- Admin : Odyssées → Panthéons
+function htmlAdminPouvoirsOdy(p){
+  const P = pouvoirsOdy(p), base = `odyssees.pantheons.${p}.pouvoirs`;
+  const creatures = Object.entries(CARTES).filter(([, c]) => c.type==="creature").map(([k, c]) => [k, c.nom]);
+  const bloc = k => {
+    const x = P[k], pc = `${base}.${k}`;
+    const niveaux = [0, 1, 2].map(i => {
+      const e = (x.niveaux || [])[i] || {}, pe = `${pc}.niveaux.${i}`, res = effetPouvoirOdy(e);
+      return `<div class="po-adm-niv ${i + 1===P.niveau ? "courant" : ""}"><h5>Niveau ${i + 1}${i + 1===P.niveau ? " <span class=\"aide\">(utilisé en test)</span>" : ""}</h5>
+        <div class="champs petits">
+          ${odyEffetsPouvoir().map(([c, l]) => champNombre(l, `${pe}.${c}`, e[c] || 0)).join("")}
+          ${champNombre("Renfort : attaque", `${pe}.renfort.atk`, e.renfort ? e.renfort.atk : 0)}
+          ${champNombre("Renfort : vie", `${pe}.renfort.vie`, e.renfort ? e.renfort.vie : 0)}
+          ${champSelect("Invoquer", `${pe}.invoque.id`, e.invoque ? e.invoque.id : "", [["", "Rien"], ...creatures])}
+          ${champNombre("Nombre invoqué", `${pe}.invoque.n`, e.invoque ? e.invoque.n : 0)}
+        </div>
+        <p class="aide po-resume">${Object.keys(res).length ? esc(decrireFR(res)) : "Aucun effet : le pouvoir n’apparaît pas à ce niveau."}</p></div>`;
+    }).join("");
+    return `<details class="po-adm" ${String(x.nom || "").trim() ? "open" : ""}><summary><b>${k==="competence" ? "Compétence" : "Capacité"}</b> <span class="aide">${k==="competence" ? "se paie en or, une fois par tour" : "une fois par combat"}</span>${x.nom ? ` · ${esc(x.nom)}` : ""}</summary>
+      <div class="champs">${champTexte("Nom (vide = pas de pouvoir)", `${pc}.nom`, x.nom || "")}${k==="competence" ? champNombre("Coût en or", `${pc}.cout`, x.cout ?? 2) : ""}</div>
+      <div class="po-adm-niveaux">${niveaux}</div></details>`;
+  };
+  return `<div class="po-adm-bloc"><h4>Pouvoirs du héros</h4>
+    <p class="aide">Deux pouvoirs propres aux Odyssées, qui évolueront au fil de l’aventure (3 niveaux). En attendant la progression, choisissez le niveau utilisé dans les combats de test.</p>
+    <div class="champs">${champSelect("Niveau utilisé en test", `${base}.niveau`, P.niveau, [["1", "Niveau 1"], ["2", "Niveau 2"], ["3", "Niveau 3"]])}</div>
+    ${bloc("competence")}${bloc("capacite")}</div>`;
+}
 
 // ----- Éditeur d’effets (en lignes)
 function htmlEffets(cle, chemin, genre, f){
@@ -6807,7 +6949,8 @@ function odyPantheons(){
         ${odyListeComptes(p, "deckDepart", conf, d => !d.jeton && (d.odyssee ? !d.faction || d.faction===p : d.depart || d.base || d.versionDe || d.faction===p), "Deck de départ", 0)}
         ${odyListeComptes(p, "marche", conf, d => !d.jeton && !d.depart && !d.base && d.faction===p && d.prix>0, "Deck de marché personnel", 15)}
       </div>
-      ${htmlCartesOdyssee(p)}</section>`;
+      ${htmlCartesOdyssee(p)}
+      ${htmlAdminPouvoirsOdy(p)}</section>`;
   }).join("");
   return `<p class="aide">Chaque panthéon a son deck de départ et son deck de marché personnel (15 cartes choisies), présent à chaque combat. Les cartes proposées pour l’Égypte sont une base : changez-les librement. L’histoire pourra en ajouter ou en retirer.</p>
     <div class="ody-options">${champNombreLibre("PV du héros en Odyssée", "odyssees.regles.pvHeros", r.pvHeros)}${champNombreLibre("Cartes aléatoires ajoutées au marché", "odyssees.regles.aleatoire", r.aleatoire)}${champNombreLibre("Nombre de panthéons tirés au hasard", "odyssees.regles.nbPantheons", r.nbPantheons)}</div>
@@ -6943,6 +7086,7 @@ function botJoueurFleau(){
     else jouer(c.uid);
     if(choixEnAttente()) iaBannir(j);
   }
+  botPouvoirsOdy(false);
   for(const dz of [...o.dangers]){ const dd = def(dz), p = FLEAUX[dd.fl.cle].cartes[dd.fl.k].prix || {or:99}; if(p.or ? j.or >= p.or : j.combat >= p.puissance) payerDanger(dz.uid); }
   let g3 = 10;
   while(g3-->0 && S.vainqueur===null){
@@ -6950,6 +7094,7 @@ function botJoueurFleau(){
     if(!op.length) break;
     acheter(op[0].k);
   }
+  if(S.vainqueur===null) botPouvoirsOdy(true);
   // Créatures : d’abord les échanges gagnants contre les sbires qui frappent, sinon le Fléau
   for(const c of [...j.plateau].sort((a, b) => atkTotal(b) - atkTotal(a))){
     if(S.vainqueur!==null) break;
@@ -7490,7 +7635,7 @@ function htmlMedaillon(j, estMoi, inter, cible){
       <span class="anneau" aria-hidden="true"></span><span class="visage ${h.image ? "portrait-heros" : ""}" aria-hidden="true">${h.image ? `<img src="${h.image}" alt="">` : sym}</span><span class="pv-ecu" title="Points de vie">${j.pv}</span>
     </${balise}>
     <div class="plaque" title="${estMoi ? "" : `Deck : ${j.deck.length}, défausse : ${j.defausse.length}, main : ${j.main.length}`}"><b>${esc(h.nom)}</b>${j.palier ? `<span class="devotion-palier" title="Dévotion ${FACTIONS[j.heros] ? FACTIONS[j.heros].f : ""} : palier ${j.palier}">${"✦".repeat(j.palier)} Dévotion</span>` : ""}<span class="qui">${esc(nomAffiche(j))}</span>
-      ${S.fleau && estMoi ? `<span class="charge">Odyssée : pas de pouvoir de divinité</span>` : `<span class="charge ${pret ? "ok" : ""}">${pret ? `${esc(pv.nom)} est prêt` : `${esc(pv.nom)} : ${m} / ${seuil}`}</span><span class="jauge-pouvoir ${pret ? "pleine" : ""}" style="--n:${seuil}" aria-hidden="true">${Array.from({length:seuil}, (_, k) => `<i class="${k<m ? "on" : ""}"></i>`).join("")}</span>`}
+      ${S.fleau && estMoi ? htmlPouvoirsOdy() : `<span class="charge ${pret ? "ok" : ""}">${pret ? `${esc(pv.nom)} est prêt` : `${esc(pv.nom)} : ${m} / ${seuil}`}</span><span class="jauge-pouvoir ${pret ? "pleine" : ""}" style="--n:${seuil}" aria-hidden="true">${Array.from({length:seuil}, (_, k) => `<i class="${k<m ? "on" : ""}"></i>`).join("")}</span>`}
       ${activable ? `<button type="button" class="btn btn-pouvoir" data-act="pouvoir">Activer</button>` : ""}
     </div></div>`;
 }
@@ -9688,6 +9833,7 @@ document.addEventListener("click", e => {
     }
     case "sac": M().sacrifier(id); break;
     case "danger": if(S.fleau) payerDanger(id); break;
+    case "pouvoir-ody": if(S.fleau) activerPouvoirOdy(id); break;
     case "pouvoir": M().activerPouvoir(); break;
     case "fin":
       ui.attaquant = null; ui.armeEnAttente = null;

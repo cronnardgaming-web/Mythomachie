@@ -716,3 +716,15 @@ Script : `supabase-equilibrage-programme.sql` (relançable).
 - Nouvelle catégorie de carte « Odyssée (decks d’Odyssée seulement) » dans Cartes. Une carte d’Odyssée se crée et se modifie comme les autres (image, type, stats, mots-clés, effets, combo, écho), mais elle n’apparaît jamais dans le jeu normal : ni au marché, ni dans les paquets, ni dans la collection, la fabrication, les decks, le deck de départ classique ou l’équilibre des panthéons. Le serveur la range comme une carte de départ (non achetable).
 - Liste des cartes : groupe « Odyssée » et filtre « Cartes d’Odyssée ». Avec ce filtre, « Nouvelle carte » crée directement une carte d’Odyssée.
 - Odyssées → Panthéons : chaque panthéon a un bloc « Cartes d’Odyssée » (liste, bouton Modifier, bouton « ＋ Créer une carte d’Odyssée »). Le menu « + Ajouter une carte… » du deck de départ propose les cartes d’Odyssée de ce panthéon (et pas celles des autres).
+
+## Odyssées : les deux pouvoirs du héros
+
+- En Odyssée, le héros a deux pouvoirs, affichés sous son nom à la place du pouvoir de divinité :
+  - la **Compétence**, qui se paie en or (2 par défaut), une fois par tour ;
+  - la **Capacité**, utilisable une seule fois par combat.
+- Chacun a 3 niveaux, qui évolueront au fil de l’aventure. En attendant la progression, le niveau utilisé en test se choisit dans Odyssées → Panthéons.
+- Réglages par panthéon (Odyssées → Panthéons → « Pouvoirs du héros ») : nom (vide = pas de pouvoir), coût en or de la Compétence, effets de chaque niveau (or, puissance, soin, pioche, bannir, dégâts, recyclage, résurgence, renfort, invocation).
+- Proposition pour l’Égypte (Osiris), modifiable :
+  - Pesée du cœur (2 or) : niveau 1 Soin 2 ; niveau 2 Soin 2, Puissance 1 ; niveau 3 Soin 3, Puissance 2 ;
+  - Renaissance d’Osiris : niveau 1 Soin 5, 1 Momie ; niveau 2 Soin 7, 2 Momies ; niveau 3 Soin 10, Pioche 1, 2 Momies.
+- Les simulations de l’admin utilisent aussi ces pouvoirs : la Capacité quand le héros tombe sous 40 % de ses PV, la Compétence avec l’or qui reste après les achats.
