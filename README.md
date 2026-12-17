@@ -696,3 +696,9 @@ Script : `supabase-equilibrage-programme.sql` (relançable).
 - L’administration occupe toute la largeur de l’écran (le jeu, lui, ne change pas).
 - Sur grand écran (à partir de 1650 pixels de large), les pages se réorganisent : réglages en blocs sur plusieurs colonnes (Règles, Économie, Musiques, Bruitages, Sauvegarde, Serveur, Boutique, Achats, Sanctions, Planning…), fiches en grille (Panthéons, Héros et divinités : les 3 divinités d’un panthéon sur une ligne ; Animations), tableau de bord sur 2 colonnes, Boîte aux lettres avec les envois programmés à droite, Saison avec l’accueil et les paliers d’un côté et les travaux de l’autre, et fiche d’une carte sur 2 colonnes (réglages et effets | illustrations et sortie) avec un aperçu plus grand. Sur un écran plus petit, l’ordre et la présentation restent ceux d’avant.
 - Menu rangé par usage : Pilotage, Contenu du jeu, Saisons et événements, Récompenses (avec Parrainage), Communication (avec la Boîte aux lettres), Joueurs et modération, Statistiques, Habillage et langues, Finances, Technique et légal (avec les Informations légales). Odyssées a son icône.
+
+## Date de sortie des versions de Dévotion (Trésor, Vagabon…)
+
+- Une version de Dévotion (par exemple le Trésor japonais) n’apparaît plus dans la collection des joueurs avant sa sortie : avant, elle s’affichait dans les « Versions de Dévotion » même si son panthéon n’était pas encore sorti.
+- Sa fiche dans l’admin a un bloc « Sortie » avec une date. Sans date, la version sort avec son panthéon. Avec une date plus tardive, c’est elle qui compte.
+- Sur la carte de base (Trésor, Vagabon), la liste des versions indique « à venir le … » pour celles qui ne sont pas encore sorties.

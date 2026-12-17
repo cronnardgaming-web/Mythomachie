@@ -14146,7 +14146,13 @@ function htmlAdminDevotion(id){
     const base = CARTES[d.versionDe], fac = FACTIONS[d.faction];
     return `<fieldset class="devotion-admin"><legend>Version de dévotion</legend>
       <p class="aide">Version ${fac ? esc(fac.f) : ""} de « ${esc(base ? base.nom : d.versionDe)} ». ${esc(bases[d.versionDe] || "")} Elle compte comme une carte ${fac ? esc(fac.f) : "du panthéon"} pour les combos.</p>
-      <div class="adm-actions"><button type="button" class="btn second" data-act="carte-sel" data-id="${d.versionDe}">Voir la carte de base</button></div></fieldset>`;
+      <div class="adm-actions"><button type="button" class="btn second" data-act="carte-sel" data-id="${d.versionDe}">Voir la carte de base</button></div></fieldset>
+    <fieldset><legend>Sortie</legend>
+      <label class="champ champ-saison"><span>Date de sortie : visible par les joueurs à partir du (vide = avec son panthéon)</span><span class="ligne-date"><input type="date" data-chemin="cartes.${id}.sortie" value="${esc(d.sortie || "")}">${d.sortie ? `<button type="button" class="btn second" data-act="carte-date-effacer" data-id="${id}|sortie">Effacer la date</button>` : ""}</span></label>
+      <p class="aide">${sortieEffective(d) && pasEncoreSortie(d)
+        ? `Version à venir : les joueurs la verront à partir du ${new Date(sortieEffective(d) + "T00:00:00").toLocaleDateString(LOC())} (dès 1 h du matin, heure de Paris). D’ici là, elle n’apparaît pas dans la collection, et personne ne peut l’avoir dans son deck de départ.`
+        : sortieEffective(d) ? `Sortie le ${new Date(sortieEffective(d) + "T00:00:00").toLocaleDateString(LOC())} : les joueurs la voient déjà.` : "Sans date, elle sort en même temps que son panthéon."}${fac && dateValide(fac.sortie) && !d.sortie ? ` Le panthéon ${esc(fac.nom)} sort le ${new Date(fac.sortie + "T00:00:00").toLocaleDateString(LOC())}.` : ""} Pensez à exporter config.json.</p>
+    </fieldset>`;
   }
   if(!bases[id]) return "";
   return `<fieldset class="devotion-admin"><legend>Versions de dévotion</legend>
@@ -14154,7 +14160,7 @@ function htmlAdminDevotion(id){
     <div class="liste-versions">${Object.entries(FACTIONS).map(([f, fac]) => {
       const v = versionDevotion(id, f);
       return `<div class="ligne-version f-${f}"><span class="pastille"></span><b>${esc(fac.nom)}</b>
-        ${v ? `<span>${esc(CARTES[v].nom)}</span><button type="button" class="btn second" data-act="carte-sel" data-id="${v}">Modifier</button>`
+        ${v ? `<span>${esc(CARTES[v].nom)}${pasEncoreSortie(CARTES[v]) && sortieEffective(CARTES[v]) ? ` <small class="adm-a-venir">à venir le ${new Date(sortieEffective(CARTES[v]) + "T00:00:00").toLocaleDateString(LOC(), {day:"numeric", month:"short", year:"numeric"})}</small>` : ""}</span><button type="button" class="btn second" data-act="carte-sel" data-id="${v}">Modifier</button>`
             : `<span class="aide">aucune version</span><button type="button" class="btn second" data-act="devotion-creer" data-id="${id}|${f}">Créer la version ${esc(fac.f)}</button>`}</div>`;
     }).join("")}</div></fieldset>`;
 }
@@ -14435,7 +14441,7 @@ function htmlPaquetsOfferts(){
 
 /* ----- Collection : cartes de départ et leurs versions de Dévotion ----- */
 const idsDepart = () => [...new Set([...Object.keys(REGLES.deckDepart || {}), REGLES.carteBase])].filter(id => CARTES[id]);
-const versionsDe = id => Object.keys(CARTES).filter(k => CARTES[k].versionDe===id).sort((a, b) => Object.keys(FACTIONS).indexOf(CARTES[a].faction) - Object.keys(FACTIONS).indexOf(CARTES[b].faction));
+const versionsDe = id => Object.keys(CARTES).filter(k => CARTES[k].versionDe===id && !pasEncoreSortie(CARTES[k])).sort((a, b) => Object.keys(FACTIONS).indexOf(CARTES[a].faction) - Object.keys(FACTIONS).indexOf(CARTES[b].faction));
 // Recherche d’une carte par son nom, dans la langue affichée ou en français
 const nomCherche = (nom, q) => { q = q.toLowerCase(); return nom.toLowerCase().includes(q) || traduireNom(nom).toLowerCase().includes(q); };
 function htmlCartesDepart(){
