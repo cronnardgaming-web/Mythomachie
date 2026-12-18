@@ -704,3 +704,4 @@ Script : `supabase-saison2.sql` (après supabase-saison-travaux-enchaines.sql et
 - Onglet de Odyssée · Histoires. Tout ce que l'histoire peut rapporter est rangé par heure, puis par type (Deck, Marché, Runes, Autres), puis par scène, avec le choix (ou la victoire) qui le donne.
 - Chaque ligne se coche pour tester une combinaison. Une coche vaut pour le choix entier. Ce qui ne peut plus arriver avec les coches (autre embranchement, drapeau jamais posé) se grise.
 - Tout en bas : l'état du joueur avec seulement ce qui est coché (deck, marché, runes à poser, points, Artéfact, drapeaux) et un chemin qui passe par tous les choix cochés.
+- En haut à droite de l'onglet : le nombre de configurations de joueur différentes possibles en fin d'histoire (deck, marché, runes, points, Artéfact, allié ; les drapeaux ne comptent pas). Au-delà de 50 000, il affiche « plus de 50 000 ».

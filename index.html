@@ -3729,6 +3729,9 @@ body.compact .fe-scene{gap:8px}
 .deck-pourquoi{display:block;margin-left:24px;font-size:11px;font-style:italic}
 .deck-resultat{border:2px solid #c99542;border-radius:12px;padding:12px 16px;background:var(--zone)}
 .deck-resultat h3{margin:0 0 6px}
+.decks-heure > .adm-actions{align-items:center}
+.deck-compteur{margin-left:auto;padding:8px 14px;border-radius:999px;background:#2b2730;color:#f3e6c8;font-size:14px}
+.deck-compteur b{color:#e6b65c;font-size:17px;margin-right:4px}
 
 </style>
 </head>
@@ -8131,7 +8134,8 @@ function htmlDecksHeureOdy(h){
   }
   return `<div class="decks-heure">
     <p class="aide">Cochez ce que le joueur obtient pour tester une combinaison. Ce qui ne peut plus arriver avec vos coches (autre embranchement, drapeau manquant) se grise. Une case coche le choix entier : tout ce qu’il rapporte est coché avec. Le résultat est tout en bas.</p>
-    <div class="adm-actions"><button type="button" class="btn second" data-act="ody-h-decks-vider" ${coches.length ? "" : "disabled"}>Tout décocher</button><span class="aide">${coches.length} choix coché${coches.length>1 ? "s" : ""}</span></div>
+    <div class="adm-actions"><button type="button" class="btn second" data-act="ody-h-decks-vider" ${coches.length ? "" : "disabled"}>Tout décocher</button><span class="aide">${coches.length} choix coché${coches.length>1 ? "s" : ""}</span>
+      ${(() => { const c = compterConfigsOdy(h); return `<span class="deck-compteur" title="Nombre de joueurs différents possibles en fin d’histoire : deck, marché, runes, points, Artéfact et allié (les drapeaux ne comptent pas)"><b>${c.trop ? `plus de ${LIMITE_CONFIGS_ODY.toLocaleString("fr-FR")}` : c.n.toLocaleString("fr-FR")}</b> configuration${c.n>1 || c.trop ? "s" : ""} de joueur possible${c.n>1 || c.trop ? "s" : ""}</span>`; })()}</div>
     ${comp.coupe ? `<p class="aide alerte-rune">L’histoire est trop grande pour tout vérifier : certains choix peuvent être grisés à tort.</p>` : ""}
     ${coches.length && !comp.ok ? `<p class="aide alerte-rune">Aucun chemin ne passe par tout ce qui est coché (l’histoire a changé ?). Décochez un choix.</p>` : ""}
     ${ordreH.map(e => `<details class="deck-heure-bloc" open><summary><h3>${esc((h.etapes[e] || {}).nom || `Étape ${e + 1}`)}</h3></summary>
@@ -8150,6 +8154,42 @@ document.addEventListener("change", e => {
   if(!el.checked && i>=0) l.splice(i, 1);
   const y = window.scrollY; renderAdmin(); window.scrollTo(0, y);
 });
+// ----- Nombre de configurations de joueur différentes en fin d’histoire (sans les détailler)
+// Une configuration = tout ce que le joueur a reçu (deck, marché, runes, points, Artéfact, allié) ; les drapeaux ne comptent pas.
+// Calcul par scène (et drapeaux utiles) : chaque scène renvoie l’ensemble des « suites » possibles, fusionnées en remontant.
+const LIMITE_CONFIGS_ODY = 50000;
+function compterConfigsOdy(h){
+  const cle = JSON.stringify([h.debut, h.scenes]);
+  if(adm.configsCache && adm.configsCache.cle===cle) return adm.configsCache.res;
+  const utiles = new Set(Object.values(h.scenes || {}).flatMap(sc => (sc.choix || []).flatMap(c => [c.si, c.sauf])).filter(Boolean));
+  const memo = new Map(), enCours = new Set();
+  let trop = false;
+  const elems = liste => (liste || []).filter(q => q.t!=="drapeau").map(q => JSON.stringify([q.t, q.id, q.n, q.r, q.rune, q.de, q.vers, q.mods])).sort();
+  const fusion = (a, b) => !a ? b : !b ? a : [...a.split("\u0001"), ...b.split("\u0001")].sort().join("\u0001");
+  const fin = d => !d || d==="fin" || !h.scenes[d];
+  const f = (sid, drap) => {
+    const k = `${sid}|${[...drap].sort().join(",")}`;
+    if(memo.has(k)) return memo.get(k);
+    if(enCours.has(k)) return new Set();
+    enCours.add(k);
+    const res = new Set(), sorties = sortiesSceneOdy(h, sid, drap);
+    if(!sorties.length) res.add("");
+    for(const s of sorties){
+      if(trop) break;
+      const d2 = new Set(drap); s.conseq.forEach(q => { if(q.t==="drapeau" && q.cle && utiles.has(q.cle)) d2.add(q.cle); });
+      const mien = elems(s.conseq).join("\u0001");
+      for(const d of (s.dests.length ? s.dests : [""])){
+        const suites = fin(d) ? new Set([""]) : f(d, d2);
+        for(const x of suites){ res.add(fusion(mien, x)); if(res.size > LIMITE_CONFIGS_ODY){ trop = true; break; } }
+      }
+    }
+    enCours.delete(k); memo.set(k, res);
+    return res;
+  };
+  const res = h.debut && h.scenes[h.debut] ? {n:f(h.debut, new Set()).size, trop} : {n:0, trop:false};
+  adm.configsCache = {cle, res};
+  return res;
+}
 
 // ----- Pages
 function admOdyssees(){
