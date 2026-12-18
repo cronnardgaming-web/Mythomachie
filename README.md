@@ -701,5 +701,6 @@ Script : `supabase-saison2.sql` (après supabase-saison-travaux-enchaines.sql et
 
 ## Odyssée : Decks par heure
 
-- Nouvel onglet dans Odyssée · Histoires : « Decks par heure ». Tous les chemins de l'histoire sont parcourus (chaque choix, chaque issue au hasard, avec les drapeaux).
-- Pour chaque heure : ce qui peut s'ajouter (deck, marché, runes, Artéfact, points, allié) avec le choix qui le donne, puis chaque état possible du joueur à la fin de l'heure : deck complet, marché complet (cartes forgées comprises), runes à poser, points de pouvoir cumulés, Artéfact, drapeaux et un exemple de chemin. En gras : ce qui a été ajouté depuis le départ.
+- Onglet de Odyssée · Histoires. Tout ce que l'histoire peut rapporter est rangé par heure, puis par type (Deck, Marché, Runes, Autres), puis par scène, avec le choix (ou la victoire) qui le donne.
+- Chaque ligne se coche pour tester une combinaison. Une coche vaut pour le choix entier. Ce qui ne peut plus arriver avec les coches (autre embranchement, drapeau jamais posé) se grise.
+- Tout en bas : l'état du joueur avec seulement ce qui est coché (deck, marché, runes à poser, points, Artéfact, drapeaux) et un chemin qui passe par tous les choix cochés.
