@@ -705,3 +705,8 @@ Script : `supabase-saison2.sql` (après supabase-saison-travaux-enchaines.sql et
 - Chaque ligne se coche pour tester une combinaison. Une coche vaut pour le choix entier. Ce qui ne peut plus arriver avec les coches (autre embranchement, drapeau jamais posé) se grise.
 - Tout en bas : l'état du joueur avec seulement ce qui est coché (deck, marché, runes à poser, points, Artéfact, drapeaux) et un chemin qui passe par tous les choix cochés.
 - En haut à droite de l'onglet : le nombre de configurations de joueur différentes possibles en fin d'histoire (deck, marché, runes, points, Artéfact, allié ; les drapeaux ne comptent pas). Au-delà de 50 000, il affiche « plus de 50 000 ».
+
+## Odyssée : retirer une carte
+
+- Deux nouvelles conséquences : « Retirer une carte du marché » et « Retirer une carte du deck », avec le nombre d'exemplaires. Au marché, les exemplaires non forgés partent en premier. S'il y en a moins que demandé, seuls ceux présents sont retirés.
+- Les retraits apparaissent dans Decks par heure (lignes « − ») et dans l'état final.

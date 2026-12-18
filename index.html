@@ -7192,7 +7192,7 @@ function htmlEffets(cle, chemin, genre, f){
    ============================================================ */
 const HEURES_ODY = ["1re heure", "2e heure", "3e heure", "4e heure", "5e heure", "6e heure", "7e heure", "8e heure", "9e heure", "10e heure", "11e heure", "12e heure"];
 const TYPES_CONSEQ_ODY = [
-  ["marche", "Ajouter une carte au marché"], ["deck", "Trésor : carte en plus dans le deck"], ["evolution", "Trésor : évolution (remplace une carte de base)"],
+  ["marche", "Ajouter une carte au marché"], ["retraitMarche", "Retirer une carte du marché"], ["deck", "Trésor : carte en plus dans le deck"], ["retraitDeck", "Retirer une carte du deck"], ["evolution", "Trésor : évolution (remplace une carte de base)"],
   ["rune", "Rune (le joueur choisit la carte)"], ["modif", "Rune imposée sur une carte du marché (choisie ici)"], ["point", "Point de pouvoir"],
   ["artefact", "Marque d’Artéfact"], ["allie", "Allié du combat final"], ["drapeau", "Drapeau (pour les conditions)"]
 ];
@@ -7251,6 +7251,19 @@ function noteRun(run, t){ run.journal.push(t); }
 function appliquerConsequencesOdy(run, liste){
   for(const q of liste || []){
     if(q.t==="marche" && CARTES[q.id]){ const n = Math.max(1, Number(q.n) || 1); for(let i=0;i<n;i++) run.marche.push({id:q.id}); noteRun(run, `Marché : +${n} ${nomCarteOdy(q.id)}`); }
+    else if(q.t==="retraitMarche" && q.id){
+      const n = Math.max(1, Number(q.n) || 1); let fait = 0;
+      for(let i=0;i<n;i++){ // d’abord les exemplaires non forgés
+        let k = run.marche.findIndex(e => e.id===q.id && !e.mods); if(k<0) k = run.marche.findIndex(e => e.id===q.id);
+        if(k<0) break; run.marche.splice(k, 1); fait++;
+      }
+      noteRun(run, fait ? `Marché : −${fait} ${nomCarteOdy(q.id)}` : `Marché : pas de ${nomCarteOdy(q.id)} à retirer`);
+    }
+    else if(q.t==="retraitDeck" && q.id){
+      const n = Math.max(1, Number(q.n) || 1); let fait = 0;
+      for(let i=0;i<n;i++){ const k = run.deck.indexOf(q.id); if(k<0) break; run.deck.splice(k, 1); fait++; }
+      noteRun(run, fait ? `Deck : −${fait} ${nomCarteOdy(q.id)}` : `Deck : pas de ${nomCarteOdy(q.id)} à retirer`);
+    }
     else if(q.t==="deck" && CARTES[q.id]){ run.deck.push(q.id); noteRun(run, `Trésor : ${nomCarteOdy(q.id)} rejoint le deck`); }
     else if(q.t==="evolution" && CARTES[q.vers]){
       const k = run.deck.indexOf(q.de);
@@ -7461,6 +7474,8 @@ function htmlConseqOdy(h, base, liste){
     let champs = "";
     if(q.t==="marche") champs = hSel("Carte (existante)", `${p}.id`, q.id, optsCartesOdy(d => !d.depart && !d.base && d.prix>0)) + hNum("Exemplaires", `${p}.n`, q.n || 1, 1);
     else if(q.t==="deck") champs = hSel("Carte ajoutée au deck", `${p}.id`, q.id, optsCartesOdy(d => true));
+    else if(q.t==="retraitMarche") champs = hSel("Carte retirée du marché", `${p}.id`, q.id, optsCartesOdy(d => !d.depart && !d.base && d.prix>0)) + hNum("Exemplaires", `${p}.n`, q.n || 1, 1);
+    else if(q.t==="retraitDeck") champs = hSel("Carte retirée du deck", `${p}.id`, q.id, optsCartesOdy(d => true)) + hNum("Exemplaires", `${p}.n`, q.n || 1, 1);
     else if(q.t==="evolution") champs = hSel("Remplace…", `${p}.de`, q.de, optsCartesOdy(d => d.depart || d.odyssee)) + hSel("…par", `${p}.vers`, q.vers, optsCartesOdy(d => d.odyssee || d.depart));
     else if(q.t==="rune") champs = hSel("Rune gagnée", `${p}.r`, q.r, optsRunesOdy()) + lienRunesOdy();
     else if(q.t==="modif") champs = hSel("Carte du marché", `${p}.id`, q.id, optsCartesOdy(d => !d.depart && !d.base && d.prix>0)) + hSel("Rune imposée", `${p}.rune`, q.rune, [["", "— Choisir —"], ...optsRunesOdy()]) + lienRunesOdy()
@@ -7717,7 +7732,7 @@ document.addEventListener("change", e => {
     if(!el.value) return;
     const l = lireChemin(h, el.dataset.hAjout);
     const q = {t:el.value};
-    if(q.t==="rune") q.r = Object.keys(runesOdy())[0]; if(q.t==="point") q.n = 1; if(q.t==="artefact") q.mods = [{c:"effet", k:"combat", v:1}]; if(q.t==="marche") q.n = 1;
+    if(q.t==="rune") q.r = Object.keys(runesOdy())[0]; if(q.t==="point") q.n = 1; if(q.t==="artefact") q.mods = [{c:"effet", k:"combat", v:1}]; if(q.t==="marche" || q.t==="retraitMarche" || q.t==="retraitDeck") q.n = 1;
     if(Array.isArray(l)) l.push(q); else ecrireCheminOdy(h, el.dataset.hAjout, [q]);
     sauver(); return renderAdmin();
   }
@@ -7981,6 +7996,8 @@ function texteConseqDeckOdy(q){
   const R = runesOdy();
   if(q.t==="marche" && CARTES[q.id]) return ["marche", `Marché : +${Math.max(1, Number(q.n) || 1)} ${nomCarteOdy(q.id)}`];
   if(q.t==="deck" && CARTES[q.id]) return ["deck", `Deck : + ${nomCarteOdy(q.id)}`];
+  if(q.t==="retraitMarche" && q.id) return ["marche", `Marché : −${Math.max(1, Number(q.n) || 1)} ${nomCarteOdy(q.id)}`];
+  if(q.t==="retraitDeck" && q.id) return ["deck", `Deck : −${Math.max(1, Number(q.n) || 1)} ${nomCarteOdy(q.id)}`];
   if(q.t==="evolution" && CARTES[q.vers]) return ["deck", `Deck : ${nomCarteOdy(q.de)} devient ${nomCarteOdy(q.vers)}`];
   if(q.t==="rune" && R[q.r]) return ["rune", `Rune à poser : ${R[q.r].nom} (${texteRuneOdy(R[q.r])})`];
   if(q.t==="modif" && CARTES[q.id] && R[q.rune]) return ["marche", `Marché : ${nomCarteOdy(q.id)} reçoit ${R[q.rune].nom} (${texteRuneOdy(R[q.rune])})`];
@@ -8004,7 +8021,7 @@ function htmlEtatDeckOdy(x, depart, k){
   const dD = diffListeOdy(depart.deck, r.deck), dM = diffListeOdy(depart.marche.map(e => e.id), r.marche.map(e => e.id));
   const forgees = r.marche.filter(e => e.mods).map(e => `${nomCarteOdy(e.id)} (${e.mods.nom || "forgée"})`);
   const resume = [
-    ...dD.plus.map(t => `Deck + ${t}`), ...dD.moins.map(t => `Deck − ${t}`), ...dM.plus.map(t => `Marché + ${t}`), ...forgees.map(t => `Marché : ${t}`),
+    ...dD.plus.map(t => `Deck + ${t}`), ...dD.moins.map(t => `Deck − ${t}`), ...dM.plus.map(t => `Marché + ${t}`), ...dM.moins.map(t => `Marché − ${t}`), ...forgees.map(t => `Marché : ${t}`),
     ...r.runes.map(t => `Rune : ${t}`), r.points ? `${r.points} point${r.points>1 ? "s" : ""} de pouvoir` : "", r.artefact.length ? `Artéfact : ${r.artefact.map(texteMarqueOdy).join(", ")}` : ""
   ].filter(Boolean);
   const nouveau = (liste, ajouts) => { const reste = [...ajouts]; return liste.map(t => { const nom = t.replace(/ ×\d+$/, ""); const i = reste.findIndex(a => a.replace(/ ×\d+$/, "")===nom); if(i>=0){ reste.splice(i, 1); return `<b>${esc(t)}</b>`; } return esc(t); }); };
