@@ -3660,6 +3660,43 @@ body.compact .fe-scene{gap:8px}
 .hist-marques > .btn{align-self:flex-start}
 .hist-choix .champs.petits, .hist-conseq .champs.petits{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 
+/* ===== Odyssée : runes ===== */
+.runes-page{display:grid;grid-template-columns:300px minmax(0,1fr) 340px;gap:18px;align-items:start}
+.runes-liste{display:flex;flex-direction:column;gap:8px}
+.runes-liste .btn{width:100%}
+.runes-items{display:flex;flex-direction:column;gap:4px;max-height:calc(100vh - 300px);overflow:auto}
+.rune-item{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:9px;border:1px solid transparent;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.rune-item:hover{background:var(--table)}
+.rune-item.actif{background:var(--table);border-color:#c99542}
+.rune-item span:last-child{display:flex;flex-direction:column;min-width:0}
+.rune-item small{color:var(--ink-2);font-size:12px;line-height:1.25}
+.pastille-rune{flex:none;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--rc) 55%, #fff), var(--rc) 60%, color-mix(in srgb, var(--rc) 60%, #000));
+  border:2px solid rgba(255,255,255,.75);box-shadow:0 0 10px color-mix(in srgb, var(--rc) 60%, transparent), inset 0 -2px 4px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;font-size:18px;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.pastille-rune img{width:100%;height:100%;object-fit:cover}
+.pastille-rune.grande{width:96px;height:96px;font-size:52px;border-width:3px}
+.rune-fiche fieldset{margin-top:10px}
+.cases-rune{display:flex;flex-wrap:wrap;gap:6px 16px}
+.mots-rune{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mots-rune b{display:block;margin-bottom:4px}
+.bloc-rune{margin-top:8px;padding:6px 10px;border:1px solid var(--line);border-radius:8px}
+.bloc-rune summary{cursor:pointer;font-weight:600}
+.rune-apercu{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:14px;border:1px solid var(--line);border-radius:12px}
+.rune-apercu p{margin:0}
+.rune-apercu .champ{width:100%;text-align:left}
+.rune-avant-apres{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.rune-avant-apres small{display:block;margin-bottom:3px;font-weight:700}
+.rune-avant-apres .carte{width:100%;pointer-events:none}
+.alerte-rune{color:#c0392b;grid-column:1/-1}
+/* Dialogues après un choix */
+.hist-dialogue{margin:8px 0;padding:8px 10px;border-radius:8px;background:var(--zone);border-left:3px solid #7a4fb3;display:flex;flex-direction:column;gap:6px}
+.hist-dialogue-titre{font-size:13px}
+.hist-replique{position:relative;display:grid;grid-template-columns:220px minmax(0,1fr);gap:8px;padding-right:30px;align-items:start}
+.hist-dialogue > .btn{align-self:flex-start}
+@media (max-width:1400px){ .runes-page{grid-template-columns:260px minmax(0,1fr)} .rune-apercu{grid-column:1/-1} }
+.hist-replique .champ-large{grid-column:auto}
+.hist-conseq .champs > .btn-discret{align-self:end;justify-self:start;padding:8px 4px}
+.runes-liste input[type=search],.runes-liste input[data-r-recherche]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--zone,#e9e5dc);font:inherit;color:inherit}
+
 </style>
 </head>
 <body>
@@ -6813,7 +6850,7 @@ function htmlFinFleau(){
 // ----- Administration « Odyssées » : combats, panthéons, personnages, cartes, décors, simulation
 // Tout ce qui est modifié ici est rangé dans CONFIG.odyssees (exporté avec config.json).
 // Un Fléau n’est copié dans la configuration qu’à sa première modification : sinon, il suit les valeurs proposées.
-const ODY_VUES = [["histoires", "Histoires"], ["combats", "Combats"], ["pantheons", "Panthéons"], ["personnages", "Personnages"], ["cartes", "Cartes"], ["decors", "Décors"], ["simulation", "Simulation"]];
+const ODY_VUES = [["histoires", "Histoires"], ["runes", "Runes"], ["combats", "Combats"], ["pantheons", "Panthéons"], ["personnages", "Personnages"], ["cartes", "Cartes"], ["decors", "Décors"], ["simulation", "Simulation"]];
 const ODY_TYPES_CARTE = [["sbire", "Sbire"], ["elite", "Élite"], ["danger", "Danger"], ["action", "Action"], ["maitrise", "Maîtrise"], ["marche", "Carte de marché"]];
 const ODY_SYMBOLES = [["", "Aucun"], ["frappe", "Frappe"], ["ruse", "Ruse"], ["essor", "Essor"], ["fav", "★ Favorite"]];
 const ODY_MOTS = [["provocation", "Provocation"], ["rapidite", "Rapidité"], ["resistance", "Résistance"], ["ethere", "Éthéré"]];
@@ -6945,6 +6982,7 @@ function cibleImageOdyssee(type, id){
   const portrait = obj => ({obj, focusY:0.3, formats:[{cle:"image", L:600, H:600, q:0.88, hd:true}]});
   if(type==="odyfleau") return portrait(fleauModifiable(id));
   if(type==="odyscene"){ const [hid, sid] = id.split("|"), hh = histoireMod(hid); return {obj:hh && hh.scenes[sid], focusY:0.5, formats:[{cle:"image", L:1280, H:720, q:0.85, hd:true}]}; }
+  if(type==="odyrune"){ const r = runesModifiables()[id]; return {obj:r, focusY:0.5, formats:[{cle:"image", L:256, H:256, q:0.9}]}; }
   if(type==="odyartefact"){ const hh = histoireMod(id); if(hh && !hh.artefact) hh.artefact = {}; return {obj:hh && hh.artefact, focusY:0.5, formats:[{cle:"imageHD", L:896, H:1152, q:0.9, hd:true}, {cle:"image", L:448, H:576, q:0.85}]}; }
   if(type==="odyprotege"){ const f = fleauModifiable(id); return {obj:f && f.objectif && f.objectif.allie, focusY:0.5, formats:[{cle:"imageHD", L:896, H:1152, q:0.9, hd:true}, {cle:"image", L:448, H:576, q:0.85}]}; }
   if(type==="odyallie") return portrait(allieModifiable(id));
@@ -7117,17 +7155,9 @@ function htmlEffets(cle, chemin, genre, f){
    Les données vivent dans CONFIG.odyssees.histoires (exportées dans config.json).
    ============================================================ */
 const HEURES_ODY = ["1re heure", "2e heure", "3e heure", "4e heure", "5e heure", "6e heure", "7e heure", "8e heure", "9e heure", "10e heure", "11e heure", "12e heure"];
-// Runes : ce qu’elles font, et sur quelles cartes du marché d’Odyssée elles peuvent se poser
-const RUNES_ODY = {
-  pv11:{nom:"+1/+1", texte:"Donne +1/+1 à une créature", mods:{atk:1, vie:1}},
-  atk1:{nom:"+1/-1", texte:"Donne +1/-1 à une créature", mods:{atk:1, vie:-1}},
-  cout:{nom:"-1 pièce", texte:"Réduit le coût de la carte d’1 pièce", mods:{prix:-1}},
-  rapidite:{nom:"Rapidité", texte:"Donne Rapidité à une créature", mods:{mot:"rapidite"}},
-  puissance:{nom:"+1 puissance", texte:"Donne +1 puissance à la carte", mods:{combat:1}}
-};
 const TYPES_CONSEQ_ODY = [
   ["marche", "Ajouter une carte au marché"], ["deck", "Trésor : carte en plus dans le deck"], ["evolution", "Trésor : évolution (remplace une carte de base)"],
-  ["rune", "Rune (le joueur choisit la carte)"], ["modif", "Modifier une carte du marché (choisie ici)"], ["point", "Point de pouvoir"],
+  ["rune", "Rune (le joueur choisit la carte)"], ["modif", "Rune imposée sur une carte du marché (choisie ici)"], ["point", "Point de pouvoir"],
   ["artefact", "Marque d’Artéfact"], ["allie", "Allié du combat final"], ["drapeau", "Drapeau (pour les conditions)"]
 ];
 const nouvelIdOdy = p => p + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
@@ -7156,6 +7186,7 @@ function modsValidesOdy(d, mods){
 function defForgeeOdy(id, mods){
   const b = CARTES[id];
   if(!b || !mods) return b;
+  if(mods.def) return appliquerRuneOdy(b, mods.def) || b;
   const d = copie(b);
   if(mods.atk) d.attaque = (d.attaque ?? 0) + mods.atk;
   if(mods.vie) d.vie = (d.vie ?? 1) + mods.vie;
@@ -7165,7 +7196,7 @@ function defForgeeOdy(id, mods){
   d.forgee = true;
   return d;
 }
-const texteModsOdy = m => [m.atk ? `${m.atk>0 ? "+" : ""}${m.atk} attaque` : "", m.vie ? `${m.vie>0 ? "+" : ""}${m.vie} PV` : "", m.prix ? `${m.prix>0 ? "+" : ""}${m.prix} pièce` : "",
+const texteModsOdy = m => m.def ? `${m.nom || "Rune"} : ${texteRuneOdy(m.def)}` : [m.atk ? `${m.atk>0 ? "+" : ""}${m.atk} attaque` : "", m.vie ? `${m.vie>0 ? "+" : ""}${m.vie} PV` : "", m.prix ? `${m.prix>0 ? "+" : ""}${m.prix} pièce` : "",
   m.mot ? ((ODY_MOTS.find(x => x[0]===m.mot) || [0, m.mot])[1]) : "", m.combat ? `${m.combat>0 ? "+" : ""}${m.combat} puissance` : ""].filter(Boolean).join(", ") || "aucun changement";
 
 // ----- Partie d’histoire (état du joueur)
@@ -7190,7 +7221,12 @@ function appliquerConsequencesOdy(run, liste){
       if(k>=0){ run.deck[k] = q.vers; noteRun(run, `Évolution : ${nomCarteOdy(q.de)} devient ${nomCarteOdy(q.vers)}`); }
       else noteRun(run, `Évolution impossible : pas de ${nomCarteOdy(q.de)} dans le deck`);
     }
-    else if(q.t==="rune" && RUNES_ODY[q.r]){ run.attente.push({t:"rune", r:q.r}); noteRun(run, `Rune gagnée : ${RUNES_ODY[q.r].nom}`); }
+    else if(q.t==="rune" && runesOdy()[q.r]){ run.attente.push({t:"rune", r:q.r}); noteRun(run, `Rune gagnée : ${runesOdy()[q.r].nom}`); }
+    else if(q.t==="modif" && CARTES[q.id] && q.rune){
+      const r = runesOdy()[q.rune], e = run.marche.find(x => x.id===q.id && !x.mods);
+      if(r && e && appliquerRuneOdy(CARTES[q.id], r)){ e.mods = {rune:q.rune, nom:r.nom, def:copie(r)}; noteRun(run, `${nomCarteOdy(q.id)} reçoit ${r.nom} : ${texteRuneOdy(r)}`); }
+      else noteRun(run, `${nomCarteOdy(q.id)} : ${r ? r.nom : "rune"} impossible (absente du marché, déjà forgée ou rune interdite sur cette carte)`);
+    }
     else if(q.t==="modif" && CARTES[q.id]){
       const e = run.marche.find(x => x.id===q.id && !x.mods);
       const m = {atk:Number(q.atk) || 0, vie:Number(q.vie) || 0, prix:Number(q.prix) || 0, combat:Number(q.combat) || 0, mot:q.mot || ""};
@@ -7204,6 +7240,8 @@ function appliquerConsequencesOdy(run, liste){
     else if(q.t==="drapeau" && q.cle){ run.drapeaux[q.cle] = true; }
   }
 }
+// Ancien format : un simple texte ; nouveau : une liste de répliques {qui, texte}
+const repliquesOdy = a => (typeof a==="string" ? [{texte:a}] : Array.isArray(a) ? a : []).filter(x => x && String(x.texte || "").trim()).map(x => ({qui:String(x.qui || "").trim(), texte:x.texte}));
 function allerSceneOdy(run, suites){
   const l = (suites || []).filter(Boolean);
   const s = l.length>1 ? l[Math.floor(Math.random() * l.length)] : l[0];
@@ -7218,7 +7256,7 @@ function choisirOdy(run, i){
   const n = run.attente.length;
   appliquerConsequencesOdy(run, c.conseq);
   // Texte propre à ce choix : lu avant les runes et points gagnés, puis la scène suivante
-  if(String(c.apres || "").trim()) run.attente.splice(n, 0, {t:"texte", titre:sc.titre || "", texte:c.apres});
+  run.attente.splice(n, 0, ...repliquesOdy(c.apres).map(x => ({t:"texte", titre:sc.titre || "", ...x})));
   allerSceneOdy(run, [c.suite, c.suite2]);
 }
 function victoireCombatOdy(run){
@@ -7229,19 +7267,19 @@ function victoireCombatOdy(run){
   const n = run.attente.length;
   appliquerConsequencesOdy(run, sc.conseq);
   // Texte après la victoire : lu avant les récompenses à choisir, puis la scène suivante
-  if(String(sc.apres || "").trim()) run.attente.splice(n, 0, {t:"texte", titre:sc.titre || "", texte:sc.apres, victoire:true});
+  run.attente.splice(n, 0, ...repliquesOdy(sc.apres).map((x, k) => ({t:"texte", titre:sc.titre || "", ...x, victoire:!k})));
   allerSceneOdy(run, [sc.suite]);
 }
 // Runes : cartes du marché qui peuvent la recevoir
-const ciblesRuneOdy = (run, r) => run.marche.map((e, k) => ({e, k})).filter(({e}) => !e.mods && modsValidesOdy(CARTES[e.id], RUNES_ODY[r].mods));
+const ciblesRuneOdy = (run, r) => { const ru = runesOdy()[r]; return ru ? run.marche.map((e, k) => ({e, k})).filter(({e}) => !e.mods && appliquerRuneOdy(CARTES[e.id], ru)) : []; };
 function poserRuneOdy(run, k){
   const a = run.attente[0];
   if(!a || a.t!=="rune") return;
-  const e = run.marche[k];
-  if(e && !e.mods && modsValidesOdy(CARTES[e.id], RUNES_ODY[a.r].mods)){ e.mods = {...RUNES_ODY[a.r].mods}; run.attente.shift(); noteRun(run, `Rune ${RUNES_ODY[a.r].nom} posée sur ${nomCarteOdy(e.id)}`); }
+  const e = run.marche[k], r = runesOdy()[a.r];
+  if(e && r && !e.mods && appliquerRuneOdy(CARTES[e.id], r)){ e.mods = {rune:a.r, nom:r.nom, def:copie(r)}; run.attente.shift(); noteRun(run, `${r.nom} posée sur ${nomCarteOdy(e.id)}`); }
 }
 function lireTexteOdy(run){ if(run.attente[0] && run.attente[0].t==="texte") run.attente.shift(); }
-function perdreRuneOdy(run){ const a = run.attente[0]; if(a && a.t==="rune"){ run.attente.shift(); noteRun(run, `Rune ${RUNES_ODY[a.r].nom} perdue : aucune carte ne peut la recevoir`); } }
+function perdreRuneOdy(run){ const a = run.attente[0]; if(a && a.t==="rune"){ run.attente.shift(); noteRun(run, `${(runesOdy()[a.r] || {}).nom || "Rune"} perdue : aucune carte ne peut la recevoir`); } }
 // Points de pouvoir : +1 niveau de Compétence, +1 niveau de Capacité ou +5 PV max
 function optionsPointOdy(run){
   const h = histoiresOdy()[run.hid], P = pouvoirsOdy(h.pantheon || "egy"), l = [];
@@ -7369,6 +7407,16 @@ function optsScenesOdy(h, avecFin){
   const l = Object.entries(h.scenes).sort((a, b) => (a[1].etape - b[1].etape) || String(a[1].titre).localeCompare(String(b[1].titre), "fr")).map(([k]) => [k, sceneNom(h, k)]);
   return [["", "— Choisir —"], ...(avecFin ? [["fin", "Fin de l’histoire"]] : []), ...l];
 }
+const optsRunesOdy = () => Object.entries(runesOdy()).map(([k, r]) => [k, `${r.nom} — ${texteRuneOdy(r)}`]);
+const lienRunesOdy = () => `<button type="button" class="btn-discret" data-act="onglet" data-id="ody:runes">Gérer les runes</button>`;
+// Répliques après un choix ou une victoire (qui parle + texte), lues l’une après l’autre
+function htmlDialogueOdy(chemin, val, titre){
+  const l = typeof val==="string" ? (val.trim() ? [{texte:val}] : []) : (Array.isArray(val) ? val : []);
+  return `<div class="hist-dialogue"><b class="hist-dialogue-titre">${titre}</b>
+    ${l.map((x, i) => `<div class="hist-replique">${hTxt("Qui parle (vide = narrateur)", `${chemin}.${i}.qui`, (x || {}).qui, "ex. : Isis")}${hZone(`Réplique ${i + 1}`, `${chemin}.${i}.texte`, (x || {}).texte, 2)}
+      <button type="button" class="btn-discret hist-suppr" data-act="ody-h-replique-suppr" data-id="${chemin}|${i}" aria-label="Retirer cette réplique">✕</button></div>`).join("")}
+    <button type="button" class="btn second petit" data-act="ody-h-replique-ajout" data-id="${chemin}">＋ Réplique</button></div>`;
+}
 const EFFETS_ARTEFACT = () => EFFETS.filter(([k]) => k!=="prophetie");
 
 function htmlConseqOdy(h, base, liste){
@@ -7378,9 +7426,9 @@ function htmlConseqOdy(h, base, liste){
     if(q.t==="marche") champs = hSel("Carte (existante)", `${p}.id`, q.id, optsCartesOdy(d => !d.depart && !d.base && d.prix>0)) + hNum("Exemplaires", `${p}.n`, q.n || 1, 1);
     else if(q.t==="deck") champs = hSel("Carte ajoutée au deck", `${p}.id`, q.id, optsCartesOdy(d => true));
     else if(q.t==="evolution") champs = hSel("Remplace…", `${p}.de`, q.de, optsCartesOdy(d => d.depart || d.odyssee)) + hSel("…par", `${p}.vers`, q.vers, optsCartesOdy(d => d.odyssee || d.depart));
-    else if(q.t==="rune") champs = hSel("Rune", `${p}.r`, q.r, Object.entries(RUNES_ODY).map(([k, r]) => [k, `${r.nom} — ${r.texte}`]));
-    else if(q.t==="modif") champs = hSel("Carte du marché", `${p}.id`, q.id, optsCartesOdy(d => !d.depart && !d.base && d.prix>0)) + hNum("Attaque", `${p}.atk`, q.atk) + hNum("PV", `${p}.vie`, q.vie) + hNum("Coût", `${p}.prix`, q.prix) + hNum("Puissance", `${p}.combat`, q.combat)
-      + hSel("Mot-clé ajouté", `${p}.mot`, q.mot, [["", "Aucun"], ...ODY_MOTS]);
+    else if(q.t==="rune") champs = hSel("Rune gagnée", `${p}.r`, q.r, optsRunesOdy()) + lienRunesOdy();
+    else if(q.t==="modif") champs = hSel("Carte du marché", `${p}.id`, q.id, optsCartesOdy(d => !d.depart && !d.base && d.prix>0)) + hSel("Rune imposée", `${p}.rune`, q.rune, [["", "— Choisir —"], ...optsRunesOdy()]) + lienRunesOdy()
+      + (q.id && q.rune && runesOdy()[q.rune] && !appliquerRuneOdy(CARTES[q.id], runesOdy()[q.rune]) ? `<p class="aide alerte-rune">Cette rune ne peut pas se poser sur cette carte.</p>` : "");
     else if(q.t==="point") champs = hNum("Points", `${p}.n`, q.n || 1, 1);
     else if(q.t==="artefact") champs = `<div class="hist-marques">${(q.mods || []).map((m, j) => `<div class="hist-marque">${hSel("Sur", `${p}.mods.${j}.c`, m.c, [["effet", "Effet"], ["bonus", "Bonus du propriétaire"], ["prix", "Coût"]])}
         ${m.c==="prix" ? "" : hSel("Effet", `${p}.mods.${j}.k`, m.k, EFFETS_ARTEFACT())}${hNum("Valeur (+/-)", `${p}.mods.${j}.v`, m.v)}
@@ -7403,7 +7451,7 @@ function htmlSceneOdy(h, sid){
   const corps = sc.type==="combat"
     ? `<div class="champs">${hSel("Fléau", `${p}.fleau`, sc.fleau, [["", "— Choisir —"], ...Object.entries(FLEAUX).map(([k, f]) => [k, `${f.rang || ""} · ${f.nom}`])])}
          ${hSel("Après la victoire", `${p}.suite`, sc.suite, optsScenesOdy(h, true))}</div>
-       ${hZone("Texte après la victoire (facultatif)", `${p}.apres`, sc.apres, 4, "Ce que lit le joueur après avoir vaincu le Fléau…")}
+       ${htmlDialogueOdy(`${p}.apres`, sc.apres, "Après la victoire : narration ou dialogue (facultatif)")}
        <h4>Récompenses de la victoire</h4>${htmlConseqOdy(h, `${p}.conseq`, sc.conseq)}
        <p class="aide">Défaite : le joueur recommence le combat, sans rien perdre. Son héros commence chaque combat avec tous ses PV.</p>`
     : sc.type==="fin" ? `<p class="aide">Dernière scène : l’histoire se termine ici et l’Artéfact est forgé.</p>`
@@ -7413,7 +7461,7 @@ function htmlSceneOdy(h, sid){
           <button type="button" class="btn-discret" data-act="ody-h-choix-suppr" data-id="${sid}|${i}" aria-label="Supprimer ce choix">✕</button></div></div>
         <div class="champs petits">${hSel("Mène à", `${p}.choix.${i}.suite`, c.suite, optsScenesOdy(h, true))}${hSel("Ou au hasard à", `${p}.choix.${i}.suite2`, c.suite2, [["", "— (pas de hasard)"], ...optsScenesOdy(h, true).slice(1)])}
           ${hSel("Seulement si le drapeau", `${p}.choix.${i}.si`, c.si, optsDrap)}${hSel("Sauf si le drapeau", `${p}.choix.${i}.sauf`, c.sauf, optsDrap)}</div>
-        ${hZone("Texte après ce choix (facultatif)", `${p}.choix.${i}.apres`, c.apres, 3, "Ce qui se passe quand le joueur fait ce choix…")}
+        ${htmlDialogueOdy(`${p}.choix.${i}.apres`, c.apres, "Après ce choix : narration ou dialogue (facultatif)")}
         ${htmlConseqOdy(h, `${p}.choix.${i}.conseq`, c.conseq)}</li>`).join("")}</ol>
       ${(sc.choix || []).length < 4 ? `<button type="button" class="btn second" data-act="ody-h-choix-ajout" data-id="${sid}">＋ Ajouter un choix</button>` : ""}
       <p class="aide">Le joueur ne voit pas les conséquences de ses choix. « Ou au hasard à » : la suite est tirée au sort entre les deux scènes.</p>`;
@@ -7442,7 +7490,7 @@ function htmlVueEnsembleOdy(h){
   const cols = h.etapes.map((e, i) => {
     const sc = Object.entries(h.scenes).filter(([, s]) => Number(s.etape)===i);
     return `<div class="hist-col"><h4>${esc(e.nom)}</h4>${sc.map(([sid, s]) => {
-      const sorties = s.type==="combat" ? [{t:"Victoire", s:s.suite, a:!!String(s.apres || "").trim()}] : (s.choix || []).map((c, k) => ({t:c.texte || `Choix ${k + 1}`, s:c.suite, s2:c.suite2, q:(c.conseq || []).length, a:!!String(c.apres || "").trim()}));
+      const sorties = s.type==="combat" ? [{t:"Victoire", s:s.suite, a:repliquesOdy(s.apres).length>0}] : (s.choix || []).map((c, k) => ({t:c.texte || `Choix ${k + 1}`, s:c.suite, s2:c.suite2, q:(c.conseq || []).length, a:repliquesOdy(c.apres).length>0}));
       return `<button type="button" class="hist-bloc t-${s.type} ${adm.histScene===sid ? "actif" : ""} ${vus.has(sid) ? "" : "isole"} ${h.debut===sid ? "debut" : ""}" data-act="ody-h-scene" data-id="${sid}" data-scene="${sid}">
         <span class="hist-bloc-type">${s.type==="combat" ? "⚔ Combat" : s.type==="fin" ? "☀ Fin" : "✎ Récit"}${h.debut===sid ? " · départ" : ""}</span>
         <b>${esc(s.titre || "Sans titre")}</b>${s.type==="combat" && FLEAUX[s.fleau] && FLEAUX[s.fleau].nom!==s.titre ? `<small>${esc(FLEAUX[s.fleau].nom)}</small>` : ""}
@@ -7515,11 +7563,12 @@ function htmlTestOdy(h){
   const sc = sceneRun(run), a = run.attente[0];
   let centre;
   if(a && a.t==="texte"){
-    centre = `<div class="hist-jeu-scene"><p class="hist-etape">${a.victoire ? "Victoire" : esc(a.titre)}</p>${a.victoire ? `<h3>${esc(a.titre)}</h3>` : ""}<p class="hist-texte">${esc(a.texte)}</p>
+    centre = `<div class="hist-jeu-scene"><p class="hist-etape">${a.victoire ? "Victoire" : esc(a.titre)}</p>${a.victoire ? `<h3>${esc(a.titre)}</h3>` : ""}${a.qui ? `<p class="hist-perso">${esc(a.qui)}</p>` : ""}<p class="hist-texte">${esc(a.texte)}</p>
       <div class="hist-jeu-choix"><button type="button" class="btn" data-act="ody-h-lu">Continuer</button></div></div>`;
   } else if(a && a.t==="rune"){
     const l = ciblesRuneOdy(run, a.r);
-    centre = `<div class="hist-jeu-scene"><h3>Rune gagnée : ${esc(RUNES_ODY[a.r].nom)}</h3><p>${esc(RUNES_ODY[a.r].texte)}. Choisissez la carte de votre marché qui la reçoit : elle sera forgée pour toute la suite.</p>
+    const ru = runesOdy()[a.r] || {nom:"Rune"};
+    centre = `<div class="hist-jeu-scene"><h3>Rune gagnée : ${esc(ru.nom)}</h3><p>${esc(texteRuneOdy(ru))}. Choisissez la carte de votre marché qui la reçoit : elle sera forgée pour toute la suite.</p>
       ${l.length ? `<div class="hist-cibles">${l.map(({e, k}) => `<button type="button" class="hist-cible" data-act="ody-h-rune" data-id="${k}">${htmlCarte({id:e.id, uid:"cible-" + k}).replace(/\sdata-(uid|act|id)="[^"]*"/g, "")}</button>`).join("")}</div>`
         : `<p>Aucune carte de votre marché ne peut la recevoir.</p><button type="button" class="btn" data-act="ody-h-rune-perdue">Continuer</button>`}</div>`;
   } else if(a && a.t==="point"){
@@ -7591,6 +7640,8 @@ function actionHistoireOdy(act, id){
     case "ody-h-choix-suppr": if(sc && confirm("Supprimer ce choix ?")) sc.choix.splice(Number(b), 1); break;
     case "ody-h-choix-monter": if(sc && Number(b) > 0){ const i = Number(b); [sc.choix[i - 1], sc.choix[i]] = [sc.choix[i], sc.choix[i - 1]]; } break;
     case "ody-h-conseq-suppr": { const l = lireChemin(h, a); if(Array.isArray(l)) l.splice(Number(b), 1); break; }
+    case "ody-h-replique-ajout": { let l = lireChemin(h, a); if(typeof l==="string") l = l.trim() ? [{texte:l}] : []; if(!Array.isArray(l)) l = []; l.push({qui:"", texte:""}); ecrireCheminOdy(h, a, l); break; }
+    case "ody-h-replique-suppr": { let l = lireChemin(h, a); if(typeof l==="string") l = [{texte:l}]; if(Array.isArray(l)){ l.splice(Number(b), 1); ecrireCheminOdy(h, a, l.length ? l : undefined); } break; }
     case "ody-h-marque-ajout": { const q = lireChemin(h, a); if(q){ q.mods = q.mods || []; q.mods.push({c:"effet", k:"combat", v:1}); } break; }
     case "ody-h-marque-suppr": { const q = lireChemin(h, a); if(q && q.mods) q.mods.splice(Number(b), 1); break; }
     case "ody-h-etape-ajout": h.etapes.push({nom:`Étape ${h.etapes.length + 1}`}); break;
@@ -7629,19 +7680,207 @@ document.addEventListener("change", e => {
     if(!el.value) return;
     const l = lireChemin(h, el.dataset.hAjout);
     const q = {t:el.value};
-    if(q.t==="rune") q.r = "pv11"; if(q.t==="point") q.n = 1; if(q.t==="artefact") q.mods = [{c:"effet", k:"combat", v:1}]; if(q.t==="marche") q.n = 1;
+    if(q.t==="rune") q.r = Object.keys(runesOdy())[0]; if(q.t==="point") q.n = 1; if(q.t==="artefact") q.mods = [{c:"effet", k:"combat", v:1}]; if(q.t==="marche") q.n = 1;
     if(Array.isArray(l)) l.push(q); else ecrireCheminOdy(h, el.dataset.hAjout, [q]);
     sauver(); return renderAdmin();
   }
   if(!el.dataset.h) return;
+  const ap = el.dataset.h.match(/^(.*\.apres)\.\d+\./);
+  if(ap && typeof lireChemin(h, ap[1])==="string") ecrireCheminOdy(h, ap[1], [{texte:lireChemin(h, ap[1])}]);
   const k = el.dataset.hk;
   let v = el.value;
   if(k==="num"){ v = Math.trunc(Number(v)) || 0; if(el.min!=="" && v < Number(el.min)) v = Number(el.min); }
   if(k==="sel" && el.dataset.h.endsWith(".etape")) v = Number(v);
-  if((k==="sel" || k==="txt") && v==="" && !/\.(texte|titre|nom)$/.test(el.dataset.h)) v = undefined;
+  if((k==="sel" || k==="txt") && v==="" && !/\.(texte|titre|nom|qui)$/.test(el.dataset.h)) v = undefined;
   ecrireCheminOdy(h, el.dataset.h, v);
   sauver();
   renderAdmin();
+});
+
+/* ============================================================
+   ODYSSÉES : RUNES
+   Une rune se pose sur une carte du marché d’Odyssée et la forge pour toujours.
+   Créées dans l’admin (Odyssée → Runes), elles modifient tout ce qu’une carte peut avoir :
+   stats, coût, bonus d’équipement, mots-clés (ajout ou retrait), effets de chaque bloc.
+   Données : CONFIG.odyssees.runes (avec 5 runes de départ tant que rien n’est créé).
+   ============================================================ */
+const RUNES_DEFAUT = {
+  pv11:{nom:"Rune de vigueur", symbole:"ᚢ", couleur:"vert", cibles:["creature"], mods:{atk:1, vie:1}},
+  atk1:{nom:"Rune de rage", symbole:"ᚦ", couleur:"rouge", cibles:["creature"], mods:{atk:1, vie:-1}},
+  cout:{nom:"Rune d’offrande", symbole:"ᚠ", couleur:"or", cibles:["creature", "sort", "arme"], mods:{prix:-1}},
+  rapidite:{nom:"Rune du vent", symbole:"ᚱ", couleur:"bleu", cibles:["creature"], mods:{motsAjout:["rapidite"]}},
+  puissance:{nom:"Rune de force", symbole:"ᛏ", couleur:"rouge", cibles:["creature", "sort"], mods:{blocs:{effet:{combat:1}, conjuration:{combat:1}}}}
+};
+const COULEURS_RUNE = [["or", "Or", "#c99542"], ["rouge", "Rouge", "#c0392b"], ["vert", "Vert", "#2e7d4f"], ["bleu", "Bleu", "#2f6fb0"], ["violet", "Violet", "#7a4fb3"], ["noir", "Noir", "#2b2730"]];
+const TYPES_RUNE = [["creature", "Créatures"], ["sort", "Sorts"], ["arme", "Équipements"]];
+const BLOCS_RUNE = [["effet", "Effet quand on la joue (sorts)"], ["conjuration", "Arrivée en jeu (créatures)"], ["echo", "Écho, à la mort (créatures)"], ["allie", "Combo"]];
+const runesOdy = () => odyConf().runes || RUNES_DEFAUT;
+function runesModifiables(){ const o = confOdy(); if(!o.runes) o.runes = copie(RUNES_DEFAUT); return o.runes; }
+const nomEffetOdy = k => (EFFETS.find(e => e[0]===k) || ["", k])[1];
+const nomMotOdy = m => (ODY_MOTS.find(x => x[0]===m) || [0, m])[1];
+// Ce que fait une rune, en clair
+function texteRuneOdy(r){
+  if(!r) return "";
+  if(String(r.texte || "").trim()) return r.texte;
+  const m = r.mods || {}, s = v => `${v>0 ? "+" : ""}${v}`, l = [];
+  if(m.atk && m.vie) l.push(`${s(m.atk)}/${s(m.vie)}`);
+  else if(m.atk) l.push(`${s(m.atk)} attaque`);
+  else if(m.vie) l.push(`${s(m.vie)} PV`);
+  if(m.prix) l.push(`${s(m.prix)} pièce${Math.abs(m.prix)>1 ? "s" : ""} de coût`);
+  if(m.bonus || m.bonusVie) l.push(`équipement ${s(m.bonus || 0)}/${s(m.bonusVie || 0)}`);
+  (m.motsAjout || []).forEach(x => l.push(`gagne ${nomMotOdy(x)}`));
+  (m.motsRetrait || []).forEach(x => l.push(`perd ${nomMotOdy(x)}`));
+  for(const [b, nb] of BLOCS_RUNE){
+    const e = (m.blocs || {})[b] || {};
+    const t = Object.entries(e).filter(([, v]) => Number(v)).map(([k, v]) => `${s(Number(v))} ${nomEffetOdy(k).toLowerCase()}`);
+    if(t.length) l.push(`${{effet:"effet", conjuration:"à l’arrivée", echo:"à la mort", allie:"combo"}[b]} : ${t.join(", ")}`);
+  }
+  return l.join(" · ") || "Aucun changement";
+}
+// La carte une fois la rune posée, ou null si la rune ne peut pas s’y poser
+function appliquerRuneOdy(base, r){
+  if(!base || !r) return null;
+  const m = r.mods || {}, t = base.type, d = copie(base);
+  if((r.cibles || []).length && !r.cibles.includes(t)) return null;
+  let change = false;
+  const num = (cle, v, min, seulement) => {
+    v = Number(v) || 0; if(!v) return true;
+    if(seulement && t!==seulement) return false;
+    const x = (Number(d[cle]) || (cle==="vie" ? 1 : 0)) + v;
+    if(x < min) return false;
+    d[cle] = x; change = true; return true;
+  };
+  if(!num("attaque", m.atk, 0, "creature") || !num("vie", m.vie, 1, "creature")) return null;
+  if(Number(m.prix)){ if(!(base.prix > 0)) return null; if(!num("prix", m.prix, 1)) return null; }
+  if(Number(m.bonus) || Number(m.bonusVie)){
+    if(t!=="arme") return null;
+    const b = (Number(d.bonus) || 0) + (Number(m.bonus) || 0), bv = (d.bonusVie ?? Number(d.bonus) ?? 0) + (Number(m.bonusVie) || 0);
+    if(b < 0 || bv < 0) return null;
+    d.bonus = b; d.bonusVie = bv; change = true;
+  }
+  for(const x of m.motsAjout || []){ if(t!=="creature" || (d.mots || []).includes(x)) return null; d.mots = [...(d.mots || []), x]; change = true; }
+  for(const x of m.motsRetrait || []){ if(!(d.mots || []).includes(x)) return null; d.mots = d.mots.filter(y => y!==x); change = true; }
+  // Effets : chaque bloc ne vaut que pour les types qui l’ont ; une rune « sorts et créatures » peut viser l’effet ET l’arrivée
+  let bloc = false;
+  for(const [b] of BLOCS_RUNE){
+    const e = (m.blocs || {})[b];
+    if(!e || !Object.values(e).some(v => Number(v))) continue;
+    if(!(BLOCS_PAR_TYPE[t] || []).includes(b)) continue;
+    const n = {...(d[b] || {})};
+    for(const [k, v] of Object.entries(e)){
+      const x = (Number(n[k]) || 0) + (Number(v) || 0);
+      if(x < 0) return null;
+      if(x) n[k] = x; else delete n[k];
+    }
+    if(Object.keys(n).length) d[b] = n; else delete d[b];
+    if(b==="allie" && !d.comboFaction && !base.faction) return null;
+    bloc = true; change = true;
+  }
+  const veutBloc = Object.values(m.blocs || {}).some(e => e && Object.values(e).some(v => Number(v)));
+  if(veutBloc && !bloc) return null;
+  if(!change) return null;
+  d.forgee = true;
+  return d;
+}
+
+// ----- Administration : Odyssée → Runes
+// Même logique que l’écran Cartes : liste à gauche, fiche au centre, aperçu à droite.
+// Champs : data-r="chemin dans la rune", data-rk = txt | num | sel ; cases : data-r-liste="mods.motsAjout" value="…"
+const rTxt = (l, ch, v, ph) => `<label class="champ"><span>${l}</span><input type="text" data-r="${ch}" data-rk="txt" value="${esc(v ?? "")}" ${ph ? `placeholder="${esc(ph)}"` : ""}></label>`;
+const rNum = (l, ch, v) => `<label class="champ"><span>${l}</span><input type="number" step="1" data-r="${ch}" data-rk="num" value="${Number(v) || 0}"></label>`;
+const rSel = (l, ch, v, opts) => `<label class="champ"><span>${l}</span><select data-r="${ch}" data-rk="sel">${opts.map(([k, t]) => `<option value="${esc(k)}" ${String(v ?? "")===String(k) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
+const rCases = (ch, liste, opts) => `<div class="cases-rune">${opts.map(([k, t]) => `<label class="case"><input type="checkbox" data-r-liste="${ch}" value="${k}" ${(liste || []).includes(k) ? "checked" : ""}> ${esc(t)}</label>`).join("")}</div>`;
+const couleurRune = r => (COULEURS_RUNE.find(c => c[0]===r.couleur) || COULEURS_RUNE[0])[2];
+const htmlPastilleRune = (r, grand) => `<span class="pastille-rune ${grand ? "grande" : ""}" style="--rc:${couleurRune(r)}">${r.image ? `<img src="${r.image}" alt="">` : `<span>${esc(r.symbole || "ᚱ")}</span>`}</span>`;
+// Cartes sur lesquelles tester la rune : celles des marchés d’Odyssée, puis toutes les cartes de marché
+function cartesTestRune(){
+  const ids = new Set();
+  Object.keys(FACTIONS).forEach(p => Object.keys(odyPantheon(p).marche || {}).forEach(id => ids.add(id)));
+  Object.entries(CARTES).forEach(([k, d]) => { if(!k.includes("~") && !d.depart && !d.base && !d.jeton && d.prix>0) ids.add(k); });
+  return [...ids].filter(id => CARTES[id]);
+}
+function odyRunes(){
+  const R = runesOdy(), ids = Object.keys(R);
+  if(!R[adm.rune]) adm.rune = ids[0];
+  const r = R[adm.rune];
+  const recherche = (adm.runeRecherche || "").toLowerCase();
+  const liste = ids.filter(k => !recherche || `${R[k].nom} ${texteRuneOdy(R[k])}`.toLowerCase().includes(recherche));
+  const gauche = `<div class="runes-liste"><input type="search" placeholder="Rechercher une rune" value="${esc(adm.runeRecherche || "")}" data-r-recherche>
+    <button type="button" class="btn" data-act="ody-r-nouvelle">Nouvelle rune</button>
+    <p class="aide">${ids.length} rune${ids.length>1 ? "s" : ""}</p>
+    <div class="runes-items">${liste.map(k => `<button type="button" class="rune-item ${k===adm.rune ? "actif" : ""}" data-act="ody-r-sel" data-id="${k}">${htmlPastilleRune(R[k])}<span><b>${esc(R[k].nom || "Rune")}</b><small>${esc(texteRuneOdy(R[k]))}</small></span></button>`).join("")}</div></div>`;
+  if(!r) return `<div class="runes-page">${gauche}<p class="aide">Aucune rune : créez-en une.</p></div>`;
+  const m = r.mods || {}, cibles = r.cibles || [];
+  const blocsVus = BLOCS_RUNE.filter(([b]) => !cibles.length || cibles.some(t => (BLOCS_PAR_TYPE[t] || []).includes(b)));
+  const centre = `<div class="rune-fiche">
+    <div class="tete-form-adm"><h3>${esc(r.nom || "Rune")}</h3><div class="adm-actions">
+      <button type="button" class="btn second" data-act="ody-r-dupliquer" data-id="${adm.rune}">Dupliquer</button>
+      <button type="button" class="btn second danger" data-act="ody-r-suppr" data-id="${adm.rune}">Supprimer</button></div></div>
+    <div class="champs">${rTxt("Nom", "nom", r.nom)}${rTxt("Symbole (si pas d’image)", "symbole", r.symbole, "ex. : ᚱ")}${rSel("Couleur", "couleur", r.couleur || "or", COULEURS_RUNE.map(([k, t]) => [k, t]))}</div>
+    <label class="champ champ-large"><span>Texte affiché au joueur (vide = texte automatique)</span><textarea data-r="texte" data-rk="txt" rows="2" placeholder="${esc(texteRuneOdy({...r, texte:""}))}">${esc(r.texte || "")}</textarea></label>
+    <fieldset><legend>Cartes qui peuvent la recevoir</legend>${rCases("cibles", cibles, TYPES_RUNE)}
+      <p class="aide">Aucune case cochée = tous les types. La rune ne se pose jamais si elle rendait la carte impossible : 0 PV, coût sous 1 pièce, mot-clé déjà présent (ou absent pour un retrait), effet négatif.</p></fieldset>
+    <fieldset><legend>Statistiques</legend><div class="champs petits">
+      ${rNum("Attaque (créatures)", "mods.atk", m.atk)}${rNum("PV (créatures)", "mods.vie", m.vie)}${rNum("Coût en or", "mods.prix", m.prix)}
+      ${rNum("Bonus d’attaque (équipements)", "mods.bonus", m.bonus)}${rNum("Bonus de PV (équipements)", "mods.bonusVie", m.bonusVie)}</div>
+      <p class="aide">Valeurs positives ou négatives (ex. : -1 pour une malédiction).</p></fieldset>
+    <fieldset><legend>Mots-clés (créatures)</legend><div class="mots-rune"><div><b>Ajoute</b>${rCases("mods.motsAjout", m.motsAjout, ODY_MOTS)}</div><div><b>Retire</b>${rCases("mods.motsRetrait", m.motsRetrait, ODY_MOTS)}</div></div></fieldset>
+    ${blocsVus.map(([b, nb]) => { const e = (m.blocs || {})[b] || {}, actif = Object.values(e).some(v => Number(v));
+      return `<details class="bloc-rune" ${actif ? "open" : ""}><summary>${esc(nb)}${actif ? ` <span class="aide">· ${esc(Object.entries(e).filter(([, v]) => Number(v)).map(([k, v]) => `${v>0 ? "+" : ""}${v} ${nomEffetOdy(k).toLowerCase()}`).join(", "))}</span>` : ""}</summary>
+        <div class="champs petits">${EFFETS.map(([k, l]) => rNum(l, `mods.blocs.${b}.${k}`, e[k])).join("")}</div></details>`; }).join("")}
+    <p class="aide">Les runes s’utilisent dans Histoires : conséquence « Rune » (le joueur choisit la carte de son marché) ou « Rune imposée » (vous choisissez la carte). Une carte ne reçoit qu’une rune ; elle est alors forgée pour toujours.</p>
+  </div>`;
+  // Aperçu : la rune et son effet sur une carte d’exemple
+  const tests = cartesTestRune(), ok = tests.filter(id => appliquerRuneOdy(CARTES[id], r));
+  if(!adm.runeCarte || !CARTES[adm.runeCarte]) adm.runeCarte = ok[0] || tests[0];
+  const avant = CARTES[adm.runeCarte], apres = avant && appliquerRuneOdy(avant, r);
+  let cartes = "";
+  if(avant){
+    CARTES["artefact~rune"] = apres || avant;
+    const html = id => htmlCarte({id, uid:"rune-" + id}).replace(/\sdata-(uid|act|id)="[^"]*"/g, "");
+    cartes = `<div class="rune-avant-apres"><div><small>Avant</small>${html(adm.runeCarte)}</div><div><small>Avec la rune</small>${apres ? html("artefact~rune") : `<p class="aide">Ne peut pas recevoir cette rune.</p>`}</div></div>`;
+    delete CARTES["artefact~rune"];
+  }
+  const droite = `<div class="rune-apercu">${htmlPastilleRune(r, true)}<b>${esc(r.nom || "Rune")}</b><p>${esc(texteRuneOdy(r))}</p>
+    <label class="champ"><span>Essayer sur</span><select data-r-carte>${tests.map(id => `<option value="${id}" ${id===adm.runeCarte ? "selected" : ""}>${esc(CARTES[id].nom)}${ok.includes(id) ? "" : " (impossible)"}</option>`).join("")}</select></label>
+    ${cartes}<p class="aide">${ok.length} carte${ok.length>1 ? "s" : ""} de marché sur ${tests.length} peuvent la recevoir.</p>${blocImage(`odyrune:${adm.rune}`, r.image, r.nom)}</div>`;
+  return `<div class="runes-page">${gauche}${centre}${droite}</div>`;
+}
+function actionRuneOdy(act, id){
+  const R = runesModifiables();
+  switch(act){
+    case "ody-r-sel": adm.rune = id; break;
+    case "ody-r-nouvelle": { const k = nouvelIdOdy("rune"); R[k] = {nom:"Nouvelle rune", symbole:"ᚱ", couleur:"or", cibles:["creature"], mods:{atk:1}}; adm.rune = k; break; }
+    case "ody-r-dupliquer": if(R[id]){ const k = nouvelIdOdy("rune"); R[k] = {...copie(R[id]), nom:`${R[id].nom} (copie)`}; adm.rune = k; } break;
+    case "ody-r-suppr": if(R[id] && confirm(`Supprimer la rune « ${R[id].nom} » ? Les choix qui la donnent n’auront plus de rune ; les cartes déjà forgées par des joueurs le restent.`)){ delete R[id]; adm.rune = null; } break;
+  }
+}
+document.addEventListener("change", e => {
+  const el = e.target;
+  if(!el || !el.dataset || typeof adm==="undefined" || adm.onglet!=="odyssees" || adm.odyVue!=="runes") return;
+  if(el.dataset.rCarte!==undefined){ adm.runeCarte = el.value; return renderAdmin(); }
+  const R = runesModifiables(), r = R[adm.rune];
+  if(!r) return;
+  if(el.dataset.rListe){
+    const l = new Set(lireChemin(r, el.dataset.rListe) || []);
+    if(el.checked) l.add(el.value); else l.delete(el.value);
+    ecrireCheminOdy(r, el.dataset.rListe, [...l]);
+    // Ajouter et retirer le même mot-clé n’a pas de sens
+    if(el.checked && /mots(Ajout|Retrait)$/.test(el.dataset.rListe)){ const autre = el.dataset.rListe.endsWith("Ajout") ? "mods.motsRetrait" : "mods.motsAjout"; ecrireCheminOdy(r, autre, (lireChemin(r, autre) || []).filter(x => x!==el.value)); }
+    sauver(); return renderAdmin();
+  }
+  if(!el.dataset.r) return;
+  let v = el.value;
+  if(el.dataset.rk==="num") v = Math.trunc(Number(v)) || 0;
+  if(el.dataset.rk==="num" && !v) v = undefined;
+  ecrireCheminOdy(r, el.dataset.r, v);
+  sauver(); renderAdmin();
+});
+document.addEventListener("input", e => {
+  const el = e.target;
+  if(!el || !el.dataset || el.dataset.rRecherche===undefined) return;
+  adm.runeRecherche = el.value;
+  clearTimeout(adm.runeMinuteur); adm.runeMinuteur = setTimeout(() => { renderAdmin(); const x = document.querySelector("[data-r-recherche]"); if(x){ x.focus(); x.setSelectionRange(x.value.length, x.value.length); } }, 250);
 });
 
 // ----- Pages
@@ -7649,11 +7888,10 @@ function admOdyssees(){
   const vue = adm.odyVue || "combats";
   Object.keys(FLEAUX).forEach(enregistrerCartesFleau);
   if(adm.histRun===undefined){ try { adm.histRun = JSON.parse(localStorage.getItem("ody-test-histoire") || "null"); } catch(e) { adm.histRun = null; } }
-  const pages = {histoires:odyHistoires, combats:odyCombats, pantheons:odyPantheons, personnages:odyPersonnages, cartes:odyCartes, decors:odyDecors, simulation:odySimulation};
+  const pages = {histoires:odyHistoires, runes:odyRunes, combats:odyCombats, pantheons:odyPantheons, personnages:odyPersonnages, cartes:odyCartes, decors:odyDecors, simulation:odySimulation};
   return `<div class="adm-page adm-odyssees">
-    <h2>Odyssées</h2>
+    <h2>Odyssée · ${esc((ODY_VUES.find(x => x[0]===vue) || ["", ""])[1])}</h2>
     <p class="aide">Mode solo en préparation, visible par vous seul. Ce que vous modifiez ici est enregistré dans la configuration (exportez config.json pour le publier). Les combats de test n’enregistrent rien côté serveur.</p>
-    <nav class="ody-onglets" aria-label="Sections des Odyssées">${ODY_VUES.map(([k, t]) => `<button type="button" class="${k===vue ? "actif" : ""}" data-act="ody-vue" data-id="${k}" ${k===vue ? 'aria-current="page"' : ""}>${t}</button>`).join("")}</nav>
     ${(pages[vue] || odyCombats)()}
   </div>`;
 }
@@ -7932,6 +8170,7 @@ function actionOdyssee(act, id){
   if(act==="ody-admin"){ S = null; ui.ecran = "admin"; adm.onglet = "odyssees"; return render(); }
   if(!accesAdmin()) return;
   if(act.startsWith("ody-h-")){ if(actionHistoireOdy(act, id)) return; sauver(); return renderAdmin(); }
+  if(act.startsWith("ody-r-")){ actionRuneOdy(act, id); sauver(); return renderAdmin(); }
   const [a, b, c] = String(id || "").split("|");
   switch(act){
     case "ody-vue": adm.odyVue = id; break;
@@ -9029,7 +9268,8 @@ function renderAdmin(){
   const groupes = [
     ["Pilotage", [["accueil","Tableau de bord"], ...(PROG.actif ? [["planning","Planning", tachesEnRetard()]] : [])]],
     ["Contenu du jeu", [["cartes","Cartes"],["factions","Panthéons"],["heros","Héros et divinités"],["regles","Règles"]]],
-    ["Saisons et événements", [["saisons","Saisons"],["odyssees","Odyssées"]]],
+    ["Saisons", [["saisons","Saisons"]]],
+    ["Odyssée", [...ODY_VUES.map(([k, t]) => ["ody:" + k, t]), ["ody:cartes-deck", "Cartes des decks"]]],
     ["Récompenses", [...(PROG.actif ? [["economie","Économie"]] : []), ["boosters","Boosters"], ...(PROG.actif ? [["cadeaux-auto","Cadeaux automatiques"],["parrainage","Parrainage"]] : [])]],
     ["Communication", [...(PROG.actif ? [["messages","Boîte aux lettres"],["notes","Notes de mise à jour"]] : []), ["beta","Bêta test"]]],
     ...(PROG.actif ? [["Joueurs et modération", [["stats-joueurs","Liste des joueurs"],["surveillance","Surveillance", nbAlertes],["signalements","Signalements", adm.signalements ? adm.signalements.nouveaux : 0],["sanctions","Sanctions"]]],
@@ -9038,7 +9278,7 @@ function renderAdmin(){
     ["Finances", [...(PROG.actif ? [["boutique-payante","Boutique payante"], ["achats","Achats et soutiens"]] : []), ["don","Soutenir le jeu"]]],
     ["Technique et légal", [["donnees","Sauvegarde et publication"], ...(PROG.actif ? [["serveur","Serveur"]] : []), ["legal","Informations légales"]]]
   ];
-  if(!groupes.some(([, l]) => l.some(([k]) => k===adm.onglet))) adm.onglet = "accueil";
+  if(adm.onglet!=="odyssees" && !groupes.some(([, l]) => l.some(([k]) => k===adm.onglet))) adm.onglet = "accueil";
   const titres = Object.fromEntries(groupes.flatMap(([, l]) => l.map(([k, t]) => [k, t])));
   // Cartes de la configuration que le serveur ne connaît pas encore
   if(PROG.actif && PROG.pret && !window.claude && PROG.catalogueServeur===undefined){
@@ -9062,9 +9302,9 @@ function renderAdmin(){
   <div class="adm-corps">
     <nav class="adm-menu" aria-label="Sections de l’administration">
       ${groupes.map(([g, liens]) => `<div class="adm-menu-groupe"><h2>${g}</h2>${liens.map(([k, l, n]) =>
-        `<button type="button" class="adm-lien" data-act="onglet" data-id="${k}" ${adm.onglet===k ? 'aria-current="page"' : ""}><span class="ico-adm" aria-hidden="true">${ICONES_ADMIN[k] || "•"}</span><span class="txt-adm">${l}</span>${n ? `<span class="badge-menu" aria-label="${n} alertes à traiter">${n}</span>` : ""}</button>`).join("")}</div>`).join("")}
+        `<button type="button" class="adm-lien" data-act="onglet" data-id="${k}" ${adm.onglet===k || (adm.onglet==="odyssees" && k==="ody:" + (adm.odyVue || "combats")) ? 'aria-current="page"' : ""}><span class="ico-adm" aria-hidden="true">${ICONES_ADMIN[k] || "•"}</span><span class="txt-adm">${l}</span>${n ? `<span class="badge-menu" aria-label="${n} alertes à traiter">${n}</span>` : ""}</button>`).join("")}</div>`).join("")}
     </nav>
-    <section class="adm-contenu" aria-label="${esc(titres[adm.onglet] || "")}">${pages[adm.onglet]()}</section>
+    <section class="adm-contenu" aria-label="${esc(titres[adm.onglet] || (adm.onglet==="odyssees" ? "Odyssée" : ""))}">${pages[adm.onglet]()}</section>
   </div></div>`;
   try { organiserPageAdmin(app.querySelector(".adm-contenu")); } catch(e) { console.error(e); }
   if(adm.onglet==="odyssees" && adm.odyVue==="histoires") requestAnimationFrame(() => { try { dessinerFlechesOdy(); } catch(e) { console.error(e); } });
@@ -9642,7 +9882,8 @@ function actionAdmin(act, id, el){
   switch(act){
     case "admin": ui.ecran = "admin"; planifierTraductionAuto(1500); break;
     case "admin-quitter": ui.ecran = "jeu"; S = null; break;
-    case "onglet": adm.onglet = id; adm.reset = false; if(id==="parrainage") adm.parrainage = null; if(id==="signalements") adm.signalements = null; if(id==="sanctions") adm.sanctions = null; if(id==="boutique-payante") adm.offres = null; if(id==="planning") adm.planningCharge = false; break;
+    case "onglet": if(String(id).startsWith("ody:")){ const v = id.slice(4); if(v==="cartes-deck"){ adm.onglet = "cartes"; adm.filtre = "odyssee"; adm.recherche = ""; } else { adm.onglet = "odyssees"; adm.odyVue = v; } break; }
+      adm.onglet = id; adm.reset = false; if(id==="parrainage") adm.parrainage = null; if(id==="signalements") adm.signalements = null; if(id==="sanctions") adm.sanctions = null; if(id==="boutique-payante") adm.offres = null; if(id==="planning") adm.planningCharge = false; break;
     case "sig-filtre": adm.sigFiltre = id || null; adm.signalements = null; break;
     case "sig-statut": case "sig-repondre": {
       const [n, statut] = String(id).split(":"), ta = document.getElementById("sig-rep-" + n);
@@ -19814,7 +20055,7 @@ async function recyclerSurplusServeur(){
 }
 
 /* ----- Administration : tableau de bord ----- */
-const ICONES_ADMIN = {planning:"🗓", parrainage:"🤝", signalements:"🐞", sanctions:"⛔", legal:"⚖", "boutique-payante":"💳", economie:"🪙", animations:"🎬", accueil:"🏠", achats:"💶", beta:"🧪", don:"❤", traductions:"🌐", cartes:"🃏", heros:"👑", factions:"🏛", regles:"📜", boosters:"🎁", saisons:"⏳", odyssees:"🗺", "cadeaux-auto":"🎀",
+const ICONES_ADMIN = {planning:"🗓", parrainage:"🤝", signalements:"🐞", sanctions:"⛔", legal:"⚖", "boutique-payante":"💳", economie:"🪙", animations:"🎬", accueil:"🏠", achats:"💶", beta:"🧪", don:"❤", traductions:"🌐", cartes:"🃏", heros:"👑", factions:"🏛", regles:"📜", boosters:"🎁", saisons:"⏳", odyssees:"🗺", "ody:histoires":"📜", "ody:runes":"ᚱ", "ody:combats":"⚔", "ody:pantheons":"🏛", "ody:personnages":"🎭", "ody:cartes":"🃏", "ody:decors":"🏜", "ody:simulation":"🎲", "ody:cartes-deck":"🂠", "cadeaux-auto":"🎀",
   "stats-joueurs":"👥", messages:"✉", surveillance:"🛡", stats:"📊", "stats-heros":"⚔", "stats-cartes":"📈", musiques:"🎵", bruitages:"🔊",
   notes:"📰", donnees:"💾", serveur:"🖥"};
 const marquerModifie = () => { try { localStorage.setItem("config-modifiee", String(Date.now())); } catch(e) {} };

@@ -674,74 +674,11 @@ Script : `supabase-saison2.sql` (après supabase-saison-travaux-enchaines.sql et
 - **Combats dans les mondes** : nouveau type de quête de saison « Gagner dans un monde (contre l’ordinateur) », avec le choix du monde. Sur la page Saison, la quête affiche la règle du monde et un bouton « Combattre » : choix du deck et du niveau, puis partie contre l’ordinateur avec la règle du monde (rappelée dans la barre de la partie, l’écran VS et le journal). Le serveur garde le monde dans le ticket de la partie : seule une vraie partie dans ce monde valide la quête.
 - Les 9 règles : Asgard (l’Ultime se charge après 6 créatures ennemies détruites), Midgard (chaque joueur commence son tour avec 1 or en moins), Alfheim (chaque sort joué soigne son lanceur de 1 PV), Vanaheim (1 carte de plus en main au début de la partie), Svartalfheim (équipements +1/+1 de plus, ou +1 puissance sans créature), Jötunheim (4 créatures au maximum, toutes à +1/+1), Niflheim (1 carte de moins piochée par tour), Muspelheim (chaque joueur perd 1 PV au début de son tour), Helheim (quand une de vos créatures meurt, vous piochez une carte).
 - **Plus de titres** : les paliers de saison ne donnent plus de titre (récompense retirée de l’admin, des modèles de saison et de la page Saison ; le serveur l’ignore, via `supabase-saison2.sql`). Un palier sans aucune récompense n’est pas affiché. Les titres ne sont plus affichés dans le profil, la liste d’amis et le classement.
-- **Planning : modèles « Nouvelle saison » et « Nouveau panthéon »** : sous la ligne d’ajout, un bouton crée la tâche principale (« Saison : … » ou « Panthéon : … », catégorie Saisons ou Panthéons) et toutes ses sous-tâches (14 pour une saison, 13 pour un panthéon). Avec une date (début de la saison, sortie du panthéon), chaque sous-tâche reçoit une échéance calculée à rebours. Aucun script Supabase à exécuter.
-- **Annonce de la prochaine saison sur l’accueil** : entre la date d’annonce d’une saison et son ouverture, pendant qu’une autre saison est en cours, le bloc « Quêtes du jour » se resserre et une bannière « Prochaine saison » apparaît dessous (nom, jours avant l’ouverture, date, bouton « Découvrir »). L’image est celle de l’accueil de la saison (ou, à défaut, la première illustration de ses étapes). « Découvrir » ouvre la page de la saison à venir (étapes fermées, récompenses à gagner) ; un bouton ramène à la saison en cours. Le serveur ne montre la saison qu’après sa date d’annonce. Visible aussi dans l’aperçu par date de l’admin. Aucun script Supabase à exécuter.
-- **Messages programmés** (script `supabase-messages-programmes.sql`) : dans Admin → Boîte aux lettres, « Envoi : Programmer l’envoi » avec une date et une heure. Le message (et son cadeau, par exemple un booster cadeau) est gardé par le serveur et distribué tout seul à l’heure prévue : dès qu’un joueur connecté rafraîchit sa boîte aux lettres (toutes les 40 secondes environ), tous les destinataires le reçoivent. « Tous les joueurs » = tous les comptes existant au moment de l’envoi. La liste « Messages programmés » montre les envois en attente (annulables) et les derniers envoyés (avec le nombre de joueurs).
 
-## Équilibrage programmé (lots), notes programmées et statistiques par dieu
+## Odyssée : menu dédié, création de runes et dialogues
 
-Script : `supabase-equilibrage-programme.sql` (relançable).
-
-- **Lots d’équilibrage programmés** (Admin → Cartes, en haut de la liste) : « ＋ Nouveau lot programmé », un nom et une date et heure de bascule. Tant que le lot est sélectionné, les cartes modifiées dans l’admin vont dans le lot ; les cartes actuelles ne changent pas. Les cartes du lot portent l’étiquette « lot ». Le type, le panthéon, l’illustration et la rareté ne se modifient pas dans un lot.
-- À la date choisie, le jeu applique tout seul le lot chez chaque joueur (vérifié toutes les 20 secondes, jamais au milieu d’une partie). L’aperçu par date de l’admin montre le jeu avec ou sans le lot.
-- **Refonte des équipements** (case du lot) : à la bascule, un équipement donne +attaque/+PV à la créature équipée, tant qu’elle reste en vie. Sans créature à équiper, il donne son bonus d’attaque en puissance. Il ne donne plus de puissance immédiate en plus. Les équipements ont maintenant un « Bonus de PV » distinct du « Bonus d’attaque » (même valeur par défaut). Le texte des cartes et la page des règles suivent la règle en vigueur, en français comme en anglais.
-- **Note de mise à jour automatique** : « Programmer la note » crée la note (titre, texte, carte avant → après pour chaque carte modifiée et chaque équipement si la refonte est cochée). Elle n’est visible des joueurs qu’à la date de bascule. Titre et texte restent modifiables dans le lot ou dans « Notes de mise à jour » ; après une nouvelle modification du lot, cliquez à nouveau sur « Programmer la note » (les textes par carte retouchés à la main sont gardés).
-- Notes de mise à jour : nouveau champ « Publication programmée ». Une note programmée apparaît « programmée pour le … » dans la liste de l’admin et reste invisible des joueurs jusqu’à cette date ; elle compte alors comme nouvelle.
-- Après la bascule : « Intégrer définitivement » copie les cartes et les règles du lot dans le jeu et supprime le lot. Puis exportez config.json.
-- **Statistiques** : période « Saison en cours » (depuis le premier jour de la saison) dans « Par divinité » et « Par carte ». Dans cette période, les cartes et les panthéons pas encore sortis ne sont pas affichés. « Par divinité » ajoute le tableau des 12 dieux (3 par panthéon, selon la Dévotion du deck) : parties, victoires, taux, tours moyens et taux contre chaque panthéon.
-- **Calcul de valeur des cartes** (indicateur de l’admin, d’après les simulations) : « Défausse » passe de 1,5 à 3 par carte défaussée, « Dégâts à chaque créature adverse » de 1,2 à 1,5 par point. Le reste ne change pas. Les cartes elles-mêmes ne changent pas.
-
-## Administration en pleine largeur
-
-- L’administration occupe toute la largeur de l’écran (le jeu, lui, ne change pas).
-- Sur grand écran (à partir de 1650 pixels de large), les pages se réorganisent : réglages en blocs sur plusieurs colonnes (Règles, Économie, Musiques, Bruitages, Sauvegarde, Serveur, Boutique, Achats, Sanctions, Planning…), fiches en grille (Panthéons, Héros et divinités : les 3 divinités d’un panthéon sur une ligne ; Animations), tableau de bord sur 2 colonnes, Boîte aux lettres avec les envois programmés à droite, Saison avec l’accueil et les paliers d’un côté et les travaux de l’autre, et fiche d’une carte sur 2 colonnes (réglages et effets | illustrations et sortie) avec un aperçu plus grand. Sur un écran plus petit, l’ordre et la présentation restent ceux d’avant.
-- Menu rangé par usage : Pilotage, Contenu du jeu, Saisons et événements, Récompenses (avec Parrainage), Communication (avec la Boîte aux lettres), Joueurs et modération, Statistiques, Habillage et langues, Finances, Technique et légal (avec les Informations légales). Odyssées a son icône.
-
-## Date de sortie des versions de Dévotion (Trésor, Vagabon…)
-
-- Une version de Dévotion (par exemple le Trésor japonais) n’apparaît plus dans la collection des joueurs avant sa sortie : avant, elle s’affichait dans les « Versions de Dévotion » même si son panthéon n’était pas encore sorti.
-- Sa fiche dans l’admin a un bloc « Sortie » avec une date. Sans date, la version sort avec son panthéon. Avec une date plus tardive, c’est elle qui compte.
-- Sur la carte de base (Trésor, Vagabon), la liste des versions indique « à venir le … » pour celles qui ne sont pas encore sorties.
-
-## Odyssées : comprendre ce que joue le Fléau
-
-- Chaque carte révélée par le Fléau s’affiche en grand au centre de l’écran, avec dessous ce qu’elle fait (sbire posé, action, danger, Maîtrise) et l’effet déclenché par son symbole. Elle reste environ 3 secondes ; un clic (ou Entrée, Échap, Espace) passe à la suite. Au palier 2, les deux cartes s’affichent l’une après l’autre.
-- Le symbole (Frappe ⚔ rouge, Ruse ☾ violet, Essor ▲ vert, ★ pour le symbole favori) remplace le prix en or sur les cartes du Fléau, et se voit aussi sur ses créatures en jeu.
-- Les trois effets de symbole sont rangés à l’horizontale, sous l’image et le nom du Fléau.
-- La « Fureur » devient le compteur d’Épée : une épée (la même que pour la puissance) à la place du mot, dans le compteur, le récit du tour et « Son prochain tour ». L’admin Odyssées dit aussi « Épée ».
-- Les créatures du Fléau n’ont plus de mal d’invocation : sbires, élites et créatures posées par un effet attaquent dès leur arrivée, au tour même où elles sont révélées.
-
-## Cartes d’Odyssée
-
-- Nouvelle catégorie de carte « Odyssée (decks d’Odyssée seulement) » dans Cartes. Une carte d’Odyssée se crée et se modifie comme les autres (image, type, stats, mots-clés, effets, combo, écho), mais elle n’apparaît jamais dans le jeu normal : ni au marché, ni dans les paquets, ni dans la collection, la fabrication, les decks, le deck de départ classique ou l’équilibre des panthéons. Le serveur la range comme une carte de départ (non achetable).
-- Liste des cartes : groupe « Odyssée » et filtre « Cartes d’Odyssée ». Avec ce filtre, « Nouvelle carte » crée directement une carte d’Odyssée.
-- Odyssées → Panthéons : chaque panthéon a un bloc « Cartes d’Odyssée » (liste, bouton Modifier, bouton « ＋ Créer une carte d’Odyssée »). Le menu « + Ajouter une carte… » du deck de départ propose les cartes d’Odyssée de ce panthéon (et pas celles des autres).
-
-## Odyssées : les deux pouvoirs du héros
-
-- En Odyssée, le héros a deux pouvoirs, affichés sous son nom à la place du pouvoir de divinité :
-  - la **Compétence**, qui se paie en or (2 par défaut), une fois par tour ;
-  - la **Capacité**, utilisable une seule fois par combat.
-- Chacun a 3 niveaux, qui évolueront au fil de l’aventure. En attendant la progression, le niveau utilisé en test se choisit dans Odyssées → Panthéons.
-- Réglages par panthéon (Odyssées → Panthéons → « Pouvoirs du héros ») : nom (vide = pas de pouvoir), coût en or de la Compétence, effets de chaque niveau (or, puissance, soin, pioche, bannir, dégâts, recyclage, résurgence, renfort, invocation).
-- Proposition pour l’Égypte (Osiris), modifiable :
-  - Pesée du cœur (2 or) : niveau 1 Soin 2 ; niveau 2 Soin 2, Puissance 1 ; niveau 3 Soin 3, Puissance 2 ;
-  - Renaissance d’Osiris : niveau 1 Soin 5, 1 Momie ; niveau 2 Soin 7, 2 Momies ; niveau 3 Soin 10, Pioche 1, 2 Momies.
-- Les simulations de l’admin utilisent aussi ces pouvoirs : la Capacité quand le héros tombe sous 40 % de ses PV, la Compétence avec l’or qui reste après les achats.
-- Quand le Fléau change de palier grâce à ses Maîtrises, une grande scène plein écran remplace la simple bannière : les Maîtrises consommées sont absorbées par le Fléau, son portrait s’embrase, ondes de choc et secousse de l’écran, puis « Le Fléau évolue », le nom du nouveau palier, la frise des paliers, sa réplique et ce qui change (2 cartes révélées par tour, nouvelle valeur d’Épée…). Environ 5 secondes ; un clic (ou Entrée, Échap, Espace) passe à la suite. Avec les animations coupées, la scène s’affiche sans mouvement.
-- Les Maîtrises ont des places fixes dans le deck du Fléau, à la construction comme à chaque mélange de sa défausse : l’une est toujours la dernière carte du deck ; avec 2 Maîtrises, l’autre est à la moitié (15 cartes → 8e et 15e) ; avec 3, aux tiers (30 cartes → 10e, 20e et 30e) ; avec 4 (Apophis), aux quarts. Les autres cartes restent mélangées au hasard. Le réglage « Maîtrises dans les premiers % du deck » de l’admin est retiré : il ne sert plus.
-
-## Odyssées : éditeur d’histoires (étape 1)
-
-Odyssées → **Histoires** (nouvel onglet).
-
-- Une histoire = des **étapes** (les 12 heures par défaut, modifiables), des **scènes** et des **choix**. Types de scène : récit avec choix (1 à 4), combat (un Fléau), fin.
-- **Vue d’ensemble** : une colonne par étape, un bloc par scène, des flèches pour chaque choix (pointillés = suite au hasard ; violet = retour vers une étape précédente ou la même). Les problèmes sont listés : scène que rien n’atteint, choix qui ne mène nulle part, combat sans Fléau…
-- **Fiche d’une scène** : titre, étape, type, personnage qui parle, texte, image (coller ou glisser), et pour chaque choix : texte, scène suivante (ou suite tirée au hasard entre deux scènes), condition (« seulement si / sauf si » un drapeau), conséquences cachées. Pour un combat : le Fléau, la scène après la victoire et les récompenses.
-- **Conséquences** possibles : ajouter une carte existante au marché d’Odyssée ; trésor (carte en plus dans le deck, ou évolution qui remplace une carte de base) ; rune (+1/+1, +1/-1, -1 pièce, Rapidité, +1 puissance : le joueur choisit aussitôt la carte de son marché, qui est forgée et ne change plus) ; modification d’une carte du marché choisie par vous (ex. : Scarabée sacré maudit, -1 attaque) ; point de pouvoir (le joueur choisit : +1 niveau de Compétence, +1 niveau de Capacité ou +5 PV max) ; marque d’Artéfact ; allié du combat final ; drapeau. Règles des runes : jamais 0 PV, 1 pièce minimum, pas deux fois le même mot-clé, une seule forge par carte.
-- **Artéfact** : carte de base (nom avec {pseudo}, coût, effet, bonus quand son propriétaire le joue, image), liste des marques posées par les choix, aperçu selon les marques cochées.
-- **Tester** : joue l’histoire comme le joueur (depuis le début ou depuis une scène), avec l’état de la partie (deck, marché, cartes forgées, pouvoirs, PV, allié, drapeaux, journal, Artéfact en cours). Les combats se lancent pour de vrai avec ce deck, ce marché, ces PV et ces niveaux de pouvoir ; en cas de défaite on recommence le combat sans rien perdre ; « Victoire immédiate » pour avancer vite. Rien n’est enregistré côté serveur.
-- **Squelette de l’Odyssée égyptienne** (bouton) : 12 heures, les 9 combats et les embranchements A/B déjà reliés, les récits à écrire (choix entre crochets), un point de pouvoir après la 1re, la 5e et la 9e heure, l’allié final selon le combat de la 9e heure.
-- Pouvoirs du héros (Odyssées → Panthéons) : autant de niveaux que voulu (« ＋ Ajouter un niveau »).
-- À venir : la partie joueur (carte de l’Odyssée, sauvegarde sur le serveur, rejouer, Bestiaire) puis l’Artéfact en 31e carte.
-- Textes de suite : chaque choix peut avoir son « Texte après ce choix », et chaque combat son « Texte après la victoire ». Le joueur le lit (bouton Continuer) avant les runes ou points de pouvoir gagnés, puis passe à la scène suivante. Dans la vue d’ensemble, ✎ signale un texte de suite.
+- **Menu Odyssée** dans l'admin (barre de gauche) : Histoires, Runes, Combats, Panthéons, Personnages, Cartes, Décors, Simulation, et un raccourci « Cartes des decks » (catalogue filtré sur la catégorie Odyssée).
+- **Odyssée · Runes** : écran de création façon fiche de carte : nom, symbole ou image, couleur, texte affiché (sinon texte automatique), types de cartes visés, statistiques (attaque, PV, coût, bonus d'équipement, valeurs négatives possibles), mots-clés ajoutés ou retirés, et tous les blocs d'effets (effet, arrivée en jeu, écho, combo). L'aperçu montre une carte du marché avant/après et le nombre de cartes pouvant recevoir la rune. Une rune n'est jamais posée si elle rendait la carte impossible (0 PV, coût sous 1 pièce, mot-clé déjà présent, effet négatif).
+- Les runes créées se choisissent dans les conséquences d'une histoire : « Rune » (le joueur choisit la carte) ou « Rune imposée sur une carte du marché ». Une carte forgée garde la rune telle qu'elle était au moment de la forge.
+- **Dialogues** après chaque choix et après une victoire : une suite de répliques (« Qui parle » + texte, vide = narrateur), affichées une par une avant les récompenses.
+- Les runes sont dans `config.json` (`odyssees.runes`) : pensez à exporter.
