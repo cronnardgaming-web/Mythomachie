@@ -3696,6 +3696,24 @@ body.compact .fe-scene{gap:8px}
 .hist-replique .champ-large{grid-column:auto}
 .hist-conseq .champs > .btn-discret{align-self:end;justify-self:start;padding:8px 4px}
 .runes-liste input[type=search],.runes-liste input[data-r-recherche]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--zone,#e9e5dc);font:inherit;color:inherit}
+/* Decks par heure */
+.decks-heure{display:flex;flex-direction:column;gap:14px}
+.deck-depart{padding:10px 12px;border-radius:10px;background:var(--zone);font-size:14px;line-height:1.5}
+.deck-heure-bloc{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.deck-heure-bloc h3{margin:0 0 8px;display:flex;gap:12px;align-items:baseline}
+.deck-heure-bloc h3 small{font-weight:400;color:var(--ink-2);font-size:13px}
+.deck-heure-bloc h4{margin:10px 0 6px;font-size:14px}
+.deck-ajouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 18px}
+.deck-ajouts ul{margin:0;padding-left:18px}
+.deck-ajouts li{margin-bottom:5px}
+.deck-ajouts li small{display:block;color:var(--ink-2);font-size:12px}
+.deck-etat{border-top:1px solid var(--line);padding:6px 0}
+.deck-etat summary{cursor:pointer;font-size:14px;line-height:1.45}
+.deck-etat-n{display:inline-block;min-width:62px;font-weight:700;color:#8c5a2b}
+.deck-etat dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 12px;margin:8px 0 4px 18px;font-size:14px}
+.deck-etat dt{font-weight:700}
+.deck-etat dd{margin:0}
+.deck-chemin{margin:0;padding-left:18px;color:var(--ink-2)}
 
 </style>
 </head>
@@ -7612,11 +7630,11 @@ function odyHistoires(){
     ${Object.values(hs).some(x => x.modele==="egypte") ? "" : `<button type="button" class="btn second" data-act="ody-h-squelette">＋ Squelette de l’Odyssée égyptienne (12 heures)</button>`}</div>`;
   if(!h) return `${tete}<p class="aide">Une histoire se déroule en étapes (les heures). Chaque étape a ses scènes : récits avec choix, combats, fin. Les choix ont des conséquences cachées : cartes au marché, trésors, runes, points de pouvoir, marques d’Artéfact… Commencez par le squelette égyptien : les 9 combats et les embranchements sont déjà en place, il reste à écrire les récits.</p>`;
   const sous = adm.histOnglet || "carte";
-  const onglets = [["carte", "Vue d’ensemble"], ["artefact", "Artéfact"], ["test", "Tester"], ["reglages", "Réglages"]];
+  const onglets = [["carte", "Vue d’ensemble"], ["decks", "Decks par heure"], ["artefact", "Artéfact"], ["test", "Tester"], ["reglages", "Réglages"]];
   return `${tete}
     <nav class="ody-onglets hist-onglets">${onglets.map(([k, t]) => `<button type="button" class="${k===sous ? "actif" : ""}" data-act="ody-h-onglet" data-id="${k}">${t}</button>`).join("")}</nav>
     ${sous==="carte" ? `${htmlVueEnsembleOdy(h)}${adm.histScene && h.scenes[adm.histScene] ? htmlSceneOdy(h, adm.histScene) : `<p class="aide">Cliquez sur une scène pour la modifier, ou « ＋ Scène » dans une étape pour en créer une.</p>`}`
-      : sous==="artefact" ? htmlArtefactAdminOdy(h) : sous==="test" ? htmlTestOdy(h) : htmlReglagesHistoireOdy(h)}`;
+      : sous==="decks" ? htmlDecksHeureOdy(h) : sous==="artefact" ? htmlArtefactAdminOdy(h) : sous==="test" ? htmlTestOdy(h) : htmlReglagesHistoireOdy(h)}`;
 }
 
 function actionHistoireOdy(act, id){
@@ -7936,6 +7954,133 @@ document.addEventListener("input", e => {
   adm.runeRecherche = el.value;
   clearTimeout(adm.runeMinuteur); adm.runeMinuteur = setTimeout(() => { renderAdmin(); const x = document.querySelector("[data-r-recherche]"); if(x){ x.focus(); x.setSelectionRange(x.value.length, x.value.length); } }, 250);
 });
+
+// ----- Administration : Histoires → Decks par heure
+// Parcourt tous les chemins possibles de l’histoire (choix, hasard, drapeaux) et montre, pour chaque heure :
+// ce qui peut s’ajouter pendant l’heure (et quel choix le donne), puis chaque état possible du joueur à la fin de l’heure.
+const LIMITE_PARCOURS_ODY = 60000;
+function texteConseqDeckOdy(q){
+  const R = runesOdy();
+  if(q.t==="marche" && CARTES[q.id]) return ["marche", `Marché : +${Math.max(1, Number(q.n) || 1)} ${nomCarteOdy(q.id)}`];
+  if(q.t==="deck" && CARTES[q.id]) return ["deck", `Deck : + ${nomCarteOdy(q.id)}`];
+  if(q.t==="evolution" && CARTES[q.vers]) return ["deck", `Deck : ${nomCarteOdy(q.de)} devient ${nomCarteOdy(q.vers)}`];
+  if(q.t==="rune" && R[q.r]) return ["rune", `Rune à poser : ${R[q.r].nom} (${texteRuneOdy(R[q.r])})`];
+  if(q.t==="modif" && CARTES[q.id] && R[q.rune]) return ["marche", `Marché : ${nomCarteOdy(q.id)} reçoit ${R[q.rune].nom} (${texteRuneOdy(R[q.rune])})`];
+  if(q.t==="point") return ["autre", `Point de pouvoir : ${Math.max(1, Number(q.n) || 1)}`];
+  if(q.t==="artefact" && (q.mods || []).length) return ["autre", `Artéfact : ${q.mods.map(texteMarqueOdy).join(", ")}`];
+  if(q.t==="allie" && q.id) return ["autre", `Allié du combat final : ${(ALLIES_FINAUX[q.id] || {}).nom || q.id}`];
+  return null;
+}
+const texteMarqueOdy = m => m.c==="prix" ? `coût ${m.v>0 ? "+" : ""}${m.v}` : `${m.c==="bonus" ? "bonus" : "effet"} ${m.v>0 ? "+" : ""}${m.v} ${nomEffetOdy(m.k).toLowerCase()}`;
+function explorerHistoireOdy(hid){
+  const h = histoiresOdy()[hid], depart = nouvellePartieHistoire(hid);
+  if(!h || !depart) return null;
+  Object.assign(depart, {runes:[], points:0, e:null});
+  const heures = {}, vus = new Set();
+  let pas = 0, coupe = false;
+  const heure = e => heures[e] || (heures[e] = {ajouts:new Map(), etats:new Map()});
+  const sig = r => JSON.stringify([[...r.deck].sort(), r.marche.map(x => x.id + (x.mods ? "#" + (x.mods.rune || JSON.stringify(x.mods)) : "")).sort(), [...r.runes].sort(), r.artefact, r.points, r.allie]);
+  const finHeure = (r, chemin) => {
+    if(r.e==null) return;
+    const H = heure(r.e), s = sig(r);
+    let x = H.etats.get(s);
+    if(!x){ x = {r:copie(r), chemin:chemin.slice(), drapeaux:new Set(), chemins:0}; H.etats.set(s, x); }
+    x.chemins++;
+    Object.keys(r.drapeaux).forEach(d => x.drapeaux.add(d));
+  };
+  const appliquer = (r, liste, e, source) => {
+    for(const q of liste || []){
+      const t = texteConseqDeckOdy(q);
+      if(!t) continue;
+      const H = heure(e), k = t[1];
+      if(!H.ajouts.has(k)) H.ajouts.set(k, {genre:t[0], texte:k, sources:new Set()});
+      H.ajouts.get(k).sources.add(source);
+    }
+    appliquerConsequencesOdy(r, liste);
+    for(const a of r.attente){ if(a.t==="rune") r.runes.push((runesOdy()[a.r] || {}).nom || a.r); else if(a.t==="point") r.points++; }
+    r.attente = []; r.journal = [];
+  };
+  const visite = (r, chemin) => {
+    if(++pas > LIMITE_PARCOURS_ODY){ coupe = true; return; }
+    const sc = h.scenes[r.scene];
+    if(!sc || sc.type==="fin"){ finHeure(r, chemin); return; }
+    if(r.e!=null && sc.etape!==r.e) finHeure(r, chemin);
+    r.e = sc.etape;
+    const cle = `${r.scene}|${sig(r)}|${Object.keys(r.drapeaux).sort().join(",")}`;
+    if(vus.has(cle)) return;
+    vus.add(cle);
+    const suivre = (dest, maj, etiquette) => {
+      const r2 = copie(r); maj(r2);
+      const c2 = [...chemin, etiquette];
+      if(!dest || dest==="fin" || !h.scenes[dest]){ finHeure(r2, c2); return; }
+      r2.scene = dest; visite(r2, c2);
+    };
+    if(sc.type==="combat"){
+      const src = `${sc.titre || "Combat"} (victoire)`;
+      suivre(sc.suite, r2 => appliquer(r2, sc.conseq, sc.etape, src), `${sc.titre || "Combat"} : victoire`);
+      return;
+    }
+    const vis = choixVisiblesOdy(r, sc);
+    if(!vis.length){ finHeure(r, chemin); return; }
+    for(const {c} of vis){
+      const dests = [c.suite, c.suite2].filter(Boolean);
+      const src = `${sc.titre || "Sans titre"} · ${c.texte || "choix"}`;
+      (dests.length ? dests : [""]).forEach((d, k) => suivre(d, r2 => appliquer(r2, c.conseq, sc.etape, src),
+        `${sc.titre || "Sans titre"} : ${c.texte || "choix"}${dests.length>1 ? (k ? " (hasard, 2e issue)" : " (hasard, 1re issue)") : ""}`));
+    }
+  };
+  visite(copie(depart), []);
+  return {h, depart, heures, coupe};
+}
+const compteTexteOdy = ids => { const n = {}; ids.forEach(id => n[id] = (n[id] || 0) + 1); return Object.entries(n).map(([id, k]) => `${nomCarteOdy(id)}${k>1 ? ` ×${k}` : ""}`); };
+function diffListeOdy(avant, apres){
+  const a = {}, plus = [], moins = [];
+  avant.forEach(id => a[id] = (a[id] || 0) + 1);
+  const b = {}; apres.forEach(id => b[id] = (b[id] || 0) + 1);
+  new Set([...Object.keys(a), ...Object.keys(b)]).forEach(id => { const d = (b[id] || 0) - (a[id] || 0); if(d>0) plus.push(`${nomCarteOdy(id)}${d>1 ? ` ×${d}` : ""}`); if(d<0) moins.push(`${nomCarteOdy(id)}${d<-1 ? ` ×${-d}` : ""}`); });
+  return {plus, moins};
+}
+function htmlEtatDeckOdy(x, depart, k){
+  const r = x.r;
+  const dD = diffListeOdy(depart.deck, r.deck), dM = diffListeOdy(depart.marche.map(e => e.id), r.marche.map(e => e.id));
+  const forgees = r.marche.filter(e => e.mods).map(e => `${nomCarteOdy(e.id)} (${e.mods.nom || "forgée"})`);
+  const resume = [
+    ...dD.plus.map(t => `Deck + ${t}`), ...dD.moins.map(t => `Deck − ${t}`), ...dM.plus.map(t => `Marché + ${t}`), ...forgees.map(t => `Marché : ${t}`),
+    ...r.runes.map(t => `Rune : ${t}`), r.points ? `${r.points} point${r.points>1 ? "s" : ""} de pouvoir` : "", r.artefact.length ? `Artéfact : ${r.artefact.map(texteMarqueOdy).join(", ")}` : ""
+  ].filter(Boolean);
+  const nouveau = (liste, ajouts) => { const reste = [...ajouts]; return liste.map(t => { const nom = t.replace(/ ×\d+$/, ""); const i = reste.findIndex(a => a.replace(/ ×\d+$/, "")===nom); if(i>=0){ reste.splice(i, 1); return `<b>${esc(t)}</b>`; } return esc(t); }); };
+  return `<details class="deck-etat"><summary><span class="deck-etat-n">État ${k}</span> ${resume.length ? esc(resume.join(" · ")) : "<i>aucun changement</i>"}</summary>
+    <dl>
+      <dt>Deck (${r.deck.length})</dt><dd>${nouveau(compteTexteOdy(r.deck), dD.plus).join(", ")}</dd>
+      <dt>Marché (${r.marche.length})</dt><dd>${nouveau(compteTexteOdy(r.marche.map(e => e.id)), dM.plus).join(", ")}${forgees.length ? `<br>Forgées : ${esc(forgees.join(", "))}` : ""}</dd>
+      <dt>Runes à poser</dt><dd>${r.runes.length ? esc(r.runes.join(", ")) + " <small>(le joueur choisit la carte du marché)</small>" : "—"}</dd>
+      <dt>Points de pouvoir (cumul)</dt><dd>${r.points || "—"}</dd>
+      <dt>Artéfact</dt><dd>${r.artefact.length ? esc(r.artefact.map(texteMarqueOdy).join(", ")) : "—"}</dd>
+      ${r.allie ? `<dt>Allié</dt><dd>${esc((ALLIES_FINAUX[r.allie] || {}).nom || r.allie)}</dd>` : ""}
+      <dt>Drapeaux</dt><dd>${x.drapeaux.size ? [...x.drapeaux].map(d => `<code>${esc(d)}</code>`).join(" ") : "—"}</dd>
+      <dt>Exemple de chemin</dt><dd><ol class="deck-chemin">${x.chemin.map(c => `<li>${esc(c)}</li>`).join("")}</ol></dd>
+    </dl></details>`;
+}
+function htmlDecksHeureOdy(h){
+  const res = explorerHistoireOdy(adm.hist);
+  if(!res) return `<p class="aide">Histoire introuvable.</p>`;
+  const {depart, heures, coupe} = res;
+  const ordre = Object.keys(heures).map(Number).sort((a, b) => a - b);
+  const genres = [["deck", "Deck"], ["marche", "Marché"], ["rune", "Runes"], ["autre", "Autres"]];
+  return `<div class="decks-heure">
+    <p class="aide">Tous les chemins de l’histoire sont parcourus (chaque choix, chaque issue au hasard, avec les drapeaux). Pour chaque heure : ce qui peut s’ajouter, puis chaque état possible du joueur à la fin de l’heure. En gras : ce qui a été ajouté depuis le début de l’Odyssée.</p>
+    ${coupe ? `<p class="aide alerte-rune">Trop de chemins : le parcours s’est arrêté avant la fin, la liste est incomplète.</p>` : ""}
+    <div class="deck-depart"><b>Au départ</b> · Deck (${depart.deck.length}) : ${esc(compteTexteOdy(depart.deck).join(", "))}<br>Marché (${depart.marche.length}) : ${esc(compteTexteOdy(depart.marche.map(e => e.id)).join(", "))}</div>
+    ${ordre.map(e => {
+      const H = heures[e], ajouts = [...H.ajouts.values()], etats = [...H.etats.values()];
+      return `<section class="deck-heure-bloc"><h3>${esc((h.etapes[e] || {}).nom || `Étape ${e + 1}`)} <small>${etats.length} état${etats.length>1 ? "s" : ""} possible${etats.length>1 ? "s" : ""} en fin d’heure</small></h3>
+        <div class="deck-ajouts">${ajouts.length ? genres.map(([g, t]) => { const l = ajouts.filter(a => a.genre===g); return l.length ? `<div><h4>${t}</h4><ul>${l.map(a => `<li>${esc(a.texte)}<small>${[...a.sources].map(esc).join(" · ou · ")}</small></li>`).join("")}</ul></div>` : ""; }).join("") : `<p class="aide">Rien ne s’ajoute pendant cette heure.</p>`}</div>
+        <h4>États possibles à la fin de l’heure</h4>
+        ${etats.map((x, k) => htmlEtatDeckOdy(x, depart, k + 1)).join("")}
+      </section>`;
+    }).join("") || `<p class="aide">Aucun chemin : vérifiez la scène de départ dans les Réglages.</p>`}
+  </div>`;
+}
 
 // ----- Pages
 function admOdyssees(){

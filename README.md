@@ -698,3 +698,8 @@ Script : `supabase-saison2.sql` (après supabase-saison-travaux-enchaines.sql et
 - La couleur dépend de ce que fait la rune : vert (gain de stat), gris cendre (baisse de stat), or (coûte moins cher), bronze (coûte plus cher), bleu (effet des sorts), turquoise (arrivée en jeu), violet (écho), orange (combo), argent (gain de mot-clé), noir (perte de mot-clé), rouge sang (bonus payé par un malus).
 - Le symbole est une lettre runique propre à chaque effet, mot-clé ou statistique (ex. : puissance ᛏ, soin ᛒ, or ᚠ, pioche ᚱ, Provocation ᛉ).
 - Les deux restent modifiables dans la fiche ; « Automatique » ou un symbole vide les rend de nouveau automatiques.
+
+## Odyssée : Decks par heure
+
+- Nouvel onglet dans Odyssée · Histoires : « Decks par heure ». Tous les chemins de l'histoire sont parcourus (chaque choix, chaque issue au hasard, avec les drapeaux).
+- Pour chaque heure : ce qui peut s'ajouter (deck, marché, runes, Artéfact, points, allié) avec le choix qui le donne, puis chaque état possible du joueur à la fin de l'heure : deck complet, marché complet (cartes forgées comprises), runes à poser, points de pouvoir cumulés, Artéfact, drapeaux et un exemple de chemin. En gras : ce qui a été ajouté depuis le départ.
