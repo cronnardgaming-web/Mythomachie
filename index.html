@@ -4389,7 +4389,7 @@ ajouterTraductions("en", {
   "Vous recevez aussi":"You also receive", "Vous êtes maintenant amis !":"You are now friends!", "Vérifiez vos e-mails":"Check your email", "a quitté la partie : victoire par abandon.":"left the game: win by forfeit.",
   "aucun effet chiffré":"no numeric effect", "carte":"card", "cartes":"cards", "carte achetée":"card bought", "ce joueur":"this player", "créature de départ":"starter creature", "créature jouée":"creature played", "du panthéon":"of the pantheon", "dégât infligé":"damage dealt",
   "délai dépassé":"time expired", "en ligne":"online", "joueurs":"players", "les decks":"the decks", "l’illustration de la carte":"the card’s artwork", "mots-clés":"keywords", "même écran":"same screen",
-  "n’a plus joué : victoire par inactivité de l’adversaire.":"stopped playing: win by opponent’s inactivity.", "partie non enregistrée par le serveur":"game not recorded by the server", "partie trop courte (moins de 75 secondes) : elle n’est pas comptée":"game too short (under 75 seconds): it isn’t counted",
+  "n’a plus joué : victoire par inactivité de l’adversaire.":"stopped playing: win by opponent’s inactivity.", "partie non enregistrée par le serveur":"game not recorded by the server", "partie trop courte (moins de 50 secondes) : elle n’est pas comptée":"game too short (under 50 seconds): it isn’t counted",
   "point de vie soigné":"hit point healed", "qui formeront le début de votre collection.":"which will form the start of your collection.", "réponse":"reply", "sorts joués":"spells played", "tour":"turn", "tous les joueurs":"all players",
   "trop de parties commencées en une heure":"too many games started in an hour", "une illustration exclusive":"an exclusive artwork", "votre ami":"your friend", "votre créature":"your creature", "votre deck":"your deck",
   "vous invite dans son salon de 2 contre 2 !":"invites you to their 2 vs 2 lobby!", "· Résistance":"· Shield", "· en ligne":"· online", "· hôte":"· host", "À vous de jouer (en ligne)":"Your turn (online)",
@@ -4571,8 +4571,8 @@ ajouterTraductions("en", {
   [/^⏸ Votre partie contre l’ordinateur est en pause \(tour (\d+)\)\.$/, n => `⏸ Your game against the computer is paused (turn ${n}).`],
   [/^contre un joueur, une victoire rapporte (\d+) or et une défaite (\d+) ; contre l’ordinateur, (\d+) et (\d+) \(au maximum (\d+) or par jour\)\. Chaque jour, 3 quêtes : les deux premières rapportent (\d+) or chacune, la troisième (\d+) encre \(une quête peut être changée une fois par jour\)\.$/,
     (a, b, c, d, e, f, g) => `against a player, a win earns ${a} gold and a defeat ${b}; against the computer, ${c} and ${d} (at most ${e} gold per day). Every day, 3 quests: the first two earn ${f} gold each, the third ${g} ink (a quest can be changed once a day).`],
-  [/^tous les jours de (\d+) h à (\d+) h \(heure de Paris\), (\d+) parties en ligne contre de vrais joueurs, commencées pendant cette plage, rapportent un booster offert, une fois par jour\. Victoires, défaites et abandons comptent, si la partie est valide \(au moins 75 secondes\)\. En 2 contre 2, il faut au moins un joueur humain dans chaque équipe\.$/,
-    (a, b, c) => `every day from ${a}:00 to ${b}:00 (Paris time), ${c} online games against real players, started during this window, earn a free booster, once a day. Wins, defeats and forfeits count, if the game is valid (at least 75 seconds). In 2 vs 2, each team needs at least one human player.`]
+  [/^tous les jours de (\d+) h à (\d+) h \(heure de Paris\), (\d+) parties en ligne contre de vrais joueurs, commencées pendant cette plage, rapportent un booster offert, une fois par jour\. Victoires, défaites et abandons comptent, si la partie est valide \(au moins 50 secondes\)\. En 2 contre 2, il faut au moins un joueur humain dans chaque équipe\.$/,
+    (a, b, c) => `every day from ${a}:00 to ${b}:00 (Paris time), ${c} online games against real players, started during this window, earn a free booster, once a day. Wins, defeats and forfeits count, if the game is valid (at least 50 seconds). In 2 vs 2, each team needs at least one human player.`]
 ]);
 
 
@@ -7455,7 +7455,7 @@ function htmlSceneOdy(h, sid){
        <h4>Récompenses de la victoire</h4>${htmlConseqOdy(h, `${p}.conseq`, sc.conseq)}
        <p class="aide">Défaite : le joueur recommence le combat, sans rien perdre. Son héros commence chaque combat avec tous ses PV.</p>`
     : sc.type==="fin" ? `<p class="aide">Dernière scène : l’histoire se termine ici et l’Artéfact est forgé.</p>`
-    : `<h4>Choix (de 1 à 4)</h4><ol class="hist-choix">${(sc.choix || []).map((c, i) => `<li>
+    : `<h4>Choix (de 1 à 5)</h4><ol class="hist-choix">${(sc.choix || []).map((c, i) => `<li>
         <div class="hist-choix-tete">${hZone(`Choix ${i + 1}`, `${p}.choix.${i}.texte`, c.texte, 2, "Ce que lit le joueur")}
           <div class="hist-choix-boutons"><button type="button" class="btn-discret" data-act="ody-h-choix-monter" data-id="${sid}|${i}" ${i ? "" : "disabled"} aria-label="Monter">▲</button>
           <button type="button" class="btn-discret" data-act="ody-h-choix-suppr" data-id="${sid}|${i}" aria-label="Supprimer ce choix">✕</button></div></div>
@@ -7463,7 +7463,7 @@ function htmlSceneOdy(h, sid){
           ${hSel("Seulement si le drapeau", `${p}.choix.${i}.si`, c.si, optsDrap)}${hSel("Sauf si le drapeau", `${p}.choix.${i}.sauf`, c.sauf, optsDrap)}</div>
         ${htmlDialogueOdy(`${p}.choix.${i}.apres`, c.apres, "Après ce choix : narration ou dialogue (facultatif)")}
         ${htmlConseqOdy(h, `${p}.choix.${i}.conseq`, c.conseq)}</li>`).join("")}</ol>
-      ${(sc.choix || []).length < 4 ? `<button type="button" class="btn second" data-act="ody-h-choix-ajout" data-id="${sid}">＋ Ajouter un choix</button>` : ""}
+      ${(sc.choix || []).length < 5 ? `<button type="button" class="btn second" data-act="ody-h-choix-ajout" data-id="${sid}">＋ Ajouter un choix</button>` : ""}
       <p class="aide">Le joueur ne voit pas les conséquences de ses choix. « Ou au hasard à » : la suite est tirée au sort entre les deux scènes.</p>`;
   return `<div class="hist-scene">
     <div class="tete-form-adm"><h3>${esc(sc.titre || "Sans titre")}</h3>
@@ -7636,7 +7636,7 @@ function actionHistoireOdy(act, id){
     case "ody-h-scene-ajout": { const s = nouvelIdOdy("sc"); h.scenes[s] = {etape:Number(id) || 0, type:"recit", titre:"Nouvelle scène", texte:"", choix:[{texte:"", suite:"", conseq:[]}]}; if(!h.debut) h.debut = s; adm.histScene = s; break; }
     case "ody-h-scene-suppr": if(sc && confirm(`Supprimer la scène « ${sc.titre || "Sans titre"} » ? Les choix qui y menaient ne mèneront plus nulle part.`)){ delete h.scenes[a]; if(h.debut===a) h.debut = Object.keys(h.scenes)[0] || ""; adm.histScene = null; } break;
     case "ody-h-debut": if(sc) h.debut = a; break;
-    case "ody-h-choix-ajout": if(sc){ sc.choix = sc.choix || []; if(sc.choix.length < 4) sc.choix.push({texte:"", suite:"", conseq:[]}); } break;
+    case "ody-h-choix-ajout": if(sc){ sc.choix = sc.choix || []; if(sc.choix.length < 5) sc.choix.push({texte:"", suite:"", conseq:[]}); } break;
     case "ody-h-choix-suppr": if(sc && confirm("Supprimer ce choix ?")) sc.choix.splice(Number(b), 1); break;
     case "ody-h-choix-monter": if(sc && Number(b) > 0){ const i = Number(b); [sc.choix[i - 1], sc.choix[i]] = [sc.choix[i], sc.choix[i - 1]]; } break;
     case "ody-h-conseq-suppr": { const l = lireChemin(h, a); if(Array.isArray(l)) l.splice(Number(b), 1); break; }
@@ -12102,7 +12102,7 @@ function assurerTicket(){
     .then(t => { if(!(S && S.idPartie===id)) return; if(!t){ S.ticketErreur = "le serveur a refusé d’ouvrir la partie (trop de parties en une heure ?)"; return; } S.ticket = t; if(enLigne() && EN.role==="hote") publier(); })
     .catch(e => { if(S && S.idPartie===id) S.ticketErreur = e.message; });
 }
-const messageServeur = m => /trop courte/i.test(m) ? "partie trop courte (moins de 75 secondes) : elle n’est pas comptée"
+const messageServeur = m => /trop courte/i.test(m) ? "partie trop courte (moins de 50 secondes) : elle n’est pas comptée"
   : /Trop de parties/i.test(m) ? "trop de parties commencées en une heure"
   : /ticket|Ticket/.test(m) ? "partie non enregistrée par le serveur" : m;
 // Une partie = deux camps, enregistrés ensemble et une seule fois :
@@ -13187,7 +13187,7 @@ function pageRegles(){
       <li><b>Cartes offertes :</b> à votre arrivée, vous recevez ${eco.depart ? Object.values(eco.depart).reduce((a,b) => a+b, 0) : 30} cartes pour former votre premier deck, et ${eco.or_depart} or afin d’ouvrir un booster.</li>
       <li><b>Decks :</b> ${R.tailleDeck} cartes, ${R.copiesMax} exemplaires au maximum par carte et ${R.copiesLegendaire} pour une légendaire. Vous pouvez en enregistrer jusqu’à 9.</li>
       <li><b>Or :</b> contre un joueur, une victoire rapporte ${eco.or_victoire_joueur ?? 15} or et une défaite ${eco.or_defaite_joueur ?? 5} ; contre l’ordinateur, ${eco.or_victoire_ordi ?? 6} et ${eco.or_defaite_ordi ?? 2} (au maximum ${eco.plafond_or_jour} or par jour). Chaque jour, 3 quêtes : les deux premières rapportent ${eco.or_quete} or chacune, la troisième ${eco.encre_quete ?? 10} encre (une quête peut être changée une fois par jour).</li>
-      ${(eco.heure_dieux_parties ?? 3) ? `<li><b>Heure des dieux :</b> tous les jours de ${eco.heure_dieux_debut ?? 19} h à ${eco.heure_dieux_fin ?? 22} h (heure de Paris), ${eco.heure_dieux_parties ?? 3} parties en ligne contre de vrais joueurs, commencées pendant cette plage, rapportent un booster offert, une fois par jour. Victoires, défaites et abandons comptent, si la partie est valide (au moins 75 secondes). En 2 contre 2, il faut au moins un joueur humain dans chaque équipe.</li>` : ""}
+      ${(eco.heure_dieux_parties ?? 3) ? `<li><b>Heure des dieux :</b> tous les jours de ${eco.heure_dieux_debut ?? 19} h à ${eco.heure_dieux_fin ?? 22} h (heure de Paris), ${eco.heure_dieux_parties ?? 3} parties en ligne contre de vrais joueurs, commencées pendant cette plage, rapportent un booster offert, une fois par jour. Victoires, défaites et abandons comptent, si la partie est valide (au moins 50 secondes). En 2 contre 2, il faut au moins un joueur humain dans chaque équipe.</li>` : ""}
       <li><b>Trophées :</b> chaque trophée a 4 rangs (bronze, argent, or, platine). Les rangs bronze, argent et or rapportent 15, 30 puis 60 or, et le rang platine un paquet classique. Les trophées de panthéon (Champion d’Égypte, d’Inde, du Nord, de l’Olympe) rapportent un paquet de leur panthéon aux rangs or et platine. Réclamez vos récompenses dans votre profil.</li>
       <li><b>Paquets offerts :</b> ils s’ouvrent gratuitement dans la boutique, avec les mêmes chances qu’un paquet acheté.</li>
       <li><b>Boutique :</b> un paquet coûte ${eco.prix_paquet} or et contient ${eco.cartes_paquet} cartes, dont au moins une rare. Le paquet classique mélange toutes les factions ; chaque faction a aussi son paquet, qui ne contient que ses cartes. Des boosters spéciaux peuvent proposer des cartes promotionnelles (absentes des autres paquets et non fabricables) et des illustrations alternatives (même carte, apparence différente, à choisir dans votre collection). Chances par carte : commune ${pct(eco.probabilites.commune)}, rare ${pct(eco.probabilites.rare)}, épique ${pct(eco.probabilites.epique)}, légendaire ${pct(eco.probabilites.legendaire)}.</li>
@@ -15762,7 +15762,7 @@ function causeAlerte(a){
     return c;
   }
   switch(a.motif){
-    case "partie_trop_courte": return `La partie a été envoyée ${d.duree_s ?? "?"} secondes après son ouverture, alors qu’une partie doit durer au moins ${d.minimum_s ?? 75} secondes.`;
+    case "partie_trop_courte": return `La partie a été envoyée ${d.duree_s ?? "?"} secondes après son ouverture, alors qu’une partie doit durer au moins ${d.minimum_s ?? 50} secondes.`;
     case "mode_falsifie": return `Mode envoyé « ${d.mode_envoye} », alors que la partie a été ouverte en mode « ${d.mode_du_ticket} ».`;
     case "partie_sans_ticket": return "Aucun ticket valide n’a été fourni : cette partie n’a jamais été ouverte par le serveur.";
     case "ticket_invente": return "Le ticket envoyé n’existe pas ou appartient à un autre joueur.";

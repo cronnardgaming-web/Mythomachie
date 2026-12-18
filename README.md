@@ -682,3 +682,13 @@ Script : `supabase-saison2.sql` (après supabase-saison-travaux-enchaines.sql et
 - Les runes créées se choisissent dans les conséquences d'une histoire : « Rune » (le joueur choisit la carte) ou « Rune imposée sur une carte du marché ». Une carte forgée garde la rune telle qu'elle était au moment de la forge.
 - **Dialogues** après chaque choix et après une victoire : une suite de répliques (« Qui parle » + texte, vide = narrateur), affichées une par une avant les récompenses.
 - Les runes sont dans `config.json` (`odyssees.runes`) : pensez à exporter.
+
+## Durée minimale d'une partie : 50 secondes
+
+- Le serveur refuse désormais les parties de moins de 50 secondes (au lieu de 75). Réglage `duree_min_partie` dans `economie.reglages`, appliqué par `supabase-duree-50s.sql`.
+- Les textes du jeu (FR et EN) annoncent 50 secondes : message « partie trop courte », règle de l'Heure des dieux, détail des tentatives refusées.
+
+
+## Odyssée : jusqu'à 5 options par choix
+
+- Une scène à choix peut maintenant proposer de 1 à 5 options (au lieu de 4).
