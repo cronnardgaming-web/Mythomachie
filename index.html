@@ -7705,13 +7705,66 @@ document.addEventListener("change", e => {
    Données : CONFIG.odyssees.runes (avec 5 runes de départ tant que rien n’est créé).
    ============================================================ */
 const RUNES_DEFAUT = {
-  pv11:{nom:"Rune de vigueur", symbole:"ᚢ", couleur:"vert", cibles:["creature"], mods:{atk:1, vie:1}},
-  atk1:{nom:"Rune de rage", symbole:"ᚦ", couleur:"rouge", cibles:["creature"], mods:{atk:1, vie:-1}},
-  cout:{nom:"Rune d’offrande", symbole:"ᚠ", couleur:"or", cibles:["creature", "sort", "arme"], mods:{prix:-1}},
-  rapidite:{nom:"Rune du vent", symbole:"ᚱ", couleur:"bleu", cibles:["creature"], mods:{motsAjout:["rapidite"]}},
-  puissance:{nom:"Rune de force", symbole:"ᛏ", couleur:"rouge", cibles:["creature", "sort"], mods:{blocs:{effet:{combat:1}, conjuration:{combat:1}}}}
+  pv11:{nom:"Rune de vigueur", cibles:["creature"], mods:{atk:1, vie:1}},
+  atk1:{nom:"Rune de rage", cibles:["creature"], mods:{atk:1, vie:-1}},
+  cout:{nom:"Rune d’offrande", cibles:["creature", "sort", "arme"], mods:{prix:-1}},
+  rapidite:{nom:"Rune du vent", cibles:["creature"], mods:{motsAjout:["rapidite"]}},
+  puissance:{nom:"Rune de force", cibles:["creature", "sort"], mods:{blocs:{effet:{combat:1}, conjuration:{combat:1}}}}
 };
-const COULEURS_RUNE = [["or", "Or", "#c99542"], ["rouge", "Rouge", "#c0392b"], ["vert", "Vert", "#2e7d4f"], ["bleu", "Bleu", "#2f6fb0"], ["violet", "Violet", "#7a4fb3"], ["noir", "Noir", "#2b2730"]];
+const COULEURS_RUNE = [["vert", "Vert", "#2e7d4f"], ["gris", "Gris cendre", "#7d838c"], ["or", "Or", "#c99542"], ["bronze", "Bronze", "#8c5a2b"],
+  ["bleu", "Bleu", "#2f6fb0"], ["turquoise", "Turquoise", "#1f9a98"], ["violet", "Violet", "#7a4fb3"], ["orange", "Orange", "#e07a1f"],
+  ["argent", "Argent", "#a9b2bd"], ["noir", "Noir", "#2b2730"], ["sang", "Rouge sang", "#8e1b1b"], ["rouge", "Rouge", "#c0392b"]];
+// Symbole et couleur automatiques, d’après ce que fait la rune (modifiables dans la fiche)
+const SYMBOLES_RUNE = {
+  or:["ᚠ", "fehu, la richesse"], combat:["ᛏ", "tiwaz, le guerrier"], soin:["ᛒ", "berkano, la guérison"], pioche:["ᚱ", "raido, le voyage"],
+  bannir:["ᛇ", "eihwaz, l’if des morts"], degatsTous:["ᚺ", "hagalaz, la grêle"], degatsHasard:["ᛈ", "perthro, le hasard"], defausse:["ᚾ", "nauthiz, le manque"],
+  recyclage:["ᛃ", "jera, le cycle"], prophetie:["ᛞ", "dagaz, l’aube"], resurgence:["ᛟ", "othala, le retour"],
+  provocation:["ᛉ", "algiz, la protection"], rapidite:["ᛖ", "ehwaz, le cheval"], resistance:["ᚢ", "uruz, l’endurance"], ethere:["ᛚ", "laguz, l’eau qui passe"],
+  atk:["ᛊ", "sowilo, la force du soleil"], vie:["ᛜ", "ingwaz, la vitalité"], statsDeux:["ᛗ", "mannaz, l’homme"],
+  bonus:["ᚲ", "kenaz, la forge"], bonusVie:["ᚲ", "kenaz, la forge"], moinsCher:["ᚷ", "gebo, le don"], plusCher:["ᛁ", "isa, la glace"]
+};
+// Ce que fait la rune, par familles : [famille, symbole, positif ?], dans l’ordre d’importance
+function famillesRuneOdy(r){
+  const m = (r && r.mods) || {}, f = [], n = v => Number(v) || 0;
+  for(const [b, coul] of [["effet", "bleu"], ["conjuration", "turquoise"], ["echo", "violet"], ["allie", "orange"]]){
+    const e = Object.entries((m.blocs || {})[b] || {}).filter(([, v]) => n(v));
+    e.sort((a, c) => Math.abs(n(c[1])) - Math.abs(n(a[1])));
+    if(e.length) f.push([coul, (SYMBOLES_RUNE[e[0][0]] || ["ᚱ"])[0], n(e[0][1]) > 0]);
+  }
+  (m.motsAjout || []).forEach(x => f.push(["argent", (SYMBOLES_RUNE[x] || ["ᚱ"])[0], true]));
+  (m.motsRetrait || []).forEach(x => f.push(["noir", (SYMBOLES_RUNE[x] || ["ᚱ"])[0], false]));
+  const stats = [["atk", m.atk], ["vie", m.vie], ["bonus", m.bonus], ["bonusVie", m.bonusVie]].filter(([, v]) => n(v));
+  const plus = stats.filter(([, v]) => n(v) > 0), moins = stats.filter(([, v]) => n(v) < 0);
+  const symStats = l => l.length > 1 ? SYMBOLES_RUNE.statsDeux[0] : SYMBOLES_RUNE[l[0][0]][0];
+  if(plus.length) f.push(["vert", symStats(plus), true]);
+  if(moins.length) f.push(["gris", symStats(moins), false]);
+  if(n(m.prix) < 0) f.push(["or", SYMBOLES_RUNE.moinsCher[0], true]);
+  if(n(m.prix) > 0) f.push(["bronze", SYMBOLES_RUNE.plusCher[0], false]);
+  return f;
+}
+// Un bonus payé par un malus = rune mixte (rouge sang), avec le symbole du bonus
+function autoRuneOdy(r){
+  const f = famillesRuneOdy(r);
+  if(!f.length) return {couleur:"or", symbole:"ᚱ"};
+  const bons = f.filter(x => x[2]), mauvais = f.filter(x => !x[2]);
+  if(bons.length && mauvais.length) return {couleur:"sang", symbole:bons[0][1]};
+  return {couleur:f[0][0], symbole:f[0][1]};
+}
+const couleurCleRune = r => (r.couleur && r.couleur!=="auto" && COULEURS_RUNE.some(c => c[0]===r.couleur)) ? r.couleur : autoRuneOdy(r).couleur;
+const symboleRune = r => String(r.symbole || "").trim() || autoRuneOdy(r).symbole;
+// Une fois : les runes créées avant les couleurs automatiques (valeurs d’origine non retouchées) passent en automatique
+const ANCIENS_AUTO_RUNE = {pv11:["ᚢ", "vert"], atk1:["ᚦ", "rouge"], cout:["ᚠ", "or"], rapidite:["ᚱ", "bleu"], puissance:["ᛏ", "rouge"]};
+function migrerRunesAutoOdy(){
+  const o = odyConf();
+  if(!o.runes || o.runesAuto) return false;
+  const R = runesModifiables();
+  for(const [k, r] of Object.entries(R)){
+    const a = ANCIENS_AUTO_RUNE[k] || ["ᚱ", "or"];
+    if((r.symbole || "")===a[0] && (r.couleur || "")===a[1]){ delete r.symbole; delete r.couleur; }
+  }
+  confOdy().runesAuto = true;
+  return true;
+}
 const TYPES_RUNE = [["creature", "Créatures"], ["sort", "Sorts"], ["arme", "Équipements"]];
 const BLOCS_RUNE = [["effet", "Effet quand on la joue (sorts)"], ["conjuration", "Arrivée en jeu (créatures)"], ["echo", "Écho, à la mort (créatures)"], ["allie", "Combo"]];
 const runesOdy = () => odyConf().runes || RUNES_DEFAUT;
@@ -7790,8 +7843,8 @@ const rTxt = (l, ch, v, ph) => `<label class="champ"><span>${l}</span><input typ
 const rNum = (l, ch, v) => `<label class="champ"><span>${l}</span><input type="number" step="1" data-r="${ch}" data-rk="num" value="${Number(v) || 0}"></label>`;
 const rSel = (l, ch, v, opts) => `<label class="champ"><span>${l}</span><select data-r="${ch}" data-rk="sel">${opts.map(([k, t]) => `<option value="${esc(k)}" ${String(v ?? "")===String(k) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
 const rCases = (ch, liste, opts) => `<div class="cases-rune">${opts.map(([k, t]) => `<label class="case"><input type="checkbox" data-r-liste="${ch}" value="${k}" ${(liste || []).includes(k) ? "checked" : ""}> ${esc(t)}</label>`).join("")}</div>`;
-const couleurRune = r => (COULEURS_RUNE.find(c => c[0]===r.couleur) || COULEURS_RUNE[0])[2];
-const htmlPastilleRune = (r, grand) => `<span class="pastille-rune ${grand ? "grande" : ""}" style="--rc:${couleurRune(r)}">${r.image ? `<img src="${r.image}" alt="">` : `<span>${esc(r.symbole || "ᚱ")}</span>`}</span>`;
+const couleurRune = r => (COULEURS_RUNE.find(c => c[0]===couleurCleRune(r)) || COULEURS_RUNE[0])[2];
+const htmlPastilleRune = (r, grand) => `<span class="pastille-rune ${grand ? "grande" : ""}" style="--rc:${couleurRune(r)}">${r.image ? `<img src="${r.image}" alt="">` : `<span>${esc(symboleRune(r))}</span>`}</span>`;
 // Cartes sur lesquelles tester la rune : celles des marchés d’Odyssée, puis toutes les cartes de marché
 function cartesTestRune(){
   const ids = new Set();
@@ -7800,6 +7853,7 @@ function cartesTestRune(){
   return [...ids].filter(id => CARTES[id]);
 }
 function odyRunes(){
+  if(migrerRunesAutoOdy()) sauver();
   const R = runesOdy(), ids = Object.keys(R);
   if(!R[adm.rune]) adm.rune = ids[0];
   const r = R[adm.rune];
@@ -7810,13 +7864,13 @@ function odyRunes(){
     <p class="aide">${ids.length} rune${ids.length>1 ? "s" : ""}</p>
     <div class="runes-items">${liste.map(k => `<button type="button" class="rune-item ${k===adm.rune ? "actif" : ""}" data-act="ody-r-sel" data-id="${k}">${htmlPastilleRune(R[k])}<span><b>${esc(R[k].nom || "Rune")}</b><small>${esc(texteRuneOdy(R[k]))}</small></span></button>`).join("")}</div></div>`;
   if(!r) return `<div class="runes-page">${gauche}<p class="aide">Aucune rune : créez-en une.</p></div>`;
-  const m = r.mods || {}, cibles = r.cibles || [];
+  const m = r.mods || {}, cibles = r.cibles || [], auto = autoRuneOdy(r);
   const blocsVus = BLOCS_RUNE.filter(([b]) => !cibles.length || cibles.some(t => (BLOCS_PAR_TYPE[t] || []).includes(b)));
   const centre = `<div class="rune-fiche">
     <div class="tete-form-adm"><h3>${esc(r.nom || "Rune")}</h3><div class="adm-actions">
       <button type="button" class="btn second" data-act="ody-r-dupliquer" data-id="${adm.rune}">Dupliquer</button>
       <button type="button" class="btn second danger" data-act="ody-r-suppr" data-id="${adm.rune}">Supprimer</button></div></div>
-    <div class="champs">${rTxt("Nom", "nom", r.nom)}${rTxt("Symbole (si pas d’image)", "symbole", r.symbole, "ex. : ᚱ")}${rSel("Couleur", "couleur", r.couleur || "or", COULEURS_RUNE.map(([k, t]) => [k, t]))}</div>
+    <div class="champs">${rTxt("Nom", "nom", r.nom)}${rTxt(`Symbole (vide = automatique : ${auto.symbole})`, "symbole", r.symbole, auto.symbole)}${rSel("Couleur", "couleur", r.couleur && r.couleur!=="auto" ? r.couleur : "", [["", `Automatique (${(COULEURS_RUNE.find(c => c[0]===auto.couleur) || ["", ""])[1]})`], ...COULEURS_RUNE.map(([k, t]) => [k, t])])}</div>
     <label class="champ champ-large"><span>Texte affiché au joueur (vide = texte automatique)</span><textarea data-r="texte" data-rk="txt" rows="2" placeholder="${esc(texteRuneOdy({...r, texte:""}))}">${esc(r.texte || "")}</textarea></label>
     <fieldset><legend>Cartes qui peuvent la recevoir</legend>${rCases("cibles", cibles, TYPES_RUNE)}
       <p class="aide">Aucune case cochée = tous les types. La rune ne se pose jamais si elle rendait la carte impossible : 0 PV, coût sous 1 pièce, mot-clé déjà présent (ou absent pour un retrait), effet négatif.</p></fieldset>
@@ -7850,7 +7904,7 @@ function actionRuneOdy(act, id){
   const R = runesModifiables();
   switch(act){
     case "ody-r-sel": adm.rune = id; break;
-    case "ody-r-nouvelle": { const k = nouvelIdOdy("rune"); R[k] = {nom:"Nouvelle rune", symbole:"ᚱ", couleur:"or", cibles:["creature"], mods:{atk:1}}; adm.rune = k; break; }
+    case "ody-r-nouvelle": { const k = nouvelIdOdy("rune"); R[k] = {nom:"Nouvelle rune", cibles:["creature"], mods:{atk:1}}; adm.rune = k; break; }
     case "ody-r-dupliquer": if(R[id]){ const k = nouvelIdOdy("rune"); R[k] = {...copie(R[id]), nom:`${R[id].nom} (copie)`}; adm.rune = k; } break;
     case "ody-r-suppr": if(R[id] && confirm(`Supprimer la rune « ${R[id].nom} » ? Les choix qui la donnent n’auront plus de rune ; les cartes déjà forgées par des joueurs le restent.`)){ delete R[id]; adm.rune = null; } break;
   }

@@ -692,3 +692,9 @@ Script : `supabase-saison2.sql` (après supabase-saison-travaux-enchaines.sql et
 ## Odyssée : jusqu'à 5 options par choix
 
 - Une scène à choix peut maintenant proposer de 1 à 5 options (au lieu de 4).
+
+## Runes : couleur et symbole automatiques
+
+- La couleur dépend de ce que fait la rune : vert (gain de stat), gris cendre (baisse de stat), or (coûte moins cher), bronze (coûte plus cher), bleu (effet des sorts), turquoise (arrivée en jeu), violet (écho), orange (combo), argent (gain de mot-clé), noir (perte de mot-clé), rouge sang (bonus payé par un malus).
+- Le symbole est une lettre runique propre à chaque effet, mot-clé ou statistique (ex. : puissance ᛏ, soin ᛒ, or ᚠ, pioche ᚱ, Provocation ᛉ).
+- Les deux restent modifiables dans la fiche ; « Automatique » ou un symbole vide les rend de nouveau automatiques.
