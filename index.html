@@ -5100,7 +5100,7 @@ function lireSecours(){ try { return JSON.parse(localStorage.getItem(CLE_SECOURS
 function sauver(){
   if(typeof marquerModifie==="function" && ui && ui.ecran==="admin") marquerModifie();
   if(typeof planifierTraductionAuto==="function" && ui && ui.ecran==="admin") planifierTraductionAuto();
-  try { localStorage.setItem(CLE_STOCKAGE, JSON.stringify(CONFIG)); return true; }
+  try { localStorage.setItem(CLE_STOCKAGE, JSON.stringify(CONFIG, (k, v) => cleTemporaireOdy(k) ? undefined : v)); return true; }
   catch(e) {
     // Seule une mémoire réellement pleine est signalée ; un stockage indisponible (navigation privée stricte) n’empêche pas de jouer
     return !(e && (e.name==="QuotaExceededError" || e.name==="NS_ERROR_DOM_QUOTA_REACHED" || e.code===22));
@@ -5112,8 +5112,12 @@ function encre(hex){
   return (0.299*r + 0.587*g + 0.114*b)/255 > 0.6 ? "#2b2416" : "#ffffff";
 }
 var REGLES_BASE = null;   // règles du jeu ; REGLES peut être modifié le temps d’une partie dans un monde
+const cleTemporaireOdy = k => /^(odyforge|artefact)~/.test(k);
+function purgerCartesTemporairesOdy(cartes){ Object.keys(cartes || {}).filter(cleTemporaireOdy).forEach(k => delete cartes[k]); }
 function appliquerConfig(cfg){
   const c = cfg || CONFIG;
+  let enOdyssee = false; try { enOdyssee = !!(S && S.fleau); } catch(e) {}   // (S n’existe pas encore au premier chargement)
+  if(!enOdyssee) purgerCartesTemporairesOdy(c.cartes);
   CARTES = c.cartes; FACTIONS = c.factions; MOTS = c.mots; TERMES = c.termes; REGLES = c.regles; HEROS = c.heros || {}; appliquerLots(c); REGLES_BASE = REGLES;
   try { ajouterSonsPantheons(); } catch(e) {}   // (au tout premier chargement, la liste des sons n’existe pas encore)
   if(c===CONFIG && typeof majTraductionsConfig==="function") majTraductionsConfig();
@@ -5211,7 +5215,7 @@ function deckConstruit(){
   // Prototype : deck de 30 cartes tiré au hasard dans toutes les factions
   const copies = [];
   for(const [id,d] of Object.entries(CARTES)){
-    if(d.depart || d.base || d.jeton || saisonVerrouillee(d) || pasEncoreSortie(d)) continue;
+    if(d.depart || d.base || d.jeton || d.forgee || cleTemporaireOdy(id) || saisonVerrouillee(d) || pasEncoreSortie(d)) continue;
     const n = d.rarete==="legendaire" ? REGLES.copiesLegendaire : REGLES.copiesMax;
     for(let i=0;i<n;i++) copies.push(id);
   }
@@ -10041,9 +10045,12 @@ function majChemin(chemin, brut, nombre){
   if(chemin.startsWith("odyssees.")) materialiserOdyssee(chemin);
   if(chemin.startsWith("cat:")){
     const c = CARTES[chemin.slice(4)];
-    delete c.depart; delete c.base; delete c.jeton; delete c.odyssee;
-    if(brut==="odyssee"){ c.depart = true; c.odyssee = true; if(REGLES.deckDepart) delete REGLES.deckDepart[chemin.slice(4)]; }
+    const kCat = chemin.slice(4), avantCat = c.departAvant;
+    delete c.depart; delete c.base; delete c.jeton; delete c.odyssee; delete c.departAvant;
+    // Passer une carte de départ en Odyssée la retire du deck classique, mais garde son nombre pour le jour où elle redevient carte de départ
+    if(brut==="odyssee"){ c.depart = true; c.odyssee = true; if(REGLES.deckDepart && REGLES.deckDepart[kCat]!=null){ c.departAvant = REGLES.deckDepart[kCat]; delete REGLES.deckDepart[kCat]; } }
     else if(brut!=="marche") c[brut] = true;
+    if(brut==="depart" && REGLES.deckDepart[kCat]==null && avantCat) REGLES.deckDepart[kCat] = avantCat;
     if(brut==="depart" && REGLES.deckDepart[chemin.slice(4)]==null) REGLES.deckDepart[chemin.slice(4)] = 1;
   } else {
     const parts = chemin.split(".");
@@ -10490,6 +10497,7 @@ async function telechargerConfig(){
   if(typeof marquerExporte==="function") marquerExporte();
   erreur("Préparation du fichier config.json…");
   const cfg = copie(CONFIG);
+  purgerCartesTemporairesOdy(cfg.cartes);
   cfg.exporte = Date.now();
   let manquantes = 0, integrees = 0, total = 0;
   raisonEchec = "";
@@ -11483,7 +11491,7 @@ async function rpc(nom, args){
 // Tant qu’aucun administrateur n’existe, le premier visiteur peut s’y rendre pour se déclarer.
 const accesAdmin = () => !!window.claude || PROG.admin || PROG.adminExiste===false;
 // Toutes les cartes à collectionner, y compris celles pas encore sorties (pour l’administration)
-const estCollectionnableAdmin = d => !!d && !d.depart && !d.base && !d.jeton;
+const estCollectionnableAdmin = d => !!d && !d.depart && !d.base && !d.jeton && !d.forgee;
 // Carte ajoutée en avance : invisible pour les joueurs jusqu’à sa date de sortie
 const pasEncoreSortie = d => !toutVoir() && !!d && ((d.sortie && /^\d{4}-\d{2}-\d{2}$/.test(d.sortie) && jourActuel() < d.sortie) || (d.faction && FACTIONS[d.faction] && !factionSortie(d.faction)));
 // ----- Ce qui est sorti à une date donnée -----

@@ -710,3 +710,12 @@ Script : `supabase-saison2.sql` (après supabase-saison-travaux-enchaines.sql et
 
 - Deux nouvelles conséquences : « Retirer une carte du marché » et « Retirer une carte du deck », avec le nombre d'exemplaires. Au marché, les exemplaires non forgés partent en premier. S'il y en a moins que demandé, seuls ceux présents sont retirés.
 - Les retraits apparaissent dans Decks par heure (lignes « − ») et dans l'état final.
+
+## Correctif : deck de départ classique
+
+- Passer une carte de départ en catégorie « Odyssée » puis la remettre en « Deck de départ » remettait son nombre à 1 (le Trésor passait de 7 à 1, le deck classique tombait à 4 cartes). Le nombre d'exemplaires est maintenant conservé.
+
+## Correctif : l'Odyssée n'a plus aucun effet sur le jeu classique
+
+- Les cartes temporaires de l'Odyssée (cartes forgées par une rune, aperçu de l'Artéfact) ne sont plus jamais enregistrées dans le navigateur ni exportées dans config.json. Si une config en contient (comme « odyforge~porteur_jarres~13 »), elles sont retirées au chargement.
+- Une carte forgée n'est jamais collectionnable ni piochée dans les decks de l'ordinateur. Avant ce correctif, l'ordinateur pouvait jouer ce faux « Porteur de jarres », inconnu du serveur, d'où les alertes « cartes inconnues ».
