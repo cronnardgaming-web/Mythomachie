@@ -719,3 +719,16 @@ Script : `supabase-saison2.sql` (après supabase-saison-travaux-enchaines.sql et
 
 - Les cartes temporaires de l'Odyssée (cartes forgées par une rune, aperçu de l'Artéfact) ne sont plus jamais enregistrées dans le navigateur ni exportées dans config.json. Si une config en contient (comme « odyforge~porteur_jarres~13 »), elles sont retirées au chargement.
 - Une carte forgée n'est jamais collectionnable ni piochée dans les decks de l'ordinateur. Avant ce correctif, l'ordinateur pouvait jouer ce faux « Porteur de jarres », inconnu du serveur, d'où les alertes « cartes inconnues ».
+
+## Saisons : bandeau de la prochaine saison et page de toutes les saisons
+
+- Accueil : de la date d'annonce d'une saison à son ouverture, un bandeau aux couleurs de la saison l'annonce au-dessus des blocs Saison et Quêtes du jour (nom, compte à rebours, date d'ouverture, bouton « Découvrir »). La hauteur de l'accueil ne change pas. L'ancienne petite carte d'annonce sous les quêtes du jour est retirée.
+- Le bloc Saison de l'accueil (tout le bloc) ouvre la page « Saisons » : toutes les saisons en bannières verticales, de la plus récente à la plus ancienne (saison annoncée, saison en cours, saisons terminées). Cliquer une bannière ouvre sa saison ; « Toutes les saisons » ramène à la liste.
+- Sur téléphone, les bannières s'empilent ; sur écran moyen, 2 ou 3 sont visibles avec des flèches.
+- L'aperçu de l'admin à une date montre le bandeau et la liste tels qu'ils seront ce jour-là.
+
+## Parrainage : plus visible, code du parrain saisissable partout
+
+- Le bloc Parrainage est en tête de la page Profil.
+- Tant que le joueur peut encore indiquer un parrain (72 h après la création du compte), l'encadré « Vous avez un parrain ? » est en haut du bloc, mis en valeur.
+- Le champ « Code de parrainage (facultatif) » existe aussi quand un invité crée son compte ; le code est envoyé au serveur à l'entrée dans le jeu, comme à l'inscription (règle des 72 h inchangée).

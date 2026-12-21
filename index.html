@@ -3733,6 +3733,77 @@ body.compact .fe-scene{gap:8px}
 .deck-compteur{margin-left:auto;padding:8px 14px;border-radius:999px;background:#2b2730;color:#f3e6c8;font-size:14px}
 .deck-compteur b{color:#e6b65c;font-size:17px;margin-right:4px}
 
+/* ===== Accueil : bandeau de la prochaine saison ===== */
+.bandeau-prochaine-saison{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:18px;min-height:74px;padding:10px 16px 10px 20px;border-radius:12px;cursor:pointer;color:#fff;
+  background:linear-gradient(100deg, color-mix(in srgb, var(--teinte) 85%, #000 35%) 0%, color-mix(in srgb, var(--teinte) 70%, #0b0f1e) 45%, #0b0f1e 100%);
+  border:1px solid color-mix(in srgb, var(--teinte) 50%, #f0cf7f);
+  box-shadow:0 0 0 1px rgba(0,0,0,.25), 0 0 26px -6px color-mix(in srgb, var(--teinte) 85%, transparent), 0 10px 24px -14px rgba(0,0,0,.8);
+  animation:pulse-bandeau-saison 3.2s ease-in-out infinite}
+.fond-bandeau-prochaine{position:absolute;inset:0 0 0 auto;width:62%;height:100%;object-fit:cover;z-index:-2;opacity:.75;
+  -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 45%);mask-image:linear-gradient(90deg, transparent 0%, #000 45%)}
+.bandeau-prochaine-saison::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg, rgba(5,8,20,.15) 0%, rgba(5,8,20,.05) 55%, rgba(5,8,20,.55) 100%)}
+.reflet-bandeau-prochaine{position:absolute;inset:-40% auto -40% -30%;width:22%;z-index:0;pointer-events:none;transform:skewX(-22deg);
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent);animation:reflet-bandeau-saison 4.5s ease-in-out infinite}
+.rune-bandeau-prochaine{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:700;color:#fff3d0;
+  background:radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--teinte) 45%, #fff), var(--teinte) 62%, color-mix(in srgb, var(--teinte) 55%, #000));
+  border:2px solid #f0cf7f;box-shadow:0 0 18px color-mix(in srgb, var(--teinte) 90%, transparent), inset 0 -3px 6px rgba(0,0,0,.35);text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.texte-bandeau-prochaine{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.texte-bandeau-prochaine .sur-titre{align-self:flex-start;padding:2px 10px;border-radius:999px;font-family:Cinzel,serif;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:#2b1a06;background:linear-gradient(180deg,#ffe39a,#e0ab45);box-shadow:0 0 12px rgba(240,207,127,.55)}
+.texte-bandeau-prochaine h2{margin:0;font-family:Cinzel,serif;font-size:clamp(19px, 2vw, 26px);line-height:1.15;color:#ffe7a8;text-shadow:0 2px 6px rgba(0,0,0,.75), 0 0 18px color-mix(in srgb, var(--teinte) 70%, transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.compte-bandeau-prochaine{flex:none;display:grid;grid-template-columns:auto auto;align-items:baseline;column-gap:6px;text-align:left;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.compte-bandeau-prochaine b{font-family:Cinzel,serif;font-size:32px;line-height:1;color:#ffe7a8}
+.compte-bandeau-prochaine b.seul{font-size:20px;grid-column:1/-1}
+.compte-bandeau-prochaine span{font-size:13px;max-width:9em;line-height:1.15}
+.compte-bandeau-prochaine small{grid-column:1/-1;font-size:12px;opacity:.85}
+.btn-bandeau-prochaine{flex:none;font-family:Cinzel,serif;font-weight:700;font-size:15px;padding:10px 20px;border-radius:8px;border:1px solid #f6dc9a;color:#2b1a06;cursor:pointer;
+  background:linear-gradient(180deg,#ffe7a8,#d79b35);box-shadow:0 0 16px rgba(240,207,127,.55), inset 0 1px 0 rgba(255,255,255,.6)}
+.bandeau-prochaine-saison:hover .btn-bandeau-prochaine,.btn-bandeau-prochaine:focus-visible{filter:brightness(1.08);box-shadow:0 0 24px rgba(240,207,127,.85), inset 0 1px 0 rgba(255,255,255,.6)}
+@keyframes pulse-bandeau-saison{0%,100%{box-shadow:0 0 0 1px rgba(0,0,0,.25), 0 0 20px -8px color-mix(in srgb, var(--teinte) 85%, transparent), 0 10px 24px -14px rgba(0,0,0,.8)}
+  50%{box-shadow:0 0 0 1px rgba(0,0,0,.25), 0 0 34px -4px color-mix(in srgb, var(--teinte) 95%, transparent), 0 10px 24px -14px rgba(0,0,0,.8)}}
+@keyframes reflet-bandeau-saison{0%{left:-30%}55%,100%{left:120%}}
+@media (prefers-reduced-motion:reduce){.bandeau-prochaine-saison,.reflet-bandeau-prochaine{animation:none}}
+body.compact .bandeau-prochaine-saison{min-height:0;padding:6px 10px;gap:10px}
+body.compact .rune-bandeau-prochaine{width:36px;height:36px;font-size:19px}
+body.compact .texte-bandeau-prochaine h2{font-size:16px}
+body.compact .compte-bandeau-prochaine b{font-size:22px}
+body.compact .compte-bandeau-prochaine small{display:none}
+body.compact .btn-bandeau-prochaine{padding:7px 12px;font-size:13px}
+@media (max-width:600px){
+  .bandeau-prochaine-saison{flex-wrap:wrap;gap:8px 12px;padding:10px 12px}
+  .texte-bandeau-prochaine{flex-basis:calc(100% - 60px)}
+  .texte-bandeau-prochaine h2{white-space:normal;font-size:18px}
+  .compte-bandeau-prochaine{margin-left:60px}
+  .btn-bandeau-prochaine{margin-left:auto}
+}
+/* ===== Page de toutes les saisons : bannières cliquables, saison annoncée ===== */
+.carte-saison[data-act]{cursor:pointer;transition:transform .2s ease, box-shadow .2s ease}
+.carte-saison[data-act]:hover{transform:translateY(-4px)}
+.carte-saison.a-venir{border-color:#f0cf7f;box-shadow:0 0 0 2px rgba(240,207,127,.6), 0 0 26px -6px var(--teinte), 0 10px 28px rgba(0,0,0,.3)}
+.carte-saison.a-venir .statut-saison{background:linear-gradient(180deg,#ffe39a,#e0ab45);color:#2b1a06}
+.ouverture-carte-saison{margin:2px 0 4px;color:#f4ead2}
+.ouverture-carte-saison b{font-family:Cinzel,serif;font-size:24px;color:#ffe7a8;margin-right:4px}
+.fenetre-saisons.peu .liste-saisons{justify-content:center}
+.hall-saison[data-act]{cursor:pointer}
+/* Place du bandeau : à côté du fronton du bloc Jouer, au-dessus de la saison et des quêtes (l’accueil garde sa hauteur) */
+.bandeau-prochaine-saison{grid-area:bandeau}
+.hall-grille.avec-saison.avec-bandeau{grid-template-areas:"jouer bandeau bandeau" "jouer saison quete" "tuiles tuiles tuiles" "apprendre apprendre apprendre";grid-template-rows:auto 1fr auto auto}
+body:not(.compact) .hall-grille.avec-bandeau .hall-saison,body:not(.en-partie):not(.compact) .hall-grille.avec-bandeau .hall-quete{margin-top:0}
+.hall-grille.avec-bandeau .texte-bandeau-prochaine h2{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+body.compact .hall-grille.avec-saison.avec-bandeau{grid-template-areas:"bandeau bandeau" "jouer saison" "quete quete" "tuiles tuiles" "apprendre apprendre";grid-template-rows:auto}
+@media (max-width:760px){ body .hall-grille.avec-saison.avec-bandeau, body.compact .hall-grille.avec-saison.avec-bandeau{grid-template-columns:1fr;grid-template-areas:"bandeau" "jouer" "saison" "quete" "tuiles" "apprendre";grid-template-rows:auto} }
+body.compact .page-toutes-saisons .carte-saison{height:calc(100vh - 120px);min-height:240px}
+body.compact .page-toutes-saisons .regle-toutes{display:none}
+@media (max-width:560px){
+  .page-toutes-saisons .fenetre-saisons .fleche-travaux{display:none}
+  .page-toutes-saisons .liste-saisons{grid-auto-flow:row;grid-template-columns:1fr;grid-auto-columns:auto;overflow:visible}
+  .page-toutes-saisons .liste-saisons > *{transform:none}
+  .page-toutes-saisons .carte-saison{height:340px;min-height:0}
+}
+
+.parr-saisie{margin:4px 0 14px;padding:12px 14px;border-radius:10px;border:2px solid #c99542;background:linear-gradient(180deg, rgba(240,207,127,.18), rgba(240,207,127,.06))}
+.parr-saisie h3{margin:0 0 4px}
+.parr-saisie .aide{margin:0 0 8px}
 </style>
 </head>
 <body>
@@ -4294,6 +4365,7 @@ ajouterGabarits("en", {
   "votre première victoire en # contre #":"your first # vs # win", "# · Vous":"# · You", "# · Votre allié":"# · Your ally", "# · Adversaire":"# · Opponent"
 });
 // Accueil : annonce de la prochaine saison
+ajouterTraductions("en", {"À venir":"Upcoming", "Nouvelle saison annoncée":"New season announced"}, []);
 ajouterTraductions("en", {"Ouverture demain":"Opens tomorrow", "Ouverture aujourd’hui":"Opens today", "jours avant l’ouverture":"days before opening", "Découvrir":"Discover"}, []);
 // Saison 2 : saisons passées et mondes
 ajouterTraductions("en", {"Toutes les saisons":"All seasons", "Saisons":"Seasons", "Saison terminée":"Season ended", "Terminée":"Ended", "En cours":"In progress",
@@ -10139,12 +10211,14 @@ function lancerApercu(date){
   if(!("saisonReelle" in PROG)) PROG.saisonReelle = PROG.saison;
   PROG.saison = saisonApercu(date);
   ui.ecran = "jeu"; S = null; render(); majBandeauApercu();
+  chargerSaisonProchaine().then(() => { if(!S) render(); });
 }
 function quitterApercu(){
   APERCU.date = null; appliquerConfig();
   PROG.saisonArchive = null; PROG.vueSaisons = false; PROG.toutesSaisons = null;
   if("saisonReelle" in PROG){ PROG.saison = PROG.saisonReelle; delete PROG.saisonReelle; }
   majBandeauApercu();
+  chargerSaisonProchaine().then(() => { if(!S) render(); });
   if(PROG.admin){ ui.ecran = "admin"; adm.onglet = "accueil"; }
   render();
 }
@@ -12057,7 +12131,7 @@ function actionProg(act, id){
       return true;
     }
     case "prog-classement": ui.ecran = "classement"; PROG.classement = null; break;
-    case "prog-saison": ui.ecran = "saison"; PROG.saisonArchive = null; PROG.vueSaisons = false; Promise.all([chargerSaison(), chargerToutesSaisons()]).then(() => { if(ui.ecran==="saison") renderProg(); }); break;
+    case "prog-saison": ui.ecran = "saison"; PROG.saisonArchive = null; PROG.vueSaisons = true; PROG.saisonsI = 0; Promise.all([chargerSaison(), chargerToutesSaisons()]).then(() => { if(ui.ecran==="saison") renderProg(); }); break;
     case "saisons-toutes": PROG.vueSaisons = true; PROG.saisonArchive = null; chargerToutesSaisons().then(() => { if(ui.ecran==="saison") renderProg(); }); break;
     case "saison-courante": PROG.vueSaisons = false; PROG.saisonArchive = null; break;
     case "saison-voir": action(async () => { await ouvrirSaisonPassee(id); }, null, true); return true;
@@ -12944,6 +13018,12 @@ function htmlParrainage(){
   const jusqua = p.saisie_jusqua ? new Date(p.saisie_jusqua).toLocaleString(LOC(), {weekday:"long", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit"}) : "";
   return `<section class="bloc-profil bloc-parrainage">
     <h2>Parrainage</h2>
+    ${!p.mon_parrain && p.saisie_jusqua ? `<div class="parr-saisie">
+      <h3>Vous avez un parrain ?</h3>
+      <p class="aide">Indiquez son code jusqu’au ${esc(jusqua)}.</p>
+      <div class="ligne-pseudo"><input type="text" maxlength="20" data-prog="codeParrain" value="${esc(PROG.formParrain || "")}" placeholder="Code de parrainage" aria-label="Code de parrainage" spellcheck="false" style="text-transform:uppercase">
+        <button type="button" class="btn" data-act="parr-saisir" ${PROG.occupe ? "disabled" : ""}>Valider</button></div>
+    </div>` : ""}
     ${LANGUE==="en" ? `<p class="aide">Invite your friends: they enter your code when creating their account (or within the next 72 hours). As soon as a friend has finished <b>5 games against the computer</b> and <b>1 ranked game</b>, you receive a reward in your mailbox.</p>`
     : `<p class="aide">Invitez vos amis : ils indiquent votre code en créant leur compte (ou dans les 72 heures qui suivent). Dès qu’un ami a terminé <b>5 parties contre l’ordinateur</b> et <b>1 partie classée</b>, vous recevez une récompense dans votre boîte aux lettres.</p>`}
     <div class="parr-code">
@@ -12971,10 +13051,7 @@ function htmlParrainage(){
       ${x.valide ? `<span class="parr-ok">✓ Validé${x.cadeau ? ` · ${esc(texteCadeauParrainage(x.cadeau))}` : ""}</span>` : progres(x)}</li>`).join("")}</ul>` : `<p class="aide">Aucun ami parrainé pour l’instant.</p>`}
     ${p.mon_parrain ? `<h3>Votre parrain</h3>
       <p><b data-sans-trad>${esc(p.mon_parrain.pseudo || "?")}</b> ${p.mon_parrain.valide ? `<span class="parr-ok">✓ Conditions remplies : votre parrain a reçu sa récompense.</span>` : `· pour qu’il reçoive sa récompense : ${progres(p.mon_parrain)}`}</p>`
-      : p.saisie_jusqua ? `<h3>Vous avez un parrain ?</h3>
-      <p class="aide">Indiquez son code jusqu’au ${esc(jusqua)}.</p>
-      <div class="ligne-pseudo"><input type="text" maxlength="20" data-prog="codeParrain" value="${esc(PROG.formParrain || "")}" placeholder="Code de parrainage" aria-label="Code de parrainage" spellcheck="false" style="text-transform:uppercase">
-        <button type="button" class="btn" data-act="parr-saisir" ${PROG.occupe ? "disabled" : ""}>Valider</button></div>` : ""}
+      : ""}
   </section>`;
 }
 function pageProfil(){
@@ -12988,6 +13065,7 @@ function pageProfil(){
   const trophees = s ? htmlTropheesProfil() : "";
   return `${entete("Mon profil")}
     <div class="page-profil">
+      ${htmlParrainage()}
       <section class="bloc-profil">
         <h2>Pseudo</h2>
         <p class="aide">Votre adversaire le voit pendant les parties en ligne.</p>
@@ -13025,7 +13103,6 @@ function pageProfil(){
         <h2>Trophées</h2>
         <div class="trophees">${trophees}</div>
       </section>`}
-      ${htmlParrainage()}
       ${htmlMesAchats()}
     </div>`;
 }
@@ -13308,7 +13385,7 @@ function htmlPorte(){
     return boite(`<h3>Créez votre compte pour continuer</h3>
       <p>Le jeu demande maintenant un compte à chaque joueur. Votre progression d’invité sur ce navigateur sera conservée : collection, decks, or et encre.</p>
       ${v==="attente" ? `<p class="avertissement">Un e-mail de confirmation a été envoyé à <b>${esc(u.new_email || "")}</b>. Cliquez sur son lien pour continuer.</p>` : ""}
-      <div class="formulaire">${champ("email", "Adresse e-mail", "email", "email")}</div>
+      <div class="formulaire">${champ("email", "Adresse e-mail", "email", "email")}${v==="conversion" ? champ("parrain", "Code de parrainage (facultatif)", "text", "off", 'maxlength="20" spellcheck="false" style="text-transform:uppercase"') : ""}</div>
       <div class="actions"><button type="button" class="btn" data-act="porte-convertir" ${occ}>${v==="attente" ? "Renvoyer à cette adresse" : "Recevoir le lien de confirmation"}</button>
         <button type="button" class="btn second" data-act="porte-vue-connexion">J’ai déjà un compte</button></div>
       <p class="aide">Après avoir cliqué sur le lien reçu, vous choisirez votre mot de passe.</p>`);
@@ -13387,8 +13464,12 @@ async function actionPorteAsync(act){
         if(error) throw error;
         PROG.infoEmail = email; PROG.porteVue = "info";
       });
-    case "porte-convertir":
+    case "porte-convertir": {
       if(!emailValide(email)) return erreur("Cette adresse e-mail n’est pas valide.");
+      const parrainC = (f.parrain || "").trim().toUpperCase();
+      if(parrainC && !/^[A-Z0-9-]{4,20}$/.test(parrainC)) return erreur("Ce code de parrainage n’est pas valide.");
+      try { if(parrainC) localStorage.setItem("parrain-code", parrainC); } catch(e) {}
+    }
       return tenter(async () => {
         const { error } = await sb.auth.updateUser({email}, {emailRedirectTo:urlRetour()});
         if(error) throw error;
@@ -14974,7 +15055,8 @@ function htmlHall(){
     ${htmlBandeauDefaites()}
     ${htmlBandeauRetour()}
     ${htmlBandeauPause()}
-    <div class="hall-grille ${PROG.saison ? "avec-saison" : ""}">
+    <div class="hall-grille ${PROG.saison ? "avec-saison" : ""} ${htmlBandeauSaison() ? "avec-bandeau" : ""}">
+      ${htmlBandeauSaison()}
       <section class="hall-jouer" aria-labelledby="titre-jouer">
         <h2 id="titre-jouer">Jouer</h2>
         ${PROG.actif && PROG.enLigneNb ? `<span class="pastille-en-ligne"><i aria-hidden="true"></i>${nf(PROG.enLigneNb)} joueur${PROG.enLigneNb>1 ? "s" : ""} en ligne</span>` : ""}
@@ -14987,7 +15069,7 @@ function htmlHall(){
         </div>
       </section>
       ${htmlHallSaison()}
-      ${htmlAnnonceSaison() ? `<div class="hall-quete avec-annonce"><section class="bloc-quetes-jour" aria-label="Quêtes du jour">${htmlQuetesJour()}</section>${htmlAnnonceSaison()}</div>` : `<section class="hall-quete" aria-label="Quêtes du jour">${htmlQuetesJour()}</section>`}
+      <section class="hall-quete" aria-label="Quêtes du jour">${htmlQuetesJour()}</section>
       <nav class="hall-tuiles" aria-label="Ma collection">
         ${tuile("prog-collection", "collection", "Collection", `${possedees} / ${total} cartes`)}
         ${tuile("prog-decks", "decks", "Decks", `${PROG.decks.length} / 9 decks`)}
@@ -17403,51 +17485,92 @@ async function ouvrirSaisonPassee(id){
   PROG.saisonArchive = s; PROG.vueSaisons = false;
 }
 const saisonsPassees = () => (PROG.toutesSaisons || []).filter(x => x.passee);
-function htmlNavSaisons(){
-  if(PROG.saisonArchive && PROG.saisonArchive.a_venir && PROG.saison) return `<button type="button" class="btn-discret nav-saisons" data-act="saison-courante">${esc(T("Saison en cours"))}</button>`;
-  if(!PROG.toutesSaisons || !PROG.toutesSaisons.length) return "";
-  if(PROG.vueSaisons) return PROG.saison ? `<button type="button" class="btn-discret nav-saisons" data-act="saison-courante">${esc(T("Saison en cours"))}</button>` : "";
-  if(PROG.saisonArchive && PROG.saisonArchive.a_venir) return PROG.saison ? `<button type="button" class="btn-discret nav-saisons" data-act="saison-courante">${esc(T("Saison en cours"))}</button>` : "";
-  if(PROG.saisonArchive) return `<button type="button" class="btn-discret nav-saisons" data-act="saisons-toutes">${esc(T("Toutes les saisons"))}</button>`;
-  return saisonsPassees().length ? `<button type="button" class="btn-discret nav-saisons" data-act="saisons-toutes">${esc(T("Toutes les saisons"))}${saisonsPassees().some(x => x.a_reclamer>0) ? `<span class="point-saisons" aria-label="${esc(T("Récompenses à réclamer"))}"></span>` : ""}</button>` : "";
+
+/* ===== Saisons : bandeau de la prochaine saison et page de toutes les saisons =====
+   - Bandeau sur l’accueil, au-dessus des blocs, de la date d’annonce à l’ouverture (pendant la saison en cours).
+   - Le bloc Saison de l’accueil ouvre la page de toutes les saisons (la plus récente d’abord) ;
+     chaque bannière verticale ouvre sa saison. */
+function htmlBandeauSaison(){
+  const s = PROG.saisonProchaine;
+  if(!s || !PROG.saison || PROG.saison.a_venir) return "";
+  const conf = (CONFIG.saisons || {})[s.id] || {}, img = imageAccueilSaison(s.id);
+  const jr = Math.max(0, joursRestants(s.debut + "T00:00:00"));
+  const sym = (FACTIONS[pantheonSaison(s)] || {}).sym || "Ω";
+  const quand = jr<=1 ? T(jr===1 ? "Ouverture demain" : "Ouverture aujourd’hui") : "";
+  return `<section class="bandeau-prochaine-saison" style="--teinte:${couleurSaison(s)}" data-act="saison-prochaine" aria-labelledby="titre-bandeau-prochaine">
+    ${img ? `<img class="fond-bandeau-prochaine" src="${img}" alt="" style="${styleCadrage(conf.accueilCadrage)}">` : ""}
+    <span class="reflet-bandeau-prochaine" aria-hidden="true"></span>
+    <span class="rune-bandeau-prochaine" aria-hidden="true">${esc(sym)}</span>
+    <div class="texte-bandeau-prochaine">
+      <span class="sur-titre">${esc(T("Nouvelle saison annoncée"))}</span>
+      <h2 id="titre-bandeau-prochaine">${esc(s.nom)}</h2>
+    </div>
+    <div class="compte-bandeau-prochaine">${quand ? `<b class="seul">${esc(quand)}</b>` : `<b>${jr}</b><span>${esc(T("jours avant l’ouverture"))}</span>`}<small>${esc(dateLongue(s.debut + "T00:00:00"))}</small></div>
+    <button type="button" class="btn-bandeau-prochaine" data-act="saison-prochaine">${esc(T("Découvrir"))}</button>
+  </section>`;
 }
-const enteteSaison = () => `<header class="entete"><h1>${PROG.vueSaisons ? T("Saisons") : T("Saison")}</h1>${bourse()}<span class="nav-entete-saison">${htmlNavSaisons()}</span><button type="button" class="btn-discret" data-act="prog-accueil">${T("Retour à l’accueil")}</button></header>`;
-const dateSaisonCourte = d => new Date(d).toLocaleDateString(LOC(), {day:"numeric", month:"long", year:"numeric"});
+// Toutes les saisons, de la plus récente à la plus ancienne (la saison annoncée en tête)
+function listeSaisonsNav(){
+  const cour = PROG.saison;
+  let l = (PROG.toutesSaisons || []).slice();
+  if(cour && !cour.a_venir && !l.some(x => x.id===cour.id))
+    l.push({id:cour.id, nom:cour.nom, debut:cour.debut, fin:cour.fin, passee:false, finis:cour.finis || 0, total:(cour.travaux || []).length, a_reclamer:recompensesSaisonEnAttente()});
+  const prochaine = PROG.saisonProchaine || (cour && cour.a_venir ? cour : null);
+  if(prochaine && !l.some(x => x.id===prochaine.id))
+    l.push({id:prochaine.id, nom:prochaine.nom, debut:prochaine.debut, fin:prochaine.fin, a_venir:true, passee:false, finis:0, total:(prochaine.travaux || []).length, a_reclamer:0});
+  return l.sort((a, b) => String(a.debut) < String(b.debut) ? 1 : -1);
+}
+// Nombre de bannières visibles selon la largeur de l’écran
+const vusSaisons = () => innerWidth <= 560 ? 1 : innerWidth <= 900 ? 2 : innerWidth <= 1150 ? 3 : 4;
 function pageToutesSaisons(){
-  const l = PROG.toutesSaisons || [];
-  const n = l.length, vus = 4;
+  const l = listeSaisonsNav();
+  const n = l.length, vus = vusSaisons();
   if(!PROG.saisonsI || PROG.saisonsI > Math.max(0, n - vus)) PROG.saisonsI = 0;
   const cartes = l.map(x => {
     const conf = CONFIG.saisons && CONFIG.saisons[x.id], img = imageAccueilSaison(x.id), cadrage = conf && conf.accueilCadrage;
-    const coul = (FACTIONS[(conf && conf.pantheon) || "gre"] || {}).couleur || "#2d5fbf", M = motsSaison({id:x.id});
+    const coul = couleurSaison(x), M = motsSaison({id:x.id});
     const total = x.total || 0, pc = total ? Math.round(100*x.finis/total) : 0;
-    return `<article class="carte-saison ${x.passee ? "passee" : "en-cours"}" style="--teinte:${coul}">
+    const etat = x.a_venir ? "a-venir" : x.passee ? "passee" : "en-cours";
+    const act = x.a_venir ? "saison-prochaine" : x.passee ? "saison-voir" : "saison-courante";
+    const jr = x.a_venir ? Math.max(0, joursRestants(x.debut + "T00:00:00")) : 0;
+    return `<article class="carte-saison ${etat}" style="--teinte:${coul}" data-act="${act}" data-id="${esc(x.id)}">
       ${img ? `<img class="fond-carte-saison" src="${img}" alt="" loading="lazy" style="${styleCadrage(cadrage)}">` : `<span class="filigrane-carte-saison" aria-hidden="true">${esc((FACTIONS[(conf && conf.pantheon) || "gre"] || {}).sym || "Ω")}</span>`}
       <div class="contenu-carte-saison">
-        <span class="statut-saison">${x.passee ? esc(T("Terminée")) : esc(T("En cours"))}</span>
+        <span class="statut-saison">${esc(T(x.a_venir ? "À venir" : x.passee ? "Terminée" : "En cours"))}</span>
         <h2>${esc(x.nom)}</h2>
         <p class="dates-saison">${dateSaisonCourte(x.debut + "T00:00:00")} – ${dateSaisonCourte(dernierJourSaison(x))}</p>
-        <div class="progres-carte-saison"><span class="barre"><span style="width:${pc}%"></span></span><span>${x.finis} / ${total} ${esc(M.des)} ${esc(M.faits)}</span></div>
+        ${x.a_venir ? `<p class="ouverture-carte-saison">${jr<=1 ? esc(T(jr===1 ? "Ouverture demain" : "Ouverture aujourd’hui")) : `<b>${jr}</b> ${esc(T("jours avant l’ouverture"))}`}</p>`
+          : `<div class="progres-carte-saison"><span class="barre"><span style="width:${pc}%"></span></span><span>${x.finis} / ${total} ${esc(M.des)} ${esc(M.faits)}</span></div>`}
         ${x.a_reclamer>0 ? `<span class="pastille-recompense">${x.a_reclamer} ${esc(x.a_reclamer>1 ? T("récompenses à réclamer") : T("récompense à réclamer"))}</span>` : ""}
-        <button type="button" class="btn-saison" data-act="${x.passee ? "saison-voir" : "saison-courante"}" data-id="${esc(x.id)}">${x.passee ? esc(T("Revoir la saison")) : esc(M.continuer)}</button>
+        <button type="button" class="btn-saison" data-act="${act}" data-id="${esc(x.id)}">${x.a_venir ? esc(T("Découvrir")) : x.passee ? esc(T("Revoir la saison")) : esc(M.continuer)}</button>
       </div>
     </article>`;
   }).join("");
   return `${enteteSaison()}
     <div class="page-saison v2 page-toutes-saisons">
       <p class="regle-saison regle-toutes">${esc(T("Les saisons terminées restent ouvertes : votre progression est gardée et leurs quêtes rapportent moitié moins. Leurs cartes de saison se trouvent désormais dans les boosters."))}</p>
-      <div class="fenetre-saisons" style="--vus:${vus}">
+      <div class="fenetre-saisons ${n < vus ? "peu" : ""}" style="--vus:${vus}">
         ${n > vus ? `<button type="button" class="fleche-travaux gauche" data-glisse-saisons="-1" aria-label="${esc(T("Précédent"))}" ${PROG.saisonsI<=0 ? "disabled" : ""}>${svgFleche()}</button>` : ""}
         <section class="liste-saisons" style="--i:${PROG.saisonsI}" aria-label="${esc(T("Toutes les saisons"))}">${cartes || `<p class="aide">${esc(T("Aucune saison pour le moment."))}</p>`}</section>
         ${n > vus ? `<button type="button" class="fleche-travaux droite" data-glisse-saisons="1" aria-label="${esc(T("Suivant"))}" ${PROG.saisonsI>=n - vus ? "disabled" : ""}>${svgFleche()}</button>` : ""}
       </div>
     </div>`;
 }
+// En-tête d’une saison : toujours un retour vers toutes les saisons
+function htmlNavSaisons(){
+  if(PROG.vueSaisons) return "";
+  const point = saisonsPassees().some(x => x.a_reclamer>0) ? `<span class="point-saisons" aria-label="${esc(T("Récompenses à réclamer"))}"></span>` : "";
+  return `<button type="button" class="btn-discret nav-saisons" data-act="saisons-toutes">${esc(T("Toutes les saisons"))}${point}</button>`;
+}
+
+const enteteSaison = () => `<header class="entete"><h1>${PROG.vueSaisons ? T("Saisons") : T("Saison")}</h1>${bourse()}<span class="nav-entete-saison">${htmlNavSaisons()}</span><button type="button" class="btn-discret" data-act="prog-accueil">${T("Retour à l’accueil")}</button></header>`;
+const dateSaisonCourte = d => new Date(d).toLocaleDateString(LOC(), {day:"numeric", month:"long", year:"numeric"});
+
 document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest("[data-glisse-saisons]");
-  if(!b || !PROG.toutesSaisons) return;
+  if(!b) return;
   e.preventDefault();
-  const n = PROG.toutesSaisons.length, vus = 4;
+  const n = listeSaisonsNav().length, vus = vusSaisons();
   PROG.saisonsI = Math.min(Math.max(0, n - vus), Math.max(0, (PROG.saisonsI || 0) + Number(b.dataset.glisseSaisons)));
   renderProg();
 });
@@ -17535,7 +17658,7 @@ function htmlHallSaison(){
   const total = (s.travaux || []).length || 12, attente = recompensesSaisonEnAttente(), M = motsSaison(s);
   const jrOuv = s.a_venir ? joursRestants(s.debut + "T00:00:00") : 0, jrFin = joursRestants(s.fin);
   const sym = (FACTIONS[pantheonSaison(s)] || {}).sym || "Ω";
-  return `<section class="hall-saison" style="--teinte:${couleurSaison(s)}" aria-labelledby="titre-hall-saison">
+  return `<section class="hall-saison" data-act="prog-saison" style="--teinte:${couleurSaison(s)}" aria-labelledby="titre-hall-saison">
     ${img ? `<img class="fond-hall-saison" src="${img}" alt="" style="${styleCadrage(cadrageAccueil)}"><span class="teinte-hall" aria-hidden="true"></span>` : `<span class="filigrane-hall" aria-hidden="true">${esc(sym)}</span>`}
     <div class="contenu-hall-saison">
       <span class="sur-titre">${s.a_venir ? "Prochaine saison" : "Saison en cours"}</span>
