@@ -3804,6 +3804,8 @@ body.compact .page-toutes-saisons .regle-toutes{display:none}
 .parr-saisie{margin:4px 0 14px;padding:12px 14px;border-radius:10px;border:2px solid #c99542;background:linear-gradient(180deg, rgba(240,207,127,.18), rgba(240,207,127,.06))}
 .parr-saisie h3{margin:0 0 4px}
 .parr-saisie .aide{margin:0 0 8px}
+.page-saison.v2 .colonne-travail .fond-travail{top:calc(var(--haut-entete, 0px) - 28px);height:calc(100% - var(--haut-entete, 0px) + 28px);
+  -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 72px);mask-image:linear-gradient(180deg, transparent 0, #000 72px)}
 </style>
 </head>
 <body>
@@ -17671,6 +17673,16 @@ function htmlHallSaison(){
   </section>`;
 }
 
+
+/* ----- Colonnes des travaux : l’illustration commence sous le numéro et le nom du travail ----- */
+function placerIllustrationsTravaux(){
+  // même hauteur pour toutes les colonnes (celle du nom le plus long), pour que les illustrations restent alignées
+  const cols = [...document.querySelectorAll(".page-saison.v2 .colonne-travail")];
+  const haut = Math.max(0, ...cols.map(c => { const t = c.querySelector(":scope > header"); return t ? t.offsetTop + t.offsetHeight : 0; }));
+  cols.forEach(c => c.style.setProperty("--haut-entete", haut + "px"));
+}
+new MutationObserver(() => { if(ui.ecran==="saison") placerIllustrationsTravaux(); }).observe(document.body, {childList:true, subtree:true});
+addEventListener("resize", () => { if(ui.ecran==="saison") placerIllustrationsTravaux(); });
 /* ----- Recadrage des illustrations de la saison (colonnes des travaux, bloc de l’accueil) ----- */
 const cadrageVide = {posX:50, posY:40, zoom:1};
 function styleCadrage(c){

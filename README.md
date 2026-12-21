@@ -732,3 +732,8 @@ Script : `supabase-saison2.sql` (après supabase-saison-travaux-enchaines.sql et
 - Le bloc Parrainage est en tête de la page Profil.
 - Tant que le joueur peut encore indiquer un parrain (72 h après la création du compte), l'encadré « Vous avez un parrain ? » est en haut du bloc, mis en valeur.
 - Le champ « Code de parrainage (facultatif) » existe aussi quand un invité crée son compte ; le code est envoyé au serveur à l'entrée dans le jeu, comme à l'inscription (règle des 72 h inchangée).
+
+## Saison : les illustrations des travaux sous leur nom
+
+- Dans une saison, l'illustration de chaque colonne commence juste sous le numéro et le nom du travail (même hauteur pour toutes les colonnes), avec un fondu : les visages en haut des images ne sont plus cachés. Le recadrage de l'admin (zoom, position) s'applique toujours.
+
