@@ -1,3 +1,7 @@
+## 23/12 — Niveau de l’ordinateur dans la recherche d’adversaire
+- Fenêtre « Recherche d’un adversaire » : ajout du choix Facile / Intermédiaire / Expert. Le niveau choisi est mémorisé et utilisé par « Jouer contre l’ordinateur ».
+- Rien d’autre ne change. Pas de SQL, pas de config.json.
+
 # Jeu de cartes mythologique (prototype)
 
 Jeu de cartes jouable dans le navigateur, mélange de Hearthstone et de Hero Realms :

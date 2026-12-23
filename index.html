@@ -3809,6 +3809,10 @@ body.compact .page-toutes-saisons .regle-toutes{display:none}
 @media (max-width:900px){ .colonne-travail{height:auto;min-height:420px} }
 body.compact .colonne-travail{height:auto;min-height:300px}
 .fx-vol-recyclage{position:fixed;z-index:9989;pointer-events:none;margin:0;transform-origin:50% 50%;filter:drop-shadow(0 14px 26px rgba(0,0,0,.55))}
+.choix-niveau-compact{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;border:0;padding:0;margin:14px 0 0}
+.choix-niveau-compact legend{float:left;margin-right:6px;padding:0;font-size:14px;color:var(--ink-2)}
+.choix-niveau-compact .option-niveau{flex-direction:row;padding:6px 14px;border-radius:999px}
+.choix-niveau-compact .option-niveau b{font-size:14px}
 </style>
 </head>
 <body>
@@ -16527,6 +16531,12 @@ const niveauIA = () => {
   return NIVEAUX_IA[v] ? v : "facile";
 };
 const niveauIAPartie = () => (S && NIVEAUX_IA[S.niveauIA]) ? S.niveauIA : null;
+// Version compacte (une ligne de trois boutons), pour la fenêtre de recherche d’un adversaire
+function htmlChoixNiveauCompact(){
+  const n = niveauIA();
+  return `<fieldset class="choix-niveau-compact"><legend>Niveau de l’ordinateur</legend>${Object.entries(NIVEAUX_IA).map(([k, v]) =>
+    `<label class="option-niveau ${n===k ? "choisi" : ""}"><input type="radio" name="niveau-ia" value="${k}" ${n===k ? "checked" : ""}><b>${v.nom}</b></label>`).join("")}</fieldset>`;
+}
 function htmlChoixNiveau(){
   const n = niveauIA();
   const o = (k, t, d) => `<label class="option-niveau ${n===k ? "choisi" : ""}"><input type="radio" name="niveau-ia" value="${k}" ${n===k ? "checked" : ""}><b>${t}</b><span>${d}</span></label>`;
@@ -17031,6 +17041,7 @@ function htmlFileClassee(){
     ${dj ? `<p class="rappel-deck">Avec : <b>${esc(dj.nom)}</b> ${pastillesDeck(dj)}</p>` : ""}
     ${ordiEnAvant ? `<div class="encart-ordi"><p>Personne pour l’instant. Jouez contre l’ordinateur en attendant : si un joueur vous cherche, vous serez prévenu et pourrez mettre votre partie en pause.</p>
       <button type="button" class="btn" data-act="en-file-ordi">Jouer contre l’ordinateur</button></div>` : ""}
+    ${htmlChoixNiveauCompact()}
     <div class="actions">${ordiEnAvant ? "" : `<button type="button" class="btn-discret" data-act="en-file-ordi">Jouer contre l’ordinateur</button>`}
       <button type="button" class="btn second" data-act="en-file-annuler">Annuler</button></div></div>`;
 }
