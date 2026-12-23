@@ -3808,6 +3808,7 @@ body.compact .page-toutes-saisons .regle-toutes{display:none}
   -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 72px);mask-image:linear-gradient(180deg, transparent 0, #000 72px)}
 @media (max-width:900px){ .colonne-travail{height:auto;min-height:420px} }
 body.compact .colonne-travail{height:auto;min-height:300px}
+.fx-vol-recyclage{position:fixed;z-index:9989;pointer-events:none;margin:0;transform-origin:50% 50%;filter:drop-shadow(0 14px 26px rgba(0,0,0,.55))}
 </style>
 </head>
 <body>
@@ -20581,41 +20582,62 @@ function recyclerAvecForge(id){
   const z = document.querySelector("#couche .zoom .carte-ouverte");
   if(z) dissoudreCarte(z, {duree:1500});
 }
-// Tout recycler : les cartes se dissolvent l’une après l’autre, à 0,5 s d’écart
+// Tout recycler : chaque carte en trop (visible ou non dans la collection) vole jusqu’au milieu de l’écran,
+// puis se dissout ; l’encre part vers la bourse. Une carte toutes les 0,5 s (plus vite s’il y en a beaucoup).
 async function cascadeRecyclage(){
   // Ce qu’il y a à recycler est relevé tout de suite, avant toute réponse du serveur
   const prix = (PROG.eco && PROG.eco.encre_recyclage) || {commune:5, rare:20, epique:100, legendaire:400};
-  const surplus = new Map();
+  const surplus = [];
   for(const [id, nb] of Object.entries(PROG.collection || {})){
     const d = CARTES[id], trop = nb - maxCopies(id);
     if(!d || d.promo || trop<=0 || !estCollectionnable(d)) continue;
-    surplus.set(id, {gain:trop * (prix[d.rarete || "commune"] || 0), max:maxCopies(id)});
+    surplus.push({id, gain:trop * (prix[d.rarete || "commune"] || 0), max:maxCopies(id)});
   }
   { const b = document.querySelector(".bourse .res.encre b"); FXC.encreAff = b ? Number(String(b.textContent).replace(/\D/g, "")) || 0 : 0; }
-  const grilles = document.querySelectorAll("#app .grille"), g = grilles[grilles.length - 1];
-  if(g){
-    const top = g.getBoundingClientRect().top;
-    if(top > innerHeight * 0.45 || top < -innerHeight * 0.5){ window.scrollTo({top:Math.max(0, scrollY + top - 90), behavior:"smooth"}); await new Promise(ok => setTimeout(ok, 650)); }
-  }
-  const cibles = [];
-  document.querySelectorAll("#app .grille .col-item > .carte[data-id]").forEach(c => {
-    const s = surplus.get(c.dataset.id); if(!s) return;
-    const r = c.getBoundingClientRect(); if(r.bottom < 0 || r.top > innerHeight || !r.width) return;
-    cibles.push({c, id:c.dataset.id, gain:s.gain, max:s.max});
+  if(!surplus.length) return 0;
+  // Taille d’une carte de la collection (pour les cartes qui ne sont pas affichées)
+  const modele = document.querySelector("#app .grille .col-item > .carte[data-id]");
+  const W = modele ? modele.getBoundingClientRect().width : 170;
+  // Ordre : celles qu’on voit d’abord, puis celles au-dessus et au-dessous de l’écran
+  const dansGrille = id => document.querySelector(`#app .grille .col-item > .carte[data-id="${CSS.escape(id)}"]`);
+  surplus.forEach(x => { const el = dansGrille(x.id), r = el && el.getBoundingClientRect(); x.dist = r && r.width ? (r.bottom < 0 ? -r.bottom : r.top > innerHeight ? r.top - innerHeight : -1) : 1e6; });
+  surplus.sort((a, b) => a.dist - b.dist);
+  const ecart = surplus.length<=12 ? 500 : Math.max(110, Math.round(6000 / surplus.length));
+  const voler = x => new Promise(fini => {
+    const el = dansGrille(x.id);
+    let r = el && el.getBoundingClientRect();
+    // Carte absente de la grille (filtre, autre page) : elle arrive du bas de l’écran
+    if(!r || !r.width) r = {left:innerWidth/2 - W/2, top:innerHeight + 30, width:W, height:W*1.4};
+    let source = el;
+    if(!source){ const t = document.createElement("div"); t.innerHTML = htmlCarte({id:x.id}); source = t.firstElementChild; }
+    const vol = document.createElement("div");
+    vol.className = "fx-vol-recyclage"; vol.setAttribute("aria-hidden", "true");
+    vol.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+    const copie = source.cloneNode(true);
+    copie.classList.remove("incline"); copie.removeAttribute("data-act");
+    copie.style.cssText += `;--w:${r.width}px;width:${r.width}px;height:${r.height}px;margin:0;transform:none;animation:none`;
+    vol.appendChild(copie); document.body.appendChild(vol);
+    // Le badge de la collection passe tout de suite au maximum utile
+    if(el && el.parentElement){ const badge = el.parentElement.querySelector(".badge-nb"); if(badge) badge.textContent = "×" + x.max; el.parentElement.dataset.nb = String(Math.min(3, x.max)); }
+    const echelle = Math.min(1.5, (innerHeight*0.42) / r.height), dx = innerWidth/2 - (r.left + r.width/2) + (Math.random() - .5)*30, dy = innerHeight/2 - (r.top + r.height/2) + (Math.random() - .5)*20;
+    const tourne = (Math.random() - .5) * 10;
+    const duree = 620 * Math.max(.7, Math.min(1.3, (FX_LENT || 2) / 2));
+    vol.animate([{transform:"translate(0,0) scale(1) rotate(0deg)", opacity:1},
+                 {transform:`translate(${dx}px, ${dy}px) scale(${echelle}) rotate(${tourne}deg)`, opacity:1}],
+                {duration:duree, easing:"cubic-bezier(.25,.8,.3,1)", fill:"forwards"}).finished.then(async () => {
+      // Au milieu de l’écran : la dissolution remplace la carte qui vole
+      const p = dissoudreCarte(copie, {duree:1300});
+      vol.remove();
+      setTimeout(() => {
+        volerJetons.gains = null;
+        volerJetons({x:innerWidth/2, y:innerHeight/2}, ".bourse .res.encre", "goutte", Math.max(3, Math.min(8, 2 + Math.round(x.gain/40))));
+        setTimeout(() => ajouterEncreAffichee(x.gain), 560 * (FX_LENT || 1));
+      }, 380);
+      if(p) await p;
+      fini(x.gain);
+    }, () => { vol.remove(); fini(x.gain); });
   });
-  const fins = cibles.map((x, i) => new Promise(ok => setTimeout(async () => {
-    const el = document.querySelector(`#app .grille .col-item > .carte[data-id="${CSS.escape(x.id)}"]`) || x.c;
-    const p = dissoudreCarte(el, {duree:1300});
-    const badge = el.parentElement && el.parentElement.querySelector(".badge-nb");
-    setTimeout(() => { if(badge) badge.textContent = "×" + x.max; if(el.parentElement) el.parentElement.dataset.nb = String(Math.min(3, x.max)); }, 450);
-    const r = el.getBoundingClientRect();
-    setTimeout(() => {
-      volerJetons.gains = null;
-      volerJetons({x:r.left + r.width/2, y:r.top + r.height/2}, ".bourse .res.encre", "goutte", Math.max(3, Math.min(8, 2 + Math.round(x.gain/40))));
-      setTimeout(() => ajouterEncreAffichee(x.gain), 560 * (FX_LENT || 1));
-    }, 380);
-    await p; ok(x.gain);
-  }, i*500)));
+  const fins = surplus.map((x, i) => new Promise(ok => setTimeout(() => voler(x).then(ok), i*ecart)));
   const vus = (await Promise.all(fins)).reduce((a, b) => a + b, 0);
   await new Promise(ok => setTimeout(ok, 700 * (FX_LENT || 1)));
   return vus;

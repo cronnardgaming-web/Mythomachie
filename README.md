@@ -750,3 +750,7 @@ Script : `supabase-saison2.sql` (après supabase-saison-travaux-enchaines.sql et
 - Côté serveur : `supabase-quetes-mondes.sql` (à exécuter après `supabase-saison2.sql`).
 - Sur téléphone et petit écran, la colonne d'un monde ouvert s'agrandit pour montrer toutes ses quêtes.
 
+## Collection : animation « Tout recycler »
+
+- Chaque carte en trop vole jusqu'au milieu de l'écran puis se dissout, l'encre partant vers la bourse ; cela vaut aussi pour les cartes hors de l'écran ou cachées par un filtre (elles arrivent du bas). Une carte toutes les 0,5 s, plus vite quand il y en a beaucoup (6 s au maximum).
+
