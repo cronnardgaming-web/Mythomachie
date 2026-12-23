@@ -15218,13 +15218,15 @@ function htmlApparencePaquets(){
   const lignes = [["", "Paquet classique"], ...Object.entries(FACTIONS).map(([k, f]) => [k, `Paquet ${f.m}`]), ...boostersSpeciaux().map(([bid, b]) => ["b:" + bid, b.nom || "Booster spécial"])];
   const cartes = Object.keys(CARTES).filter(k => estCollectionnableAdmin(CARTES[k]) && CARTES[k].image)
     .sort((a, b) => (["legendaire","epique","rare","commune"].indexOf(CARTES[a].rarete || "commune") - ["legendaire","epique","rare","commune"].indexOf(CARTES[b].rarete || "commune")) || CARTES[a].nom.localeCompare(CARTES[b].nom, "fr"));
+  const variantesPaquet = Object.entries(CONFIG.variantes || {}).filter(([, v]) => v && v.image && CARTES[v.carte])
+    .sort((x, y) => CARTES[x[1].carte].nom.localeCompare(CARTES[y[1].carte].nom, "fr"));
   return `<h3>Apparence des paquets</h3>
-    <p class="aide">Choisissez la carte dont l’illustration orne chaque sachet (une créature légendaire, par exemple), puis cadrez-la en la faisant glisser. Elle apparaît en légère transparence sur la couleur du panthéon ; le paquet classique reste dans un ton neutre.</p>
+    <p class="aide">Choisissez la carte (ou l’illustration alternative) dont l’illustration orne chaque sachet (une créature légendaire, par exemple), puis cadrez-la en la faisant glisser. Elle apparaît en légère transparence sur la couleur du panthéon ; le paquet classique reste dans un ton neutre.</p>
     <div class="apparences-paquets">${lignes.map(([id, nom]) => { const cle = cleApparence(id), a = (CONFIG.apparencePaquets || {})[cle] || {}, ap = apparencePaquet(id);
       return `<div class="apparence-paquet">
         <div class="apercu-booster">${htmlBooster(id)}</div>
         <div class="reglages-apparence"><b>${esc(nom)}</b>
-          <label class="champ"><span>Illustration</span><select data-apparence-carte="${esc(cle)}"><option value="">Aucune (symbole)</option>${cartes.map(k => `<option value="${k}" ${a.carte===k ? "selected" : ""}>${esc(CARTES[k].nom)} (${esc(NOMS_RARETE[CARTES[k].rarete || "commune"] || "")}, ${esc((FACTIONS[CARTES[k].faction] || {}).nom || "neutre")})</option>`).join("")}</select></label>
+          <label class="champ"><span>Illustration</span><select data-apparence-carte="${esc(cle)}"><option value="">Aucune (symbole)</option><optgroup label="Cartes">${cartes.map(k => `<option value="${k}" ${!a.variante && a.carte===k ? "selected" : ""}>${esc(CARTES[k].nom)} (${esc(NOMS_RARETE[CARTES[k].rarete || "commune"] || "")}, ${esc((FACTIONS[CARTES[k].faction] || {}).nom || "neutre")})</option>`).join("")}</optgroup>${variantesPaquet.length ? `<optgroup label="Illustrations alternatives">${variantesPaquet.map(([vid, v]) => `<option value="v:${esc(vid)}" ${a.variante===vid ? "selected" : ""}>${esc(CARTES[v.carte].nom)}, ${esc(v.nom || v.edition || "variante")}</option>`).join("")}</optgroup>` : ""}</select></label>
           ${ap.image ? htmlCadreur(`paquet:${cle}`, ap.image, a.cadrage, 120, 150, `l’illustration du ${nom}`) : ""}
         </div></div>`; }).join("")}</div>
     <p class="aide">Après vos changements, exportez config.json.</p>`;
@@ -15232,7 +15234,9 @@ function htmlApparencePaquets(){
 document.addEventListener("change", e => {
   const cle = e.target.dataset && e.target.dataset.apparenceCarte; if(cle===undefined) return;
   if(!CONFIG.apparencePaquets) CONFIG.apparencePaquets = {};
-  if(e.target.value) CONFIG.apparencePaquets[cle] = {carte:e.target.value, cadrage:{posX:50, posY:30, zoom:1}}; else delete CONFIG.apparencePaquets[cle];
+  const val = e.target.value;
+  if(val.startsWith("v:")){ const vid = val.slice(2), v = (CONFIG.variantes || {})[vid]; CONFIG.apparencePaquets[cle] = {carte:v ? v.carte : "", variante:vid, cadrage:{posX:50, posY:30, zoom:1}}; }
+  else if(val) CONFIG.apparencePaquets[cle] = {carte:val, cadrage:{posX:50, posY:30, zoom:1}}; else delete CONFIG.apparencePaquets[cle];
   sauver(); renderAdmin();
 });
 function admBoosters(){
@@ -19158,6 +19162,8 @@ function actionCadeauxAuto(act, id){
 const cleApparence = id => !id ? "classique" : String(id);
 function apparencePaquet(id){
   const a = (CONFIG.apparencePaquets || {})[cleApparence(id)] || {};
+  const v = a.variante && (CONFIG.variantes || {})[a.variante];
+  if(v && v.image) return {carte:v.carte || null, variante:a.variante, image:v.image, cadrage:a.cadrage || null};
   const carte = a.carte && CARTES[a.carte] ? a.carte : null;
   return {carte, image:carte ? CARTES[carte].image || "" : "", cadrage:a.cadrage || null};
 }

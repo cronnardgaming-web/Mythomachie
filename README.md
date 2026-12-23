@@ -1,3 +1,11 @@
+## 24/12 — Illustration alternative sur un booster
+- Admin › Boosters › Apparence des paquets : la liste « Illustration » propose, sous les cartes, un groupe « Illustrations alternatives ». Le sachet prend alors l’illustration de la variante (cadrage et zoom comme avant).
+- Seules les variantes qui ont une image apparaissent. Si la variante est supprimée plus tard, le sachet reprend l’illustration normale de sa carte.
+- Pas de SQL. Après le réglage : exporter config.json.
+
+## 23/12 — Vérification avant la Saison 2
+- `supabase-verif-saison2.sql` : contrôle en lecture seule du serveur (15 points). Chaque ligne doit afficher OK ; sinon la colonne « a_faire » indique quoi lancer.
+
 ## 23/12 — Niveau de l’ordinateur dans la recherche d’adversaire
 - Fenêtre « Recherche d’un adversaire » : ajout du choix Facile / Intermédiaire / Expert. Le niveau choisi est mémorisé et utilisé par « Jouer contre l’ordinateur ».
 - Rien d’autre ne change. Pas de SQL, pas de config.json.
