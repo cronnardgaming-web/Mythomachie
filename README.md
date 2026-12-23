@@ -737,3 +737,16 @@ Script : `supabase-saison2.sql` (après supabase-saison-travaux-enchaines.sql et
 
 - Dans une saison, l'illustration de chaque colonne commence juste sous le numéro et le nom du travail (même hauteur pour toutes les colonnes), avec un fondu : les visages en haut des images ne sont plus cachés. Le recadrage de l'admin (zoom, position) s'applique toujours.
 
+## Ordinateur : trois niveaux (Facile, Intermédiaire, Expert)
+
+- Facile : deck de 30 cartes au hasard ; joue toutes ses cartes, achète la carte la plus chère (équipements d'abord, puis créatures, puis sorts), choisit ses cibles au hasard.
+- Intermédiaire (Dévotion 1) : un panthéon tiré au hasard, 16 cartes de ce panthéon et 14 des autres ; décisions de l'Expert 70 % du temps, sinon celles du Facile.
+- Expert (Dévotion 2) : 30 cartes d'un panthéon tiré au hasard ; meilleurs coups 99 % du temps : achats au meilleur budget (son panthéon, combos), pioche et or joués en premier, équipements sur la créature qui va attaquer, pouvoir de la divinité au bon moment (soin et renfort égyptiens après avoir posé ses créatures, pioche et or au début du tour, puissance au moment de combattre), bannissement dans la défausse avant la main, sacrifices utiles, Amulette sacrifiée seulement pour gagner.
+- L'ancien réglage « Normal » devient « Facile ». Le 2 contre 2, le tutoriel et l'Odyssée ne changent pas.
+
+## Saison 2 : une quête de combat dans chaque monde
+
+- Chaque monde de « L'Exploration des Neuf Mondes » a une 4e quête : gagner contre l'ordinateur avec la règle spéciale de ce monde (bouton « Combattre » sur la quête). Récompense : 30 or. Midgard à Muspelheim : 1 victoire ; Helheim et Asgard : 2 victoires.
+- Côté serveur : `supabase-quetes-mondes.sql` (à exécuter après `supabase-saison2.sql`).
+- Sur téléphone et petit écran, la colonne d'un monde ouvert s'agrandit pour montrer toutes ses quêtes.
+

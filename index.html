@@ -3806,6 +3806,8 @@ body.compact .page-toutes-saisons .regle-toutes{display:none}
 .parr-saisie .aide{margin:0 0 8px}
 .page-saison.v2 .colonne-travail .fond-travail{top:calc(var(--haut-entete, 0px) - 28px);height:calc(100% - var(--haut-entete, 0px) + 28px);
   -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 72px);mask-image:linear-gradient(180deg, transparent 0, #000 72px)}
+@media (max-width:900px){ .colonne-travail{height:auto;min-height:420px} }
+body.compact .colonne-travail{height:auto;min-height:300px}
 </style>
 </head>
 <body>
@@ -3938,7 +3940,11 @@ ajouterNoms("en", {
   "Abondance":"Abundance", "Fureur du tonnerre":"Thunder Fury", "Lance Gungnir":"Spear Gungnir", "Colère du géant":"Giant's Wrath",
   "Raz-de-marée":"Tidal Wave", "Foudre de l’Olympe":"Lightning of Olympus", "Abîme originel":"Primordial Abyss",
   "Provocation":"Taunt", "Rapidité":"Haste", "Résistance":"Shield", "Ethéré":"Ethereal", "Conjuration":"Conjuration", "Echo":"Echo", "Allié":"Ally", "Sacrifice":"Sacrifice",
-  "Joueur 1":"Player 1", "Joueur 2":"Player 2", "Ordinateur":"Computer", "Ordinateur (Expert)":"Computer (Expert)", "Votre allié":"Your ally",
+  "Joueur 1":"Player 1", "Joueur 2":"Player 2", "Ordinateur":"Computer", "Ordinateur (Expert)":"Computer (Expert)", "Ordinateur (Intermédiaire)":"Computer (Intermediate)", "Ordinateur · Intermédiaire":"Computer · Intermediate", "Ordinateur · Facile":"Computer · Easy",
+  "Facile":"Easy", "Intermédiaire":"Intermediate", "Deck au hasard, choix approximatifs : idéal pour découvrir le jeu.":"Random deck, rough choices: ideal to learn the game.",
+  "Un panthéon dominant (Dévotion 1), des choix sensés la plupart du temps.":"One main pantheon (Devotion 1), sensible choices most of the time.",
+  "Un seul panthéon (Dévotion 2), achats, combos et attaques calculés.":"A single pantheon (Devotion 2), calculated purchases, combos and attacks.",
+  "Le deck de l’ordinateur dépend de son niveau.":"The computer’s deck depends on its level.", "Votre allié":"Your ally",
   "Adversaire 1":"Opponent 1", "Adversaire 2":"Opponent 2", "Adversaire 1 (Expert)":"Opponent 1 (Expert)", "Adversaire 2 (Expert)":"Opponent 2 (Expert)",
   "Joueur A1":"Player A1", "Joueur A2":"Player A2", "Joueur B1":"Player B1", "Joueur B2":"Player B2", "Équipe A":"Team A", "Équipe B":"Team B",
   "Vous":"You", "Ordinateur 1":"Computer 1", "Ordinateur 2":"Computer 2", "Ordinateur 3":"Computer 3", "Ordinateur 4":"Computer 4",
@@ -5459,6 +5465,7 @@ function nouvellePartie(mode, decks, variantesJeu, opts = {}){
   S.joueurs.forEach(logDevotion);
   if(mode==="ia") S.niveauIA = niveauIA();
   if(S.niveauIA==="expert") S.joueurs[1].nom = "Ordinateur (Expert)";
+  else if(S.niveauIA==="intermediaire") S.joueurs[1].nom = "Ordinateur (Intermédiaire)";
   log(`${S.joueurs[S.courant].nom} commence.`);
   if(S.monde){ log(`Monde ${MONDES[S.monde].de} : ${MONDES[S.monde].regle}. ${MONDES[S.monde].texte(REGLES_BASE || REGLES)}`); debutTourMonde(S.joueurs[S.courant]); }
   // Bruitages : préchargés au début de la partie, puis le son d’ouverture (sans retarder la distribution)
@@ -8678,10 +8685,10 @@ async function tourIAInterne(partie){
   ui.aiEnCours = true; render();
   await pauseIA(700);
   const i = S.courant, j = S.joueurs[i];
-  if(S.niveauIA==="expert"){
+  if(NIVEAUX_IA[S.niveauIA]){
     let garde = 80;
     while(S.vainqueur===null && garde-->0){
-      const a = prochaineActionExpert(i);
+      const a = prochaineActionIA(i, S.niveauIA);
       if(a.type==="fin" || !executerActionExpert(i, a)) break;
       render(); await pauseIA(a.type==="acheter" || a.type==="jouer" ? 420 : 520);
     }
@@ -11177,7 +11184,7 @@ document.addEventListener("click", e => {
   if(act==="rejouer"){
     const mode = S.mode, rl = S.relance;
     // Votre deck est repris ; l’ordinateur tire un nouveau deck au hasard
-    if(rl) nouvellePartie(mode, [rl.decks[0], mode==="ia" ? deckConstruit() : rl.decks[1]], rl.variantesJeu, rl.opts);
+    if(rl) nouvellePartie(mode, [rl.decks[0], mode==="ia" ? deckIA() : rl.decks[1]], rl.variantesJeu, rl.opts);
     else nouvellePartie(mode);
     Object.assign(ui, {attaquant:null, armeEnAttente:null, choixPierre:null, aiEnCours:false, couvert: mode==="duo"});
     return apresAction();
@@ -11807,7 +11814,7 @@ function htmlChoixDeck(){
     ${c.monde ? htmlEncartMonde(c.monde) : ""}
     <p>Les deux decks sont mélangés pour former le marché commun de la partie.</p>
     <label class="champ"><span>${c.mode==="duo" ? "Joueur 1" : "Votre deck"}</span>${selectDeck("d1", c.d1)}</label>
-    ${c.mode==="duo" ? `<label class="champ" style="margin-top:10px"><span>Joueur 2</span>${selectDeck("d2", c.d2)}</label>` : `<p class="aide">L’ordinateur joue avec un deck tiré au hasard dans toutes les cartes.</p>`}
+    ${c.mode==="duo" ? `<label class="champ" style="margin-top:10px"><span>Joueur 2</span>${selectDeck("d2", c.d2)}</label>` : `<p class="aide">Le deck de l’ordinateur dépend de son niveau.</p>`}
     ${c.mode==="ia" ? htmlChoixNiveau() : ""}
     <div class="actions" style="margin-top:16px"><button type="button" class="btn" data-act="choix-lancer">Lancer la partie</button><button type="button" class="btn second" data-act="choix-retour">Retour</button></div></div>`;
 }
@@ -11816,7 +11823,7 @@ function lancerAvecDecks(){
   if(!d1) return;
   if(c.mode==="2v2") return lancer2v2(d1.cartes, PROG.prep2v2);
   if(c.mode==="ia") choisirDeckJouer(d1.id);
-  nouvellePartie(c.mode, [d1.cartes, c.mode==="duo" && d2 ? d2.cartes : deckConstruit()], [prefVariantes(), c.mode==="duo" ? prefVariantes() : null], c.mode==="ia" && MONDES[c.monde] ? {monde:c.monde} : {});
+  nouvellePartie(c.mode, [d1.cartes, c.mode==="duo" && d2 ? d2.cartes : c.mode==="ia" ? deckIA() : deckConstruit()], [prefVariantes(), c.mode==="duo" ? prefVariantes() : null], c.mode==="ia" && MONDES[c.monde] ? {monde:c.monde} : {});
   PROG.choixDeck = null; PROG.bienvenue = false;
   Object.assign(ui, {ecran:"jeu", attaquant:null, armeEnAttente:null, choixPierre:null, aiEnCours:false, couvert:c.mode==="duo"});
   apresAction();
@@ -13672,7 +13679,7 @@ function lancerTuto(){
   preparerTuto();
   const c = TUTO.c;
   nouvellePartie("ia");
-  S.niveauIA = "normal"; S.joueurs[1].nom = S.joueurs[1].nom.replace(" (Expert)", "");
+  S.niveauIA = "normal"; S.joueurs[1].nom = S.joueurs[1].nom.replace(/ \((Expert|Intermédiaire)\)$/, "");
   S.tuto = true; S.courant = 0; S.tour = 1;
   const j = S.joueurs[0], o = S.joueurs[1];
   j.nom = "Joueur 1"; j.heros = "egy"; o.heros = "nor"; j.morts = 0; o.morts = 0;
@@ -16485,19 +16492,6 @@ function recompensesSaisonEnAttente(){
    ORDINATEUR EXPERT : choisit la meilleure action suivante
    (le même cerveau sert en partie et en simulation)
    ============================================================ */
-const niveauIA = () => { try { return localStorage.getItem("niveau-ia")==="expert" ? "expert" : "normal"; } catch(e) { return "normal"; } };
-function htmlChoixNiveau(){
-  const n = niveauIA();
-  return `<fieldset class="choix-niveau"><legend>Niveau de l’ordinateur</legend>
-    <label class="option-niveau ${n==="normal" ? "choisi" : ""}"><input type="radio" name="niveau-ia" value="normal" ${n==="normal" ? "checked" : ""}><b>Normal</b><span>Idéal pour découvrir le jeu.</span></label>
-    <label class="option-niveau ${n==="expert" ? "choisi" : ""}"><input type="radio" name="niveau-ia" value="expert" ${n==="expert" ? "checked" : ""}><b>Expert</b><span>Achats réfléchis, échanges rentables, attaques calculées.</span></label>
-  </fieldset>`;
-}
-document.addEventListener("change", e => {
-  if(e.target.name!=="niveau-ia") return;
-  try { localStorage.setItem("niveau-ia", e.target.value); } catch(err) {}
-  document.querySelectorAll(".option-niveau").forEach(l => l.classList.toggle("choisi", l.querySelector("input").checked));
-});
 const valeurCrea = c => atkTotal(c)*1.5 + vieRestante(c) + (def(c).prix || 0)*0.5 + (aMot(c, "provocation") ? 1 : 0);
 function scoreAchat(d, j){
   if(!d) return -1;
@@ -16509,28 +16503,213 @@ function scoreAchat(d, j){
   if((d.prix || 0)<=1) s -= 0.8;                                         // une petite carte dilue le deck
   return s;
 }
-function prochaineActionExpert(i){
-  const j = S.joueurs[i], opp = adversaire(i);
-  if(choixEnAttente()) return {type:"bannir"};
-  if(pouvoirPret(j)) return {type:"pouvoir"};
-  // 1. Jouer ses cartes : créatures, puis sorts, puis équipements
-  const main = [...j.main].map(c => [c, def(c)]);
-  const crea = main.filter(([, d]) => d.type==="creature").sort((a, b) => (b[1].prix || 0) - (a[1].prix || 0));
-  if(crea.length && j.plateau.length<REGLES.plateauMax) return {type:"jouer", uid:crea[0][0].uid};
-  const sort = main.find(([, d]) => d.type==="sort");
-  if(sort) return {type:"jouer", uid:sort[0].uid};
-  const arme = main.find(([, d]) => d.type==="arme");
-  if(arme){
-    const pretes = j.plateau.filter(c => c.peutAttaquer && !c.aAttaque), cible = (pretes.length ? pretes : j.plateau).sort((a, b) => valeurCrea(b) - valeurCrea(a))[0];
-    if(cible) return {type:"jouer", uid:arme[0].uid, opts:{cible:cible.uid}};
-    if(REGLES.armesHeros) return {type:"jouer", uid:arme[0].uid, opts:{}};
+
+/* ============================================================
+   ORDINATEUR : trois niveaux (1 contre 1)
+   - Facile : deck de 30 cartes au hasard ; joue tout, achète la carte la plus chère
+     (équipements d’abord, puis créatures, puis sorts), vise au hasard.
+   - Intermédiaire (Dévotion 1) : un panthéon tiré au hasard, 16 cartes de ce panthéon
+     et 14 des autres ; décisions sensées 70 % du temps.
+   - Expert (Dévotion 2) : 30 cartes d’un panthéon tiré au hasard ; meilleurs coups
+     (achats au meilleur budget, combos, attaques, bannissements, pouvoir) 99 % du temps.
+   Le même cerveau sert en partie et en simulation.
+   ============================================================ */
+const NIVEAUX_IA = {
+  facile:{nom:"Facile", sense:0},
+  intermediaire:{nom:"Intermédiaire", sense:0.7},
+  expert:{nom:"Expert", sense:0.99}
+};
+const niveauIA = () => {
+  let v = "";
+  try { v = localStorage.getItem("niveau-ia") || ""; } catch(e) {}
+  if(v==="normal") v = "facile";                      // ancien réglage « Normal »
+  return NIVEAUX_IA[v] ? v : "facile";
+};
+const niveauIAPartie = () => (S && NIVEAUX_IA[S.niveauIA]) ? S.niveauIA : null;
+function htmlChoixNiveau(){
+  const n = niveauIA();
+  const o = (k, t, d) => `<label class="option-niveau ${n===k ? "choisi" : ""}"><input type="radio" name="niveau-ia" value="${k}" ${n===k ? "checked" : ""}><b>${t}</b><span>${d}</span></label>`;
+  return `<fieldset class="choix-niveau"><legend>Niveau de l’ordinateur</legend>
+    ${o("facile", "Facile", "Deck au hasard, choix approximatifs : idéal pour découvrir le jeu.")}
+    ${o("intermediaire", "Intermédiaire", "Un panthéon dominant (Dévotion 1), des choix sensés la plupart du temps.")}
+    ${o("expert", "Expert", "Un seul panthéon (Dévotion 2), achats, combos et attaques calculés.")}
+  </fieldset>`;
+}
+document.addEventListener("change", e => {
+  if(e.target.name!=="niveau-ia") return;
+  try { localStorage.setItem("niveau-ia", e.target.value); } catch(err) {}
+  document.querySelectorAll(".option-niveau").forEach(l => l.classList.toggle("choisi", l.querySelector("input").checked));
+});
+
+/* ----- Decks de l’ordinateur selon le niveau ----- */
+function poolIA(f){
+  const copies = [];
+  for(const [id, d] of Object.entries(CARTES)){
+    if(d.depart || d.base || d.jeton || d.forgee || d.odyssee || cleTemporaireOdy(id) || saisonVerrouillee(d) || pasEncoreSortie(d)) continue;
+    if(f && d.faction!==f) continue;
+    if(f===null && d.faction) continue;
+    const n = d.rarete==="legendaire" ? REGLES.copiesLegendaire : REGLES.copiesMax;
+    for(let i=0;i<n;i++) copies.push(id);
   }
-  // 2. Acheter : la meilleure carte abordable, puis dépenser le reste
-  const offres = S.marche.map((c, k) => ({k, d:def(c)})).filter(o => (o.d.prix || 0)<=j.or).sort((a, b) => scoreAchat(b.d, j) - scoreAchat(a.d, j));
+  return copies;
+}
+function deckIA(niveau){
+  niveau = niveau || niveauIA();
+  const T = REGLES.tailleDeck;
+  if(niveau==="facile") return deckConstruit();
+  // Panthéons jouables qui ont assez de cartes pour ce niveau
+  const besoin = niveau==="expert" ? T : Math.min(T, (REGLES.devotionSeuils || [16, 30])[0]);
+  const pans = Object.keys(FACTIONS_JEU()).filter(f => poolIA(f).length >= besoin);
+  if(!pans.length) return deckConstruit();
+  const p = pans[Math.floor(Math.random()*pans.length)];
+  const du = melange(poolIA(p)).slice(0, besoin);
+  if(du.length >= T) return du.slice(0, T);
+  // Intermédiaire : le reste vient des autres panthéons (et des cartes sans panthéon)
+  const autres = melange(Object.keys(FACTIONS_JEU()).filter(f => f!==p).flatMap(f => poolIA(f)).concat(poolIA(null)));
+  return du.concat(autres.slice(0, T - du.length));
+}
+
+/* ----- Outils de décision ----- */
+const auHasard = l => l[Math.floor(Math.random()*l.length)];
+const valeurIAExpert = c => { const d = def(c); if(d.depart || d.base) return (valeurEffet(d.effet, new Set()) + (d.type==="creature" ? (d.attaque || 0)*0.6 + (d.vie || 0)*0.25 : 0)) - 1; return valeurCarte(d).valeur; };
+// Dégâts possibles ce tour sur le héros adverse (si la voie est libre)
+function degatsPossibles(i){
+  const j = S.joueurs[i];
+  return j.plateau.filter(c => c.peutAttaquer && !c.aAttaque).reduce((s, c) => s + atkTotal(c), 0) + j.combat;
+}
+// Quand utiliser le pouvoir de la divinité (selon ce qu’il fait)
+function momentPouvoir(j, phase){
+  const e = (heroDe(j).pouvoir || {}).effet || {};
+  if(e.pioche || e.or || e.bannir) return phase==="debut";                         // piocher / gagner de l’or avant de jouer
+  if(e.renfort){                                                                    // soins et renfort : une fois les créatures posées
+    if(phase==="debut") return false;
+    return j.plateau.length>0 || (j.pvMax || REGLES.pvDepart) - j.pv >= 6;
+  }
+  if(e.combat) return phase==="combat";                                             // puissance : au moment de combattre
+  return phase==="debut";
+}
+// Achats de l’Expert : la carte la plus forte du marché (coût, type, son panthéon pour la Dévotion et les combos),
+// départagée par son budget (valeur réelle comparée à son coût) ; une carte à la fois, tant qu’il reste de l’or
+// (mesuré en simulation : acheter à chaque tour bat les achats « au seuil »)
+function scoreAchatExpert(d, j){
+  if(!d) return -99;
+  return scoreAchat(d, j) + 0.5*Math.max(-1.5, Math.min(1.5, valeurCarte(d).ecart));
+}
+function meilleursAchats(j){
+  const offres = S.marche.map((c, k) => ({k, d:def(c)})).filter(o => o.d && (o.d.prix || 0)<=j.or)
+    .map(o => ({k:o.k, sc:scoreAchatExpert(o.d, j)})).sort((a, b) => b.sc - a.sc);
+  if(offres.length) return [offres[0]];
+  const base = CARTES[REGLES.carteBase];
+  if(base && (base.prix || 0)>0 && j.or>=base.prix) return [{k:"base", sc:0}];
+  return [];
+}
+
+/* ----- Choix en attente (Recyclage, Résurgence, bannissement) ----- */
+function choixIA(j, sense){
+  let garde = 20;
+  while((S.defausserEnAttente || 0)>0 && garde-->0){                               // Recyclage : la carte la moins utile de la main
+    if(!j.main.length){ S.defausserEnAttente = 0; break; }
+    bannir((sense ? [...j.main].sort((a, b) => valeurIAExpert(a) - valeurIAExpert(b))[0] : auHasard(j.main)).uid);
+  }
+  while((S.resurgenceEnAttente || 0)>0 && garde-->0){                              // Résurgence : la meilleure carte de la défausse
+    if(!j.defausse.length){ S.resurgenceEnAttente = 0; break; }
+    bannir((sense ? [...j.defausse].sort((a, b) => valeurIAExpert(b) - valeurIAExpert(a))[0] : auHasard(j.defausse)).uid);
+  }
+  while(S.bannirEnAttente>0 && garde-->0){
+    let c = null;
+    if(sense){
+      // D’abord une carte de départ dans la défausse (elle ne sert pas ce tour-ci), la plus faible ; sinon dans la main ; sinon on s’arrête
+      // En début de partie on garde l’or (on retire d’abord les cartes d’attaque de départ) ; ensuite, le Trésor part en premier
+      const tot = Math.ceil((S.tour || 1)/2) <= 6, rangDep = x => { const e = def(x).effet || {}; return tot ? (e.or ? 1 : 0) : (e.or ? 0 : 1); };
+      const dep = l => l.filter(x => def(x).depart).sort((a, b) => rangDep(a) - rangDep(b) || valeurIAExpert(a) - valeurIAExpert(b))[0];
+      c = dep(j.defausse) || dep(j.main);
+    } else c = auHasard([...j.main, ...j.defausse]);
+    if(!c){ arreterChoix(); break; }
+    bannir(c.uid);
+  }
+}
+
+/* ----- Niveau Facile : joue tout, sans calcul ----- */
+function actionFacile(i){
+  const j = S.joueurs[i];
+  if(choixEnAttente()) return {type:"choix", sense:false};
+  if(pouvoirPret(j)) return {type:"pouvoir"};
+  for(const c of j.main){
+    const d = def(c);
+    if(d.type==="creature" && j.plateau.length<REGLES.plateauMax) return {type:"jouer", uid:c.uid};
+    if(d.type==="sort") return {type:"jouer", uid:c.uid};
+    if(d.type==="arme"){
+      if(j.plateau.length) return {type:"jouer", uid:c.uid, opts:{cible:auHasard(j.plateau).uid}};
+      if(REGLES.armesHeros) return {type:"jouer", uid:c.uid, opts:{}};
+    }
+  }
+  const rang = {arme:0, creature:1, sort:2};
+  const offres = S.marche.map((c, k) => ({k, d:def(c)})).filter(o => o.d && (o.d.prix || 0)<=j.or)
+    .sort((a, b) => (rang[a.d.type] ?? 3) - (rang[b.d.type] ?? 3) || (b.d.prix || 0) - (a.d.prix || 0));
   if(offres.length) return {type:"acheter", k:offres[0].k};
   const base = CARTES[REGLES.carteBase];
   if(base && (base.prix || 0)>0 && j.or>=base.prix) return {type:"acheter", k:"base"};
-  // 3. Combat
+  const t = cibles(i), pretes = j.plateau.filter(c => c.peutAttaquer && !c.aAttaque);
+  const cand = adversaire(i).plateau.filter(v => t.creatures.has(v.uid));
+  if(pretes.length){
+    const a = auHasard(pretes);
+    if(t.face) return {type:"attaquer", att:a.uid, cible:"face"};
+    if(cand.length) return {type:"attaquer", att:a.uid, cible:auHasard(cand).uid};
+  }
+  if(j.combat>0){
+    if(t.face) return {type:"combat", cible:"face"};
+    if(cand.length) return {type:"combat", cible:auHasard(cand).uid};
+  }
+  return {type:"fin"};
+}
+
+/* ----- Niveau Expert : les meilleurs coups ----- */
+function actionExpert(i){
+  const j = S.joueurs[i], opp = adversaire(i);
+  if(choixEnAttente()) return {type:"choix", sense:true};
+  if(pouvoirPret(j) && momentPouvoir(j, "debut")) return {type:"pouvoir"};
+  // 1. Jouer ses cartes : d’abord ce qui pioche, puis ce qui donne de l’or, puis les créatures (les plus chères d’abord),
+  //    puis les autres sorts ; les équipements en dernier, sur la créature qui va attaquer
+  const main = j.main.map(c => ({c, d:def(c)}));
+  const eff = d => ({...(d.effet || {}), ...(d.type==="creature" ? d.conjuration || {} : {})});
+  const peutPoser = o => o.d.type!=="creature" || j.plateau.length<REGLES.plateauMax;
+  const jouables = main.filter(o => o.d.type!=="arme" && peutPoser(o));
+  const lethal = () => cibles(i).face && degatsPossibles(i) >= opp.pv;
+  const optsJeu = o => {
+    if(o.d.choixSacrifice){                                                         // Amulette : le sacrifice seulement s’il permet de gagner tout de suite
+      const t = cibles(i), gain = (o.d.choixSacrifice.combat || 0);
+      return t.face && degatsPossibles(i) + gain >= opp.pv && degatsPossibles(i) < opp.pv ? {sacrifierDirect:true} : {};
+    }
+    return {};
+  };
+  const ordre = [
+    o => eff(o.d).pioche>0, o => eff(o.d).or>0, o => o.d.type==="creature", o => true
+  ];
+  for(const f of ordre){
+    const l = jouables.filter(f).sort((a, b) => (b.d.prix || 0) - (a.d.prix || 0));
+    if(l.length) return {type:"jouer", uid:l[0].c.uid, opts:optsJeu(l[0])};
+  }
+  const arme = main.find(o => o.d.type==="arme");
+  if(arme){
+    const pretes = j.plateau.filter(c => c.peutAttaquer && !c.aAttaque);
+    const cible = (pretes.length ? pretes : j.plateau).slice().sort((a, b) => valeurCrea(b) - valeurCrea(a))[0];
+    if(cible) return {type:"jouer", uid:arme.c.uid, opts:{cible:cible.uid}};
+    if(REGLES.armesHeros) return {type:"jouer", uid:arme.c.uid, opts:{}};
+  }
+  // 2. Pouvoir de soin et renfort, une fois les créatures posées
+  if(pouvoirPret(j) && momentPouvoir(j, "apres")) return {type:"pouvoir"};
+  // 3. Sacrifices : la pioche tout de suite (dès le 3e tour) ; la puissance si elle donne la victoire
+  for(const c of j.joues){
+    const d = def(c);
+    if(!d.sacrifice) continue;
+    if(d.sacrifice.pioche && Math.ceil(S.tour/2)>=3) return {type:"sacrifier", uid:c.uid};
+    if(d.sacrifice.combat && cibles(i).face && degatsPossibles(i) < opp.pv && degatsPossibles(i) + d.sacrifice.combat >= opp.pv) return {type:"sacrifier", uid:c.uid};
+  }
+  // 4. Acheter : le meilleur ensemble de cartes pour l’or disponible
+  const achats = meilleursAchats(j);
+  if(achats.length) return {type:"acheter", k:achats[0].k};
+  // 5. Combat
+  if(pouvoirPret(j) && momentPouvoir(j, "combat")) return {type:"pouvoir"};
   const t = cibles(i), pretes = j.plateau.filter(c => c.peutAttaquer && !c.aAttaque);
   if(t.face){
     if(pretes.length) return {type:"attaquer", att:pretes.sort((a, b) => atkTotal(b) - atkTotal(a))[0].uid, cible:"face"};
@@ -16551,8 +16730,8 @@ function prochaineActionExpert(i){
   // b) Les échanges des créatures : rentables, ou nécessaires pour ouvrir la voie ou se défendre
   const pvVisibles = visibles.reduce((s, v) => s + vieRestante(v) + (v.bouclier ? 1 : 0), 0);
   const potentiel = pretes.reduce((s, a) => s + atkTotal(a), 0) + j.combat;
-  const ouvrirVoie = potentiel >= pvVisibles + Math.min(opp.pv, 6);                       // assez de dégâts pour nettoyer et frapper le héros
-  const danger = opp.plateau.reduce((s, v) => s + atkTotal(v), 0) >= j.pv - 2;             // le prochain tour adverse peut être fatal
+  const ouvrirVoie = potentiel >= pvVisibles + Math.min(opp.pv, 6);
+  const danger = opp.plateau.reduce((s, v) => s + atkTotal(v), 0) >= j.pv - 2;
   let meilleur = null;
   for(const a of pretes) for(const v of cand){
     const tue = !v.bouclier && atkTotal(a)>=vieRestante(v), survit = v.bouclier ? true : atkTotal(v) < vieRestante(a);
@@ -16575,16 +16754,26 @@ function prochaineActionExpert(i){
   if(meilleur) return {type:"attaquer", att:meilleur.att, cible:meilleur.cible};
   return {type:"fin"};
 }
+// Une décision selon le niveau : sensée avec la probabilité du niveau, sinon celle du niveau Facile
+function prochaineActionIA(i, niveau){
+  const p = (NIVEAUX_IA[niveau] || NIVEAUX_IA.expert).sense;
+  return Math.random() < p ? actionExpert(i) : actionFacile(i);
+}
+// Utilisé aussi par les simulations : l’Expert
+function prochaineActionExpert(i){ return prochaineActionIA(i, "expert"); }
 // Exécute une action ; renvoie faux si rien n’a changé (pour éviter les boucles)
 function executerActionExpert(i, a){
-  const j = S.joueurs[i], avant = JSON.stringify([j.main.length, j.or, j.combat, j.plateau.map(c => c.uid + c.aAttaque + c.deg), adversaire(i).pv, adversaire(i).plateau.length, S.bannirEnAttente, S.defausserEnAttente, S.resurgenceEnAttente, j.deck.length]);
-  if(a.type==="bannir") iaBannir(j);
+  const j = S.joueurs[i];
+  const etat = () => JSON.stringify([j.main.length, j.joues.length, j.or, j.combat, j.plateau.map(c => c.uid + c.aAttaque + c.deg), adversaire(i).pv, adversaire(i).plateau.length, S.bannirEnAttente, S.defausserEnAttente, S.resurgenceEnAttente, j.deck.length, j.pv, j.morts]);
+  const avant = etat();
+  if(a.type==="choix" || a.type==="bannir") choixIA(j, a.sense!==false);
   else if(a.type==="pouvoir") activerPouvoir();
-  else if(a.type==="jouer") jouer(a.uid, a.opts);
+  else if(a.type==="jouer") jouer(a.uid, a.opts || {});
+  else if(a.type==="sacrifier") sacrifier(a.uid);
   else if(a.type==="acheter") acheter(a.k);
   else if(a.type==="attaquer") attaquer(a.att, a.cible);
   else if(a.type==="combat") utiliserCombat(a.cible);
-  return JSON.stringify([j.main.length, j.or, j.combat, j.plateau.map(c => c.uid + c.aAttaque + c.deg), adversaire(i).pv, adversaire(i).plateau.length, S.bannirEnAttente, S.defausserEnAttente, S.resurgenceEnAttente, j.deck.length])!==avant;
+  return etat()!==avant;
 }
 
 /* ----- Administration : fiche complète d’un joueur ----- */
@@ -19737,7 +19926,7 @@ function vsDePartie(){
     return afficherVS(nous.map(camp), eux.map(camp), T("2 contre 2"));
   }
   const me = S.mode==="duo" ? 0 : vue();
-  const sous = S.monde ? `${MONDES[S.monde].nom} · ${regleMonde(S.monde)}` : S.mode==="ia" ? (S.niveauIA==="expert" ? T("Ordinateur · Expert") : T("Contre l’ordinateur")) : S.mode==="enligne" ? T("En ligne") : T("Deux joueurs sur cet écran");
+  const sous = S.monde ? `${MONDES[S.monde].nom} · ${regleMonde(S.monde)}` : S.mode==="ia" ? (S.niveauIA==="expert" ? T("Ordinateur · Expert") : S.niveauIA==="intermediaire" ? T("Ordinateur · Intermédiaire") : S.niveauIA==="facile" ? T("Ordinateur · Facile") : T("Contre l’ordinateur")) : S.mode==="enligne" ? T("En ligne") : T("Deux joueurs sur cet écran");
   afficherVS([camp(me)], [camp(1 - me)], sous);
   if(S.mode==="enligne" && PROG.actif){ const id = S.idPartie; rpc("classement", {p_limite:1}).then(r => { if(r && r.moi && r.moi.rang) PROG.rangDebut = {id, rang:r.moi.rang}; }, () => {}); }
 }
@@ -21744,7 +21933,7 @@ function jouerOrdiEnAttendant(){
   const deck = deckChoisi(); if(!deck) return;
   EN.depuisAccueil = false;
   Object.assign(EN, {ecran:null}); renderCouche && renderCouche();
-  nouvellePartie("ia", [deck, deckConstruit()], [prefVariantes(), null]);
+  nouvellePartie("ia", [deck, deckIA()], [prefVariantes(), null]);
   PROG.choixDeck = null; PROG.bienvenue = false;
   Object.assign(ui, {ecran:"jeu", attaquant:null, armeEnAttente:null, choixPierre:null, aiEnCours:false, couvert:false});
   apresAction();
