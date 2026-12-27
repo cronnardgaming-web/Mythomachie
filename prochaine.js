@@ -502,6 +502,16 @@ window.MYTHO_PROCHAINE = {
     htmlFileClassee(){ geo(); return fileT() || anc().htmlFileClassee(); },
     htmlSceneFin(i, j){ return j && innerWidth>innerHeight ? sceneFinT(i, j) : anc().htmlSceneFin(i, j); },
     animerChangements(...a){ try { ajusterBureauBase(); } catch(e) {} return anc().animerChangements(...a); },
+    /* Coup fatal et secousse : le plateau grandit depuis son coin, le zoom doit donc viser depuis ce coin */
+    coupFatal(pt){
+      const app = document.getElementById("app"), av = new Set(app ? app.getAnimations() : []), r = anc().coupFatal(pt);
+      if(app && pt) app.getAnimations().filter(a => !av.has(a)).forEach(a => { try { const o = getComputedStyle(app).transformOrigin.split(" ").map(parseFloat), k = 1.22, t = `${((pt.x - app.offsetLeft - o[0])*(1 - k)).toFixed(1)}px ${((pt.y - app.offsetTop - o[1])*(1 - k)).toFixed(1)}px`, f = "saturate(1.3) contrast(1.1)"; a.effect.setKeyframes([{scale:"1", translate:"0 0", filter:"none"}, {scale:String(k), translate:t, filter:f, offset:.3}, {scale:String(k), translate:t, filter:f, offset:.7}, {scale:"1", translate:"0 0", filter:"none"}]); } catch(e) {} });
+      return r;
+    },
+    secouerPlateau(amp, duree = 380){
+      const app = document.getElementById("app"); if(!app || !amp) return;
+      app.animate(Array.from({length:11}, (_, i) => { const a = (1 - i/10)*amp; return {translate:i===10 ? "0 0" : `${((Math.random()*2 - 1)*a).toFixed(1)}px ${((Math.random()*2 - 1)*a*.7).toFixed(1)}px`}; }), {duration:duree, easing:"linear"});
+    },
     animerEvenement(ev){ if(ev.t==="attaque"){ try { if(attaqueT(ev)) return; } catch(e) {} } return anc().animerEvenement(ev); },
     animerEvenement2(ev, n){ const r = anc().animerEvenement2(ev, n); if(ev.t==="combo") try { comboT(ev); } catch(e) {} return r; },
     atterrir(uid){ const n = ATTERRIT.has(uid), r = anc().atterrir(uid); if(n) try { poseT(uid); } catch(e) {} return r; },
@@ -544,6 +554,7 @@ window.MYTHO_PROCHAINE = {
       const app = document.getElementById("app"), couche = document.getElementById("couche"), b = document.body;
       if(!app || b.classList.contains("compact") || !b.classList.contains("en-partie") || !app.querySelector(".plateau")){
         if(app && app.dataset.pvPlateau && !b.classList.contains("compact")){ delete app.dataset.pvPlateau; ["width","height","transform","transformOrigin"].forEach(k => app.style[k] = ""); }
+        if(app && app.dataset.pvPlateau && b.classList.contains("compact")){ delete app.dataset.pvPlateau; delete app.dataset.ajuste; }
         const r = anc().ajusterBureauBase();
         // Accueil sur téléphone couché : tout tient dans l’écran, du plus petit au plus grand
         if(couche && b.classList.contains("compact") && couche.querySelector(".hall")){ const ro = document.querySelector(".hall-grille.avec-bandeau") ? 402 : 388; zoomer(couche, Math.max(.6, Math.min(1.9, innerWidth / 832, innerHeight / ro))); }
@@ -552,7 +563,8 @@ window.MYTHO_PROCHAINE = {
       zoomer(app, 1); let H = 810; const duo = app.querySelector(".plateau-2v2");
       if(duo){ Object.assign(app.style, {transform:"none", width:"1440px", height:"auto"}); H = Math.max(700, app.scrollHeight); }
       const s = Math.min(innerHeight / H, innerWidth / 1240);
-      app.dataset.pvPlateau = "1"; delete app.dataset.ajuste; app.style.marginBottom = "";
+      app.dataset.pvPlateau = "1"; app.dataset.ajuste = "1";   // « ajuste » : le jeu sait que cet agrandissement est voulu et ne l’annule pas avant de mesurer les cartes
+      app.style.marginBottom = "";
       Object.assign(app.style, {width:(innerWidth / s) + "px", height:(innerHeight / s) + "px", transformOrigin:"0 0", transform:`scale(${s.toFixed(4)})`});
       zoomer(couche, Math.max(1, Math.min(s, echelleMenus()))); milieu(); cadrePlateau();
     }
