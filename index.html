@@ -2476,6 +2476,8 @@ body.compact .emplacement-booster .booster{width:96px}
 .fx-gain-texte{position:fixed;z-index:96;pointer-events:none;white-space:nowrap;font-family:Cinzel,serif;font-weight:700;font-size:22px;color:#ffe9a8;
   text-shadow:0 0 10px rgba(255,190,60,.9), 0 2px 0 #5a3a08, 0 3px 6px rgba(0,0,0,.6)}
 #bandeau-apercu{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:9500;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 16px;border-radius:999px;background:#2b2416;color:#f3e6c8;box-shadow:0 8px 26px rgba(0,0,0,.35);font-size:14px}
+#bandeau-version{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:9501;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 16px);box-sizing:border-box;padding:7px 9px 7px 16px;border-radius:999px;background:#3a2408;color:#ffe9b8;border:2px solid #f0c878;box-shadow:0 8px 26px rgba(0,0,0,.45);font-size:14px;white-space:nowrap}#bandeau-version i{font-style:normal}#bandeau-version .btn{padding:6px 14px;font-size:13px}#bandeau-apercu + #bandeau-version{bottom:66px}@media (max-width:560px){#bandeau-version i{display:none}}
+.etat-version{margin:14px 0 20px;padding:14px 18px;border-radius:12px;border:1px solid #c99542;background:rgba(201,149,66,.1)}.etat-version.manque{border-color:var(--line);background:none}.etat-version>b{display:block;font-size:19px}.etat-version ul{margin:8px 0;padding-left:20px}.etat-sortie{margin:10px 0;font-weight:700}.etat-sortie.ok{color:var(--cible)}.alerte-version{margin:10px 0;padding:10px 14px;border-radius:10px;border:1px solid #c99542;background:rgba(201,149,66,.14)}
 #bandeau-apercu .btn{padding:6px 14px;font-size:13px}
 .calendrier-sorties{margin:0 0 10px;padding-left:18px}.calendrier-sorties li{margin:4px 0}
 .enchainement-saisons{margin:4px 0 10px}
@@ -4918,6 +4920,118 @@ setInterval(() => {
 }, 20000);
 
 /* ----- Administration ----- */
+/* ============================================================
+   PROCHAINE VERSION DU JEU (Admin → Pilotage → Prochaine version)
+   Le fichier prochaine.js, posé à côté de index.html, contient les nouveautés.
+   Il n’est chargé que pour l’administrateur en essai, puis pour tout le monde à la
+   date choisie. S’il manque ou contient une erreur, le jeu actuel continue seul.
+   ============================================================ */
+const VERSION = {module:null, posee:false, essai:false, anciens:{}, style:null, attente:null, echec:0, erreur:""};
+const versionConfig = () => (CONFIG && CONFIG.prochaineVersion && typeof CONFIG.prochaineVersion==="object") ? CONFIG.prochaineVersion : {};
+const instantVersion = () => APERCU.date ? Date.parse(APERCU.date + "T23:59:59") : Date.now();
+const versionDue = () => { const v = versionConfig(); return !!(v.actif && v.bascule && Date.parse(v.bascule) <= instantVersion()); };
+const versionVoulue = () => (VERSION.essai && accesAdmin()) || versionDue();
+function chargerVersion(frais){
+  if(VERSION.module && !frais) return Promise.resolve(VERSION.module);
+  if(VERSION.attente) return VERSION.attente;
+  window.MYTHO_PROCHAINE = null;
+  VERSION.attente = new Promise((ok, ko) => {
+    const s = document.createElement("script"), t = setTimeout(() => ko(new Error("le fichier prochaine.js met trop de temps à répondre")), 8000);
+    s.src = "prochaine.js?v=" + (frais ? Date.now() : (CONFIG.exporte || 1));
+    s.onerror = () => { clearTimeout(t); ko(new Error("le fichier prochaine.js est introuvable à côté de index.html")); };
+    s.onload = () => { clearTimeout(t); const m = window.MYTHO_PROCHAINE;
+      if(!m || typeof m!=="object") return ko(new Error("le fichier prochaine.js contient une erreur"));
+      const manque = Object.keys(m.remplace || {}).filter(n => typeof window[n]!=="function" || typeof m.remplace[n]!=="function");
+      if(manque.length) return ko(new Error(`le fichier prochaine.js ne correspond pas à ce jeu (${manque.slice(0, 3).join(", ")})`));
+      ok(m); };
+    document.head.appendChild(s);
+  }).then(m => { VERSION.module = m; VERSION.erreur = ""; VERSION.echec = 0; return m; }, e => { VERSION.erreur = e.message; VERSION.echec = Date.now(); throw e; })
+    .finally(() => { VERSION.attente = null; });
+  return VERSION.attente;
+}
+function poserVersion(){
+  const m = VERSION.module; if(VERSION.posee || !m) return;
+  VERSION.anciens = {};
+  for(const n of Object.keys(m.remplace || {})) VERSION.anciens[n] = window[n];
+  Object.assign(window, m.remplace || {});
+  if(m.style){ VERSION.style = document.createElement("style"); VERSION.style.textContent = m.style; document.head.appendChild(VERSION.style); }
+  document.body.classList.add("prochaine-version"); VERSION.posee = true;
+  try { if(m.installer) m.installer(VERSION.anciens); } catch(e) { retirerVersion(); VERSION.erreur = "le fichier prochaine.js contient une erreur"; VERSION.echec = Date.now(); throw e; }
+}
+function retirerVersion(){
+  if(!VERSION.posee) return;
+  Object.assign(window, VERSION.anciens); if(VERSION.style) VERSION.style.remove();
+  document.body.classList.remove("prochaine-version"); VERSION.posee = false; VERSION.style = null;
+  try { if(VERSION.module.retirer) VERSION.module.retirer(); } catch(e) {}
+}
+// Met le jeu dans l’état voulu ; renvoie true si l’affichage doit être refait
+async function accorderVersion(){
+  const v = versionVoulue(); if(v===VERSION.posee) return false;
+  if(!v){ retirerVersion(); return true; }
+  if(VERSION.echec && Date.now() - VERSION.echec < 300000) return false;
+  try { await chargerVersion(); if(!versionVoulue() || VERSION.posee) return false; poserVersion(); return true; }
+  catch(e) { console.warn("Prochaine version :", e.message); return false; }
+}
+// Bascule pendant que le jeu est ouvert (jamais au milieu d’une partie, ni pendant un travail dans l’admin)
+setInterval(() => { if(typeof CONFIG==="undefined" || !CONFIG || S || ui.ecran==="admin") return; accorderVersion().then(r => { if(r && !S && ui.ecran!=="admin"){ try { render(); } catch(e) {} } }); }, 15000);
+
+async function essayerVersion(){
+  VERSION.echec = 0; retirerVersion(); VERSION.essai = true;
+  try { await chargerVersion(true); poserVersion(); }
+  catch(e) { VERSION.essai = false; erreur("Essai impossible : " + e.message + "."); return renderAdmin(); }
+  ui.ecran = "jeu"; S = null; render(); majBandeauVersion();
+}
+function quitterVersion(){
+  if(S && S.vainqueur===null && !S.test && !confirm("Une partie est en cours. Quitter l’essai et l’abandonner ?")) return;
+  VERSION.essai = false; retirerVersion(); S = null; majBandeauVersion();
+  ui.ecran = "admin"; adm.onglet = "version"; render(); accorderVersion();
+}
+function majBandeauVersion(){
+  let b = document.getElementById("bandeau-version");
+  if(!VERSION.essai){ if(b) b.remove(); return; }
+  if(!b){ b = document.createElement("div"); b.id = "bandeau-version"; b.setAttribute("role", "status"); document.body.appendChild(b); }
+  b.innerHTML = `<span>🧪 <b>Prochaine version</b><i> · visible par vous seul</i></span><button type="button" class="btn" data-version="quitter">Quitter l’essai</button>`;
+}
+const dateVersion = v => new Date(v.bascule).toLocaleString(LOC(), {weekday:"long", day:"numeric", month:"long", year:"numeric", hour:"2-digit", minute:"2-digit"});
+// Ce que les joueurs reçoivent réellement : la configuration publiée sur le site, pas celle de ce navigateur
+function versionEnLigneOk(){
+  const cle = v => v && v.actif && v.bascule ? v.bascule : "";
+  return cle(CONFIG_SITE && CONFIG_SITE.prochaineVersion)===cle(versionConfig());
+}
+function admVersion(){
+  const v = versionConfig(), m = VERSION.module, brouillon = !!(m && m.brouillon);
+  if(!m && !VERSION.erreur && !VERSION.attente) chargerVersion(true).catch(() => {}).finally(() => { if(ui.ecran==="admin" && adm.onglet==="version") renderAdmin(); });
+  const passee = versionDue() && !APERCU.date;
+  const etat = v.actif && v.bascule ? (passee ? `En ligne pour tous les joueurs depuis le ${dateVersion(v)}.` : `Sortie programmée le ${dateVersion(v)}.`) : "Aucune sortie programmée : les joueurs voient la version actuelle.";
+  return `<div class="adm-page adm-version"><h2>Prochaine version</h2>
+    <p class="aide">Essayez la prochaine version sur le vrai jeu, sans que les joueurs la voient. Quand tout est bon, choisissez une date : elle remplace l’actuelle toute seule.</p>
+    <section class="etat-version ${m ? "" : "manque"}"><b>${m ? esc(m.nom || "Prochaine version") : VERSION.erreur ? "Aucune version à essayer" : "Recherche du fichier prochaine.js…"}</b>
+      ${m ? `${m.date ? `<span class="aide">Préparée le ${esc(m.date)}</span>` : ""}${(m.resume || []).length ? `<ul>${m.resume.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}` : VERSION.erreur ? `<p class="aide">${esc(VERSION.erreur.charAt(0).toUpperCase() + VERSION.erreur.slice(1))}.</p>` : ""}
+      <div class="adm-actions"><button type="button" class="btn" data-version="essayer" ${m ? "" : "disabled"}>Essayer la prochaine version</button><button type="button" class="btn second" data-version="relire">Relire le fichier</button></div>
+      <p class="aide">Attention : pendant l’essai, votre compte reste le vrai. L’or, les boosters ouverts et les parties en ligne comptent. Pour jouer sans rien enregistrer, utilisez une partie de test.</p></section>
+    <h3>Sortie pour tous les joueurs</h3>
+    ${brouillon ? `<p class="alerte-version">Ce fichier est un brouillon : il peut être essayé, mais pas programmé.</p>` : ""}
+    <div class="champs"><label class="champ"><span>Date et heure de sortie (heure de cet ordinateur)</span><input type="datetime-local" data-version-date value="${esc(valeurLocale(v.bascule))}" ${brouillon && !v.actif ? "disabled" : ""}></label></div>
+    <label class="case"><input type="checkbox" data-version-actif ${v.actif ? "checked" : ""} ${(!v.actif && (brouillon || !m || !v.bascule)) ? "disabled" : ""}> Lancer cette version à cette date</label>
+    <p class="etat-sortie ${v.actif && v.bascule ? "ok" : ""}">${etat}</p>
+    ${versionEnLigneOk() ? "" : `<p class="alerte-version"><b>Pas encore publié.</b> Exportez config.json et déposez-le sur GitHub pour que ce réglage s’applique aux joueurs.</p><div class="adm-actions"><button type="button" class="btn" data-act="config-telecharger">Exporter config.json</button></div>`}
+    ${v.actif ? `<p class="aide">Un problème ? Décochez la case, exportez config.json et déposez-le : les joueurs retrouvent la version d’avant, sans rien perdre.</p>` : ""}
+  </div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-version]"); if(!b || !accesAdmin()) return; e.preventDefault();
+  if(b.dataset.version==="essayer") essayerVersion();
+  if(b.dataset.version==="quitter") quitterVersion();
+  if(b.dataset.version==="relire"){ retirerVersion(); VERSION.module = null; VERSION.erreur = ""; renderAdmin(); }
+});
+document.addEventListener("change", e => {
+  const el = e.target; if(ui.ecran!=="admin" || !el.matches || !el.matches("[data-version-date],[data-version-actif]")) return;
+  const v = {...versionConfig()};
+  if(el.matches("[data-version-date]")){ const t = el.value ? new Date(el.value) : null; v.bascule = t && !isNaN(t) ? t.toISOString() : null; if(!v.bascule) v.actif = false; }
+  else v.actif = el.checked;
+  CONFIG.prochaineVersion = v; sauver(); renderAdmin();
+});
+
 const lotEdite = () => adm.lot && lotsConfig()[adm.lot] ? lotsConfig()[adm.lot] : null;
 const reglesLot = l => ({...((CONFIG && CONFIG.regles) || REGLES), ...((l && l.regles) || {})});
 const versionLot = (l, id) => l && l.cartes && l.cartes[id] ? l.cartes[id] : null;
@@ -5154,6 +5268,7 @@ function fusionner(obj){
           credits:{musiques:(obj.credits && Array.isArray(obj.credits.musiques)) ? copie(obj.credits.musiques) : copie(d.credits.musiques)},
           don:(obj.don && typeof obj.don==="object") ? copie(obj.don) : copie(d.don),
           beta:(obj.beta && typeof obj.beta==="object") ? copie(obj.beta) : {},
+          prochaineVersion:(obj.prochaineVersion && typeof obj.prochaineVersion==="object") ? copie(obj.prochaineVersion) : {},
           paiement:(obj.paiement && typeof obj.paiement==="object") ? copie(obj.paiement) : {},
           legal:(obj.legal && typeof obj.legal==="object") ? copie(obj.legal) : {},
           odyssees:(obj.odyssees && typeof obj.odyssees==="object") ? copie(obj.odyssees) : {},
@@ -9674,14 +9789,14 @@ function renderAdmin(){
     cle = actif.dataset.chemin ? `[data-chemin="${actif.dataset.chemin}"]` : actif.dataset.adm ? `[data-adm="${actif.dataset.adm}"]` : null;
     try { pos = actif.selectionStart; } catch(e) { pos = null; }
   }
-  const pages = {odyssees:admOdyssees, accueil:admAccueil, cartes:admCartes, regles:admRegles, heros:admHeros, factions:admFactions, donnees:admDonnees, serveur:admServeur, economie:admEconomie, stats:() => admStats("resume"), "stats-heros":() => admStats("heros"), "stats-cartes":() => admStats("cartes"), "stats-joueurs":() => PROG.fiche ? admFicheJoueur() : admStats("joueurs"), musiques:admMusiques, surveillance:admSurveillance, boosters:admBoosters, saisons:admSaisons, messages:admMessages, notes:admNotes, bruitages:admBruitages, "cadeaux-auto":admCadeauxAuto, parrainage:admParrainage, signalements:admSignalements, sanctions:admSanctions, legal:admLegal, "boutique-payante":admBoutiquePayante, planning:admPlanning, traductions:admTraductions, animations:admAnimations, don:admDon, beta:admBeta, achats:admAchats};
+  const pages = {version:admVersion, odyssees:admOdyssees, accueil:admAccueil, cartes:admCartes, regles:admRegles, heros:admHeros, factions:admFactions, donnees:admDonnees, serveur:admServeur, economie:admEconomie, stats:() => admStats("resume"), "stats-heros":() => admStats("heros"), "stats-cartes":() => admStats("cartes"), "stats-joueurs":() => PROG.fiche ? admFicheJoueur() : admStats("joueurs"), musiques:admMusiques, surveillance:admSurveillance, boosters:admBoosters, saisons:admSaisons, messages:admMessages, notes:admNotes, bruitages:admBruitages, "cadeaux-auto":admCadeauxAuto, parrainage:admParrainage, signalements:admSignalements, sanctions:admSanctions, legal:admLegal, "boutique-payante":admBoutiquePayante, planning:admPlanning, traductions:admTraductions, animations:admAnimations, don:admDon, beta:admBeta, achats:admAchats};
   // Mémoriser la position des listes et de la page avant de réafficher
   const defil = {}; app.querySelectorAll(".adm-items, .adm-menu, .grille-choix").forEach((el, k) => { defil[el.className + k] = el.scrollTop; });
   const yPage = window.scrollY;
   const nbAlertes = PROG.surv && PROG.surv.alertes ? PROG.surv.alertes.filter(a => !a.traite).length : 0;
   // Menu rangé par métier : le contenu du jeu, l’économie, les joueurs, les chiffres, l’habillage, la publication, la technique
   const groupes = [
-    ["Pilotage", [["accueil","Tableau de bord"], ...(PROG.actif ? [["planning","Planning", tachesEnRetard()]] : [])]],
+    ["Pilotage", [["accueil","Tableau de bord"], ...(PROG.actif ? [["planning","Planning", tachesEnRetard()]] : []), ["version","Prochaine version"]]],
     ["Contenu du jeu", [["cartes","Cartes"],["factions","Panthéons"],["heros","Héros et divinités"],["regles","Règles"]]],
     ["Saisons", [["saisons","Saisons"]]],
     ["Odyssée", [...ODY_VUES.map(([k, t]) => ["ody:" + k, t]), ["ody:cartes-deck", "Cartes des decks"]]],
@@ -10237,6 +10352,7 @@ function quitterApercu(){
   render();
 }
 function majBandeauApercu(){
+  accorderVersion().then(r => { if(r && !S && ui.ecran!=="admin") render(); });   // l’aperçu montre aussi la version prévue à cette date
   let b = document.getElementById("bandeau-apercu");
   if(!APERCU.date){ if(b) b.remove(); return; }
   if(!b){ b = document.createElement("div"); b.id = "bandeau-apercu"; b.setAttribute("role", "status"); document.body.appendChild(b); }
@@ -20751,7 +20867,7 @@ async function recyclerSurplusServeur(){
 }
 
 /* ----- Administration : tableau de bord ----- */
-const ICONES_ADMIN = {planning:"🗓", parrainage:"🤝", signalements:"🐞", sanctions:"⛔", legal:"⚖", "boutique-payante":"💳", economie:"🪙", animations:"🎬", accueil:"🏠", achats:"💶", beta:"🧪", don:"❤", traductions:"🌐", cartes:"🃏", heros:"👑", factions:"🏛", regles:"📜", boosters:"🎁", saisons:"⏳", odyssees:"🗺", "ody:histoires":"📜", "ody:runes":"ᚱ", "ody:combats":"⚔", "ody:pantheons":"🏛", "ody:personnages":"🎭", "ody:cartes":"🃏", "ody:decors":"🏜", "ody:simulation":"🎲", "ody:cartes-deck":"🂠", "cadeaux-auto":"🎀",
+const ICONES_ADMIN = {version:"🧪", planning:"🗓", parrainage:"🤝", signalements:"🐞", sanctions:"⛔", legal:"⚖", "boutique-payante":"💳", economie:"🪙", animations:"🎬", accueil:"🏠", achats:"💶", beta:"🧪", don:"❤", traductions:"🌐", cartes:"🃏", heros:"👑", factions:"🏛", regles:"📜", boosters:"🎁", saisons:"⏳", odyssees:"🗺", "ody:histoires":"📜", "ody:runes":"ᚱ", "ody:combats":"⚔", "ody:pantheons":"🏛", "ody:personnages":"🎭", "ody:cartes":"🃏", "ody:decors":"🏜", "ody:simulation":"🎲", "ody:cartes-deck":"🂠", "cadeaux-auto":"🎀",
   "stats-joueurs":"👥", messages:"✉", surveillance:"🛡", stats:"📊", "stats-heros":"⚔", "stats-cartes":"📈", musiques:"🎵", bruitages:"🔊",
   notes:"📰", donnees:"💾", serveur:"🖥"};
 const marquerModifie = () => { try { localStorage.setItem("config-modifiee", String(Date.now())); } catch(e) {} };
@@ -22181,7 +22297,7 @@ chargerConfig();
 appliquerReglageAnimations();
 appliquerLangue();
 render();
-chargerFichierConfig().then(chargerProgression);
+chargerFichierConfig().then(() => accorderVersion()).catch(() => {}).then(chargerProgression);
 </script>
 </body>
 </html>
