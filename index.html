@@ -131,6 +131,10 @@ button.portrait{cursor:pointer}
 /* Créatures sur le plateau */
 .crea.peut{box-shadow:0 0 0 3px var(--choix);cursor:pointer}
 .crea.choisie{box-shadow:0 0 0 4px var(--choix);transform:translateY(-6px)}
+#bandeau-cible{position:fixed;left:50%;top:max(46px,7vh);transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;max-width:92vw;padding:9px 20px;border-radius:24px;background:linear-gradient(#4a1512,#1d0706);color:#fff0d8;font-weight:700;font-size:clamp(14px,1.25vw,21px);box-shadow:0 0 0 2px #1a0605,0 0 0 4px #e0604a,0 6px 22px rgba(0,0,0,.7);pointer-events:none}
+#bandeau-cible svg{width:1.5em;height:1.5em;display:block}
+body.choix-cible .crea.hors-cible{filter:brightness(.6)}
+body.compact #bandeau-cible{top:2px;padding:4px 14px;font-size:13px}
 .crea.cible,.portrait.cible{box-shadow:0 0 0 3px var(--cible);cursor:pointer}
 .portrait.cible{border-color:var(--cible)}
 
@@ -4526,6 +4530,9 @@ ajouterTraductions("en", {
   [/^(.+) achète (.+)\.$/, (a, b) => `${traduireNom(a)} buys ${traduireNom(b)}.`],
   [/^(.+) inflige (\d+) dégâts à (.+)\.$/, (a, n, b) => `${traduireNom(a)} deals ${n} damage to ${traduireNom(b)}.`],
   [/^(.+) subit (\d+) dégâts de riposte de (.+)\.$/, (a, n, b) => `${traduireNom(a)} takes ${n} counter-damage from ${traduireNom(b)}.`],
+  [/^Châtiment sur (.+)\.$/, a => `Smite on ${traduireNom(a)}.`], [/^(Courroux|Châtiment) : aucune créature adverse à viser, l’effet est annulé\.$/, a => `${a==="Courroux" ? "Wrath" : "Smite"}: no enemy creature to target, the effect is cancelled.`],
+  [/^(Courroux|Châtiment) : (?:(\d+) dégâts\. )?[Cc]hoisissez une créature adverse(?: à détruire)?\.$/, (a, n) => a==="Courroux" ? `Wrath: ${n} damage. Choose an enemy creature.` : "Smite: choose an enemy creature to destroy."],
+  [/^(\d+) dégâts à une créature adverse de votre choix\.?$/i, n => `${n} damage to an enemy creature of your choice`], [/^détruisez une créature adverse de votre choix\.?$/i, () => "Destroy an enemy creature of your choice."],
   [/^(.+) subit (\d+) dégâts\.$/, (a, n) => `${traduireNom(a)} takes ${n} damage.`],
   [/^(.+) brise la Résistance de (.+) \(1 puissance\)\.$/, (a, b) => `${traduireNom(a)} breaks the Shield of ${traduireNom(b)} (1 power).`],
   [/^(.+) déchaîne (.+?) \((.*)\)$/, (a, b, e) => `${traduireNom(a)} unleashes ${traduireNom(b)} (${traduireEffetFR(e) || e})`],
@@ -4617,7 +4624,11 @@ ajouterTraductions("en", {
   "Vous ne pouvez pas être votre propre parrain.":"You cannot refer yourself.", "Ce joueur est déjà votre filleul.":"This player is already your referral.",
   "Ce parrain a atteint la limite de 50 filleuls.":"This referrer has reached the limit of 50 referrals.",
   "Le code d’un parrain ne peut être saisi que dans les 72 heures après la création du compte.":"A referral code can only be entered within 72 hours of creating your account.",
-  "Inflige ce nombre de dégâts à une créature adverse choisie au hasard.":"Deals this much damage to a random enemy creature.", "Inflige ce nombre de dégâts à chaque créature adverse.":"Deals this much damage to each enemy creature.", "Vos créatures en jeu gagnent ce bonus d’attaque et de points de vie.":"Your creatures in play gain this attack and health bonus.", "équipe une de vos créatures : elle gagne son bonus d’attaque et de PV, tant qu’elle reste en vie. Sans créature, il donne son bonus d’attaque en puissance à votre héros.":"equips one of your creatures: it gains its attack and HP bonus, as long as it stays alive. Without a creature, it gives its attack bonus as power to your hero.", "Pose ce nombre de créatures sur votre plateau (des jetons : elles disparaissent à leur mort).":"Puts this many creatures on your board (tokens: they vanish when they die).", "Votre adversaire défausse ce nombre de cartes de sa main, de son choix.":"Your opponent discards this many cards of their choice from their hand.", "Équipe une de vos créatures : elle gagne ce bonus. Sans créature, votre héros gagne la puissance.":"Equips one of your creatures: it gains this bonus. Without a creature, your hero gains the power.", "Glossaire des symboles":"Symbol glossary", "Glossaire":"Glossary", "Tous les symboles des cartes":"Every symbol on the cards", "Ressources":"Resources", "Effets":"Effects", "Quand l’effet se déclenche":"When the effect triggers", "Capacités des créatures":"Creature abilities", "Sans symbole":"No symbol", "Effet immédiat quand vous jouez la carte.":"Immediate effect when you play the card.", "Bonus déclenché si une autre carte du panthéon indiqué par le symbole a été jouée ce tour.":"Bonus triggered if another card from the pantheon shown by the symbol was played this turn.", "Le chiffre à côté d’un symbole donne sa force :":"The number next to a symbol gives its strength:", "suivi du Courroux inflige 3 dégâts,":"followed by Wrath deals 3 damage,", "suivi du renfort donne +2 attaque et +1 PV.":"followed by reinforce gives +2 attack and +1 health.", "dure environ six semaines et propose une série d’étapes, ouvertes à intervalles réguliers (les travaux d’Héraclès, les mondes nordiques…). Elles s’enchaînent : une étape ne se débloque qu’une fois la précédente accomplie. Une étape ouverte le reste jusqu’à la fin de la saison : vous pouvez rattraper votre retard.":"lasts about six weeks and offers a series of stages, opening at regular intervals (the labours of Heracles, the Norse worlds…). They follow one another: a stage unlocks only once the previous one is completed. An opened stage stays open until the end of the season: you can catch up.", "Chaque étape compte plusieurs":"Each stage has several", ", qui rapportent un peu d’or ou d’encre. Elles comptent les parties jouées (contre l’ordinateur, en ligne ou en 2 contre 2) depuis le déblocage de l’étape. Une étape est accomplie quand toutes ses quêtes sont réclamées.":", which give a little gold or ink. They count games played (against the computer, online or in 2 vs 2) since the stage was unlocked. A stage is completed when all its quests are claimed.", "récompensent le nombre d’étapes accomplies : cartes de saison, paquets offerts, illustrations exclusives, titres.":"reward the number of stages completed: season cards, free packs, exclusive artwork, titles.", "récompensent le nombre d’étapes accomplies : cartes de saison, paquets offerts, illustrations exclusives.":"reward the number of stages completed: season cards, free packs, exclusive artwork.", "ne s’obtiennent qu’en accomplissant les étapes de la saison ; elles rejoignent ensuite les paquets.":"can only be earned by completing the season’s stages; they then join the packs.", ", accomplissez ses étapes pour gagner des cartes exclusives et une illustration unique.":", complete its stages to earn exclusive cards and a unique artwork.", "Vitesse":"Speed", "Rapide":"Fast", "Normale":"Normal", "Cinématique":"Cinematic", "Vitesse des animations":"Animation speed", "« Réduites » garde les éclats et les chiffres, sans objets qui volent. « Rapide » accélère les combats ; les grands moments (VS, pouvoir divin, coup fatal) gardent leur ampleur. Pendant une animation, un clic sur le plateau l’accélère.":"“Reduced” keeps sparks and numbers, without flying objects. “Fast” speeds up fights; big moments (VS, divine power, final blow) keep their full scale. During an animation, click the board to speed it up.", "Pouvoir divin":"Divine power", "Cote":"Rating", "Ordinateur · Expert":"Computer · Expert", "Travail accompli !":"Labour complete!", "Top 10 !":"Top 10!", "Classement :":"Rating:", "Nouvelle carte !":"New card!", "Nouvelle illustration !":"New artwork!", "Génial !":"Awesome!", "Suivante":"Next", "paquet":"pack", "paquets":"packs", "1 contre 1 · saison":"1 vs 1 · season", "1 contre 1 · depuis toujours":"1 vs 1 · all time", "cote de la saison":"season rating", "au classement":"in the ranking", "pas encore classé":"not ranked yet", "jours avant la fin de la saison":"days until the season ends", "Aucune saison en cours.":"No season in progress.", "Jouer une partie classée":"Play a ranked game", "Jouer !":"Play!", "Cote":"Rating", "Rang":"Rank", "Joueur":"Player", "Classement de la saison":"Season ranking", "Récompenses de fin de saison":"End-of-season rewards", "Pour les joueurs ayant terminé au moins une partie classée pendant la saison. À la fin de la saison, toutes les cotes repartent à 1200.":"For players who finished at least one ranked game during the season. At the end of the season, all ratings go back to 1200.", "Place libre":"Free spot", "(vous)":"(you)", "La suite du classement":"The rest of the ranking", "Récompense":"Reward", "Fin de saison aujourd’hui":"Season ends today", "Fin de saison demain":"Season ends tomorrow", "Pas encore classé cette saison : jouez une partie en ligne.":"Not ranked yet this season: play an online game.", "Personne n’est encore classé cette saison. Soyez le premier sur le podium !":"Nobody is ranked yet this season. Be the first on the podium!", "Personne n’est encore classé en 2 contre 2 : soyez le premier sur le podium !":"Nobody is ranked in 2 vs 2 yet: be the first on the podium!", "Terminez au moins une partie classée cette saison pour recevoir une récompense.":"Finish at least one ranked game this season to earn a reward.", "Champions de la saison":"Champions of the season", "Actuellement :":"Currently:", "J’ai compris":"Got it", "Partie perdue pendant votre absence":"Game lost while you were away", "Cote :":"Rating:", "Vous n’êtes pas revenu à temps dans votre partie contre":"You did not come back in time to your game against", "Vous n’avez plus joué pendant plusieurs tours dans votre partie contre":"You stopped playing for several turns in your game against", "Défaite : vous n’êtes pas revenu à temps et votre adversaire a été déclaré vainqueur.":"Defeat: you did not come back in time and your opponent was declared the winner.", "Votre partie vous attend !":"Your game is waiting for you!", "C’est à vous de jouer.":"It’s your turn.", "Revenir dans la partie":"Back to the game", "Connexion…":"Connecting…", "Votre adversaire doit aussi être connecté pour reprendre.":"Your opponent must also be online to resume.", "Vous êtes l’hôte : la partie reprend dès que vous revenez.":"You are the host: the game resumes as soon as you return.", "Cette partie n’est plus disponible.":"This game is no longer available.", "Cette partie est terminée ou n’est plus disponible.":"This game is over or no longer available.", "Contre":"Against", "Affichée":"Displayed", "Pas encore obtenue.":"Not obtained yet.", "À trouver dans :":"Found in:", "Afficher cette illustration":"Display this artwork", "Illustration d’origine.":"Original artwork.", "Comment l’obtenir :":"How to get it:", "1 contre 1":"1 vs 1", "victoires contre l’ordinateur":"wins against the computer", "victoires contre un joueur":"wins against a player", "Vous avez déjà 9 decks : supprimez-en un pour en créer un nouveau.":"You already have 9 decks: delete one to create a new one.",
+  "Choisissez une créature adverse : elle subit ce nombre de dégâts. Sans créature à viser, l’effet est annulé.":"Choose an enemy creature: it takes this much damage. With no creature to target, the effect is cancelled.",
+  "Choisissez une créature adverse : elle est détruite sur-le-champ, même avec Résistance. Sans créature à viser, l’effet est annulé.":"Choose an enemy creature: it is destroyed at once, even with Shield. With no creature to target, the effect is cancelled.",
+  "Votre cible ?":"Your target?", "Choisissez une créature adverse qui brille en rouge.":"Choose an enemy creature glowing red.", "Choisissez d’abord la cible de votre effet.":"Choose the target of your effect first.",
+  "Cette créature est Ethérée : impossible de la viser tant qu’elle n’a pas attaqué.":"This creature is Ethereal: it cannot be targeted until it has attacked.",
+  "Votre adversaire choisit une cible…":"Your opponent is choosing a target…", "Inflige ce nombre de dégâts à chaque créature adverse.":"Deals this much damage to each enemy creature.", "Vos créatures en jeu gagnent ce bonus d’attaque et de points de vie.":"Your creatures in play gain this attack and health bonus.", "équipe une de vos créatures : elle gagne son bonus d’attaque et de PV, tant qu’elle reste en vie. Sans créature, il donne son bonus d’attaque en puissance à votre héros.":"equips one of your creatures: it gains its attack and HP bonus, as long as it stays alive. Without a creature, it gives its attack bonus as power to your hero.", "Pose ce nombre de créatures sur votre plateau (des jetons : elles disparaissent à leur mort).":"Puts this many creatures on your board (tokens: they vanish when they die).", "Votre adversaire défausse ce nombre de cartes de sa main, de son choix.":"Your opponent discards this many cards of their choice from their hand.", "Équipe une de vos créatures : elle gagne ce bonus. Sans créature, votre héros gagne la puissance.":"Equips one of your creatures: it gains this bonus. Without a creature, your hero gains the power.", "Glossaire des symboles":"Symbol glossary", "Glossaire":"Glossary", "Tous les symboles des cartes":"Every symbol on the cards", "Ressources":"Resources", "Effets":"Effects", "Quand l’effet se déclenche":"When the effect triggers", "Capacités des créatures":"Creature abilities", "Sans symbole":"No symbol", "Effet immédiat quand vous jouez la carte.":"Immediate effect when you play the card.", "Bonus déclenché si une autre carte du panthéon indiqué par le symbole a été jouée ce tour.":"Bonus triggered if another card from the pantheon shown by the symbol was played this turn.", "Le chiffre à côté d’un symbole donne sa force :":"The number next to a symbol gives its strength:", "suivi du Courroux inflige 3 dégâts,":"followed by Wrath deals 3 damage,", "suivi du renfort donne +2 attaque et +1 PV.":"followed by reinforce gives +2 attack and +1 health.", "dure environ six semaines et propose une série d’étapes, ouvertes à intervalles réguliers (les travaux d’Héraclès, les mondes nordiques…). Elles s’enchaînent : une étape ne se débloque qu’une fois la précédente accomplie. Une étape ouverte le reste jusqu’à la fin de la saison : vous pouvez rattraper votre retard.":"lasts about six weeks and offers a series of stages, opening at regular intervals (the labours of Heracles, the Norse worlds…). They follow one another: a stage unlocks only once the previous one is completed. An opened stage stays open until the end of the season: you can catch up.", "Chaque étape compte plusieurs":"Each stage has several", ", qui rapportent un peu d’or ou d’encre. Elles comptent les parties jouées (contre l’ordinateur, en ligne ou en 2 contre 2) depuis le déblocage de l’étape. Une étape est accomplie quand toutes ses quêtes sont réclamées.":", which give a little gold or ink. They count games played (against the computer, online or in 2 vs 2) since the stage was unlocked. A stage is completed when all its quests are claimed.", "récompensent le nombre d’étapes accomplies : cartes de saison, paquets offerts, illustrations exclusives, titres.":"reward the number of stages completed: season cards, free packs, exclusive artwork, titles.", "récompensent le nombre d’étapes accomplies : cartes de saison, paquets offerts, illustrations exclusives.":"reward the number of stages completed: season cards, free packs, exclusive artwork.", "ne s’obtiennent qu’en accomplissant les étapes de la saison ; elles rejoignent ensuite les paquets.":"can only be earned by completing the season’s stages; they then join the packs.", ", accomplissez ses étapes pour gagner des cartes exclusives et une illustration unique.":", complete its stages to earn exclusive cards and a unique artwork.", "Vitesse":"Speed", "Rapide":"Fast", "Normale":"Normal", "Cinématique":"Cinematic", "Vitesse des animations":"Animation speed", "« Réduites » garde les éclats et les chiffres, sans objets qui volent. « Rapide » accélère les combats ; les grands moments (VS, pouvoir divin, coup fatal) gardent leur ampleur. Pendant une animation, un clic sur le plateau l’accélère.":"“Reduced” keeps sparks and numbers, without flying objects. “Fast” speeds up fights; big moments (VS, divine power, final blow) keep their full scale. During an animation, click the board to speed it up.", "Pouvoir divin":"Divine power", "Cote":"Rating", "Ordinateur · Expert":"Computer · Expert", "Travail accompli !":"Labour complete!", "Top 10 !":"Top 10!", "Classement :":"Rating:", "Nouvelle carte !":"New card!", "Nouvelle illustration !":"New artwork!", "Génial !":"Awesome!", "Suivante":"Next", "paquet":"pack", "paquets":"packs", "1 contre 1 · saison":"1 vs 1 · season", "1 contre 1 · depuis toujours":"1 vs 1 · all time", "cote de la saison":"season rating", "au classement":"in the ranking", "pas encore classé":"not ranked yet", "jours avant la fin de la saison":"days until the season ends", "Aucune saison en cours.":"No season in progress.", "Jouer une partie classée":"Play a ranked game", "Jouer !":"Play!", "Cote":"Rating", "Rang":"Rank", "Joueur":"Player", "Classement de la saison":"Season ranking", "Récompenses de fin de saison":"End-of-season rewards", "Pour les joueurs ayant terminé au moins une partie classée pendant la saison. À la fin de la saison, toutes les cotes repartent à 1200.":"For players who finished at least one ranked game during the season. At the end of the season, all ratings go back to 1200.", "Place libre":"Free spot", "(vous)":"(you)", "La suite du classement":"The rest of the ranking", "Récompense":"Reward", "Fin de saison aujourd’hui":"Season ends today", "Fin de saison demain":"Season ends tomorrow", "Pas encore classé cette saison : jouez une partie en ligne.":"Not ranked yet this season: play an online game.", "Personne n’est encore classé cette saison. Soyez le premier sur le podium !":"Nobody is ranked yet this season. Be the first on the podium!", "Personne n’est encore classé en 2 contre 2 : soyez le premier sur le podium !":"Nobody is ranked in 2 vs 2 yet: be the first on the podium!", "Terminez au moins une partie classée cette saison pour recevoir une récompense.":"Finish at least one ranked game this season to earn a reward.", "Champions de la saison":"Champions of the season", "Actuellement :":"Currently:", "J’ai compris":"Got it", "Partie perdue pendant votre absence":"Game lost while you were away", "Cote :":"Rating:", "Vous n’êtes pas revenu à temps dans votre partie contre":"You did not come back in time to your game against", "Vous n’avez plus joué pendant plusieurs tours dans votre partie contre":"You stopped playing for several turns in your game against", "Défaite : vous n’êtes pas revenu à temps et votre adversaire a été déclaré vainqueur.":"Defeat: you did not come back in time and your opponent was declared the winner.", "Votre partie vous attend !":"Your game is waiting for you!", "C’est à vous de jouer.":"It’s your turn.", "Revenir dans la partie":"Back to the game", "Connexion…":"Connecting…", "Votre adversaire doit aussi être connecté pour reprendre.":"Your opponent must also be online to resume.", "Vous êtes l’hôte : la partie reprend dès que vous revenez.":"You are the host: the game resumes as soon as you return.", "Cette partie n’est plus disponible.":"This game is no longer available.", "Cette partie est terminée ou n’est plus disponible.":"This game is over or no longer available.", "Contre":"Against", "Affichée":"Displayed", "Pas encore obtenue.":"Not obtained yet.", "À trouver dans :":"Found in:", "Afficher cette illustration":"Display this artwork", "Illustration d’origine.":"Original artwork.", "Comment l’obtenir :":"How to get it:", "1 contre 1":"1 vs 1", "victoires contre l’ordinateur":"wins against the computer", "victoires contre un joueur":"wins against a player", "Vous avez déjà 9 decks : supprimez-en un pour en créer un nouveau.":"You already have 9 decks: delete one to create a new one.",
   "Vous avez déjà le nombre maximum d’exemplaires.":"You already have the maximum number of copies.", "Vous avez déjà remplacé une quête aujourd’hui.":"You have already replaced a quest today.",
   "Vous ne pouvez défier que vos amis.":"You can only challenge your friends.", "Vous ne pouvez inviter que vos amis.":"You can only invite your friends.",
   "Vous n’avez pas de paquet offert de ce type.":"You have no free pack of this type.", "Vous n’êtes pas dans ce salon.":"You are not in this lobby.",
@@ -5350,7 +5361,8 @@ function decrireFR(e){
   if(e.pioche) p.push(`piochez ${e.pioche} carte${e.pioche>1?"s":""}`);
   if(e.bannir) p.push(`bannissez ${e.bannir} carte${e.bannir>1 ? "s" : ""} de votre main ou défausse`);
   if(e.degatsTous) p.push(`${e.degatsTous} dégâts à chaque créature adverse`);
-  if(e.degatsHasard) p.push(`${e.degatsHasard} dégâts à une créature adverse au hasard`);
+  if(e.degatsHasard) p.push(`${e.degatsHasard} dégâts à une créature adverse de votre choix`);
+  if(e.detruire) p.push(e.detruire>1 ? `détruisez ${e.detruire} créatures adverses de votre choix` : "détruisez une créature adverse de votre choix");
   if(e.renfort) p.push(`vos créatures gagnent +${e.renfort.atk}/+${e.renfort.vie}`);
   if(e.invoque && e.invoque.id && e.invoque.n) p.push(`invoque ${e.invoque.n} ${CARTES[e.invoque.id] ? CARTES[e.invoque.id].nom : "?"}`);
   p.push(...textesNouveauxEffets(e, false));
@@ -5704,12 +5716,9 @@ function appliquer(i, e, src){
   }
   if(e.pioche) piocher(j, e.pioche);
   if(e.degatsTous && plateauEnnemi().length){ const cr = plateauEnnemi(); fxEvt({t:"onde", j:i, cote:deux ? null : 1-i, src, uids:cr.map(c => c.uid)}); cr.forEach(c => blesser(c, e.degatsTous)); }
-  if(e.degatsHasard && plateauEnnemi().length){
-    const cr = plateauEnnemi(), c = cr[Math.floor(Math.random()*cr.length)];
-    fxEvt({t:"eclair", j:i, src, cible:c.uid});
-    blesser(c, e.degatsHasard);
-    log(`${def(c).nom} subit ${e.degatsHasard} dégâts.`);
-  }
+  // Courroux et Châtiment : le joueur choisit la créature adverse visée (voir CHOIX DE CIBLE)
+  if(e.degatsHasard) demanderCible(i, "courroux", e.degatsHasard, src);
+  for(let k=0;k<(e.detruire || 0);k++) demanderCible(i, "chatiment", 1, src);
   if(e.renfort){ const b = deux ? beneficiaire2v2(i, "renfort") : j; if(b) b.plateau.forEach(c => { if(src && c.uid===src) return; c.atk += e.renfort.atk; c.vieMax += e.renfort.vie; }); }
   if(e.invoque && !(deux && j.esprit)){
     if(CARTES[e.invoque.id]) for(let k=0;k<e.invoque.n && j.plateau.length<REGLES.plateauMax;k++) j.plateau.push(creature(inst(e.invoque.id)));
@@ -5737,7 +5746,65 @@ function appliquer(i, e, src){
   // Résurgence : remettre des cartes de la défausse sur le dessus du deck
   if(e.resurgence && i===S.courant) S.resurgenceEnAttente = Math.min((S.resurgenceEnAttente || 0) + e.resurgence, j.defausse.length);
   nettoyer();
+  validerCiblages();
 }
+/* ----- CHOIX DE CIBLE : Courroux (dégâts, clé « degatsHasard ») et Châtiment (destruction, clé « detruire ») -----
+   Les choix attendent dans S.ciblages, qui voyage avec l’état de la partie (en ligne et 2 contre 2).
+   Un choix peut appartenir au joueur dont ce n’est pas le tour : l’Echo d’une créature qui vient de mourir. */
+const raisonRefusEthere = "Cette créature est Ethérée : impossible de la viser tant qu’elle n’a pas attaqué.";
+const NOMS_CIBLAGE = {courroux:"Courroux", chatiment:"Châtiment"};
+const cibleEnCours = () => (S && S.vainqueur===null && S.ciblages && S.ciblages[0]) || null;
+// Toute créature adverse, sauf Ethérée non révélée (elle ne peut pas être visée). La Provocation ne protège que des attaques.
+function ciblesEffet(i){
+  const l = est2v2() ? ennemisVivants(i).flatMap(x => x.plateau) : adversaire(i).plateau;
+  return l.filter(c => vieRestante(c)>0 && !(aMot(c, "ethere") && !c.revele));
+}
+function demanderCible(i, k, v, src){ (S.ciblages = S.ciblages || []).push({j:i, k, v, src}); }
+function toucherCible(p, c){
+  fxEvt({t:p.k==="chatiment" ? "chatiment" : "eclair", j:p.j, src:p.src, cible:c.uid});
+  if(p.k==="chatiment"){ c.bouclier = false; c.deg = Math.max(c.deg, c.vieMax); log(`Châtiment sur ${def(c).nom}.`); }
+  else { blesser(c, p.v); log(`${def(c).nom} subit ${p.v} dégâts.`); }
+}
+// L’ordinateur choisit : au hasard en Facile, sinon la créature la plus précieuse qu’il peut détruire
+function meilleureCible(p){
+  const l = ciblesEffet(p.j);
+  if(!l.length) return null;
+  if(S.mode==="ia" && !S.fleau && !est2v2() && (NIVEAUX_IA[S.niveauIA] || {sense:0}).sense < Math.random()) return l[Math.floor(Math.random()*l.length)];
+  const note = c => p.k==="chatiment" ? valeurCrea(c) : c.bouclier ? valeurCrea(c)*.1 : valeurCrea(c)*(vieRestante(c)<=p.v ? 1 : .2) + (vieRestante(c)<=p.v ? 5 : 0);
+  return [...l].sort((a, b) => note(b) - note(a))[0];
+}
+// Annule les choix sans cible possible et joue tout de suite ceux de l’ordinateur
+function validerCiblages(){
+  let garde = 60;
+  while(S.ciblages && S.ciblages.length && garde-->0){
+    if(S.vainqueur!==null){ S.ciblages = []; return; }
+    const vide = S.ciblages.findIndex(p => !ciblesEffet(p.j).length);
+    if(vide>=0){ const [p] = S.ciblages.splice(vide, 1); log(`${NOMS_CIBLAGE[p.k]} : aucune créature adverse à viser, l’effet est annulé.`); continue; }
+    const n = S.ciblages.findIndex(p => S.simulation || joueurIA(p.j));
+    if(n<0) return;
+    const [p] = S.ciblages.splice(n, 1);
+    toucherCible(p, meilleureCible(p));
+    nettoyer();
+  }
+}
+function cibler(id){
+  const p = cibleEnCours();
+  if(!p) return false;
+  const c = ciblesEffet(p.j).find(x => x.uid===id);
+  if(!c) return erreur("Choisissez une créature adverse qui brille en rouge.");
+  S.ciblages.shift();
+  toucherCible(p, c);
+  nettoyer(); validerCiblages(); verifierVictoire();
+  return true;
+}
+// Temps écoulé ou joueur absent : la cible est choisie automatiquement
+function ciblerAuto(seulement){
+  let garde = 60;
+  while(cibleEnCours() && (seulement==null || cibleEnCours().j===seulement) && garde-->0){ const c = meilleureCible(cibleEnCours()); if(!c){ validerCiblages(); continue; } cibler(c.uid); }
+}
+const cibleLocale = () => { const p = cibleEnCours(); return p && !ui.couvert && controleLocal(p.j) && !(enLigne() && EN.enAttente) ? p : null; };
+// Pendant le tour de l’ordinateur, il attend que le joueur ait choisi sa cible
+async function attendreCible(partie){ while(S===partie && cibleEnCours()) await pause(120); if(S===partie && niveauAnim()) await attendreScene(); }
 // Joueur tenu par l’ordinateur
 function joueurIA(idx){
   const j = S.joueurs[idx];
@@ -6047,6 +6114,8 @@ function utiliserCombat(cible){
 }
 
 function finTour(){
+  if(cibleEnCours()) ciblerAuto();
+  if(S.vainqueur!==null) return;
   if(est2v2()) return finTour2v2();
   const finJoueurFleau = !!S.fleau && S.courant===0;
   const j = S.joueurs[S.courant];
@@ -6810,7 +6879,7 @@ function verifierVictoireFleau(){
 // ----- Le tour du Fléau (animé)
 async function tourFleau(){
   const partie = S;
-  const p = async ms => { await pause(Math.min(ms, 180)); await attendreScene(); if(S!==partie) throw "partie-quittee"; };
+  const p = async ms => { await pause(Math.min(ms, 180)); await attendreScene(); await attendreCible(partie); if(S!==partie) throw "partie-quittee"; };
   ui.aiEnCours = true; render();
   try {
     await p(600);
@@ -7974,7 +8043,7 @@ const COULEURS_RUNE = [["vert", "Vert", "#2e7d4f"], ["gris", "Gris cendre", "#7d
 // Symbole et couleur automatiques, d’après ce que fait la rune (modifiables dans la fiche)
 const SYMBOLES_RUNE = {
   or:["ᚠ", "fehu, la richesse"], combat:["ᛏ", "tiwaz, le guerrier"], soin:["ᛒ", "berkano, la guérison"], pioche:["ᚱ", "raido, le voyage"],
-  bannir:["ᛇ", "eihwaz, l’if des morts"], degatsTous:["ᚺ", "hagalaz, la grêle"], degatsHasard:["ᛈ", "perthro, le hasard"], defausse:["ᚾ", "nauthiz, le manque"],
+  bannir:["ᛇ", "eihwaz, l’if des morts"], degatsTous:["ᚺ", "hagalaz, la grêle"], degatsHasard:["ᛈ", "perthro, le destin"], detruire:["ᛇ", "eihwaz, l’if des morts"], defausse:["ᚾ", "nauthiz, le manque"],
   recyclage:["ᛃ", "jera, le cycle"], prophetie:["ᛞ", "dagaz, l’aube"], resurgence:["ᛟ", "othala, le retour"],
   provocation:["ᛉ", "algiz, la protection"], rapidite:["ᛖ", "ehwaz, le cheval"], resistance:["ᚢ", "uruz, l’endurance"], ethere:["ᛚ", "laguz, l’eau qui passe"],
   atk:["ᛊ", "sowilo, la force du soleil"], vie:["ᛜ", "ingwaz, la vitalité"], statsDeux:["ᛗ", "mannaz, l’homme"],
@@ -8801,7 +8870,7 @@ async function tourIA(){
 }
 async function tourIAInterne(partie){
   // Petite respiration, puis attente de la fin de la scène en cours (animations et cartes montrées)
-  const pauseIA = async ms => { await pause(Math.min(ms, 180)); await attendreScene(); if(S!==partie) throw "partie-quittee"; };
+  const pauseIA = async ms => { await pause(Math.min(ms, 180)); await attendreScene(); await attendreCible(partie); if(S!==partie) throw "partie-quittee"; };
   ui.aiEnCours = true; render();
   await pauseIA(700);
   const i = S.courant, j = S.joueurs[i];
@@ -8888,7 +8957,7 @@ function tourAffiche(){
   return Math.max(1, Math.ceil(S.tour / (est2v2() ? 4 : 2)));
 }
 function interactif(){
-  return S && S.vainqueur===null && !ui.couvert && !ui.aiEnCours && (S.mode==="duo" || S.courant===vue()) && !(enLigne() && EN.enAttente);
+  return S && S.vainqueur===null && !cibleEnCours() && !ui.couvert && !ui.aiEnCours && (S.mode==="duo" || S.courant===vue()) && !(enLigne() && EN.enAttente);
 }
 const vue = () => S.format==="2v2" ? siege2() : S.mode==="ia" ? 0 : S.mode==="enligne" ? (EN.role==="hote" ? 0 : 1) : S.courant;
 const enLigne = () => !!S && S.mode==="enligne";
@@ -8903,7 +8972,8 @@ function nomAffiche(j){
 const NOMS_RARETE = {commune:"Commune", rare:"Rare", epique:"Épique", legendaire:"Légendaire"};
 const TEXTES_AIDE = {
   recyclage:"Piochez, puis choisissez autant de cartes de votre main à défausser.",
-  fleche:"Inflige ce nombre de dégâts à une créature adverse choisie au hasard.",
+  fleche:"Choisissez une créature adverse : elle subit ce nombre de dégâts. Sans créature à viser, l’effet est annulé.",
+  chatiment:"Choisissez une créature adverse : elle est détruite sur-le-champ, même avec Résistance. Sans créature à viser, l’effet est annulé.",
   onde:"Inflige ce nombre de dégâts à chaque créature adverse.",
   renfort:"Vos créatures en jeu gagnent ce bonus d’attaque et de points de vie.",
   invocation:"Pose ce nombre de créatures sur votre plateau (des jetons : elles disparaissent à leur mort).",
@@ -8943,7 +9013,9 @@ const ICONES = {
   soin:'<path d="M12 20.5s-7.3-4.5-9-9C1.8 8.3 3.9 5 7.3 5c2 0 3.6 1.1 4.7 2.6C13.1 6.1 14.7 5 16.7 5c3.4 0 5.5 3.3 4.3 6.5-1.7 4.5-9 9-9 9z" fill="#e5564a" stroke="#6e1810" stroke-width="1.3"/>',
   puissance:'<path d="M20.5 3.5 20 8 9.6 18.4l-4-4L16 4z" fill="#e3e7ec" stroke="#2f343b" stroke-width="1.2" stroke-linejoin="round"/><path d="M4.2 13.2l6.6 6.6M3 20.2l3.4-3.4" stroke="#b8873d" stroke-width="2.4" stroke-linecap="round"/>',
   pioche:'<rect x="4" y="4.5" width="11" height="15" rx="2" fill="#7fa9d6" stroke="#1d3654" stroke-width="1.3" transform="rotate(-10 9.5 12)"/><rect x="9" y="4" width="11" height="15" rx="2" fill="#cfe1f3" stroke="#1d3654" stroke-width="1.3" transform="rotate(8 14.5 11.5)"/>',
-  // Courroux (dégâts à une créature au hasard) : un trait de feu qui s’abat
+  // Châtiment (détruit une créature) : une lame qui brise un cercle
+  chatiment:'<path d="M8.4 6.2a8 8 0 1 0 7.2 0" fill="none" stroke="#c0392b" stroke-width="2.4" stroke-linecap="round"/><path d="M12 1.6 14.3 5v9.2L12 18.6l-2.3-4.4V5z" fill="#eef1f5" stroke="#3a1210" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 4.2v11" stroke="#8b95a1" stroke-width="1"/><path d="M4.8 20.8l2.6-1.6M19.2 20.8l-2.6-1.6M12 23v-2" stroke="#f0a04b" stroke-width="1.8" stroke-linecap="round"/>',
+  // Courroux (dégâts à une créature choisie) : un trait de feu qui s’abat
   fleche:'<path d="M2.8 3c4.1 2.5 8.1 5.9 11.4 9.4" stroke="#f6c453" stroke-width="2.3" stroke-linecap="round" fill="none"/><path d="M3.2 7.6c3 1.6 6.1 3.8 8.8 6.5" stroke="#e8743b" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M7.4 2.8c1.8 2.4 3.8 4.9 6.3 7.5" stroke="#e8743b" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="16.4" cy="16.4" r="5.2" fill="#e8501f" stroke="#5a1a08" stroke-width="1.2"/><circle cx="15.4" cy="15.4" r="2.3" fill="#ffd27a"/>',
   // Cataclysme (dégâts à toutes les créatures) : une explosion qui s’étend
   onde:'<circle cx="12" cy="12" r="10.2" fill="none" stroke="#b8481a" stroke-width="1.6" stroke-dasharray="3 2.2"/><path d="M12 3.4l1.9 5 5.1-1.9-2.3 4.9 4.8 2.4-5.2 1.3 1 5.3-4.3-3.2-3.7 3.9.3-5.4-5.3-.6 4.4-3.1L5.6 7.2l5 1.6z" fill="#f08a3c" stroke="#6b2c0c" stroke-width="1.1" stroke-linejoin="round"/><circle cx="12" cy="12.4" r="2.2" fill="#ffd27a"/>',
@@ -8957,8 +9029,8 @@ const ICONES = {
   // Équipement : une enclume
   equipement:'<path d="M2.8 6.8h12.7c2.9 0 5.2 1.7 5.7 3.7-2.4 0-3.8.8-4.5 2.2H14v2.4l2.6 3.1H7.4l2.6-3.1v-2.4H8C5 12.7 2.8 10.4 2.8 6.8z" fill="#aab2bc" stroke="#2f343b" stroke-width="1.2" stroke-linejoin="round"/>'
 };
-const NOMS_ICONES = {or:"Or", soin:"Soin", puissance:"Puissance", pioche:"Pioche", fleche:"Courroux", onde:"Cataclysme", renfort:"Renfort", invocation:"Invocation", tourment:"Malédiction", recyclage:"Recyclage", prophetie:"Prophétie", resurgence:"Résurgence", equipement:"Équipement"};
-const NOMS_ICONES_EN = {or:"Gold", soin:"Healing", puissance:"Power", pioche:"Draw", fleche:"Wrath", onde:"Cataclysm", renfort:"Reinforce", invocation:"Summon", tourment:"Curse", recyclage:"Recycle", prophetie:"Prophecy", resurgence:"Resurgence", equipement:"Equipment"};
+const NOMS_ICONES = {or:"Or", soin:"Soin", puissance:"Puissance", pioche:"Pioche", fleche:"Courroux", chatiment:"Châtiment", onde:"Cataclysme", renfort:"Renfort", invocation:"Invocation", tourment:"Malédiction", recyclage:"Recyclage", prophetie:"Prophétie", resurgence:"Résurgence", equipement:"Équipement"};
+const NOMS_ICONES_EN = {or:"Gold", soin:"Healing", puissance:"Power", pioche:"Draw", fleche:"Wrath", chatiment:"Smite", onde:"Cataclysm", renfort:"Reinforce", invocation:"Summon", tourment:"Curse", recyclage:"Recycle", prophetie:"Prophecy", resurgence:"Resurgence", equipement:"Equipment"};
 const nomIcone = k => (LANGUE==="en" ? NOMS_ICONES_EN : NOMS_ICONES)[k] || k;
 const icone = k => `<span class="ico-effet" data-aide="${k}" data-titre="${nomIcone(k)}" role="img" aria-label="${nomIcone(k)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[k]}</svg></span>`;
 // ----- Glossaire : tous les symboles des cartes, avec leur nom et leur effet -----
@@ -8969,7 +9041,7 @@ function htmlGlossaireListe(){
   const combo = ligne(Object.keys(FACTIONS_JEU()).map(k => symCombo(k)).join(""), TERMES.allie || "Combo", "Bonus déclenché si une autre carte du panthéon indiqué par le symbole a été jouée ce tour.");
   const sections = [
     ["Ressources", ["or", "puissance", "soin", "pioche"].map(ic).join("")],
-    ["Effets", ["fleche", "onde", "renfort", "invocation"].map(ic).join("") + sy("bannir") + ["tourment", "recyclage", "prophetie", "resurgence", "equipement"].map(ic).join("")],
+    ["Effets", ["fleche", "chatiment", "onde", "renfort", "invocation"].map(ic).join("") + sy("bannir") + ["tourment", "recyclage", "prophetie", "resurgence", "equipement"].map(ic).join("")],
     ["Quand l’effet se déclenche", sy("conjuration") + sy("echo") + combo + sy("sacrifice") + ligne("", "Sans symbole", "Effet immédiat quand vous jouez la carte.")],
     ["Capacités des créatures", ["provocation", "rapidite", "resistance", "ethere"].map(sy).join("")]
   ];
@@ -9003,6 +9075,7 @@ function decrireHTML(e){
   if(e.pioche) p.push(`+${e.pioche}${icone("pioche")}`);
   if(e.bannir) p.push(`${symMot("bannir")}\u00a0${e.bannir}`);
   if(e.degatsHasard) p.push(`${e.degatsHasard}${icone("fleche")}`);
+  if(e.detruire) p.push(`${e.detruire>1 ? e.detruire : ""}${icone("chatiment")}`);
   if(e.degatsTous) p.push(`${e.degatsTous}${icone("onde")}`);
   if(e.renfort) p.push(`+${e.renfort.atk || 0}/+${e.renfort.vie || 0}${icone("renfort")}`);
   if(e.invoque && e.invoque.id && e.invoque.n){ const jt = CARTES[e.invoque.id]; p.push(`${e.invoque.n}${icone("invocation")}<span class="nom-jeton" data-aide="carte" data-titre="${esc(jt ? traduireNom(jt.nom) : "?")}" data-texte="${esc(jt ? `${jt.attaque}/${jt.vie}${(jt.mots || []).length ? ", " + jt.mots.map(m => nomMot(m)).join(", ") : ""}` : "")}">${esc(jt ? traduireNom(jt.nom) : "?")}</span>`); }
@@ -9090,8 +9163,23 @@ function htmlJoue(c, inter){
   const sac = d.sacrifice && inter ? `<button type="button" class="btn-sac" data-act="sac" data-id="${c.uid}">Sacrifier : ${decrire(d.sacrifice)}</button>` : "";
   return `<span class="joue f-${d.faction || "neutre"}" data-uid="${c.uid}" style="border-left-color:var(--fc)">${d.nom}${sac}</span>`;
 }
+const texteCiblage = () => { const p = cibleLocale(); return !p ? "" : p.k==="courroux" ? `Courroux : ${p.v} dégâts. Choisissez une créature adverse.` : "Châtiment : choisissez une créature adverse à détruire."; };
+// Pendant un choix de cible : bandeau bien visible (téléphone, 2 contre 2…) et créatures visables en rouge
+function majCiblage(){
+  const p = S && ui.ecran==="jeu" ? cibleLocale() : null, attend = !p && S && ui.ecran==="jeu" && cibleEnCours() && !joueurIA(cibleEnCours().j);
+  let b = document.getElementById("bandeau-cible");
+  document.body.classList.toggle("choix-cible", !!p);
+  if(!p && !attend){ if(b) b.remove(); return; }
+  if(!b){ b = document.createElement("div"); b.id = "bandeau-cible"; b.setAttribute("role", "status"); document.body.appendChild(b); }
+  const t = attend ? "Votre adversaire choisit une cible…" : texteCiblage(); if(b.dataset.t!==t){ b.dataset.t = t; b.innerHTML = `${icone(cibleEnCours().k==="courroux" ? "fleche" : "chatiment")}<span>${t}</span>`; }
+  if(!p) return;
+  const ok = new Set(ciblesEffet(p.j).map(c => c.uid));
+  document.querySelectorAll("#app .crea[data-id]").forEach(e => { e.classList.toggle("cible", ok.has(e.dataset.id)); e.classList.toggle("hors-cible", !ok.has(e.dataset.id)); });
+}
 function consigne(inter, moi){
   if(!S || S.vainqueur!==null) return "";
+  if(cibleLocale()) return texteCiblage();
+  if(cibleEnCours()) return `<span class="attente">Votre adversaire choisit une cible…</span>`;
   if(ui.aiEnCours) return S.fleau ? "Le Fléau joue son tour…" : "L’ordinateur joue son tour…";
   if(!inter && enLigne()) return `<span class="attente">${EN.enAttente ? "Envoi de votre action…" : "Tour de votre adversaire…"}</span>`;
   if(!inter) return "";
@@ -9244,7 +9332,7 @@ function render(){
         <div class="rangee">${lui.plateau.map(c => htmlCrea(c, "enemy", visee && t.creatures.has(c.uid) ? "cible" : "")).join("") || vide("Aucune créature adverse")}</div>
       </section>
       <div class="axe"><span class="axe-ligne"></span>
-        <button type="button" class="fin ${inter ? "attend" : ""}" data-act="fin" ${inter ? "" : "disabled"}>${inter || S.vainqueur!==null || S.mode==="duo" ? "Fin du tour" : "Tour adverse"}</button>
+        <button type="button" class="fin ${inter ? "attend" : ""}" data-act="fin" ${inter ? "" : "disabled"}>${inter || S.vainqueur!==null || S.mode==="duo" ? "Fin du tour" : cibleLocale() ? "Votre cible ?" : "Tour adverse"}</button>
         ${S.vainqueur===null && S.courant!==me && S.mode!=="duo" ? `<span class="adversaire-joue" role="status">${S.fleau ? "Le Fléau joue" : S.mode==="ia" ? "L’ordinateur joue" : "L’adversaire joue"}<span class="points" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></span>` : ""}
       </div>
       <section class="camp-moi f-${moi.heros || "neutre"}" aria-label="Votre camp">
@@ -9613,7 +9701,7 @@ function renderCouche(){
         <button type="button" class="btn second" data-act="pierre-sac">${TERMES.sacrifice} : ${decrire(dp.choixSacrifice || {})}</button>
         <button type="button" class="btn second" data-act="annuler">Annuler</button>
       </div></div>`;
-  } else if(S && S.vainqueur===null && S.defausseAdverse && controleLocal(S.defausseAdverse.j) && !(enLigne() && EN.enAttente)){
+  } else if(S && S.vainqueur===null && S.defausseAdverse && !cibleEnCours() && controleLocal(S.defausseAdverse.j) && !(enLigne() && EN.enAttente)){
     const d = S.defausseAdverse, v = S.joueurs[d.j];
     h = `<div class="boite" role="dialog" aria-label="Défausse">
       <h2>Défausse</h2><p>${S.mode==="duo" ? `<span data-sans-trad>${esc(v.nom)}</span> : ` : ""}${S.courant===d.j ? "Avant de jouer, choisissez" : "Votre adversaire vous force à défausser : choisissez"} ${d.n>1 ? `${d.n} cartes` : "une carte"} de votre main.</p>
@@ -9698,7 +9786,7 @@ function listeCartes(ids){
 }
 const RARETES = [["commune","Commune"],["rare","Rare"],["epique","Épique"],["legendaire","Légendaire"]];
 const EFFETS = [["or","Or"],["combat","Puissance"],["soin","Soin"],["pioche","Cartes piochées"],["bannir","Cartes à bannir"],
-                ["degatsTous","Dégâts à chaque créature adverse"],["degatsHasard","Dégâts à une créature adverse au hasard"],
+                ["degatsTous","Dégâts à chaque créature adverse"],["degatsHasard","Courroux : dégâts à une créature adverse choisie"],["detruire","Châtiment : créatures adverses détruites (choisies)"],
                 ["defausse","Défausse : cartes que l’adversaire défausse"],["recyclage","Recyclage : piocher puis défausser"],
                 ["prophetie","Prophétie : achats mis sur le deck"],["resurgence","Résurgence : défausse → dessus du deck"]];
 const BLOCS = {
@@ -11063,6 +11151,9 @@ function ecouterOrdres(){
 function executerOrdre(o){
   const c = o.cmd || {};
   if(c.type==="defausseAdv" && S.vainqueur===null && S.defausseAdverse && S.defausseAdverse.j===1){ defausserAdverse(c.id); return; }
+  if(c.type==="cibler"){ if(cibleEnCours() && cibleEnCours().j===1) cibler(c.id); return; }
+  if(cibleEnCours() && cibleEnCours().j===1) ciblerAuto(1);   // page restée sur l’ancienne version : la cible est choisie pour lui
+  if(cibleEnCours()){ S.refus = {seq:o.seq, msg:"Votre adversaire choisit une cible…"}; return; }
   if(S.vainqueur!==null || S.courant!==1){ S.refus = {seq:o.seq, msg:"Ce n’est pas votre tour."}; return; }
   EN.capture = true; EN.refusCapture = null;
   try {
@@ -11147,8 +11238,9 @@ function envoyer(cmd){
 }
 
 // Les actions passent par le moteur local, ou partent chez l’hôte pour l’invité
-const MOTEUR_LOCAL = {jouer, attaquer, utiliserCombat, acheter, sacrifier, bannir, finTour, activerPouvoir, defausserAdverse, bannirStop:() => { arreterChoix(); }};
+const MOTEUR_LOCAL = {cibler, jouer, attaquer, utiliserCombat, acheter, sacrifier, bannir, finTour, activerPouvoir, defausserAdverse, bannirStop:() => { arreterChoix(); }};
 const MOTEUR_DISTANT = {
+  cibler:id => envoyer({type:"cibler", id}),
   jouer:(id, opts={}) => envoyer({type:"jouer", id, opts}),
   attaquer:(att, cible) => envoyer({type:"attaquer", att, cible}),
   utiliserCombat:cible => envoyer({type:"combat", cible}),
@@ -11324,6 +11416,12 @@ document.addEventListener("click", e => {
   if(act==="annuler"){ ui.attaquant = null; ui.armeEnAttente = null; ui.choixPierre = null; return render(); }
   if(act==="pierre-or" || act==="pierre-sac"){
     M().jouer(ui.choixPierre, {sacrifierDirect: act==="pierre-sac"}); ui.choixPierre = null; return apresAction();
+  }
+  if(cibleEnCours()){
+    const pc = cibleLocale(); if(!pc) return;
+    const c = S.joueurs.flatMap(x => x.plateau).find(x => x.uid===id);
+    if(c && ["enemy", "own", "allie"].includes(act) && ciblesEffet(pc.j).includes(c)){ M().cibler(id); return apresAction(); }
+    return void erreur(act==="enemy" && c ? raisonRefusEthere : "Choisissez d’abord la cible de votre effet.");
   }
   if(!interactif()) return;
   if(tutoActif() && !tutoAutorise(act, id)){
@@ -14772,6 +14870,16 @@ function animerEvenement2(ev, niveau){
       (ev.uids || []).forEach((u, k) => { const r = rectDe(`.crea[data-id="${u}"]`) || (POS_AVANT[u] || {}).r; if(r) eclat(centre(r), "impact", 150 + k*60); });
       break;
     }
+    case "chatiment": {
+      const r = rectDe(`.crea[data-id="${ev.cible}"]`) || (POS_AVANT[ev.cible] || {}).r; if(!r) return;
+      const a = centre(r);
+      if(niveau>=2){
+        const l = icoVolante("chatiment", Math.max(70, r.width*.8)); calqueFx().appendChild(l);
+        l.animate([{transform:`translate(${a.x}px,${a.y - 190}px) scale(1.5)`, opacity:0}, {transform:`translate(${a.x}px,${a.y - 130}px) scale(1.5)`, opacity:1, offset:.45}, {transform:`translate(${a.x}px,${a.y}px) scale(1)`, opacity:1, offset:.72}, {transform:`translate(${a.x}px,${a.y}px) scale(1.25)`, opacity:0}], {duration:620, easing:"ease-in", fill:"both"}).finished.then(() => l.remove(), () => l.remove());
+      }
+      eclat(a, "impact", niveau>=2 ? 430 : 0); eclat(a, "poussiere", niveau>=2 ? 480 : 60);
+      break;
+    }
     case "eclair": {
       const r = rectDe(`.crea[data-id="${ev.cible}"]`) || (POS_AVANT[ev.cible] || {}).r; if(!r) return;
       const a = centre(r);
@@ -15228,7 +15336,8 @@ function decrireEN(e){
   if(e.pioche) p.push(`draw ${pl(e.pioche, "card")}`);
   if(e.bannir) p.push(`banish ${pl(e.bannir, "card")} from your hand or discard pile`);
   if(e.degatsTous) p.push(`${e.degatsTous} damage to each enemy creature`);
-  if(e.degatsHasard) p.push(`${e.degatsHasard} damage to a random enemy creature`);
+  if(e.degatsHasard) p.push(`${e.degatsHasard} damage to an enemy creature of your choice`);
+  if(e.detruire) p.push(e.detruire>1 ? `destroy ${e.detruire} enemy creatures of your choice` : "destroy an enemy creature of your choice");
   if(e.renfort) p.push(`your creatures get +${e.renfort.atk}/+${e.renfort.vie}`);
   if(e.invoque && e.invoque.id && e.invoque.n) p.push(`summon ${e.invoque.n} ${CARTES[e.invoque.id] ? traduireNom(CARTES[e.invoque.id].nom) : "?"}`);
   if(e.defausse) p.push(`your opponent discards ${pl(e.defausse, "card")} of their choice`);
@@ -15667,7 +15776,7 @@ function choisirCibleIA(i){
   return enn.sort((a, b) => strat==="equilibre" ? S.joueurs[b].pv - S.joueurs[a].pv : S.joueurs[a].pv - S.joueurs[b].pv)[0];
 }
 async function jouerTourIA2v2(){
-  const etape = async () => { if(!S.simulation && typeof document!=="undefined" && document.getElementById("app")){ render(); await pause(200); await attendreScene(); } };
+  const etape = async () => { if(!S.simulation && typeof document!=="undefined" && document.getElementById("app")){ render(); if(S.enLigne2v2 && cibleEnCours()) publier2v2(); await pause(200); await attendreScene(); await attendreCible(S); } };
   const i = S.courant, j = S.joueurs[i];
   const expert = S.niveau2v2==="expert" && j.eq!==S.joueurs[siege2()].eq;   // le niveau choisi s’applique aux adversaires
   if(!j.esprit && pouvoirPret(j)){ activerPouvoir(); bannirAuto(); await etape(); }
@@ -15837,7 +15946,7 @@ function render2v2(){
       <div class="axe axe-2v2">
         <span class="jauge-eq" title="Créatures adverses détruites par votre équipe">Pouvoir de votre équipe : ${S.jauge[monEq]} / ${S.r2.seuilJauge}</span>
         <span class="axe-ligne"></span>
-        <button type="button" class="fin ${inter ? "attend" : ""}" data-act="fin" ${inter ? "" : "disabled"}>${inter || S.vainqueur!==null ? "Fin du tour" : "Patientez"}</button>
+        <button type="button" class="fin ${inter ? "attend" : ""}" data-act="fin" ${inter ? "" : "disabled"}>${inter || S.vainqueur!==null ? "Fin du tour" : cibleLocale() ? "Votre cible ?" : "Patientez"}</button>
         <span class="axe-ligne"></span>
         <span class="jauge-eq" title="Créatures de votre équipe détruites par les adversaires">Pouvoir adverse : ${S.jauge[1 - monEq]} / ${S.r2.seuilJauge}</span>
         ${S.vainqueur===null && !monTour ? `<span class="adversaire-joue" role="status">${qui}<span class="points" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></span>` : ""}
@@ -17624,13 +17733,13 @@ function valeurEffet(e, notes){
   if(!e || typeof e!=="object") return 0;
   let v = 0;
   v += (e.or || 0) * 1 + (e.combat || 0) * 1 + (e.soin || 0) * 0.6 + (e.pioche || 0) * 2 + (e.bannir || 0) * 1.5;
-  v += (e.degatsHasard || 0) * 0.7 + (e.degatsTous || 0) * 1.5;
+  v += (e.degatsHasard || 0) * 0.85 + (e.detruire || 0) * 5 + (e.degatsTous || 0) * 1.5;
   // Défausse : une carte de moins dans la main adverse ; Recyclage : tri de la main ;
   // Prophétie : la carte achetée sert dès le tour suivant ; Résurgence : une bonne carte garantie dans la prochaine main
   v += (e.defausse || 0) * 3 + (e.recyclage || 0) * 0.8 + (e.prophetie || 0) * 1 + (e.resurgence || 0) * 1.2;
   if(e.renfort) v += (e.renfort.atk || 0) * 0.6 + (e.renfort.vie || 0) * 0.25;       // environ une autre créature
   if(e.invoque && e.invoque.id){ const t = CARTES[e.invoque.id] || {}; v += ((t.attaque || 0) * 0.6 + (t.vie || 0) * 0.25 + (t.mots || []).length * 0.5) * Math.max(1, e.invoque.n || 1); }
-  const connus = new Set(["or","combat","soin","pioche","bannir","degatsHasard","degatsTous","renfort","invoque","defausse","recyclage","prophetie","resurgence"]);
+  const connus = new Set(["or","combat","soin","pioche","bannir","degatsHasard","detruire","degatsTous","renfort","invoque","defausse","recyclage","prophetie","resurgence"]);
   Object.keys(e).filter(k => !connus.has(k) && e[k]).forEach(k => notes.add(k));
   return v;
 }
@@ -18086,7 +18195,7 @@ const EVENEMENTS_SONS = [
   ["soin", "Combat", "Soin", "Note claire et scintillante, 0,5 s"],
   ["equipement", "Combat", "Équiper une créature", "Lame qu’on fixe, cliquetis, 0,4 s"],
   ["resistance", "Combat", "Résistance (coup absorbé)", "Bouclier divin, son cristallin, 0,4 s"],
-  ["eclair", "Combat", "Dégâts à une créature au hasard", "Éclair, claquement, 0,4 s"],
+  ["eclair", "Combat", "Courroux et Châtiment", "Éclair, claquement, 0,4 s"],
   ["onde", "Combat", "Dégâts à toutes les créatures", "Onde de choc, grondement, 0,6 s"],
   ["bannir", "Combat", "Bannir une carte", "Souffle qui s’efface, 0,5 s"],
   ["sacrifice", "Combat", "Sacrifice", "Flamme sombre, 0,6 s"],
@@ -18300,7 +18409,7 @@ function cleSonEvenement(ev, moi){
       return d && d.type==="creature" && (d.rarete==="legendaire" || d.rarete==="epique") && niveauAnim() ? null : "carte"; } case "pioche": return "pioche"; case "achat": return "achat"; case "or": return "or"; case "puissance": return "puissance";
     case "melange": return "melange"; case "defausse": return "fin_tour"; case "attaque": case "frappe": return ev.cible==="face" ? "degats_heros" : "attaque";
     case "mort": { const id = typeof idDeUid==="function" ? idDeUid(ev.uid) : null, f = id && CARTES[id] && CARTES[id].faction; return f && FACTIONS[f] ? "mort_" + f : "creature_detruite"; } case "soin": return "soin"; case "arme": return "equipement"; case "bouclier": return "resistance";
-    case "eclair": return "eclair"; case "onde": return "onde"; case "bannir": return "bannir"; case "sacrifice": return "sacrifice";
+    case "eclair": case "chatiment": return "eclair"; case "onde": return "onde"; case "bannir": return "bannir"; case "sacrifice": return "sacrifice";
     case "combo": return "combo_" + (ev.faction || ""); case "pouvoir": { const f = S && S.joueurs[ev.j] && S.joueurs[ev.j].heros; return f && FACTIONS[f] ? "pouvoir_" + f : "pouvoir"; } case "chute": return "chute"; case "resurrection": return "resurrection";
     case "fin": return S && S.tuto ? (ev.perdant===moi ? "defaite" : "victoire") : null;   // hors tutoriel : joué à l’apparition de l’écran de fin
     case "fin_temps": return "degats_heros";
@@ -20392,6 +20501,7 @@ function sonFinDePartie(){
   if(issue==="victoire" || issue==="defaite") jouerSon(issue, {immediat:true, fixe:true});
 }
 function apresRendu(){
+  try { majCiblage(); } catch(e) {}
   try { sonFinDePartie(); } catch(e) {}
   try { majTensionCombat(); } catch(e) {}
   try { majSceneFin(); } catch(e) {}
@@ -21212,6 +21322,9 @@ function publier2v2(){
 function executerOrdre2v2(o, siege){
   const c = o.cmd || {};
   if(c.type==="defausseAdv" && S.vainqueur===null && S.defausseAdverse && S.defausseAdverse.j===siege){ defausserAdverse(c.id); return; }
+  if(c.type==="cibler"){ if(cibleEnCours() && cibleEnCours().j===siege) cibler(c.id); return; }
+  if(cibleEnCours() && cibleEnCours().j===siege) ciblerAuto(siege);
+  if(cibleEnCours()) return;
   if(S.vainqueur!==null || S.courant!==siege) return;
   S.choixBenef = c.benef ?? null;
   EN.capture = true; EN.refusCapture = null;
@@ -21318,6 +21431,7 @@ function envoyer2v2(cmd){
   return true;
 }
 const MOTEUR_2V2_DISTANT = {
+  cibler:id => envoyer2v2({type:"cibler", id}),
   jouer:(id, opts={}) => envoyer2v2({type:"jouer", id, opts}), acheter:k => envoyer2v2({type:"acheter", k}),
   sacrifier:id => envoyer2v2({type:"sacrifier", id}), bannir:id => envoyer2v2({type:"bannir", id}), bannirStop:() => envoyer2v2({type:"bannirStop"}), defausserAdverse:id => envoyer2v2({type:"defausseAdv", id}),
   finTour:() => envoyer2v2({type:"fin"}), activerPouvoir:() => envoyer2v2({type:"pouvoir"}),
@@ -21419,8 +21533,8 @@ function htmlTexteApercu(d){
   const cles = new Set();
   if(d.type==="creature") (d.mots || []).forEach(m => cles.add(m));
   ["conjuration", "echo", "allie", "sacrifice"].forEach(k => { if(d[k]) cles.add(k); });
-  [d.effet, d.conjuration, d.echo, d.allie, d.sacrifice, d.choixSacrifice].forEach(e => { if(e) ["bannir", "recyclage", "prophetie", "resurgence"].forEach(k => { if(e[k]) cles.add(k); }); });
-  const nomTerme = k => (MOTS && MOTS[k]) || (TERMES && TERMES[k]) || ({bannir:"Bannir", recyclage:"Recyclage", prophetie:"Prophétie", resurgence:"Résurgence"})[k] || k;
+  [d.effet, d.conjuration, d.echo, d.allie, d.sacrifice, d.choixSacrifice].forEach(e => { if(e) ["bannir", "recyclage", "prophetie", "resurgence"].forEach(k => { if(e[k]) cles.add(k); }); if(e && e.degatsHasard) cles.add("fleche"); if(e && e.detruire) cles.add("chatiment"); });
+  const nomTerme = k => (MOTS && MOTS[k]) || (TERMES && TERMES[k]) || ({fleche:"Courroux", chatiment:"Châtiment", bannir:"Bannir", recyclage:"Recyclage", prophetie:"Prophétie", resurgence:"Résurgence"})[k] || k;
   const glossaire = [...cles].filter(k => TEXTES_AIDE[k]).map(k => `<li><b>${esc(nomTerme(k))}</b> <span>${esc(TEXTES_AIDE[k])}</span></li>`).join("");
   return `<div class="texte-apercu">
     <h3>${esc(d.nom)}</h3><p class="type-apercu"><span>${esc(typeLigne(d))}</span>${d.prix!=null && !d.depart ? ` · <span>${d.prix} or</span>` : ""}</p>
@@ -21501,7 +21615,18 @@ function statsCamp(k){
   return {heros:j.heros, degats:st.degats || 0, soins:st.soins || 0, creatures:st.creatures || 0, sorts:st.sorts || 0, achats:st.achats || 0, pouvoirs:st.pouvoirs || 0};
 }
 // ----- L’hôte : un tour démarre, expire, ou s’achève normalement
+const DELAI_CIBLE = 20000;
 function tickAutorite(){
+  const pc = cibleEnCours();
+  if(pc && pc.j!==S.courant){
+    const t = Date.now();
+    if(!CHR.cible) CHR.cible = {t, vu:t};
+    if(S.chrono) S.chrono.fin += t - CHR.cible.vu;
+    CHR.cible.vu = t;
+    if(t - CHR.cible.t >= DELAI_CIBLE || (est2v2() && !S.joueurs[pc.j].humain)){ CHR.cible = null; ciblerAuto(pc.j); apresAction(); publierPartie(); }
+    return;
+  }
+  CHR.cible = null;
   const cle = `${S.tour}|${S.courant}`;
   if(S.chrono && S.chrono.cle!==cle){
     // Tour terminé par le joueur lui-même : il n’est pas inactif
@@ -21523,6 +21648,8 @@ function expirerTour(){
   }
   log(`Temps écoulé : fin du tour de ${j.nom}.`);
   S.bannirEnAttente = 0; S.defausserEnAttente = 0; S.resurgenceEnAttente = 0; ui.attaquant = null; ui.armeEnAttente = null; ui.choixPierre = null;
+  ciblerAuto();
+  if(S.vainqueur!==null){ apresAction(); publierPartie(); return; }
   EN.capture = true;
   try { finTour(); } finally { EN.capture = false; }
   apresAction(); publierPartie(); render();
