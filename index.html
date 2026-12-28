@@ -4008,7 +4008,7 @@ ajouterTraductions("en", {
   "Vous avez déjà le nombre maximum d’exemplaires utiles.":"You already have the maximum number of useful copies.", "×":"×", "Saison":"Season",
   "Toujours disponible":"Always available", "Recycler":"Recycle", "Fermer":"Close", "Fabriquer":"Craft",
   "Effet déclenché quand la créature arrive en jeu.":"Effect triggered when the creature enters play.", "Effet déclenché quand la créature meurt.":"Effect triggered when the creature dies.",
-  "Les créatures et le héros adverses doivent viser cette créature avant les autres.":"Enemy creatures and the enemy hero must target this creature first.",
+  "Les créatures et le héros adverses doivent viser cette créature avant les autres.":"Enemy creatures and the enemy hero must target this creature first.", "Les attaques, Courroux et Châtiment de l’adversaire doivent viser cette créature avant les autres.":"Enemy attacks, Wrath and Smite must target this creature before the others.",
   "Peut attaquer dès le tour où elle est posée.":"Can attack on the turn it is played.", "Ignore entièrement les premiers dégâts subis, puis disparaît.":"Completely ignores the first damage taken, then disappears.",
   "Ne peut pas être visée tant qu’elle n’a pas attaqué. Elle ne protège pas son joueur.":"Cannot be targeted until it has attacked. It does not protect its player.",
   "Retirez la carte de la partie pour obtenir cet effet. Elle ne reviendra plus dans votre deck.":"Remove the card from the game to get this effect. It will not come back to your deck.",
@@ -5754,10 +5754,12 @@ function appliquer(i, e, src){
 const raisonRefusEthere = "Cette créature est Ethérée : impossible de la viser tant qu’elle n’a pas attaqué.";
 const NOMS_CIBLAGE = {courroux:"Courroux", chatiment:"Châtiment"};
 const cibleEnCours = () => (S && S.vainqueur===null && S.ciblages && S.ciblages[0]) || null;
-// Toute créature adverse, sauf Ethérée non révélée (elle ne peut pas être visée). La Provocation ne protège que des attaques.
+// Les créatures adverses, sauf Ethérées non révélées. Celles avec Provocation doivent être visées en premier
+// (en 2 contre 2, elles protègent toute leur équipe, comme pour les attaques).
 function ciblesEffet(i){
   const l = est2v2() ? ennemisVivants(i).flatMap(x => x.plateau) : adversaire(i).plateau;
-  return l.filter(c => vieRestante(c)>0 && !(aMot(c, "ethere") && !c.revele));
+  const vis = l.filter(c => vieRestante(c)>0 && !(aMot(c, "ethere") && !c.revele)), prov = vis.filter(c => aMot(c, "provocation"));
+  return prov.length ? prov : vis;
 }
 function demanderCible(i, k, v, src){ (S.ciblages = S.ciblages || []).push({j:i, k, v, src}); }
 function toucherCible(p, c){
@@ -8981,7 +8983,7 @@ const TEXTES_AIDE = {
   equipement:"Équipe une de vos créatures : elle gagne ce bonus. Sans créature, votre héros gagne la puissance.",
   prophetie:"La prochaine carte que vous achetez ce tour va sur le dessus de votre deck : elle sera dans votre prochaine main.",
   resurgence:"Choisissez une carte de votre défausse et remettez-la sur le dessus de votre deck.",
-  provocation:"Les créatures et le héros adverses doivent viser cette créature avant les autres.",
+  provocation:"Les attaques, Courroux et Châtiment de l’adversaire doivent viser cette créature avant les autres.",
   or:"Sert à acheter des cartes au marché pendant ce tour.",
   soin:"Rend des points de vie à votre héros.",
   pioche:"Piochez ce nombre de cartes de votre deck.",
@@ -11421,7 +11423,7 @@ document.addEventListener("click", e => {
     const pc = cibleLocale(); if(!pc) return;
     const c = S.joueurs.flatMap(x => x.plateau).find(x => x.uid===id);
     if(c && ["enemy", "own", "allie"].includes(act) && ciblesEffet(pc.j).includes(c)){ M().cibler(id); return apresAction(); }
-    return void erreur(act==="enemy" && c ? raisonRefusEthere : "Choisissez d’abord la cible de votre effet.");
+    return void erreur(act==="enemy" && c ? (aMot(c, "ethere") && !c.revele ? raisonRefusEthere : "Une créature avec Provocation doit être visée en premier.") : "Choisissez d’abord la cible de votre effet.");
   }
   if(!interactif()) return;
   if(tutoActif() && !tutoAutorise(act, id)){
