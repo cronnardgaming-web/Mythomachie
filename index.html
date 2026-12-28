@@ -1413,6 +1413,8 @@ button.ligne-deck{cursor:pointer} button.ligne-deck:hover{filter:brightness(1.08
 .choix-joueurs{max-height:240px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-top:6px;display:flex;flex-direction:column;gap:2px}
 .dest-message,.cadeau-message{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0}
 .cadeau-message{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px 10px}
+.msg-paquets{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px 10px;align-items:end}
+.msg-paquets>b,.msg-recap{grid-column:1/-1}
 .adm-messages textarea,.adm-notes textarea,.adm-messages input[type=text],.adm-messages select,.adm-messages input[type=number]{font:inherit;font-size:14px;color:var(--ink);background:var(--table);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;box-sizing:border-box}
 .adm-notes textarea,.adm-notes input{font:inherit;font-size:14px;color:var(--ink);background:var(--table);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;box-sizing:border-box}
 .ligne-note{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}
@@ -4141,6 +4143,8 @@ ajouterTraductions("en", {
   [/^Gagner (\d+) parties en 2 contre 2$/, "Win $1 games in 2 vs 2"], [/^Utiliser (\d+) fois le pouvoir de votre divinité en 2 contre 2$/, "Use your deity’s power $1 times in 2 vs 2"],
   [/^Voir un membre de votre équipe revenir à la vie$/, "See a member of your team come back to life"], [/^Utiliser (\d+) fois le pouvoir de votre divinité$/, "Use your deity’s power $1 times"],
   [/^Pseudo \((\d+) lettres minimum\)$/, "Username ($1 letters minimum)"], [/^Déjà (\d+) parties\.$/, "Already $1 games."], [/^Merci (.+) !$/, "Thank you $1!"],
+  [/^(\d+ (?:or|encre)|une légendaire non possédée|\d+ légendaires non possédées|\d+ × [^,]+|Paquet [^,]+|la carte « [^»]+ »), (.+)$/, (a, b) => `${traduire(a)}, ${traduire(b)}`],
+  [/^(\d+) × ([^,]+)$/, (n, x) => `${n} × ${traduire(x)}`], [/^une légendaire non possédée$/, "a legendary card you don’t own"], [/^(\d+) légendaires non possédées$/, "$1 legendary cards you don’t own"],
   [/^🎁 (.+)$/, (x) => "🎁 " + x.split(", ").map(p => traduire(p)).join(", ")], [/^(\d+) cartes$/, "$1 cards"], [/^(\d+) carte$/, "$1 card"], [/^Acheter pour (\d+) or$/, "Buy for $1 gold"],
   [/^Chaque paquet contient (\d+) cartes, dont au moins une rare\. Chances par carte : commune ([\d,]+) %, rare ([\d,]+) %, épique ([\d,]+) %, légendaire ([\d,]+) %\.$/, "Each pack contains $1 cards, including at least one rare. Odds per card: common $2%, rare $3%, epic $4%, legendary $5%."],
   [/^× ?(\d+)$/, "× $1"], [/^Il vous faut un deck complet de (\d+) cartes pour (jouer|jouer en ligne|défier un ami|accepter un défi)\.$/, (n, a) => `You need a complete ${n}-card deck to ${({"jouer":"play", "jouer en ligne":"play online", "défier un ami":"challenge a friend", "accepter un défi":"accept a challenge"})[a]}.`],
@@ -16712,7 +16716,9 @@ function texteRecompenseSaison(r){
   if(r.or) l.push(`${r.or} or`);
   if(r.encre) l.push(`${r.encre} encre`);
   (r.cartes || []).forEach(k => l.push(`la carte « ${CARTES[k] ? CARTES[k].nom : k} »`));
-  (r.paquets || []).forEach(t => l.push(NOM_PAQUET(t)));
+  if(r.legendaires) l.push(r.legendaires>1 ? `${r.legendaires} légendaires non possédées` : "une légendaire non possédée");
+  const pq = new Map(); (r.paquets || []).forEach(t => pq.set(t, (pq.get(t) || 0) + 1));
+  pq.forEach((n, t) => l.push(n>1 ? `${n} × ${NOM_PAQUET(t)}` : NOM_PAQUET(t)));
   (r.variantes || []).forEach(v => { const x = CONFIG.variantes && CONFIG.variantes[v]; l.push(x ? `l’illustration « ${x.nom || "alternative"} » (${(CARTES[x.carte] || {}).nom || ""})` : "une illustration exclusive"); });
   return l.join(", ");
 }
@@ -17430,7 +17436,7 @@ function actionSociale(act, id, el){
 }
 
 /* ----- Administration : boîte aux lettres et notes de mise à jour ----- */
-adm.msg = adm.msg || {dest:"tous", choix:[], filtre:"", titre:"", texte:"", or:0, encre:0, carte:"", paquet:"", variante:""};
+adm.msg = adm.msg || {dest:"tous", choix:[], filtre:"", titre:"", texte:"", or:0, encre:0, carte:"", paquets:{}, legendaires:0, variante:""};
 /* ===== Boîte aux lettres : messages programmés (envoyés tout seuls à la date choisie) ===== */
 async function chargerProgrammes(){
   adm.programmesCharge = true;
@@ -17470,6 +17476,22 @@ function htmlListeProgrammes(){
   </section>`;
 }
 
+// Boosters que l’on peut offrir : classique, panthéons déjà sortis, boosters cadeaux
+function paquetsOffrables(){
+  const jour = jourISO(), sorti = f => Object.values(CARTES).some(c => c.faction===f && estCollectionnableAdmin(c) && !c.promo && (!c.sortie || c.sortie<=jour));
+  return ["classique", ...Object.keys(FACTIONS).filter(sorti), ...Object.entries(CONFIG.boosters || {}).filter(([, b]) => b.cadeau).map(([k]) => "b:" + k)];
+}
+const entierEntre = (v, max) => Math.max(0, Math.min(max, Math.floor(Number(v) || 0)));
+function cadeauDuMessage(M){
+  const c = {}, lg = entierEntre(M.legendaires, 10), pq = paquetsOffrables().flatMap(k => Array(entierEntre((M.paquets || {})[k], 50)).fill(k));
+  if(M.or>0) c.or = Math.floor(M.or); if(M.encre>0) c.encre = Math.floor(M.encre);
+  if(M.carte) c.cartes = [M.carte]; if(lg) c.legendaires = lg; if(pq.length) c.paquets = pq; if(M.variante) c.variantes = [M.variante];
+  return c;
+}
+function recapCadeau(M){
+  const c = cadeauDuMessage(M);
+  return Object.keys(c).length ? `🎁 Chaque joueur recevra : <b>${esc(texteRecompenseSaison(c))}</b>.${c.legendaires ? " La légendaire est tirée au sort quand il récupère le cadeau, parmi celles déjà sorties qu’il n’a pas (hors promotionnelles et saison en cours). S’il les a toutes, il reçoit de l’encre à la place." : ""}` : "Aucun cadeau joint.";
+}
 function admMessages(){
   const M = adm.msg, J = (PROG.adminStats && PROG.adminStats.joueurs) || null;
   if(!J && PROG.pret && !adm.joueursDemandes){ adm.joueursDemandes = true; chargerAdminStats().then(() => { if(adm.onglet==="messages") renderAdmin(); }).finally(() => setTimeout(() => { adm.joueursDemandes = false; }, 15000)); }
@@ -17493,9 +17515,11 @@ function admMessages(){
     <fieldset class="cadeau-message"><legend>Cadeau (facultatif)</legend>
       <label class="champ"><span>Or</span><input type="number" min="0" data-msg="or" value="${M.or}"></label>
       <label class="champ"><span>Encre</span><input type="number" min="0" data-msg="encre" value="${M.encre}"></label>
+      <label class="champ" title="Le serveur choisit, pour chaque joueur, une légendaire qu’il ne possède pas"><span>Légendaires non possédées</span><input type="number" min="0" max="10" data-msg="legendaires" value="${M.legendaires || 0}"></label>
       <label class="champ"><span>Carte</span><select data-msg="carte"><option value="">Aucune</option>${cartes.map(k => `<option value="${k}" ${M.carte===k ? "selected" : ""}>${esc(CARTES[k].nom)}</option>`).join("")}</select></label>
-      <label class="champ"><span>Paquet</span><select data-msg="paquet"><option value="">Aucun</option><option value="classique" ${M.paquet==="classique" ? "selected" : ""}>Paquet classique</option>${Object.entries(FACTIONS).map(([k, x]) => `<option value="${k}" ${M.paquet===k ? "selected" : ""}>Paquet ${esc(x.m)}</option>`).join("")}${Object.entries(CONFIG.boosters || {}).filter(([, b]) => b.cadeau).map(([k, b]) => `<option value="b:${k}" ${M.paquet==="b:" + k ? "selected" : ""}>Booster cadeau : ${esc(b.nom || k)}</option>`).join("")}</select></label>
       <label class="champ"><span>Illustration</span><select data-msg="variante"><option value="">Aucune</option>${Object.entries(CONFIG.variantes || {}).map(([k, v]) => `<option value="${k}" ${M.variante===k ? "selected" : ""}>${esc((CARTES[v.carte] || {}).nom || v.carte)} : ${esc(v.nom || k)}</option>`).join("")}</select></label>
+      <div class="msg-paquets"><b>Boosters (nombre de chaque sorte)</b>${paquetsOffrables().map(k => `<label class="champ"><span>${esc(NOM_PAQUET(k))}</span><input type="number" min="0" max="50" data-msg-paquet="${esc(k)}" value="${(M.paquets || {})[k] || 0}"></label>`).join("")}</div>
+      <p class="aide msg-recap" id="msg-recap">${recapCadeau(M)}</p>
     </fieldset>
     ${htmlEnvoiMessage(M)}
     <div class="adm-actions"><button type="button" class="btn" data-act="msg-envoyer">${M.quand==="programmer" ? "Programmer l’envoi" : "Envoyer"}</button></div>
@@ -17670,7 +17694,9 @@ function admNotes(){
 }
 document.addEventListener("input", e => {
   const ds = e.target.dataset || {};
+  if(ds.msgPaquet) adm.msg.paquets = {...(adm.msg.paquets || {}), [ds.msgPaquet]:entierEntre(e.target.value, 50)};
   if(ds.msg){ adm.msg[ds.msg] = e.target.type==="number" ? Number(e.target.value) || 0 : e.target.value; if(ds.msg==="filtre" || ds.msg==="dest" || ds.msg==="quand") { if(ds.msg==="quand" && adm.msg.quand==="programmer" && !adm.msg.envoi_le) adm.msg.envoi_le = demainMinuit(); const pos = e.target.selectionStart; renderAdmin(); const el = document.querySelector(`[data-msg="${ds.msg}"]`); if(el && ds.msg==="filtre"){ el.focus(); try { el.setSelectionRange(pos, pos); } catch(err) {} } } }
+  if(ds.msg || ds.msgPaquet){ const el = document.getElementById("msg-recap"); if(el) el.innerHTML = recapCadeau(adm.msg); }
   if(ds.note && adm.noteEdit) adm.noteEdit[ds.note] = e.target.type==="checkbox" ? e.target.checked : e.target.value;
 });
 document.addEventListener("change", e => {
@@ -17685,9 +17711,10 @@ function actionCommunication(act, id){
       const M = adm.msg;
       if(!M.titre.trim()) return erreur("Donnez un titre au message.");
       if(M.dest==="selection" && !M.choix.length) return erreur("Choisissez au moins un joueur.");
-      const cadeau = {};
-      if(M.or>0) cadeau.or = M.or; if(M.encre>0) cadeau.encre = M.encre;
-      if(M.carte) cadeau.cartes = [M.carte]; if(M.paquet) cadeau.paquets = [M.paquet]; if(M.variante) cadeau.variantes = [M.variante];
+      const cadeau = cadeauDuMessage(M);
+      // Sans le script SQL, la légendaire serait perdue à la récupération : on vérifie avant d’envoyer
+      if(cadeau.legendaires && !adm.legendairePrete) return rpc("cadeau_legendaire_pret").then(() => { adm.legendairePrete = true; actionCommunication(act, id); },
+        e => erreur(/function|does not exist|schema cache/i.test(e.message) ? "Exécutez d’abord le script supabase-cadeau-legendaire.sql dans Supabase (SQL Editor, puis Run) pour offrir une légendaire non possédée." : e.message));
       const qui = M.dest==="tous" ? "tous les joueurs" : `${M.choix.length} joueur${M.choix.length>1 ? "s" : ""}`;
       const prog = M.quand==="programmer", quand = prog && M.envoi_le ? new Date(M.envoi_le) : null;
       if(prog && (!quand || isNaN(quand))) return erreur("Choisissez la date et l’heure d’envoi.");
@@ -17700,14 +17727,14 @@ function actionCommunication(act, id){
       const avecEn = (M.titre_en || "").trim() || (M.texte_en || "").trim();
       if(prog) return rpc("admin_programmer_message", {...base, p_envoi:quand.toISOString(), p_titre_en:M.titre_en || "", p_texte_en:M.texte_en || ""}).then(() => {
         erreur(`Message programmé : envoi le ${dateHeureLongue(quand)}.`);
-        adm.msg = {dest:"tous", choix:[], filtre:"", titre:"", texte:"", or:0, encre:0, carte:"", paquet:"", variante:""}; adm.programmesCharge = false; renderAdmin();
+        adm.msg = {dest:"tous", choix:[], filtre:"", titre:"", texte:"", or:0, encre:0, carte:"", paquets:{}, legendaires:0, variante:""}; adm.programmesCharge = false; renderAdmin();
       }, e => erreur(/function|does not exist|schema cache/i.test(e.message) ? "Exécutez d’abord le script supabase-messages-programmes.sql dans Supabase (SQL Editor, puis Run)." : e.message));
       return rpc("admin_envoyer_message", avecEn ? {...base, p_titre_en:M.titre_en || "", p_texte_en:M.texte_en || ""} : base).catch(err => {
         if(avecEn && /function|does not exist|schema cache/i.test(err.message)) throw new Error("Exécutez d’abord le script supabase-langues.sql dans Supabase pour envoyer la version anglaise.");
         throw err;
       }).then(n => {
         erreur(`Message envoyé à ${n} joueur${n>1 ? "s" : ""}.`);
-        adm.msg = {dest:"tous", choix:[], filtre:"", titre:"", texte:"", or:0, encre:0, carte:"", paquet:"", variante:""}; renderAdmin();
+        adm.msg = {dest:"tous", choix:[], filtre:"", titre:"", texte:"", or:0, encre:0, carte:"", paquets:{}, legendaires:0, variante:""}; renderAdmin();
       }, e => erreur(/function|does not exist|schema cache/i.test(e.message) ? "Exécutez d’abord le script supabase-social.sql dans Supabase." : e.message));
       });
       return;
