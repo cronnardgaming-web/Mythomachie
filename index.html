@@ -13451,13 +13451,22 @@ function messageScriptManquant(msg){
 // Période « Saison en cours » : depuis le premier jour de la saison (à la journée près)
 const saisonStats = () => PROG.saison && !PROG.saison.a_venir && !PROG.saison.passee ? PROG.saison : null;
 const joursSaisonStats = () => { const s = saisonStats(); return s ? Math.max(1, Math.ceil((Date.now() - Date.parse(s.debut + "T00:00:00")) / 864e5)) : 30; };
+// Début de la période choisie, pour la liste des joueurs (la saison commence à minuit le jour affiché)
+const debutPeriodeStats = (saison, jours) => new Date(saison ? Date.parse(saisonStats().debut + "T00:00:00") : Date.now() - jours*864e5).toISOString();
+let demandeStats = 0;
 async function chargerAdminStats(){
+  const n = ++demandeStats;   // seule la dernière demande compte : changer de période pendant un chargement ne ramène pas l’ancienne
   if(PROG.adminStats && PROG.adminStats.periode==="saison" && !saisonStats()) PROG.adminStats.periode = null;
   const choisis = (PROG.adminStats && PROG.adminStats.jours) || 30;
-  const jours = PROG.adminStats && PROG.adminStats.periode==="saison" ? joursSaisonStats() : choisis;
+  const saison = !!(PROG.adminStats && PROG.adminStats.periode==="saison"), jours = saison ? joursSaisonStats() : choisis;
+  let joueursTotal = false;
   try {
     const [resume, joueurs, heros, cartes] = await Promise.all([
-      rpc("admin_resume"), rpc("admin_joueurs"),
+      rpc("admin_resume"),
+      rpc("admin_joueurs", {p_depuis:debutPeriodeStats(saison, jours)}).catch(err => {
+        if(!/function|schema cache/i.test(err.message)) throw err;
+        joueursTotal = true; return rpc("admin_joueurs");   // serveur sans le script : total depuis toujours, signalé dans la page
+      }),
       ...(() => { const avec = !(PROG.adminStats && PROG.adminStats.sansSim);
         // Tous les paramètres sont fournis, pour désigner sans ambiguïté la bonne version de la fonction
         const essai = (f, p) => rpc(f, {...p, p_sans_invites:false, p_simulations:avec}).catch(err => {
@@ -13465,8 +13474,10 @@ async function chargerAdminStats(){
           return rpc(f, p);   // ancien serveur, sans le filtre des simulations
         });
         return [essai("admin_stats_heros", {p_jours:jours}), essai("admin_stats_cartes", {p_jours:jours})]; })()]);
-    PROG.adminStats = {...(PROG.adminStats || {}), resume, joueurs, heros, cartes, jours:choisis, quand:Date.now(), erreur:null};
+    if(n!==demandeStats) return;
+    PROG.adminStats = {...(PROG.adminStats || {}), resume, joueurs, joueursTotal, heros, cartes, jours:choisis, quand:Date.now(), erreur:null};
   } catch(e) {
+    if(n!==demandeStats) return;
     PROG.adminStats = {...(PROG.adminStats || {}), jours:choisis, erreur:messageScriptManquant(e.message)};
   }
   if(ui.ecran==="admin" && String(adm.onglet).startsWith("stats")) renderAdmin();
@@ -13564,6 +13575,8 @@ ${vueStats==="cartes" ? `    <h2>Cartes</h2>
       ${cartes.map(c => `<tr><td><span class="pastille f-${CARTES[c.carte].faction || "neutre"}"></span> ${esc(c.nom)}</td><td>${NOMS_RARETE[c.rarete] || "–"}</td><td>${c.prix ?? "–"}</td><td>${nf(c.jouee)}</td><td>${nf(c.achetee)}</td><td>${nf(c.parties)}</td><td class="${c.parties>=20 ? couleurTaux(c.taux) : ""}">${c.taux==null ? "–" : Math.round(c.taux*100) + " %"}</td></tr>`).join("")}
     </tbody></table></div>
 ` : ""}${vueStats==="joueurs" ? `    <h2>Joueurs</h2>
+    ${A.joueursTotal ? `<p style="color:var(--danger)">Parties et victoires depuis toujours : pour suivre la période choisie, exécutez supabase-joueurs-periode.sql dans Supabase (SQL Editor, puis Run).</p>`
+      : `<p class="aide">Parties et victoires : sur la période choisie. Cartes, or et encre : ce que le joueur possède aujourd’hui.</p>`}
     <div class="tableau-defile"><table class="tableau"><thead><tr>${th("nom","Joueur")}${th("email","Compte")}${th("cree","Inscrit")}${th("derniere_vue","Dernière visite")}${th("ecran","Écran")}${th("parties","Parties")}${th("taux","Victoires")}${th("cartes","Cartes")}${th("pieces_or","Or")}${th("encre","Encre")}<th></th></tr></thead><tbody>
       ${joueurs.map(j => `<tr><td>${esc(j.nom)}</td><td>${j.email ? esc(j.email) : `<span class="aide">invité</span>`}</td><td>${j.cree ? new Date(j.cree).toLocaleDateString(LOC()) : "–"}</td><td>${ilYa(j.derniere_vue)}</td><td>${esc(NOMS_ECRANS[j.ecran] || j.ecran || "–")}</td><td>${nf(j.parties)}</td><td>${nf(j.victoires)} (${pct(j.victoires, j.parties)})</td><td>${nf(j.cartes)}</td>${A.edition===j.id
         ? `<td><input type="number" min="0" step="1" class="champ-res" data-stats-res="or" value="${A.formRes.or}" aria-label="Or de ${esc(j.nom)}"></td>
