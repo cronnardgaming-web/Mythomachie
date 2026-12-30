@@ -10157,7 +10157,7 @@ document.addEventListener("keydown", e => {
 });
 function badgeEcartAdm(d, rg = REGLES){
   if(!avecBudgetAdm(d)) return "";
-  const e = valeurCarte(d, rg).ecart, cl = Math.abs(e)<=0.5 ? "ok" : Math.abs(e)<=1.2 ? "proche" : e>0 ? "fort" : "faible";
+  const e = valeurCarte(d, rg).ecart, cl = Math.abs(e)<=BAREME.seuils[0] ? "ok" : Math.abs(e)<=BAREME.seuils[1] ? "proche" : e>0 ? "fort" : "faible";
   return `<span class="ecart-adm ${cl}" title="Écart valeur − budget">${signe1(e)}</span>`;
 }
 
@@ -16971,7 +16971,7 @@ function deckIA(niveau){
 
 /* ----- Outils de décision ----- */
 const auHasard = l => l[Math.floor(Math.random()*l.length)];
-const valeurIAExpert = c => { const d = def(c); if(d.depart || d.base) return (valeurEffet(d.effet, new Set()) + (d.type==="creature" ? (d.attaque || 0)*0.6 + (d.vie || 0)*0.25 : 0)) - 1; return valeurCarte(d).valeur; };
+const valeurIAExpert = c => { const d = def(c); if(d.depart || d.base) return (valeurEffetIA(d.effet, new Set()) + (d.type==="creature" ? (d.attaque || 0)*0.6 + (d.vie || 0)*0.25 : 0)) - 1; return valeurCarteIA(d).valeur; };
 // Dégâts possibles ce tour sur le héros adverse (si la voie est libre)
 function degatsPossibles(i){
   const j = S.joueurs[i];
@@ -16993,7 +16993,7 @@ function momentPouvoir(j, phase){
 // (mesuré en simulation : acheter à chaque tour bat les achats « au seuil »)
 function scoreAchatExpert(d, j){
   if(!d) return -99;
-  return scoreAchat(d, j) + 0.5*Math.max(-1.5, Math.min(1.5, valeurCarte(d).ecart));
+  return scoreAchat(d, j) + 0.5*Math.max(-1.5, Math.min(1.5, valeurCarteIA(d).ecart));
 }
 function meilleursAchats(j){
   const offres = S.marche.map((c, k) => ({k, d:def(c)})).filter(o => o.d && (o.d.prix || 0)<=j.or)
@@ -17908,9 +17908,9 @@ function actionCommunication(act, id){
   renderAdmin();
 }
 
-/* ----- Administration : valeur estimée d’une carte, comparée à son budget ----- */
-const BONUS_RARETE = {commune:0, rare:0.25, epique:0.5, legendaire:1};
-function valeurEffet(e, notes){
+/* ----- Ancienne estimation, gardée telle quelle pour les choix de l’ordinateur (son niveau de jeu ne change pas) ----- */
+const BONUS_RARETE_IA = {commune:0, rare:0.25, epique:0.5, legendaire:1};
+function valeurEffetIA(e, notes){
   if(!e || typeof e!=="object") return 0;
   let v = 0;
   v += (e.or || 0) * 1 + (e.combat || 0) * 1 + (e.soin || 0) * 0.6 + (e.pioche || 0) * 2 + (e.bannir || 0) * 1.5;
@@ -17924,14 +17924,14 @@ function valeurEffet(e, notes){
   Object.keys(e).filter(k => !connus.has(k) && e[k]).forEach(k => notes.add(k));
   return v;
 }
-function valeurCarte(d, rg = REGLES){
+function valeurCarteIA(d, rg = REGLES){
   const notes = new Set(), detail = [];
   let v = 0;
   const ajout = (l, x) => { if(x){ v += x; detail.push(`${l} ${x.toFixed(2).replace(".", ",")}`); } };
   if(d.type==="creature"){
     // La Résistance ignore entièrement les premiers dégâts : elle vaut bien plus qu’un mot-clé ordinaire (mesuré en simulation)
     ajout("attaque", (d.attaque || 0) * 0.6); ajout("vie", (d.vie || 0) * 0.25); ajout("mots-clés", (d.mots || []).reduce((s, m) => s + (m==="resistance" ? 1.5 : 0.5), 0));
-    ajout("arrivée", valeurEffet(d.conjuration, notes));
+    ajout("arrivée", valeurEffetIA(d.conjuration, notes));
   } else if(d.type==="arme"){
     // Équipement : +attaque/+PV sur une créature (comptés comme ses stats, 60 % du temps) ;
     // sans créature, le bonus d’attaque en puissance ; et la puissance immédiate si la règle la donne encore
@@ -17939,19 +17939,70 @@ function valeurCarte(d, rg = REGLES){
     if(rg.armesImmediat) ajout("puissance immédiate", X * 1);
     ajout("équipement (60 %)", (X * 0.6 + Y * 0.25) * 0.6);
     if(!rg.armesImmediat && rg.armesHeros) ajout("puissance sans créature (40 %)", X * 0.4);
-  } else ajout("effet", valeurEffet(d.effet, notes));
-  ajout("combo (60 %)", valeurEffet(d.allie, notes) * 0.6);
-  if(d.echo) ajout("écho (50 %)", valeurEffet(d.echo, notes) * 0.5);
-  const budget = 1.5 + 0.95 * (d.prix || 0) + (BONUS_RARETE[d.rarete || "commune"] || 0);
+  } else ajout("effet", valeurEffetIA(d.effet, notes));
+  ajout("combo (60 %)", valeurEffetIA(d.allie, notes) * 0.6);
+  if(d.echo) ajout("écho (50 %)", valeurEffetIA(d.echo, notes) * 0.5);
+  const budget = 1.5 + 0.95 * (d.prix || 0) + (BONUS_RARETE_IA[d.rarete || "commune"] || 0);
+  return {valeur:v, budget, ecart:v - budget, detail, notes:[...notes]};
+}
+/* ----- Administration : valeur d’une carte, comparée à son budget -----
+   Barème mesuré le 30 décembre 2026 sur environ 5 millions de parties entre ordinateurs Experts.
+   1 or = 1 puissance = 1 point, un chiffre fixe par effet (moyenne). Bannir, Provocation et Éthéré : choix du créateur du jeu. Méthode : la carte est ajoutée au deck d’un joueur au moment où l’on achète d’habitude,
+   et l’on compare ses victoires aux mêmes parties sans elle. */
+const BAREME = {or:1, combat:1, soin:0.6, pioche:3.5, bannir:1.5, degatsHasard:1.1, detruire:5.5, degatsTous:2.6, defausse:1, recyclage:0.9, prophetie:1.6, resurgence:1.7,
+  renfort:[1.8, 1.7],                                             // par point d’attaque, par PV
+  creature:[0.8, 0.65],                                           // par attaque, par PV
+  arme:[1, 1],                                                    // équipement : par attaque, par PV
+  mots:{rapidite:1.5, resistance:3, provocation:0.5, ethere:0.5},
+  combo:0.7, arrivee:1, echo:1, sacrifice:0.6, sacrificePuissance:0.1,
+  budget:[1.5, 0.95], budgetArme:[2, 1.2],                        // fixe, par or de prix : les équipements ont le leur
+  rarete:{commune:0, rare:0.25, epique:0.5, legendaire:1}, seuils:[0.5, 1.2]};
+const BONUS_RARETE = BAREME.rarete;
+const valeurMot = m => BAREME.mots[m] || 0;
+function valeurCorps(d){
+  const a = Number(d.attaque) || 0, v = Number(d.vie) || 0;
+  return BAREME.creature[0]*a + BAREME.creature[1]*v + (d.mots || []).reduce((s, m) => s + valeurMot(m), 0);
+}
+function valeurEffet(e, notes = new Set()){
+  if(!e || typeof e!=="object") return 0;
+  const B = BAREME; let v = 0;
+  for(const k of ["or", "combat", "soin", "pioche", "bannir", "degatsHasard", "detruire", "degatsTous", "defausse", "recyclage", "prophetie", "resurgence"]) v += (Number(e[k]) || 0)*B[k];
+  if(e.renfort) v += (e.renfort.atk || 0)*B.renfort[0] + (e.renfort.vie || 0)*B.renfort[1];
+  if(e.invoque && e.invoque.id) v += valeurCorps(CARTES[e.invoque.id] || {})*Math.max(1, e.invoque.n || 1);
+  const connus = new Set(["or","combat","soin","pioche","bannir","degatsHasard","detruire","degatsTous","renfort","invoque","defausse","recyclage","prophetie","resurgence"]);
+  Object.keys(e).filter(k => !connus.has(k) && e[k]).forEach(k => notes.add(k));
+  return v;
+}
+function valeurCarte(d, rg = REGLES){
+  const notes = new Set(), detail = [], B = BAREME, pc = x => `${Math.round(x*100)} %`;
+  let v = 0;
+  const ajout = (l, x) => { if(Math.abs(x)>0.004){ v += x; detail.push(`${l} ${x.toFixed(2).replace(".", ",")}`); } };
+  if(d.type==="creature"){
+    const a = Number(d.attaque) || 0, pv = Number(d.vie) || 0;
+    ajout("attaque", B.creature[0]*a); ajout("PV", B.creature[1]*pv);
+    (d.mots || []).forEach(m => ajout(({rapidite:"Rapidité", resistance:"Résistance", ethere:"Éthéré", provocation:"Provocation"})[m] || m, valeurMot(m)));
+    ajout("arrivée", valeurEffet(d.conjuration, notes)*B.arrivee);
+  } else if(d.type==="arme"){
+    const X = Number(d.bonus) || 0, Y = rg.armesVie ? Number(d.bonusVie ?? X) || 0 : 0;
+    ajout("attaque", B.arme[0]*X); ajout("PV", B.arme[1]*Y);
+    if(rg.armesImmediat) ajout("puissance immédiate", X*B.combat);
+  } else {
+    ajout("effet", valeurEffet(d.effet, notes));
+    if(d.sacrifice){ const {combat, ...reste} = d.sacrifice; ajout("sacrifice", (Number(combat) || 0)*B.sacrificePuissance + valeurEffet(reste, notes)*B.sacrifice); }
+  }
+  const cb = B.combo;
+  ajout(`combo (${pc(cb)})`, valeurEffet(d.allie, notes)*cb);
+  if(d.echo) ajout("écho", valeurEffet(d.echo, notes)*B.echo);
+  const ligne = d.type==="arme" ? B.budgetArme : B.budget, budget = ligne[0] + ligne[1]*(d.prix || 0) + (B.rarete[d.rarete || "commune"] || 0);
   return {valeur:v, budget, ecart:v - budget, detail, notes:[...notes]};
 }
 function htmlValeurCarte(d, rg = REGLES){
   if(!d || d.depart || d.base || d.jeton) return "";
   const r = valeurCarte(d, rg), e = r.ecart, f = x => x.toFixed(2).replace(".", ",");
-  const etat = Math.abs(e)<=0.5 ? ["equilibree", "équilibrée"] : Math.abs(e)<=1.2 ? ["proche", e>0 ? "un peu forte" : "un peu faible"] : ["ecartee", e>0 ? "forte" : "faible"];
+  const etat = Math.abs(e)<=BAREME.seuils[0] ? ["equilibree", "équilibrée"] : Math.abs(e)<=BAREME.seuils[1] ? ["proche", e>0 ? "un peu forte" : "un peu faible"] : ["ecartee", e>0 ? "forte" : "faible"];
   return `<div class="valeur-carte ${etat[0]}" role="status">
     <div class="chiffres-valeur"><span>Valeur estimée <b>${f(r.valeur)}</b></span><span>Budget <b>${f(r.budget)}</b></span><span>Écart <b>${e>=0 ? "+" : ""}${f(e)}</b> : ${etat[1]}</span></div>
-    <p class="aide">${r.detail.join(" · ") || "aucun effet chiffré"}. Budget = 1,5 + 0,95 × prix + bonus de rareté (rare +0,25, épique +0,5, légendaire +1).${r.notes.length ? ` Non chiffré : ${r.notes.join(", ")}.` : ""} Une estimation : la simulation a le dernier mot.</p>
+    <p class="aide">${r.detail.join(" · ") || "aucun effet chiffré"}. Budget${d.type==="arme" ? " des équipements" : ""} = ${f((d.type==="arme" ? BAREME.budgetArme : BAREME.budget)[0])} + ${f((d.type==="arme" ? BAREME.budgetArme : BAREME.budget)[1])} × prix + bonus de rareté (rare +0,25, épique +0,5, légendaire +1). 1 or = 1 puissance = 1 point.${r.notes.length ? ` Non chiffré : ${r.notes.join(", ")}.` : ""} Une estimation : la simulation a le dernier mot.</p>
   </div>`;
 }
 
