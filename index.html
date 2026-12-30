@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prototype de combat</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Mythomachie">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -579,6 +583,11 @@ body.sans-animations *,body.sans-animations *::before,body.sans-animations *::af
 #couche.couche-hall{place-items:start center;overflow-y:auto;padding:18px calc(18px + env(safe-area-inset-right, 0px)) 18px calc(18px + env(safe-area-inset-left, 0px))}
 .hall{width:min(1100px,100%);display:flex;flex-direction:column;gap:16px;margin:auto 0}
 .hall-tete{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.aide-plein-ecran{max-width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box;padding:18px 22px;border:0;border-radius:14px;background:linear-gradient(#2e1c10,#100a07);color:#fbeecb;box-shadow:0 0 0 2px #1a0e06,0 0 0 4px #b98440,0 20px 60px #000;font-size:16px;line-height:1.45}
+.aide-plein-ecran::backdrop{background:rgba(5,3,2,.75)}
+.aide-plein-ecran h2{margin:0 0 8px;font-family:Cinzel,serif;font-size:20px;color:#ffe2a0}
+.aide-plein-ecran p{margin:0 0 8px}.aide-plein-ecran ol{margin:0 0 10px;padding-left:22px}.aide-plein-ecran li{margin:3px 0}
+.aide-plein-ecran .btn{display:block;margin:12px auto 0}
 .hall-logo .logo{font-size:clamp(30px,4.5vw,46px)}
 .hall-logo .sous-logo{margin:4px 0 0}
 .hall-droite{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap}
@@ -3972,6 +3981,11 @@ ajouterTraductions("en", {
   "Amis":"Friends", "Apprendre":"Learn", "Boutique":"Shop", "Boîte aux lettres":"Mailbox", "Changer":"Change", "Classement":"Leaderboard", "Collection":"Collection",
   "Continuer en portrait":"Continue in portrait", "Contre l’ordinateur":"Against the computer", "Crédits":"Credits", "Decks":"Decks",
   "Deux joueurs sur cet écran":"Two players on this screen", "En ligne":"Online", "Jouer":"Play", "Ma collection":"My collection", "Mon profil":"My profile",
+  "Plein écran":"Full screen", "Quitter le plein écran":"Exit full screen", "Jouer en plein écran":"Play in full screen", "J’ai compris":"Got it",
+  "L’iPhone ne permet pas aux sites de cacher la barre d’adresse. Ajoutez le jeu à votre écran d’accueil :":"iPhone does not let websites hide the address bar. Add the game to your home screen:",
+  "Touchez le bouton Partager de votre navigateur.":"Tap your browser’s Share button.", "Choisissez « Sur l’écran d’accueil ».":"Choose “Add to Home Screen”.", "Ouvrez Mythomachie depuis sa nouvelle icône.":"Open Mythomachie from its new icon.",
+  "Il faudra peut-être vous reconnecter une fois.":"You may need to sign in again once.",
+  "Votre navigateur bloque le plein écran sur cette page. Ouvrez le jeu dans son propre onglet, ou essayez avec un autre navigateur.":"Your browser blocks full screen on this page. Open the game in its own tab, or try another browser.",
   "Nouveau":"New", "Nouveautés":"What’s new", "Pour jouer confortablement, tournez votre téléphone en mode paysage.":"For a comfortable game, turn your phone to landscape.",
   "Profil":"Profile", "Quêtes du jour":"Daily quests", "Remplacer cette quête (une fois par jour)":"Replace this quest (once a day)", "Règles du jeu":"Game rules",
   "Réglages":"Settings", "Tournez votre téléphone":"Turn your phone", "Tutoriel":"Tutorial", "Une partie avec l’un de vos decks":"A game with one of your decks",
@@ -15357,6 +15371,45 @@ const ICO = {
   reglages:'<path d="M10.3 2h3.4l.5 2.6 1.8.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.8 2.6.5v3.4l-2.6.5-.8 1.8 1.5 2.2-2.4 2.4-2.2-1.5-1.8.8-.5 2.6h-3.4l-.5-2.6-1.8-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.8L2 13.7v-3.4l2.6-.5.8-1.8-1.5-2.2 2.4-2.4 2.2 1.5 1.8-.8z" fill="currentColor"/><circle cx="12" cy="12" r="3.4" fill="var(--zone)"/>',
   admin:'<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2"/>'
 };
+Object.assign(ICO, {
+  pleinEcran:'<path d="M3.5 9V3.5H9M15 3.5h5.5V9M20.5 15v5.5H15M9 20.5H3.5V15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  reduire:'<path d="M9 3.5V9H3.5M20.5 9H15V3.5M15 20.5V15h5.5M3.5 15H9v5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+});
+/* ----- Plein écran (sans la barre d’adresse) -----
+   Sur iPhone, Safari ne le permet pas aux sites : on explique comment ajouter le jeu à l’écran d’accueil, où il s’ouvre sans barre. */
+const enPleinEcran = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+const pleinEcranPossible = () => !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) && (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen));
+const dejaSansBarre = () => navigator.standalone===true || (!enPleinEcran() && matchMedia("(display-mode: standalone)").matches);
+const contenuPleinEcran = () => { const o = enPleinEcran(), t = o ? "Quitter le plein écran" : "Plein écran"; return {o, t, svg:ico(o ? "reduire" : "pleinEcran")}; };
+function htmlBoutonPleinEcran(){
+  if(dejaSansBarre()) return "";
+  const c = contenuPleinEcran();
+  return `<button type="button" class="hall-icone" data-plein-ecran aria-pressed="${c.o}" aria-label="${c.t}" title="${c.t}">${c.svg}</button>`;
+}
+function majBoutonPleinEcran(){
+  const c = contenuPleinEcran(), t = typeof T==="function" ? T(c.t) : c.t;
+  document.querySelectorAll("[data-plein-ecran]").forEach(b => { b.innerHTML = c.svg; b.title = t; b.setAttribute("aria-label", t); b.setAttribute("aria-pressed", c.o); });
+}
+function aidePleinEcran(){
+  const d = document.createElement("dialog"), ios = /iPhone|iPod/.test(navigator.userAgent); d.className = "aide-plein-ecran";
+  d.innerHTML = `<h2>Jouer en plein écran</h2>${ios ? `<p>L’iPhone ne permet pas aux sites de cacher la barre d’adresse. Ajoutez le jeu à votre écran d’accueil :</p>
+    <ol><li>Touchez le bouton Partager de votre navigateur.</li><li>Choisissez « Sur l’écran d’accueil ».</li><li>Ouvrez Mythomachie depuis sa nouvelle icône.</li></ol><p>Il faudra peut-être vous reconnecter une fois.</p>`
+    : `<p>Votre navigateur bloque le plein écran sur cette page. Ouvrez le jeu dans son propre onglet, ou essayez avec un autre navigateur.</p>`}<button type="button" class="btn" autofocus>J’ai compris</button>`;
+  d.addEventListener("click", e => { if(e.target===d || e.target.closest("button")) d.close(); });
+  d.addEventListener("close", () => d.remove());
+  document.body.appendChild(d); if(d.showModal) d.showModal(); else d.setAttribute("open", "");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-plein-ecran]"); if(!b) return;
+  if(!pleinEcranPossible()) return aidePleinEcran();
+  const h = document.documentElement;
+  try {
+    const r = enPleinEcran() ? (document.exitFullscreen || document.webkitExitFullscreen).call(document)
+      : h.requestFullscreen ? h.requestFullscreen({navigationUI:"hide"}) : h.webkitRequestFullscreen();
+    if(r && r.catch) r.catch(() => aidePleinEcran());
+  } catch(err) { aidePleinEcran(); }
+});
+["fullscreenchange", "webkitfullscreenchange"].forEach(t => document.addEventListener(t, majBoutonPleinEcran));
 const ico = (k, cls) => `<svg class="${cls || "ico"}" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
 function htmlHall(){
   const p = PROG.profil || {}, pseudo = p.pseudo;
@@ -15376,8 +15429,7 @@ function htmlHall(){
         <div class="hall-icones">${PROG.actif && PROG.pret ? `<button type="button" class="hall-icone avec-pastille" data-act="prog-nouveautes" aria-label="Nouveautés${notesNonLues() ? ` (${notesNonLues()} non lue${notesNonLues()>1 ? "s" : ""})` : ""}" title="Nouveautés">${ico("nouveautes")}${notesNonLues() ? `<span class="pastille-compte">${notesNonLues()}</span>` : ""}</button>
         <button type="button" class="hall-icone avec-pastille" data-act="prog-boite" aria-label="Boîte aux lettres${SOC.boite && SOC.boite.non_lus ? ` (${SOC.boite.non_lus} message${SOC.boite.non_lus>1 ? "s" : ""} non lu${SOC.boite.non_lus>1 ? "s" : ""})` : ""}" title="Boîte aux lettres">${ico("lettre")}${SOC.boite && SOC.boite.non_lus ? `<span class="pastille-compte">${SOC.boite.non_lus}</span>` : ""}</button>` : ""}
         ${aDesMusiques() ? `<button type="button" class="hall-icone" data-act="son" aria-pressed="${prefsMusique().actif}" aria-label="${prefsMusique().actif ? "Couper la musique" : "Activer la musique"}" title="${prefsMusique().actif ? "Couper la musique" : "Activer la musique"}">${SVG_SON(prefsMusique().actif)}</button>` : ""}
-        ${PROG.actif && PROG.pret ? `<button type="button" class="hall-icone ico-texte" data-signal="bug" aria-label="Signaler un bug" title="Signaler un bug">🐞</button>
-        <button type="button" class="hall-icone ico-texte" data-signal="contact" aria-label="Me contacter" title="Contacter le créateur du jeu">💬</button>` : ""}
+        ${htmlBoutonPleinEcran()}
         <button type="button" class="hall-icone" data-act="reglages-ouvrir" aria-label="Réglages" title="Réglages">${ico("reglages")}</button>
         ${accesAdmin() ? `<button type="button" class="hall-icone" data-act="admin" aria-label="Administration" title="Administration">${ico("admin")}</button>` : ""}</div>
       </div>
@@ -22852,9 +22904,25 @@ function reglagesT(){
 }
 let essaiJeu = 0;
 async function essaiT(){
-  const a = document.querySelector("[data-at]"), d = document.querySelector("[data-de]"), s = document.querySelector(".t-xsc"); if(!a || essaiJeu) return; essaiJeu = 1;
-  const N = reglageAnimations(), v = reglageVitesse(), T = 900*({rapide:.6, normale:1, cinematique:1.7}[v] || 1), A = a.getBoundingClientRect(), D = d.getBoundingClientRect(), dx = (D.left - A.left)*.62, choc = () => { try { lireSon("attaque", {}); } catch(e) {} const e = document.createElement("span"); e.className = "t-xde"; e.textContent = "−3"; e.style.left = d.offsetLeft + d.offsetWidth/2 + "px"; e.style.top = d.offsetTop + d.offsetHeight/2 + "px"; s.appendChild(e); if(N!=="aucune"){ eclats(D.left + D.width/2, D.top + D.height/2, N==="completes" ? 60 : 24, ["#fff3c0","#ffb52e","#ff6a2a"]); e.animate([{transform:"translate(-50%,-50%) scale(.2)"}, {offset:.2, transform:"translate(-50%,-50%) scale(1.3)"}, {transform:"translate(-50%,-50%)"}], 500); } setTimeout(() => e.remove(), 950); };
-  try { if(N==="completes"){ const f = a.animate([{transform:"none", easing:"cubic-bezier(.2,.8,.3,1)"}, {offset:.35, transform:`translateX(${-dx*.12}px) scale(1.12) rotate(-3deg)`, filter:"brightness(1.3)", easing:"cubic-bezier(.75,0,1,.6)"}, {offset:.52, transform:`translateX(${dx}px) rotate(5deg)`, filter:"brightness(1.6)"}, {transform:"none", filter:"brightness(1)"}], T).finished; await new Promise(r => setTimeout(r, T*.51)); choc(); d.animate([{transform:"none"}, {transform:"translateX(18px) rotate(4deg)", filter:"brightness(2.2)"}, {transform:"none", filter:"brightness(1)"}], T*.4); await f; } else { choc(); if(N==="reduites") d.animate([{filter:"brightness(1)"}, {filter:"brightness(2)"}, {filter:"brightness(1)"}], 400); await new Promise(r => setTimeout(r, 500)); } } catch(e) {} essaiJeu = 0;
+  const a = document.querySelector("[data-at]"), d = document.querySelector("[data-de]"), s = document.querySelector(".t-xsc"); if(!a || !d || !s) return;
+  // Le dernier réglage choisi remplace l’aperçu en cours
+  const n = ++essaiJeu, N = reglageAnimations(), T = 900; [a, d].forEach(x => x.getAnimations().forEach(q => q.cancel())); s.querySelectorAll(".t-xde").forEach(x => x.remove());
+  const A = a.getBoundingClientRect(), D = d.getBoundingClientRect(), dx = D.left - A.right + A.width*.28;
+  const choc = () => {
+    try { lireSon("attaque", {}); } catch(e) {}
+    const e = document.createElement("span"); e.className = "t-xde"; e.textContent = "−3"; e.style.left = d.offsetLeft + d.offsetWidth/2 + "px"; e.style.top = d.offsetTop + d.offsetHeight/2 + "px"; s.appendChild(e);
+    if(N!=="aucune"){ eclats(D.left + D.width/2, D.top + D.height/2, N==="completes" ? 60 : 24, ["#fff3c0","#ffb52e","#ff6a2a"]); e.animate([{transform:"translate(-50%,-50%) scale(.2)"}, {offset:.2, transform:"translate(-50%,-50%) scale(1.3)"}, {transform:"translate(-50%,-50%)"}], 500); }
+    setTimeout(() => e.remove(), Math.max(950, 500*FX_LENT + 250));
+  };
+  if(N!=="completes"){ choc(); if(N==="reduites") d.animate([{filter:"brightness(1)"}, {filter:"brightness(2)"}, {filter:"brightness(1)"}], 400); return; }
+  const f = a.animate([{transform:"none", easing:"cubic-bezier(.2,.8,.3,1)"}, {offset:.35, transform:`translateX(${-dx*.12}px) scale(1.12) rotate(-3deg)`, filter:"brightness(1.3)", easing:"cubic-bezier(.75,0,1,.6)"}, {offset:.52, transform:`translateX(${dx}px) rotate(5deg)`, filter:"brightness(1.6)"}, {transform:"none", filter:"brightness(1)"}], T);
+  // Le coup part quand la carte touche vraiment sa cible, quelle que soit la vitesse choisie
+  const suivre = () => {
+    if(n!==essaiJeu || !a.isConnected || f.playState==="idle") return;
+    if((Number(f.currentTime) || 0) < T*.5 && f.playState!=="finished") return requestAnimationFrame(suivre);
+    choc(); d.animate([{transform:"none"}, {transform:"translateX(18px) rotate(4deg)", filter:"brightness(2.2)"}, {transform:"none", filter:"brightness(1)"}], T*.4);
+  };
+  suivre();
 }
 function reglesT(){
   const d = document.createElement("div"); d.innerHTML = anc().pageRegles(); const S1 = [...d.querySelectorAll(".corps-regles > section")], i = Math.max(0, Math.min(S1.length - 1, E.regle)), nav = [...d.querySelectorAll(".sommaire a")].map(a => a.innerHTML), n = S1.length;
