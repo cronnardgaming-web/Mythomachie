@@ -3255,6 +3255,12 @@ body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .me
 .case-cadeau{display:flex;gap:8px;align-items:flex-start;margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
 .alerte-cadeau{margin:4px 0 8px;padding:6px 10px;border-radius:8px;background:rgba(214,120,40,.15);border:1px solid rgba(214,120,40,.5);color:#f0b070;font-size:13px}
 /* ===== Saison 2 : mondes et saisons passées ===== */
+/* Activation de l’effet d’un monde */
+#fx .fx-rune-monde{position:absolute;margin:0;z-index:2}
+#fx .fx-toile-monde{position:absolute;pointer-events:none;z-index:1}
+body.monde-pierres .plateau .rangee{position:relative}
+body.monde-pierres .plateau .rangee::before{content:"";position:absolute;left:0;right:0;top:50%;aspect-ratio:798/151;transform:translateY(-50%);background:var(--im-pierres) 50% 50%/100% 100% no-repeat;pointer-events:none}
+#fx .fx-chiffre-monde{position:absolute;z-index:2;font:800 clamp(22px, 4.4vh, 38px)/1 Cinzel,serif;color:#fff;-webkit-text-stroke:4px #14100a;paint-order:stroke fill;text-shadow:0 0 14px var(--cm), 0 2px 5px #000}
 .rune-monde{display:inline-grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;flex:none;font-family:"Segoe UI Historic","Noto Sans Runic","DejaVu Sans",sans-serif;font-weight:700;color:#fff;
   background:radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--cm, #c9a45a) 55%, #fff), var(--cm, #c9a45a) 62%, color-mix(in srgb, var(--cm, #c9a45a) 55%, #000));
   box-shadow:0 0 0 1px rgba(0,0,0,.35), 0 0 8px color-mix(in srgb, var(--cm, #c9a45a) 55%, transparent)}
@@ -5560,8 +5566,9 @@ function reglesMonde(m){
 function debutTourMonde(j){
   if(!S || !S.monde || S.vainqueur!==null || !j) return;
   const i = S.joueurs.indexOf(j);
+  if(S.tour===1 && ["vanaheim", "jotunheim", "muspelheim"].includes(S.monde)) S.mondeTour = {j:i, tour:1};
   if(S.monde==="midgard"){
-    j.or -= 1;
+    j.or -= 1; S.mondeTour = {j:i, tour:S.tour};
     log(`Corruption des hommes : ${j.nom} commence son tour avec 1 or en moins.`);
   }
   if(S.monde==="muspelheim"){
@@ -5904,7 +5911,10 @@ function nettoyer(){
       if(est2v2()) S.jauge[1 - S.joueurs[idx].eq]++;
       else { const ennemi = S.joueurs[1-idx]; if(ennemi) ennemi.morts = (ennemi.morts || 0) + 1; }
       if(d.echo){ log(`Echo de ${d.nom}.`); appliquer(idx, d.echo); }
-      if(S.monde==="helheim" && !d.jeton){ piocher(j, 1); log(`Royaume des morts : ${j.nom} pioche une carte.`); }
+      if(S.monde==="helheim" && !d.jeton){
+        const n0 = S.evtN || 0; piocher(j, 1);
+        const pioches = (S.evt || []).filter(e => e.n>n0); if(pioches.length){ pioches.forEach(e => { e.ame = c.uid; }); fxEvt({t:"ame", j:idx, uid:c.uid}); }
+        log(`Royaume des morts : ${j.nom} pioche une carte.`); }
     });
   });
 }
@@ -5959,6 +5969,7 @@ function jouer(id, opts={}){
     const forge = S.monde==="svartalfheim" ? 1 : 0;
     j.combat += (d.bonus || 0) + forge;
     fxEvt({t:"puissance", j:i, v:(d.bonus || 0) + forge, src:c.uid});
+    if(forge) fxEvt({t:"forge", j:i});
     log(`${j.nom} utilise ${d.nom} : +${(d.bonus || 0) + forge} puissance.`);
   } else if(d.type==="arme"){
     const cible = j.plateau.find(x => x.uid===opts.cible);
@@ -5970,6 +5981,7 @@ function jouer(id, opts={}){
     if(REGLES.armesVie){ cible.vieMax += (d.bonusVie ?? d.bonus) || 0; }                         // l’équipement renforce aussi la créature
     if(REGLES.armesImmediat){ j.combat += d.bonus || 0; fxEvt({t:"puissance", j:i, v:d.bonus || 0, src:c.uid}); }   // et donne sa valeur en puissance ce tour-ci
     fxEvt({t:"arme", j:i, src:c.uid, cible:cible.uid});
+    if(S.monde==="svartalfheim") fxEvt({t:"forge", j:i, cible:cible.uid});
     log(`${j.nom} équipe ${def(cible).nom} de ${d.nom}.`);
   } else if(d.type==="creature"){
     j.main.splice(k,1);
@@ -5990,7 +6002,7 @@ function jouer(id, opts={}){
     }
   }
   if(S.monde==="alfheim" && d.type==="sort" && !d.depart && !d.base && !d.jeton && S.vainqueur===null){
-    j.pv += 1; fxEvt({t:"soin", j:i, v:1, src:c.uid});
+    j.pv += 1; fxEvt({t:"soin", j:i, v:1, src:c.uid, monde:"alfheim"});
     if(S.stats && S.stats[i]) S.stats[i].soins = (S.stats[i].soins || 0) + 1;
     log(`Lumière des elfes : ${j.nom} récupère 1 PV.`);
   }
@@ -6156,6 +6168,7 @@ function finTour(){
   j.main = []; j.joues = []; j.tour = []; j.or = 0; j.combat = 0; j.prophetie = 0;
   S.bannirEnAttente = 0; S.defausserEnAttente = 0; S.resurgenceEnAttente = 0;
   piocher(j, REGLES.piocheParTour);
+  if(S.monde==="niflheim" && j.deck.length) fxEvt({t:"gel", j:S.courant});
   S.courant = 1 - S.courant; S.tour++;
   const n = S.joueurs[S.courant];
   n.plateau.forEach(c => { c.peutAttaquer = true; c.aAttaque = false; });
@@ -9470,6 +9483,7 @@ function flottantImmediat(el, d){
   setTimeout(() => s.remove(), 1200*FX_LENT);
 }
 function banniereTour(texte, sousTexte, adverse, qui){
+  retenirMondeTour();
   queueMicrotask(() => banniereTourMaintenant(texte, sousTexte, adverse, qui));
 }
 function banniereTourMaintenant(texte, sousTexte, adverse, qui, relance){
@@ -9491,6 +9505,7 @@ function banniereTourMaintenant(texte, sousTexte, adverse, qui, relance){
   b.classList.toggle("adverse", !!adverse);
   b.classList.remove("montre"); void b.offsetWidth; b.classList.add("montre");
   clearTimeout(banniereTour.t); banniereTour.t = setTimeout(() => b.classList.remove("montre"), 1600*FX_LENT);
+  animerMondeTour();
 }
 function animerChangements(){
   const avant = INSTANT, apres = instantane();
@@ -9537,7 +9552,7 @@ function animerChangements(){
         // Masquée jusqu’à ce que la carte (volante ou montrée en grand) touche le plateau
         ATTERRIT.add(uid); REVELE.cachees.add(uid); el.style.visibility = "hidden";
         minuteur(() => atterrir(uid), at.t + (at.revele ? 700 : 400));   // sécurité si le vol n’a pas lieu
-      } else { el.classList.add("arrivee"); const idc = idDeUid(uid); try { entreeRarete(el, idc && CARTES[idc] ? CARTES[idc].rarete : "", niveauAnim()); } catch(e) {} }
+      } else { el.classList.add("arrivee"); const idc = idDeUid(uid); try { entreeRarete(el, idc && CARTES[idc] ? CARTES[idc].rarete : "", niveauAnim()); geantMonde(uid, idc); } catch(e) {} }
     }
   }
   apres.pv.forEach((pv, i) => {
@@ -9550,16 +9565,17 @@ function animerChangements(){
     const degats = soins.length ? d - totalSoin : d<0 ? d : 0, soin = soins.length ? totalSoin : d>0 ? d : 0;
     const sel = `.medaillon[data-joueur="${i}"] .pv-ecu`, selM = `.medaillon[data-joueur="${i}"]`;
     let pvAff = avant.pv[i];
-    if(retient || soins.length) afficherValeur(sel, pvAff);
-    const fin = () => { if(lot===AFF_LOT){ afficherValeur(sel, pv); AFFICHAGE.delete(sel); } };
+    const brasier = plan ? (S.evt || []).find(e => e.t==="brasier" && e.j===i && plan.delais.has(e.n)) : null;
+    if(retient || soins.length || brasier) afficherValeur(sel, pvAff);
+    const fin = () => { if(lot===AFF_LOT && S && S.joueurs[i]){ afficherValeur(sel, S.joueurs[i].pv); AFFICHAGE.delete(sel); } };
     // Les dégâts au moment du coup
-    if(degats<0) aLImpact(selM, el => {
+    if(degats<0) (brasier ? (q, fn) => minuteur(() => { const el = document.querySelector(q); if(el) fn(el, true); }, (plan.delais.get(brasier.n) || 0) + T_BRASIER*FX_LENT/(SCENE.accel || 1)) : aLImpact)(selM, el => {
       if(lot===AFF_LOT){ pvAff += degats; afficherValeur(sel, soin ? pvAff : pv); }
       indiquer(el, degats, "degat", 0); el.classList.remove("touche"); void el.offsetWidth; el.classList.add("touche"); chocDegats(degats, true);
     });
     // Les soins au moment de leur effet (après les dégâts s’ils arrivent ensemble)
     if(soin>0){
-      const tSoin = soins.length ? Math.max(...soins.map(e => plan.delais.get(e.n) || 0)) + 250*FX_LENT/(SCENE.accel || 1) : -1;
+      const tSoin = soins.length ? Math.max(...soins.map(e => (plan.delais.get(e.n) || 0) + (e.monde ? 380 : 250)*FX_LENT/(SCENE.accel || 1))) : -1;
       const montrer = () => { const el = document.querySelector(selM); fin(); if(el) indiquer(el, soin, "soin", 2); };
       if(tSoin > 20) minuteur(montrer, tSoin); else if(degats<0) aLImpact(selM, () => setTimeout(montrer, 280*FX_LENT)); else aLImpact(selM, montrer);
     }
@@ -9578,7 +9594,7 @@ function atterrir(uid){
   const el = document.querySelector(`#app .crea[data-id="${uid}"]`); if(!el) return;
   el.style.visibility = "";
   el.classList.remove("arrivee"); void el.offsetWidth; el.classList.add("arrivee");
-  const idc = idDeUid(uid); try { entreeRarete(el, idc && CARTES[idc] ? CARTES[idc].rarete : "", niveauAnim()); } catch(e) {}
+  const idc = idDeUid(uid); try { entreeRarete(el, idc && CARTES[idc] ? CARTES[idc].rarete : "", niveauAnim()); geantMonde(uid, idc); } catch(e) {}
 }
 // Vos cartes jouées volent de la main au plateau (créature) ou se dissipent au-dessus de la main (sort)
 const ORIGINES = new Map();
@@ -9704,7 +9720,7 @@ function retenirCompteurs(avant, apres, lot){
       minuteur(() => {
         if(lot!==AFF_LOT) return;
         const m2 = document.querySelector(`.medaillon[data-joueur="${i}"]`), c2 = m2 && m2.closest(".medaillon-bloc").querySelector(".charge");
-        v++;
+        v++; if(S.monde==="asgard" && v<=seuil) try { animerAsgard(i, v, seuil); } catch(e) {}
         if(dernier || !m2){ if(m2){ m2.style.setProperty("--p", pFin); m2.classList.toggle("pret", prFin); } if(c2){ c2.textContent = tFin; c2.classList.toggle("ok", okFin); } if(m2 && prFin) pulser(m2); return; }
         m2.style.setProperty("--p", (Math.min(v, seuil)/seuil).toFixed(3)); if(c2 && /\d+\s*\/\s*\d+/.test(c2.textContent)) c2.textContent = c2.textContent.replace(/\d+\s*\/\s*\d+/, `${Math.min(v, seuil)} / ${seuil}`);
       }, t);
@@ -14452,11 +14468,12 @@ function animerEvenement(ev){
       break;
     }
     case "soin": {
+      if(ev.monde==="alfheim") return animerAlfheim(ev);
       const r = rectDe(`.medaillon[data-joueur="${ev.j}"]`); if(r) eclat(centre(r), "soin");
       break;
     }
     case "brasier": {
-      const r = rectDe(`.medaillon[data-joueur="${ev.j}"]`); if(r) eclat(centre(r), "impact", 330);
+      animerBrasier(ev.j);
       break;
     }
     case "achat": {
@@ -14620,6 +14637,8 @@ function dureeFx(ev, niveau){
     case "mort": return (niveau>=2 ? 1000 : 600)*L;
     case "defausse": return (460 + 45*((ev.uids || []).length))*L;
     case "pioche": return 600*L;
+    case "forge": return 640*L;
+    case "brasier": return 620*L;
     case "melange": return 720*L;
     case "combo": return 500*L;
     case "carte": return (niveau>=2 ? 460 : 300)*L;
@@ -14628,6 +14647,7 @@ function dureeFx(ev, niveau){
     default: return 450*L;
   }
 }
+const T_AME = 330, T_BRASIER = 380;   // Helheim : trajet du souffle ; Muspelheim : les PV baissent quand les flammes atteignent le portrait
 const T_RETOUR = 640, T_MELANGE = 420;   // la défausse revient dans le deck, puis le deck est mélangé
 function planifierLot(){
   SCENE.plan = null;
@@ -14667,7 +14687,9 @@ function planifierLot(){
     let k = 0, kp = 0, suite = null;   // suite : instant de la prochaine pioche quand le deck a été reformé
     const dfs = lot.evts.find(e => e.t==="defausse"), avantPioche = dfs && niveau>=2 ? (460 + (dfs.uids || []).length*45 + 120)*L : 0;
     for(const e of lot.evts){
-      if(TYPES_CAUSE.has(e.t) || e.t==="mort" || e.t==="fin") continue;
+      if(TYPES_CAUSE.has(e.t) || e.t==="mort" || e.t==="fin" || e.t==="ame" || e.ame) continue;
+      // Niflheim : la carte gelée suit la dernière carte piochée
+      if(e.t==="gel"){ delais.set(e.n, t + impact + (niveau<2 ? 0 : (suite==null ? avantPioche + kp*170*L : suite) + 60*L)); segments.set(e.n, idx); continue; }
       const d = impact + (lot.cause && e.t!=="combo" ? Math.min(k, 4)*90*L : 0);
       if(!["pioche", "defausse", "melange", "combo"].includes(e.t)) k++;
       let decale = 0;
@@ -14682,6 +14704,17 @@ function planifierLot(){
     // 3. Les morts quand le coup est porté, la fin de partie après elles
     const morts = lot.evts.filter(e => e.t==="mort"), tMort = lot.cause ? impact + 140*L : 0;
     morts.forEach((e, i) => { const d = tMort + i*90*L; delais.set(e.n, t + d); segments.set(e.n, idx); f = Math.max(f, d + dureeFx(e, niveau)); });
+    // Helheim : le souffle quitte la créature morte, rejoint le deck, et la carte en sort
+    let libre = 0;
+    for(const a of lot.evts.filter(x => x.t==="ame")){
+      const im = morts.findIndex(m => m.uid===a.uid), d0 = Math.max(libre, tMort + Math.max(0, im)*90*L + (niveau>=2 ? 340*L : 0)); let q = d0 + (niveau>=2 ? T_AME*L : 0);
+      delais.set(a.n, t + d0); segments.set(a.n, idx);
+      for(const e of lot.evts.filter(x => x.ame===a.uid)){
+        delais.set(e.n, t + q); departs.set(e.n, t + q); segments.set(e.n, idx);
+        if(e.t==="melange"){ retours.set(e.n, t + q + (niveau>=2 ? T_RETOUR*L : 0)); if(niveau>=2) q += (T_RETOUR + T_MELANGE)*L; }
+      }
+      libre = q - T_AME*L + 170*L; f = Math.max(f, d0 + T_AME*L*.6);   // la suite n’attend pas que la carte soit en main
+    }
     const ef = lot.evts.find(e => e.t==="fin");
     if(ef){ delais.set(ef.n, t + (morts.length ? tMort + morts.length*90*L + 260*L : impact)); segments.set(ef.n, idx); }
     if(lot.cause){
@@ -14734,6 +14767,7 @@ function jouerEffets(){
   ATTAQUANTS_CACHES.forEach(u => { const el = document.querySelector(`.crea[data-id="${u}"]`); if(el) el.style.visibility = "hidden"; });
   if(typeof cacherRevelees==="function") cacherRevelees();
   PIOCHE_CACHEES.forEach(u => { const el = document.querySelector(`.zone-main .main .carte[data-uid="${u}"]`); if(el) el.style.visibility = "hidden"; });
+  pierresMonde();
   const evts = S.evt || [];
   const dernier = evts.length ? evts[evts.length-1].n : 0;
   if(FX_VU.id!==S.idPartie){ FX_VU = {id:S.idPartie, n:dernier}; PIOCHE_CACHEES.clear(); ATTAQUANTS_CACHES.clear(); return; }
@@ -14854,7 +14888,330 @@ function dosPioche(largeur){ const el = dosVolant(largeur); el.classList.add("pi
 function animerSur(el, images, opts){ if(!el) return null; const a = el.animate(images, opts); return a; }
 function pileRect(j, type){ return rectDe(`.pile-${type}[data-joueur="${j}"] .pile-tas`); }
 let delaiPioche = 0;
+/* ============================================================
+   MONDES : ACTIVATION DE LEUR EFFET
+   La rune du monde s’illumine dans la barre, puis l’effet va vers ce qu’il touche.
+   Version entière la première fois pour chaque joueur, plus courte ensuite.
+   ============================================================ */
+let MONDE_VU = {id:null, vus:{}, tour:null, retenu:null};
+const attenteMonde = ms => ms*FX_LENT/(SCENE.accel || 1);   // ms nominales : doublées à la vitesse normale
+const mondeSobre = () => niveauAnim()<2 || matchMedia("(prefers-reduced-motion: reduce)").matches;
+function suiviMonde(){ if(MONDE_VU.id!==S.idPartie) MONDE_VU = {id:S.idPartie, vus:{}, tour:null, retenu:null}; return MONDE_VU; }
+function premiereFoisMonde(j){ const V = suiviMonde(), p = !V.vus[j]; V.vus[j] = true; return p; }
+function toileMonde(x, y, l, h, duree, dessin){
+  const q = Math.min(devicePixelRatio || 1, 2, 1600/Math.max(l, h)), c = document.createElement("canvas"), t0 = performance.now(), id = S && S.idPartie;
+  c.className = "fx-toile-monde"; c.width = l*q; c.height = h*q; c.style.cssText = `left:${x}px;top:${y}px;width:${l}px;height:${h}px`;
+  calqueFx().appendChild(c); const g = c.getContext("2d");
+  const pas = () => {
+    const p = (performance.now() - t0)/duree;
+    if(p>=1 || !c.isConnected || !S || S.idPartie!==id) return c.remove();
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.setTransform(q, 0, 0, q, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
+    dessin(g, p); requestAnimationFrame(pas);
+  };
+  pas();
+}
+// La rune de la barre grossit et rayonne un instant ; renvoie son centre
+function eveilRune(){
+  const M = MONDES[S.monde], o = [...document.querySelectorAll("#app .rune-monde")].find(e => e.offsetWidth); if(!M || !o) return null;
+  if(document.querySelector("#fx .fx-rune-monde")) return centre(o.getBoundingClientRect());
+  const r = o.getBoundingClientRect(), c = centre(r), e = document.createElement("span"), k = 2.3, bas = Math.max(0, r.width*k/2 + 5 - c.y), cote = Math.max(0, r.width*k/2 + 5 - c.x), h = `color-mix(in srgb, ${M.couleur} 70%, #fff)`;
+  e.className = "rune-monde fx-rune-monde"; e.textContent = M.sym;
+  e.style.cssText = `--cm:${M.couleur};left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;font-size:${getComputedStyle(o).fontSize};text-shadow:0 0 3px rgba(0,0,0,.75)`;
+  calqueFx().appendChild(e);
+  const grand = `translate(${cote}px,${bas}px) scale(${k})`;
+  e.animate([{transform:"none", boxShadow:`0 0 0 0 ${h}`, filter:"brightness(1)"}, {transform:grand, boxShadow:`0 0 16px 5px ${h}`, filter:"brightness(1.15)", offset:.35},
+    {transform:grand, boxShadow:`0 0 10px 3px ${h}`, filter:"brightness(1.05)", offset:.65}, {transform:"none", boxShadow:`0 0 0 0 ${h}`, filter:"brightness(1)"}], {duration:520, easing:"ease-in-out"})
+    .finished.then(() => e.remove(), () => e.remove());
+  return {x:c.x + cote, y:c.y + bas};
+}
+// Filet de lumière : trois brins qui se croisent, d’un point à un autre
+function filetMonde(de, a, duree, couleur, coeur = "#fff"){
+  const dx = a.x - de.x, dy = a.y - de.y, L = Math.hypot(dx, dy) || 1, nx = -dy/L, ny = dx/L, sens = nx*(innerWidth/2 - (de.x + a.x)/2) + ny*(innerHeight/2 - (de.y + a.y)/2) < 0 ? -1 : 1, B = Math.min(L*.2, 130)*sens, larg = Math.max(3, innerHeight/170);
+  const pt = (t, k) => { const u = 1 - t, f = Math.sin(t*Math.PI), o = Math.sin(t*9 + k*2.09)*f*larg*2.2 + 2*u*t*B; return [de.x + dx*t + nx*o, de.y + dy*t + ny*o]; };
+  const grains = Array.from({length:26}, (_, i) => ({t:(i + Math.random())/26, x:(Math.random() - .5)*2, y:(Math.random() - .3)*2, r:.7 + Math.random()*1.5}));
+  toileMonde(0, 0, innerWidth, innerHeight, duree*1.5, (g, p0) => {
+    const p = p0*1.5, e = p<1 ? 1 - Math.pow(1 - p, 2.2) : 1, q = Math.max(0, p*1.35 - .55), fin = Math.min(1, q*q + q*.25);
+    g.globalCompositeOperation = "lighter"; g.lineCap = "round";
+    if(fin<e) for(let k = 0; k<3; k++) for(let i = 0; i<30; i++){
+      const t = fin + (e - fin)*i/30, t2 = fin + (e - fin)*(i + 1)/30, f = (i + 1)/30, A = pt(t, k), Z = pt(t2, k);
+      g.beginPath(); g.moveTo(...A); g.lineTo(...Z); g.strokeStyle = couleur; g.globalAlpha = f*.16; g.lineWidth = larg*3.4*f; g.stroke();
+      g.strokeStyle = k ? couleur : coeur; g.globalAlpha = f*.9; g.lineWidth = larg*(k ? .45 : .7)*f; g.stroke();
+    }
+    for(const o of grains){ if(o.t>e) continue; const v = (p - o.t*.75)*1.6; if(v<0 || v>1) continue; const [x, y] = pt(o.t, 0); g.globalAlpha = (1 - v)*.95; g.fillStyle = coeur; g.beginPath(); g.arc(x + o.x*v*24, y + o.y*v*24, o.r*larg*.4, 0, 6.284); g.fill(); }
+    if(p<1){ const [x, y] = pt(e, 0), R = larg*4, d = g.createRadialGradient(x, y, 0, x, y, R); d.addColorStop(0, coeur); d.addColorStop(.3, couleur); d.addColorStop(1, "transparent"); g.globalAlpha = .95; g.fillStyle = d; g.beginPath(); g.arc(x, y, R, 0, 6.284); g.fill(); }
+  });
+}
+function chiffreMonde(x, y, texte, duree = 620){
+  const e = document.createElement("span"); e.className = "fx-chiffre-monde"; e.textContent = texte; e.style.cssText = `left:${x}px;top:${y}px;--cm:${MONDES[S.monde].couleur}`; calqueFx().appendChild(e);
+  const T = "translate(-50%,-50%) ";
+  e.animate([{opacity:0, transform:T + "scale(.5)"}, {opacity:1, transform:T + "scale(1.2)", offset:.2}, {opacity:1, transform:T + "scale(1)", offset:.7}, {opacity:0, transform:T + "translateY(-14px) scale(1)"}], {duration:duree, easing:"ease-out", fill:"both"})
+    .finished.then(() => e.remove(), () => e.remove());
+}
+/* Midgard : une pièce quitte la réserve, la corruption la gagne et elle tombe en poussière */
+const selOrMonde = j => j===vue() ? ".ressource.or .jeton" : ".ressources-autre .mini-jeton.or";
+function mondeTourAttendu(){ const m = S && S.monde && S.vainqueur===null && S.mondeTour; return m && m.tour===S.tour && m.j===S.courant && suiviMonde().tour!==S.tour ? m : null; }
+// Ce que l’effet va changer garde son ancienne valeur jusqu’à l’animation
+function retenirMondeTour(){
+  const m = mondeTourAttendu(); if(!m || !niveauAnim()) return;
+  const V = suiviMonde(), j = S.joueurs[m.j], id = S.idPartie, t = S.tour;
+  if(S.monde==="midgard"){ V.retenu = {sel:selOrMonde(m.j), v:() => j.or}; afficherValeur(V.retenu.sel, j.or + 1); }
+  else if(S.monde==="muspelheim"){ V.retenu = {sel:`.medaillon[data-joueur="${m.j}"] .pv-ecu`, v:() => j.pv}; afficherValeur(V.retenu.sel, j.pv + 1); }
+  else if(S.monde==="vanaheim" && !mondeSobre()){
+    const c = S.joueurs[vue()].main.at(-1); if(!c) return;
+    V.retenu = {uid:c.uid}; const cacher = () => { if(V.retenu && V.retenu.uid===c.uid){ PIOCHE_CACHEES.add(c.uid); const e = document.querySelector(`.zone-main .main .carte[data-uid="${c.uid}"]`); if(e) e.style.visibility = "hidden"; } };
+    cacher(); queueMicrotask(cacher);
+  } else return;
+  setTimeout(() => { if(S && S.idPartie===id && S.tour===t) relacherMondeTour(); }, 14000);   // sécurité
+}
+function relacherMondeTour(){
+  const V = MONDE_VU, q = V.retenu; V.retenu = null; if(!q || !S) return;
+  if(q.uid){ PIOCHE_CACHEES.delete(q.uid); const e = document.querySelector(`.zone-main .main .carte[data-uid="${q.uid}"]`); if(e) e.style.visibility = ""; return; }
+  if(!AFFICHAGE.delete(q.sel)) return;
+  const el = document.querySelector(q.sel); if(el) el.textContent = q.v();
+}
+function animerMondeTour(){
+  const m = mondeTourAttendu(); if(!m) return;
+  const V = suiviMonde(); V.tour = S.tour; if(!niveauAnim()) return relacherMondeTour();
+  const id = S.idPartie;
+  minuteur(() => {
+    if(!S || S.idPartie!==id) return;
+    try {
+      if(S.monde==="midgard") animerMidgard(m.j);
+      else if(S.monde==="vanaheim") animerVanaheim();
+      else if(S.monde==="jotunheim") animerPierres();
+      else if(S.monde==="muspelheim"){
+        SCENE.fin = Math.max(SCENE.fin, performance.now() + attenteMonde(620)); animerBrasier(m.j);
+        minuteur(() => { relacherMondeTour(); const el = S && document.querySelector(`.medaillon[data-joueur="${m.j}"]`); if(el) indiquer(el, -1, "degat", 0); }, attenteMonde(T_BRASIER));
+      }
+    } catch(e) { relacherMondeTour(); }
+  }, attenteMonde(300));
+}
+function animerMidgard(j){
+  const el = document.querySelector(selOrMonde(j)), r = el && el.offsetWidth ? el.getBoundingClientRect() : rectDe(`.medaillon[data-joueur="${j}"]`); if(!r) return relacherMondeTour();
+  const entier = premiereFoisMonde(j), sobre = mondeSobre(), M = MONDES.midgard, c = centre(r), haut = c.y < innerHeight/2 ? 1 : -1;
+  const depart = sobre ? 120 : entier ? 430 : 130, D = attenteMonde(entier ? 780 : 560), id = S.idPartie, d0 = Math.max(r.width, innerHeight*.05);
+  SCENE.fin = Math.max(SCENE.fin, performance.now() + attenteMonde(depart) + (sobre ? 0 : D*.8));
+  const rune = eveilRune();
+  if(entier && !sobre && rune) minuteur(() => { if(S && S.idPartie===id) filetMonde(rune, c, attenteMonde(300), M.couleur, "#e6f5c4"); }, attenteMonde(130));
+  minuteur(() => {
+    relacherMondeTour(); if(!S || S.idPartie!==id) return; pulser(document.querySelector(selOrMonde(j)));
+    const y1 = c.y + haut*d0*1.5;
+    if(sobre) return chiffreMonde(c.x, y1, "−1");
+    pieceCorrompue(c, r.width, d0*(entier ? 1.8 : 1.35), haut*d0*1.5, D, M);
+    minuteur(() => { if(S && S.idPartie===id) chiffreMonde(c.x + d0*1.7, y1, "−1"); }, D*.42);
+  }, attenteMonde(depart));
+}
+function pieceCorrompue(c, d0, d1, dy, duree, M){
+  const l = d1*6, h = d1*6.5, x0 = c.x - l/2, y0 = Math.min(c.y, c.y + dy) - d1*1.4, N = 27, T = 162, piece = noire => {
+    const o = document.createElement("canvas"); o.width = o.height = T; const g = o.getContext("2d"), d = g.createRadialGradient(T*.36, T*.3, 4, T/2, T/2, T*.52);
+    (noire ? ["#5d6449", "#2b2f22", "#0d0f0a"] : ["#fff2b8", "#e8b93f", "#8a5a12"]).forEach((k, i) => d.addColorStop([0, .5, 1][i], k));
+    g.fillStyle = d; g.beginPath(); g.arc(T/2, T/2, T/2 - 1, 0, 6.284); g.fill();
+    g.lineWidth = 5; g.strokeStyle = noire ? "#12140d" : "#fbe08a"; g.beginPath(); g.arc(T/2, T/2, T*.44, 0, 6.284); g.stroke(); g.lineWidth = 2; g.strokeStyle = noire ? "#4c5538" : "#8f6014"; g.beginPath(); g.arc(T/2, T/2, T*.385, 0, 6.284); g.stroke();
+    g.font = `700 ${T*.5}px "Segoe UI Historic","Noto Sans Runic","DejaVu Sans",sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = noire ? "#c5ec8c" : "#9a6a18"; if(noire){ g.shadowColor = "#b6f06a"; g.shadowBlur = 14; } g.fillText(M.sym, T/2, T*.53); return o;
+  }, or = piece(false), noir = piece(true), G = [];
+  for(let i = 0; i<N; i++) for(let k = 0; k<N; k++){ const u = (i + .5)/N*2 - 1, v = (k + .5)/N*2 - 1; if(u*u + v*v>1.12) continue;
+    const b = Math.random(); G.push({i, k, n:(u - v + 2)/4*.7 + (.5 + .5*Math.sin(u*7 + v*3)*Math.cos(v*8 - u*2))*.2 + b*.1, vx:(Math.random() - .35)*1.5, vy:-Math.random()*.5, a:(Math.random() - .5)*5, g:1.6 + Math.random()*1.3}); }
+  const liss = t => { t = Math.max(0, Math.min(1, t)); return t*t*(3 - 2*t); };
+  toileMonde(x0, y0, l, h, duree, (g, p) => {
+    const m = 1 - Math.pow(1 - Math.min(1, p/.26), 3), d = d0 + (d1 - d0)*m, cx = c.x - x0, cy = c.y - y0 + dy*m, cel = d/N, s0 = T/N, cor = (p - .2)/.3, eff = (p - .46)/.3;
+    if(cor>0 && eff<1){ const R = d*1.15, h2 = g.createRadialGradient(cx, cy, d*.3, cx, cy, R); h2.addColorStop(0, M.couleur); h2.addColorStop(1, "transparent"); g.globalAlpha = Math.min(.55, cor)*(1 - Math.max(0, eff)); g.fillStyle = h2; g.beginPath(); g.arc(cx, cy, R, 0, 6.284); g.fill(); }
+    for(const o of G){
+      const dep = .46 + o.n*.3, t = (p - dep)/.24, bx = cx - d/2 + o.i*cel, by = cy - d/2 + o.k*cel; if(t>=1) continue;
+      const nr = liss((cor*1.35 - o.n)/.3);
+      if(t<=0){ g.globalAlpha = 1; if(nr<1) g.drawImage(or, o.i*s0, o.k*s0, s0, s0, bx, by, cel + .6, cel + .6); if(nr>0){ g.globalAlpha = nr; g.drawImage(noir, o.i*s0, o.k*s0, s0, s0, bx, by, cel + .6, cel + .6); } continue; }
+      const z = cel*(1 - t*.55); g.save(); g.globalAlpha = 1 - t*t; g.translate(bx + cel/2 + o.vx*t*d*.75, by + cel/2 + (o.vy*t + o.g*t*t)*d*.8); g.rotate(o.a*t); g.drawImage(noir, o.i*s0, o.k*s0, s0, s0, -z/2, -z/2, z, z); g.restore();
+    }
+  });
+}
+/* Alfheim : la lumière du sort rejoint le portrait de son lanceur, qui s’éclaire */
+function animerAlfheim(ev){
+  const med = rectDe(`.medaillon[data-joueur="${ev.j}"]`); if(!med) return;
+  const c = centre(med), M = MONDES.alfheim, vol = 320, id = S.idPartie; premiereFoisMonde(ev.j); eveilRune();
+  const eclairer = () => {
+    if(!S || S.idPartie!==id) return; if(mondeSobre()) return eclat(c, "soin");
+    const R = med.width/2, l = R*6, grains = Array.from({length:16}, (_, i) => ({a:i*.3927 + Math.random()*.3, v:.5 + Math.random()*.9, r:1 + Math.random()*1.8, d:Math.random()*.25}));
+    toileMonde(c.x - l/2, c.y - l/2, l, l, attenteMonde(480), (g, p) => {
+      const f = p<.18 ? p/.18 : 1 - (p - .18)/.82, o = l/2; g.globalCompositeOperation = "lighter";
+      const d = g.createRadialGradient(o, o, R*.2, o, o, R*2.1); d.addColorStop(0, M.couleur); d.addColorStop(.45, "#cdf3fb"); d.addColorStop(1, "transparent"); g.globalAlpha = f*.42; g.fillStyle = d; g.beginPath(); g.arc(o, o, R*2.1, 0, 6.284); g.fill();
+      g.strokeStyle = "#eafcff"; g.globalAlpha = f*.9; g.lineWidth = 3*(1 - p) + .5; g.beginPath(); g.arc(o, o, R*(1.02 + p*1.2), 0, 6.284); g.stroke();
+      g.fillStyle = "#f4feff"; for(const q of grains){ const t = (p - q.d)/(1 - q.d); if(t<=0) continue; g.globalAlpha = (1 - t)*.95; g.beginPath(); g.arc(o + Math.cos(q.a)*R*(1 + t*.5), o + Math.sin(q.a)*R*(1 + t*.5) - t*R*q.v, q.r*R/36, 0, 6.284); g.fill(); }
+    });
+  };
+  if(!mondeSobre()) filetMonde(ev.j!==vue() && !ORIGINES.has(ev.src) ? milieuPlateau() : origine(ev), c, attenteMonde(vol), M.couleur, "#f4feff");
+  minuteur(eclairer, mondeSobre() ? 0 : attenteMonde(vol*.92));
+}
+const bruitM = n => { const v = Math.sin(n*127.1)*43758.5453; return v - Math.floor(v); };   // hasard stable, d’une image à l’autre
+const lissM = t => { t = Math.max(0, Math.min(1, t)); return t*t*(3 - 2*t); };
+function lueurM(g, x, y, R, coeur, bord, a){ const d = g.createRadialGradient(x, y, 0, x, y, R); d.addColorStop(0, coeur); d.addColorStop(.4, bord); d.addColorStop(1, "transparent"); g.globalAlpha = Math.max(0, a); g.fillStyle = d; g.beginPath(); g.arc(x, y, R, 0, 6.284); g.fill(); }
+function rectRondM(g, x, y, l, h, r){ g.beginPath(); g.roundRect(x, y, l, h, r); }
+/* Vanaheim : la carte de plus arrive la dernière, dans un halo de sève et quelques feuilles */
+function animerVanaheim(){
+  const V = suiviMonde(), moi = vue(), id = S.idPartie, C = MONDES.vanaheim.couleur, rune = eveilRune(); if(mondeSobre()) return relacherMondeTour();
+  const uid = V.retenu && V.retenu.uid, el = uid && document.querySelector(`.zone-main .main .carte[data-uid="${uid}"]`), T = attenteMonde(430);
+  SCENE.fin = Math.max(SCENE.fin, performance.now() + attenteMonde(760));
+  const feuilles = (c, l, h) => {
+    const F = Array.from({length:14}, (_, k) => ({a:k*.449*2 + Math.random()*.5, v:.5 + Math.random()*.7, s:.7 + Math.random()*.7, w:Math.random()*6, d:Math.random()*.2, c:["#a8d66f", "#e3c65a", "#6fa04a", "#f0dc8a"][k%4]})), L = Math.max(l, h)*3.2;
+    toileMonde(c.x - L/2, c.y - L/2, L, L, attenteMonde(720), (g, p) => {
+      const o = L/2, f = p<.2 ? p/.2 : 1 - lissM((p - .2)/.8); g.globalCompositeOperation = "lighter"; lueurM(g, o, o, h*1.05, C, C, f*.42);
+      g.strokeStyle = "#f3e7a0"; g.lineWidth = 3; g.globalAlpha = f; rectRondM(g, o - l/2 - p*14, o - h/2 - p*14, l + p*28, h + p*28, 10); g.stroke(); g.globalCompositeOperation = "source-over";
+      for(const q of F){ const t = (p - q.d)/(1 - q.d); if(t<=0) continue; const R = h*(.35 + t*q.v*.75), a = q.a + t*1.5, z = h*.075*q.s; g.save(); g.globalAlpha = Math.min(1, t*6)*(1 - t*t); g.translate(o + Math.cos(a)*R, o + Math.sin(a)*R*.85 + t*t*h*.25); g.rotate(q.w + t*4); g.scale(1, .45 + .4*Math.sin(t*9 + q.w)); g.fillStyle = q.c; g.beginPath(); g.moveTo(-z, 0); g.quadraticCurveTo(0, -z*.9, z, 0); g.quadraticCurveTo(0, z*.9, -z, 0); g.fill(); g.restore(); }
+    });
+  };
+  const de = pileRect(moi, "deck");
+  if(el && de){
+    const r = el.getBoundingClientRect(), c = centre(r), rot = parseFloat(el.style.getPropertyValue("--r")) || 0, l = el.offsetWidth*de.width/Math.max(1, de.width) || r.width, d = dosPioche(r.width);
+    d.style.boxShadow = `0 0 26px 8px ${C}, 0 0 8px 2px #fff3b0`; if(rune) filetMonde(rune, centre(de), attenteMonde(240), C, "#fdf6c8");
+    minuteur(() => {
+      if(!S || S.idPartie!==id) return relacherMondeTour(); const fin = () => { relacherMondeTour(); if(S && S.idPartie===id) feuilles(c, l, l*88/63); };
+      voler(d, centre(de), c, 430, 0, {milieu:{x:(c.x + de.left)/2, y:Math.min(c.y, de.top) - 60}, e0:de.width/r.width, e1:1.1, e2:1, o2:1}).finished.then(fin, fin);
+    }, attenteMonde(200));
+  } else relacherMondeTour();
+  const dA = pileRect(1 - moi, "deck"), mA = rectDe(".main-adverse");
+  if(dA && mA) minuteur(() => { if(!S || S.idPartie!==id) return; const d = dosPioche(34), c = centre(mA); d.style.boxShadow = `0 0 16px 5px ${C}`; const fin = () => { if(S && S.idPartie===id) feuilles(c, 34, 48); }; voler(d, centre(dA), c, 430, 0, {e0:dA.width/34, e2:1, o2:.9}).finished.then(fin, fin); }, attenteMonde(200));
+}
+/* Niflheim : la carte de trop part comme une pioche, gèle en route et retourne sur le deck */
+function animerGel(ev){
+  if(mondeSobre()){ eveilRune(); return; }
+  const de = pileRect(ev.j, "deck"), moi = ev.j===vue(), mains = moi ? document.querySelectorAll(".zone-main .main .carte") : null, vers = moi ? (mains.length ? mains[mains.length - 1] : document.querySelector(".zone-main .main")) : document.querySelector(".main-adverse"); if(!de || !vers) return;
+  const C = MONDES.niflheim.couleur, id = S.idPartie, l = moi ? Math.max(de.width, (mains[0] || vers).offsetWidth || de.width) : 40, k0 = de.width/l, a = centre(de), b = centre(vers.getBoundingClientRect()), entier = premiereFoisMonde(ev.j), D = entier ? 980 : 780;
+  const f = moi ? .5 : .55, s = {x:a.x + (b.x - a.x)*f, y:a.y + (b.y - a.y)*f - (moi ? l*.8 : -l*.9)}, h = l*88/63, tGel = .3, rune = eveilRune();
+  const d = dosPioche(l), givre = document.createElement("canvas"); d.style.zIndex = 2; givre.width = 200; givre.height = 280; givre.style.cssText = "position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;opacity:0"; d.appendChild(givre);
+  { const g = givre.getContext("2d"), v = g.createLinearGradient(0, 0, 200, 280); v.addColorStop(0, "rgba(196,232,250,.66)"); v.addColorStop(.5, "rgba(120,186,224,.42)"); v.addColorStop(1, "rgba(206,238,252,.7)"); g.fillStyle = v; g.fillRect(0, 0, 200, 280);
+    // éclats de glace : facettes claires et sombres, puis un liseré épais de givre
+    for(let i = 0; i<16; i++){ const x = bruitM(i + 5)*200, y = bruitM(i + 25)*280, q = 26 + bruitM(i + 45)*62, t = bruitM(i + 65)*3.14; g.save(); g.translate(x, y); g.rotate(t); g.fillStyle = i%2 ? "rgba(255,255,255,.2)" : "rgba(40,104,150,.17)"; g.beginPath(); g.moveTo(-q, 0); g.lineTo(-q*.2, -q*.38); g.lineTo(q, -q*.1); g.lineTo(q*.3, q*.42); g.closePath(); g.fill(); g.strokeStyle = "rgba(255,255,255,.38)"; g.lineWidth = 1; g.stroke(); g.restore(); }
+    g.strokeStyle = "rgba(255,255,255,.85)"; g.lineCap = "round"; g.lineJoin = "round"; [[60, 0, 1.2], [200, 190, 2.8]].forEach(([x, y, an], i) => { g.beginPath(); g.moveTo(x, y); for(let k = 0; k<7; k++){ an += (bruitM(i*11 + k + 90) - .5)*1.3; x += Math.cos(an)*26; y += Math.sin(an)*26; g.lineTo(x, y); } g.lineWidth = 2; g.stroke(); });
+    for(let i = 0; i<150; i++){ const c4 = i%4, t = bruitM(i + 200), q = 7 + bruitM(i + 400)*20*(.55 + Math.abs(t - .5)); const [x, y, an] = c4===0 ? [t*200, 0, 1.57] : c4===1 ? [t*200, 280, -1.57] : c4===2 ? [0, t*280, 0] : [200, t*280, 3.14]; const w = 3 + bruitM(i + 600)*4, dx = Math.cos(an), dy = Math.sin(an), inc = (bruitM(i + 800) - .5)*.9; g.fillStyle = i%3 ? "rgba(240,250,255,.8)" : "rgba(176,220,242,.85)"; g.beginPath(); g.moveTo(x - dy*w, y + dx*w); g.lineTo(x + dy*w, y - dx*w); g.lineTo(x + Math.cos(an + inc)*q, y + Math.sin(an + inc)*q); g.closePath(); g.fill(); } }
+  calqueFx().appendChild(d); const pos = (p, k, q = 0) => `translate(${p.x}px,${p.y}px) scale(${k}) rotate(${q}deg)`, tr = [-1.5, 1.8, -2, 1.6, -1.2, .8];
+  const anim = d.animate([{transform:pos(a, k0), offset:0, easing:"cubic-bezier(.3,.7,.4,1)"}, {transform:pos(s, 1, 2), offset:tGel}, ...tr.map((q, i) => ({transform:pos({x:s.x + q*1.6, y:s.y}, 1, 2 + q*.7), offset:tGel + .05 + i*.045})), {transform:pos(s, 1, 2), offset:.62, easing:"cubic-bezier(.5,0,.7,.4)"}, {transform:pos({x:a.x, y:a.y - de.height*.12}, k0*1.04), offset:.93}, {transform:pos(a, k0), offset:1}], {duration:D, fill:"both"});
+  anim.finished.then(() => d.remove(), () => d.remove());
+  givre.animate([{opacity:0, clipPath:"inset(100% 0 0 0)"}, {opacity:.6, clipPath:"inset(100% 0 0 0)", offset:tGel - .06}, {opacity:1, clipPath:"inset(0)", offset:tGel + .14}, {opacity:1, clipPath:"inset(0)", offset:.9}, {opacity:0, clipPath:"inset(0)"}], {duration:D, fill:"both"});
+  if(entier && rune) filetMonde(rune, s, attenteMonde(D*tGel), C, "#ffffff");
+  minuteur(() => {
+    if(!S || S.idPartie!==id) return; const L = h*3, G = Array.from({length:30}, (_, i) => ({a:Math.random()*6.283, v:.45 + Math.random()*.8, r:1.5 + Math.random()*4, w:Math.random()*6, b:i%3===0}));
+    toileMonde(s.x - L/2, s.y - L/2, L, L, attenteMonde(D*.42), (g, p) => {
+      const o = L/2, e = 1 - Math.pow(1 - p, 3); g.globalCompositeOperation = "lighter"; lueurM(g, o, o, h*(.7 + e*.6), "#ffffff", C, (1 - p)*.6); g.globalCompositeOperation = "source-over";
+      for(const q of G){ const R = h*(.35 + e*q.v*.8), x = o + Math.cos(q.a)*R, y = o + Math.sin(q.a)*R + p*p*h*.18; if(q.b){ lueurM(g, x, y, h*(.14 + p*.2), "rgba(235,248,255,.6)", "rgba(190,222,240,.35)", (1 - p)*.8); continue; } g.save(); g.globalAlpha = 1 - p*p; g.translate(x, y); g.rotate(q.w + p*3); g.fillStyle = "#eefaff"; g.strokeStyle = "#7fb6d6"; g.lineWidth = .7; const z = q.r*h/150 + 1.5; g.beginPath(); g.moveTo(0, -z*1.7); g.lineTo(z*.7, 0); g.lineTo(0, z*1.3); g.lineTo(-z*.6, .2*z); g.closePath(); g.fill(); g.stroke(); g.restore(); }
+    });
+  }, attenteMonde(D*tGel));
+}
+/* Svartalfheim : trois coups de marteau, le métal rougeoie puis refroidit */
+function animerForge(ev){
+  const sel = ev.cible ? `#app .crea[data-id="${ev.cible}"]` : ev.j===vue() ? ".ressource.puissance .jeton" : ".ressources-autre .mini-jeton.puissance", el = document.querySelector(sel), r = el && el.getBoundingClientRect(), rune = eveilRune(); if(!r || !r.width) return;
+  const c = centre(r), id = S.idPartie; if(mondeSobre()) return eclat(c, "impact");
+  const entier = premiereFoisMonde(ev.j), avance = entier && rune ? 190 : 0, coups = [0, .24, .48], D = 640, u = ev.cible ? r.width : r.width*1.5, rayon = ev.cible ? r.width*.08 : r.width/2, L = u*5;
+  if(avance) filetMonde(rune, c, attenteMonde(avance), "#ff9a3c", "#fff0c0");
+  minuteur(() => {
+    if(!S || S.idPartie!==id) return; const v = document.querySelector(sel);
+    if(v) v.animate(coups.flatMap(k => [{translate:"0 0", offset:k}, {translate:`0 ${u*.045}px`, offset:k + .03}, {translate:"0 0", offset:k + .12}]), {duration:D, easing:"ease-out"});
+    const E = coups.flatMap((k, i) => Array.from({length:22 + i*8}, () => { const a = -Math.PI*(.05 + Math.random()*.9), q = .9 + Math.random()*1.9; return {k, vx:Math.cos(a)*q, vy:Math.sin(a)*q*1.1, x:(i - 1)*.16 + (Math.random() - .5)*.12, r:.6 + Math.random(), d:.3 + Math.random()*.22}; }));
+    toileMonde(c.x - L/2, c.y - L/2, L, L, attenteMonde(D), (g, p) => {
+      const o = L/2, y0 = o + (ev.cible ? r.height*.12 : 0); let ch = 0; for(const k of coups) if(p>=k) ch = Math.min(1, ch*Math.exp(-(p - k)*.4) + .42); const froid = p<.6 ? 1 : 1 - lissM((p - .6)/.4), chaud = ch*froid;
+      g.save(); rectRondM(g, o - r.width/2, o - r.height/2, r.width, r.height, rayon); g.clip(); const d = g.createLinearGradient(0, o + r.height/2, 0, o - r.height/2); d.addColorStop(0, "#ffcf5a"); d.addColorStop(.35, "#ff6a1a"); d.addColorStop(1, "#8a1e06"); g.globalCompositeOperation = "lighter"; g.globalAlpha = chaud*.62; g.fillStyle = d; g.fillRect(0, 0, L, L); g.restore();
+      g.globalCompositeOperation = "lighter"; g.strokeStyle = "#ffb04a"; g.shadowColor = "#ff7a20"; g.shadowBlur = 16; g.lineWidth = 3; g.globalAlpha = chaud; rectRondM(g, o - r.width/2, o - r.height/2, r.width, r.height, rayon); g.stroke(); g.shadowBlur = 0;
+      coups.forEach((k, i) => { const t = (p - k)/.13; if(t>=0 && t<1) lueurM(g, o + (i - 1)*.16*u, y0, u*(.55 + t*.5), "#ffffff", "#ffb347", (1 - t)*.95); });
+      g.lineCap = "round"; for(const q of E){ const t = (p - q.k)/q.d; if(t<0 || t>=1) continue; const f = s2 => [o + q.x*u + q.vx*u*s2*.95, y0 + (q.vy*s2 + 1.5*s2*s2)*u*.95], [x, y] = f(t), [x2, y2] = f(Math.max(0, t - .07)); g.globalAlpha = 1 - t*t; g.strokeStyle = t<.3 ? "#fff6d0" : t<.65 ? "#ffc14a" : "#ff6a1a"; g.lineWidth = q.r*u/55 + .6; g.beginPath(); g.moveTo(x2, y2); g.lineTo(x, y); g.stroke(); }
+    });
+  }, attenteMonde(avance));
+}
+/* Jötunheim : la créature grandit, retombe et fait trembler le sol */
+function geantMonde(uid, idc){
+  if(!S || S.monde!=="jotunheim" || !niveauAnim()) return;
+  const j = S.joueurs.findIndex(x => x.plateau.some(c => c.uid===uid)); if(j<0) return;
+  const id = S.idPartie, entier = premiereFoisMonde(j), rar = (CARTES[idc] || {}).rarete, avant = rar==="legendaire" ? 820 : rar==="epique" ? 640 : 330, C = MONDES.jotunheim.couleur, sel = `#app .crea[data-id="${uid}"]`;
+  SCENE.fin = Math.max(SCENE.fin, performance.now() + avant + attenteMonde(380));
+  setTimeout(() => {
+    const el = S && S.idPartie===id && document.querySelector(sel); if(!el) return; if(entier) eveilRune(); const r = el.getBoundingClientRect(), x = r.left + r.width/2, haut = r.top + r.height/2;
+    if(mondeSobre()) return chiffreMonde(x, haut, "+1/+1");
+    const D = 420, k = entier ? 1.42 : 1.28, z = el.style.zIndex; el.style.zIndex = 30;
+    el.animate([{scale:"1", translate:"0 0", easing:"cubic-bezier(.2,.8,.3,1)"}, {scale:String(k), translate:`0 ${-r.height*.12}px`, offset:.42}, {scale:String(k*1.02), translate:`0 ${-r.height*.14}px`, offset:.62, easing:"cubic-bezier(.7,0,1,.6)"}, {scale:"1.03 .94", translate:`0 ${r.height*.02}px`, offset:.8}, {scale:"1", translate:"0 0"}], {duration:D}).finished.then(() => { el.style.zIndex = z; }, () => { el.style.zIndex = z; });
+    minuteur(() => {
+      if(!S || S.idPartie!==id) return; secouerPlateau(entier ? 9 : 5, 260); chiffreMonde(x, haut, "+1/+1", 520);
+      const l = r.width*4.4, h = r.height*1.7, R = Array.from({length:entier ? 26 : 16}, () => ({s:Math.random()<.5 ? -1 : 1, v:.3 + Math.random()*1.2, u:.5 + Math.random()*1.1, r:.03 + Math.random()*.05, w:Math.random()*6})), N = Array.from({length:20}, (_, i) => ({s:i%2 ? 1 : -1, v:.25 + bruitM(i)*1.35, r:.12 + bruitM(i + 40)*.2, y:bruitM(i + 80)*.14}));
+      toileMonde(x - l/2, r.bottom - h*.8, l, h, attenteMonde(430), (g, p) => {
+        const o = l/2, y = h*.8 - 4, e = 1 - Math.pow(1 - p, 3), w = r.width;
+        for(const q of N) lueurM(g, o + q.s*w*(.35 + e*q.v), y - q.y*w*e, w*q.r*(.8 + e*1.3), "rgba(222,232,238,.75)", "rgba(150,168,180,.42)", (1 - p)*.85);
+        g.globalCompositeOperation = "lighter"; g.strokeStyle = C; g.lineWidth = 4*(1 - p) + .5; g.globalAlpha = 1 - p; g.beginPath(); g.ellipse(o, y, w*(.5 + e*1.4), w*(.12 + e*.28), 0, 0, 6.284); g.stroke(); g.globalCompositeOperation = "source-over";
+        for(const q of R){ const X = o + q.s*w*(.4 + p*q.v), Y = y - (q.u*p*1.7 - 1.9*p*p)*w*.8, c = w*q.r; if(Y>y + 6) continue; g.save(); g.globalAlpha = 1 - p*p*p; g.translate(X, Y); g.rotate(q.w + p*7*q.s); g.fillStyle = "#8d9dab"; g.strokeStyle = "#39434d"; g.lineWidth = 1; g.beginPath(); g.moveTo(-c, -c*.4); g.lineTo(c*.2, -c); g.lineTo(c, c*.1); g.lineTo(c*.1, c*.9); g.lineTo(-c*.8, c*.5); g.closePath(); g.fill(); g.stroke(); g.restore(); }
+      });
+    }, attenteMonde(D*.78));
+  }, avant);
+}
+// Les 3 emplacements inutilisables (4 créatures au plus) restent pris dans la roche toute la partie
+const PIERRES_PL = [0, 1, 6]; let PIERRE_IMG = null;
+function dessinerPierre(g, x, y, l, h, graine){
+  const R = l*.07; g.save(); rectRondM(g, x, y, l, h, R); g.clip(); const d = g.createLinearGradient(x, y, x + l*.4, y + h); d.addColorStop(0, "#8496a4"); d.addColorStop(.5, "#5b6b78"); d.addColorStop(1, "#36424c"); g.fillStyle = d; g.fillRect(x, y, l, h);
+  for(let i = 0; i<9; i++){ const a = bruitM(graine + i)*l, b = bruitM(graine + i + 20)*h, q = l*(.22 + bruitM(graine + i + 40)*.3); g.beginPath(); for(let k = 0; k<6; k++){ const t = k*1.047 + bruitM(graine + i*7 + k)*.6, z = q*(.7 + bruitM(graine + i*5 + k)*.5); g[k ? "lineTo" : "moveTo"](x + a + Math.cos(t)*z, y + b + Math.sin(t)*z); } g.closePath(); g.fillStyle = i%2 ? "rgba(190,208,220,.17)" : "rgba(14,20,26,.24)"; g.fill(); g.strokeStyle = "rgba(12,17,22,.35)"; g.lineWidth = l*.008; g.stroke(); }
+  for(let i = 0; i<5; i++){ let X = x + bruitM(graine + i + 60)*l, Y = y + (i%2 ? 0 : h), a = i%2 ? 1.57 : -1.57; g.beginPath(); g.moveTo(X, Y); for(let k = 0; k<6; k++){ a += (bruitM(graine + i*9 + k + 70) - .5)*1.5; X += Math.cos(a)*l*.13; Y += Math.sin(a)*l*.13; g.lineTo(X, Y); } g.strokeStyle = "rgba(8,12,16,.75)"; g.lineWidth = l*.017; g.stroke(); g.translate(l*.009, l*.009); g.strokeStyle = "rgba(210,228,240,.25)"; g.lineWidth = l*.008; g.stroke(); g.translate(-l*.009, -l*.009); }
+  g.restore(); g.strokeStyle = "rgba(10,14,18,.8)"; g.lineWidth = l*.02; rectRondM(g, x, y, l, h, R); g.stroke();
+}
+function imagePierres(){
+  if(PIERRE_IMG) return PIERRE_IMG; const c = document.createElement("canvas"); c.width = 1596; c.height = 302; const g = c.getContext("2d"); PIERRES_PL.forEach(k => dessinerPierre(g, k*228 + 8, 5, 212, 292, k*13 + 3)); return PIERRE_IMG = `url(${c.toDataURL()})`;
+}
+function pierresMonde(){
+  const oui = S.monde==="jotunheim" && (S.tour>1 || !niveauAnim() || suiviMonde().pierres); document.body.classList.toggle("monde-pierres", !!oui); if(oui) document.documentElement.style.setProperty("--im-pierres", imagePierres());
+}
+function animerPierres(){
+  const id = S.idPartie, C = MONDES.jotunheim.couleur, rune = eveilRune(), poser = () => { if(S && S.idPartie===id){ suiviMonde().pierres = true; pierresMonde(); } }; if(mondeSobre()) return poser();
+  const T = 200, D = 480; SCENE.fin = Math.max(SCENE.fin, performance.now() + attenteMonde(T + D*.8));
+  const Q = [...document.querySelectorAll("#app .plateau .rangee")].flatMap(e => { const r = e.getBoundingClientRect(), w = r.width/7, h = Math.min(r.height, w*151/114); return PIERRES_PL.map(k => ({x:r.left + k*w, y:r.top + r.height/2 - h/2, w, h, k})); });
+  if(rune && Q.length) [Q[1], Q[4]].forEach(q => { if(q) filetMonde(rune, {x:q.x + q.w/2, y:q.y + q.h/2}, attenteMonde(T), C, "#f0f8ff"); });
+  minuteur(() => {
+    if(!S || S.idPartie!==id) return;
+    Q.forEach((q, i) => { const m = q.w*.5, im = document.createElement("canvas"); im.width = 228; im.height = 302; dessinerPierre(im.getContext("2d"), 8, 5, 212, 292, q.k*13 + 3);
+      const E = Array.from({length:14}, () => ({a:Math.random()*6.283, v:.3 + Math.random()*.5, r:.03 + Math.random()*.04}));
+      toileMonde(q.x - m, q.y - m, q.w + 2*m, q.h + 2*m, attenteMonde(D), (g, p) => {
+        const t = Math.max(0, (p - (i%3)*.1)/.5), e = lissM(t), n = 6; if(t<=0) return;
+        for(let a = 0; a<n; a++) for(let b = 0; b<8; b++){ const v = lissM((e*1.5 - bruitM(a*11 + b*3 + i)*.5)); if(v<=0) continue; const sx = a*228/n, sy = b*302/8, X = m + a*q.w/n, Y = m + b*q.h/8 + (1 - v)*q.h*.12; g.globalAlpha = v; g.drawImage(im, sx, sy, 228/n, 302/8, X, Y, q.w/n + .5, q.h/8 + .5); }
+        const c = Math.max(0, 1 - Math.abs(t - 1)*2.2); g.globalCompositeOperation = "lighter"; if(c>0){ g.globalAlpha = c*.24; g.fillStyle = "#c9d6de"; rectRondM(g, m + q.w*.035, m + 3, q.w*.93, q.h - 6, q.w*.07); g.fill(); } g.globalCompositeOperation = "source-over";
+        if(t>1) for(const z of E){ const u = (t - 1); if(u>1) break; lueurM(g, m + q.w/2 + Math.cos(z.a)*q.w*(.45 + u*z.v), m + q.h/2 + Math.sin(z.a)*q.h*(.45 + u*z.v*.6), q.w*(.08 + u*.14), "rgba(220,230,236,.7)", "rgba(150,168,180,.4)", (1 - u)*.8); }
+      });
+    });
+    minuteur(() => { if(S && S.idPartie===id) secouerPlateau(8, 300); }, attenteMonde(D*.55)); minuteur(poser, attenteMonde(D*.86));
+  }, attenteMonde(T*.8));
+}
+/* Muspelheim : les flammes montent du bandeau et lèchent le portrait */
+function animerBrasier(j){
+  const r = rectDe(`.medaillon[data-joueur="${j}"]`); if(!r) return; const c = centre(r), R = r.width/2, rune = eveilRune(); if(mondeSobre()) return eclat(c, "impact", 150);
+  const entier = premiereFoisMonde(j), avance = 150, id = S.idPartie, D = 640; if(entier && rune) filetMonde(rune, {x:c.x, y:c.y + R}, attenteMonde(avance + 40), "#ff6a2a", "#ffe6b0");
+  minuteur(() => {
+    if(!S || S.idPartie!==id) return; const l = R*(entier ? 9 : 6), h = R*6.4, F = Array.from({length:entier ? 110 : 76}, (_, i) => ({x:(Math.random() + Math.random() - 1), n:Math.random()*.52, d:.26 + Math.random()*.22, v:.7 + Math.random()*.9, r:.28 + Math.random()*.34, w:Math.random()*6, e:i%6===0}));
+    toileMonde(c.x - l/2, c.y - h*.72, l, h, attenteMonde(D), (g, p) => {
+      const o = l/2, b = h*.72 + R*1.12, f = p<.12 ? p/.12 : 1 - lissM((p - .55)/.45); g.globalCompositeOperation = "lighter"; lueurM(g, o, b - R*.9, R*2.1, "#ff9a3a", "#a82a08", f*.5);
+      for(const q of F){ const t = (p - q.n)/q.d; if(t<0 || t>=1) continue; const X = o + q.x*l*.36*(1 - t*.45) + Math.sin(t*7 + q.w)*R*.12, haut = R*2.9*q.v*(1 - Math.abs(q.x)*.55); if(q.e){ g.globalAlpha = 1 - t; g.fillStyle = "#ffd98a"; g.beginPath(); g.arc(X + Math.sin(t*12 + q.w)*R*.25, b - haut*t*1.6, R*.045, 0, 6.284); g.fill(); continue; }
+        const z = R*q.r*(1 - t*.72)*1.35; g.save(); g.translate(X, b - haut*t); g.scale(.72, 1.35); lueurM(g, 0, 0, z, t<.35 ? "#ffe9a8" : "#ff9a35", t<.5 ? "#ff6a1a" : "#c22c08", Math.sin(Math.min(1, t*1.3)*Math.PI*.5)*(1 - t)*.85); g.restore(); }
+    });
+  }, attenteMonde(avance));
+}
+/* Helheim : un souffle violet quitte la créature et rejoint le deck, d’où sort la carte */
+function animerAme(ev){
+  eveilRune(); premiereFoisMonde(ev.j); if(mondeSobre()) return;
+  const av = POS_AVANT[ev.uid], r = av && av.r, de = pileRect(ev.j, "deck"); if(!de) return; const a = r ? centre(r) : centre(rectDe(`.medaillon[data-joueur="${ev.j}"]`) || de), b = centre(de), id = S.idPartie, w = r ? r.width : 90, L = w*3;
+  const N = Array.from({length:16}, (_, i) => ({x:(bruitM(i + 3) - .5)*.8, v:.5 + bruitM(i + 30)*.9, r:.12 + bruitM(i + 60)*.16, w:i}));
+  toileMonde(a.x - L/2, a.y - L*.66, L, L, attenteMonde(460), (g, p) => { g.globalCompositeOperation = "lighter"; const o = L/2, y = L*.66; lueurM(g, o, y, w*(.5 + p*.5), "#e6d8ff", "#7a55c8", (1 - p)*.6); for(const q of N) lueurM(g, o + (q.x + Math.sin(p*5 + q.w)*.12)*w, y + w*.3 - p*q.v*w*1.35, w*q.r*(1 + p), "rgba(215,196,255,.7)", "rgba(120,86,196,.4)", Math.sin(Math.min(1, p*1.15)*Math.PI)*.7); });
+  filetMonde(a, b, attenteMonde(T_AME), "#9a78e0", "#f1e8ff");
+  minuteur(() => { if(!S || S.idPartie!==id) return; const l = de.width*2.6, h = de.height*2; toileMonde(b.x - l/2, b.y - h/2, l, h, attenteMonde(380), (g, p) => { g.globalCompositeOperation = "lighter"; lueurM(g, l/2, h/2, de.width*(.8 + p*.45), "#e9dcff", "#7a55c8", (1 - p)*.75); g.globalAlpha = 1 - p; g.strokeStyle = "#cdb4ff"; g.lineWidth = 3*(1 - p) + .5; rectRondM(g, l/2 - de.width/2 - p*9, h/2 - de.height/2 - p*9, de.width + p*18, de.height + p*18, 8); g.stroke(); }); }, attenteMonde(T_AME*.92));
+}
+/* Asgard : la foudre dorée frappe la perle qui se remplit ; à la dernière, toutes s’embrasent */
+function animerAsgard(j, v, seuil){
+  if(!niveauAnim()) return; const med = document.querySelector(`.medaillon[data-joueur="${j}"]`), P2 = med ? [...med.querySelectorAll(".m2pts i")] : [], p0 = P2[v - 1]; if(!med) return;
+  const c = centre((p0 || med).getBoundingClientRect()), m = centre(med.getBoundingClientRect()), R = med.offsetWidth/2, rune = eveilRune(), plein = v>=seuil; if(mondeSobre()) return eclat(plein ? m : c, "or"); premiereFoisMonde(j);
+  const de = rune || {x:c.x + 60, y:0}, pts = P2.map(e => centre(e.getBoundingClientRect())), graine = Math.random()*99;
+  const trait = (A, B, g0, amp) => { const n = Math.max(6, Math.round(Math.hypot(B.x - A.x, B.y - A.y)/26)), dx = B.x - A.x, dy = B.y - A.y, l = Math.hypot(dx, dy) || 1, o = [[A.x, A.y]]; for(let i = 1; i<n; i++){ const t = i/n, q = (bruitM(g0 + i*3.7) - .5)*amp*Math.sin(t*Math.PI)**.5; o.push([A.x + dx*t - dy/l*q, A.y + dy*t + dx/l*q]); } o.push([B.x, B.y]); return o; };
+  const tracer = (g, q, w, a) => { g.lineJoin = g.lineCap = "round"; for(const [k, col, z] of [[7, "#c98a1a", .22], [3, "#ffc83a", .75], [1.2, "#fffbe6", 1]]){ g.globalAlpha = a*z; g.strokeStyle = col; g.lineWidth = w*k; g.beginPath(); q.forEach((p, i) => g[i ? "lineTo" : "moveTo"](...p)); g.stroke(); } };
+  const E = Array.from({length:plein ? 60 : 22}, () => ({a:Math.random()*6.283, v:.4 + Math.random()*1.3, r:.6 + Math.random()*1.3, k:Math.floor(Math.random()*Math.max(1, pts.length))}));
+  toileMonde(0, 0, innerWidth, innerHeight, attenteMonde(plein ? 760 : 420), (g, p0b) => {
+    const p = p0b*(plein ? 760 : 420)/420; g.globalCompositeOperation = "lighter"; const w = Math.max(1.1, innerHeight/620);
+    if(p<.62){ const ph = Math.floor(p/.1), a = p<.32 ? 1 : 1 - (p - .32)/.3, q = trait(de, c, graine + ph*17, innerHeight*.1); tracer(g, q, w, a*(ph%2 ? .75 : 1)); const b = q[Math.floor(q.length*.55)]; tracer(g, trait({x:b[0], y:b[1]}, {x:b[0] + (bruitM(graine + ph) - .3)*140, y:b[1] + (c.y - de.y)*.18}, graine + ph*5, 40), w*.6, a*.6); }
+    lueurM(g, c.x, c.y, R*(.55 + p*.35), "#ffffff", "#ffc83a", (1 - p)*.95);
+    if(plein) pts.forEach((q, i) => { const t = (p - .25 - i*.07)/.9; if(t<=0 || t>=1) return; lueurM(g, q.x, q.y, R*(.35 + Math.sin(t*Math.PI)*.35), "#ffffff", "#ffb92e", 1 - t); if(i && t<.45) tracer(g, trait(pts[i - 1], q, graine + i*3 + Math.floor(p*14), R*.35), w*.8, 1 - t*2); });
+    if(plein && p>.6){ const t = (p - .6)/1.2; if(t<1){ g.globalAlpha = 1 - t; g.strokeStyle = "#ffe08a"; g.lineWidth = 5*(1 - t) + .5; g.beginPath(); g.arc(m.x, m.y, R*(1.1 + t*1.6), 0, 6.284); g.stroke(); } }
+    for(const q of E){ const t0b = plein ? .25 + q.k*.07 : .04, t = (p - t0b)/.85; if(t<=0 || t>=1) continue; const O = plein ? pts[q.k] || c : c; g.globalAlpha = 1 - t; g.fillStyle = "#ffe9a0"; g.beginPath(); g.arc(O.x + Math.cos(q.a)*q.v*R*t*1.3, O.y + Math.sin(q.a)*q.v*R*t*1.3 + t*t*R*.7, q.r*w*1.3*(1 - t*.5), 0, 6.284); g.fill(); }
+  });
+}
 function animerEvenement2(ev, niveau){
+  if(ev.t==="forge"){ animerForge(ev); return true; }
+  if(ev.t==="gel"){ animerGel(ev); return true; }
+  if(ev.t==="ame"){ animerAme(ev); return true; }
   const moi = ev.j===vue();
   switch(ev.t){
     case "pioche": {
