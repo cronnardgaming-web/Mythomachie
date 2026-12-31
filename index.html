@@ -17328,7 +17328,7 @@ function deckIA(niveau){
 
 /* ----- Outils de décision ----- */
 const auHasard = l => l[Math.floor(Math.random()*l.length)];
-const valeurIAExpert = c => { const d = def(c); if(d.depart || d.base) return (valeurEffet(d.effet, new Set()) + (d.type==="creature" ? (d.attaque || 0)*0.6 + (d.vie || 0)*0.25 : 0)) - 1; return valeurCarte(d).valeur; };
+const valeurIAExpert = c => { const d = def(c); if(d.depart || d.base) return (valeurEffetIA(d.effet, new Set()) + (d.type==="creature" ? (d.attaque || 0)*0.6 + (d.vie || 0)*0.25 : 0)) - 1; return valeurCarteIA(d).valeur; };
 // Dégâts possibles ce tour sur le héros adverse (si la voie est libre)
 function degatsPossibles(i){
   const j = S.joueurs[i];
@@ -17350,7 +17350,7 @@ function momentPouvoir(j, phase){
 // (mesuré en simulation : acheter à chaque tour bat les achats « au seuil »)
 function scoreAchatExpert(d, j){
   if(!d) return -99;
-  return scoreAchat(d, j) + 0.5*Math.max(-1.5, Math.min(1.5, valeurCarte(d).ecart));
+  return scoreAchat(d, j) + 0.5*Math.max(-1.5, Math.min(1.5, valeurCarteIA(d).ecart));
 }
 function meilleursAchats(j){
   const offres = S.marche.map((c, k) => ({k, d:def(c)})).filter(o => o.d && (o.d.prix || 0)<=j.or)
@@ -18265,9 +18265,9 @@ function actionCommunication(act, id){
   renderAdmin();
 }
 
-/* ----- Administration : valeur estimée d’une carte, comparée à son budget ----- */
-const BONUS_RARETE = {commune:0, rare:0.25, epique:0.5, legendaire:1};
-function valeurEffet(e, notes){
+/* ----- Estimation de l’ordinateur pour ses choix : séparée de l’atelier, son niveau de jeu ne change pas ----- */
+const BONUS_RARETE_IA = {commune:0, rare:0.25, epique:0.5, legendaire:1};
+function valeurEffetIA(e, notes){
   if(!e || typeof e!=="object") return 0;
   let v = 0;
   v += (e.or || 0) * 1 + (e.combat || 0) * 1 + (e.soin || 0) * 0.6 + (e.pioche || 0) * 2 + (e.bannir || 0) * 1.5;
@@ -18281,14 +18281,14 @@ function valeurEffet(e, notes){
   Object.keys(e).filter(k => !connus.has(k) && e[k]).forEach(k => notes.add(k));
   return v;
 }
-function valeurCarte(d, rg = REGLES){
+function valeurCarteIA(d, rg = REGLES){
   const notes = new Set(), detail = [];
   let v = 0;
   const ajout = (l, x) => { if(x){ v += x; detail.push(`${l} ${x.toFixed(2).replace(".", ",")}`); } };
   if(d.type==="creature"){
     // La Résistance ignore entièrement les premiers dégâts : elle vaut bien plus qu’un mot-clé ordinaire (mesuré en simulation)
     ajout("attaque", (d.attaque || 0) * 0.6); ajout("vie", (d.vie || 0) * 0.25); ajout("mots-clés", (d.mots || []).reduce((s, m) => s + (m==="resistance" ? 1.5 : 0.5), 0));
-    ajout("arrivée", valeurEffet(d.conjuration, notes));
+    ajout("arrivée", valeurEffetIA(d.conjuration, notes));
   } else if(d.type==="arme"){
     // Équipement : +attaque/+PV sur une créature (comptés comme ses stats, 60 % du temps) ;
     // sans créature, le bonus d’attaque en puissance ; et la puissance immédiate si la règle la donne encore
@@ -18296,10 +18296,46 @@ function valeurCarte(d, rg = REGLES){
     if(rg.armesImmediat) ajout("puissance immédiate", X * 1);
     ajout("équipement (60 %)", (X * 0.6 + Y * 0.25) * 0.6);
     if(!rg.armesImmediat && rg.armesHeros) ajout("puissance sans créature (40 %)", X * 0.4);
+  } else ajout("effet", valeurEffetIA(d.effet, notes));
+  ajout("combo (60 %)", valeurEffetIA(d.allie, notes) * 0.6);
+  if(d.echo) ajout("écho (50 %)", valeurEffetIA(d.echo, notes) * 0.5);
+  const budget = 1.5 + 0.95 * (d.prix || 0) + (BONUS_RARETE_IA[d.rarete || "commune"] || 0);
+  return {valeur:v, budget, ecart:v - budget, detail, notes:[...notes]};
+}
+/* ----- Administration : valeur estimée d’une carte, comparée à son budget ----- */
+const BONUS_RARETE = {commune:0, rare:0.25, epique:0.5, legendaire:1};
+const valeurMots = l => (l || []).reduce((s, m) => s + (m==="resistance" ? 2 : m==="rapidite" ? 1.5 : 0.5), 0);
+function valeurEffet(e, notes){
+  if(!e || typeof e!=="object") return 0;
+  let v = 0;
+  v += (e.or || 0) * 1.15 + (e.combat || 0) * 1 + (e.soin || 0) * 0.6 + (e.pioche || 0) * 3.5 + (e.bannir || 0) * 1.5;
+  v += (e.degatsHasard || 0) * 1.1 + (e.detruire || 0) * 5 + (e.degatsTous || 0) * 1.5;
+  // Défausse : une carte de moins dans la main adverse ; Recyclage : tri de la main ;
+  // Prophétie : la carte achetée sert dès le tour suivant ; Résurgence : une bonne carte garantie dans la prochaine main
+  v += (e.defausse || 0) * 1.5 + (e.recyclage || 0) * 2 + (e.prophetie || 0) * 1 + (e.resurgence || 0) * 1.75;
+  if(e.renfort) v += (e.renfort.atk || 0) * 0.7 + (e.renfort.vie || 0) * 0.4;       // environ une autre créature
+  if(e.invoque && e.invoque.id){ const t = CARTES[e.invoque.id] || {}; v += ((t.attaque || 0) * 0.7 + (t.vie || 0) * 0.4 + valeurMots(t.mots)) * Math.max(1, e.invoque.n || 1); }
+  const connus = new Set(["or","combat","soin","pioche","bannir","degatsHasard","detruire","degatsTous","renfort","invoque","defausse","recyclage","prophetie","resurgence"]);
+  Object.keys(e).filter(k => !connus.has(k) && e[k]).forEach(k => notes.add(k));
+  return v;
+}
+function valeurCarte(d, rg = REGLES){
+  const notes = new Set(), detail = [];
+  let v = 0;
+  const ajout = (l, x) => { if(x){ v += x; detail.push(`${l} ${x.toFixed(2).replace(".", ",")}`); } };
+  if(d.type==="creature"){
+    // La Résistance ignore entièrement les premiers dégâts : elle vaut bien plus qu’un mot-clé ordinaire (mesuré en simulation)
+    ajout("attaque", (d.attaque || 0) * 0.7); ajout("vie", (d.vie || 0) * 0.4); ajout("mots-clés", valeurMots(d.mots));
+    ajout("arrivée", valeurEffet(d.conjuration, notes));
+  } else if(d.type==="arme"){
+    // Équipement : compté uniquement posé sur une créature, comme ses stats ; la puissance immédiate seulement si la règle la donne encore
+    const X = d.bonus || 0, Y = rg.armesVie ? (d.bonusVie ?? X) : 0;
+    if(rg.armesImmediat) ajout("puissance immédiate", X * 1);
+    ajout("équipement sur une créature", X * 0.7 + Y * 0.4);
   } else ajout("effet", valeurEffet(d.effet, notes));
   ajout("combo (60 %)", valeurEffet(d.allie, notes) * 0.6);
   if(d.echo) ajout("écho (50 %)", valeurEffet(d.echo, notes) * 0.5);
-  const budget = 1.5 + 0.95 * (d.prix || 0) + (BONUS_RARETE[d.rarete || "commune"] || 0);
+  const budget = (d.type==="arme" ? 1 + 0.75 * (d.prix || 0) : 2 + 1.15 * (d.prix || 0)) + (BONUS_RARETE[d.rarete || "commune"] || 0);
   return {valeur:v, budget, ecart:v - budget, detail, notes:[...notes]};
 }
 function htmlValeurCarte(d, rg = REGLES){
@@ -18308,7 +18344,7 @@ function htmlValeurCarte(d, rg = REGLES){
   const etat = Math.abs(e)<=0.5 ? ["equilibree", "équilibrée"] : Math.abs(e)<=1.2 ? ["proche", e>0 ? "un peu forte" : "un peu faible"] : ["ecartee", e>0 ? "forte" : "faible"];
   return `<div class="valeur-carte ${etat[0]}" role="status">
     <div class="chiffres-valeur"><span>Valeur estimée <b>${f(r.valeur)}</b></span><span>Budget <b>${f(r.budget)}</b></span><span>Écart <b>${e>=0 ? "+" : ""}${f(e)}</b> : ${etat[1]}</span></div>
-    <p class="aide">${r.detail.join(" · ") || "aucun effet chiffré"}. Budget = 1,5 + 0,95 × prix + bonus de rareté (rare +0,25, épique +0,5, légendaire +1).${r.notes.length ? ` Non chiffré : ${r.notes.join(", ")}.` : ""} Une estimation : la simulation a le dernier mot.</p>
+    <p class="aide">${r.detail.join(" · ") || "aucun effet chiffré"}. Budget${d.type==="arme" ? " d’un équipement = 1 + 0,75" : " = 2 + 1,15"} × prix + bonus de rareté (rare +0,25, épique +0,5, légendaire +1).${r.notes.length ? ` Non chiffré : ${r.notes.join(", ")}.` : ""} Une estimation : la simulation a le dernier mot.</p>
   </div>`;
 }
 
