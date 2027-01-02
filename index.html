@@ -1161,8 +1161,6 @@ body.compact .nom-heros-deck{font-size:17px}
 .quetes-travail li > :last-child{grid-column:2;grid-row:2;justify-self:end;font-size:11px}
 .quetes-travail li.faite .texte-q{text-decoration:line-through;color:var(--ink-2)}
 .quetes-travail li.faite .prog-q{color:#4fd18b;font-weight:700}
-.titre-joueur{display:block;font-size:11px;font-weight:400;color:var(--or);white-space:nowrap}
-.titre-joueur-profil{margin:0 0 6px}
 @media (max-width:760px){ .recompenses-paliers{grid-template-columns:repeat(2,minmax(0,1fr))} }
 
 [data-depot].cible-collage{outline:3px dashed var(--or);outline-offset:4px;border-radius:8px}
@@ -3254,6 +3252,15 @@ body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .me
 /* Admin */
 .case-cadeau{display:flex;gap:8px;align-items:flex-start;margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
 .alerte-cadeau{margin:4px 0 8px;padding:6px 10px;border-radius:8px;background:rgba(214,120,40,.15);border:1px solid rgba(214,120,40,.5);color:#f0b070;font-size:13px}
+/* ===== Saison 3 : les dix plaies ===== */
+.hiero{display:block;width:1.12em;height:1.12em;margin:auto;fill:#fff;stroke:#fff;stroke-width:2.6;stroke-linejoin:round;overflow:visible}
+.t-bo .hiero,.t-ps .hiero{width:1.05em;height:1.05em;fill:currentColor;stroke:currentColor;stroke-width:2}
+.t-bo:has(.hiero),.t-ps:has(.hiero){display:grid;place-items:center}
+.carte .prix.majore{box-shadow:0 0 0 2px #3a2416, 0 0 10px 2px #a8432a;color:#8a1408;background:radial-gradient(circle at 35% 30%,#efe3c0,#c7a465 45%,#77591f)}
+.carte.plaie-cachee .art{background:radial-gradient(circle at 50% 42%,#33265c 0,#171028 52%,#07050e 100%)}
+.carte.plaie-cachee .nuit{position:absolute;inset:0;display:grid;place-items:center;font-size:42cqw;filter:drop-shadow(0 0 5cqw #8d78d8)}
+.carte.plaie-cachee .hiero{fill:#9a88d6;stroke:#9a88d6;opacity:.8}
+.carte.plaie-cachee .cadre{background:linear-gradient(160deg,#3b2f5e,#15102a)}
 /* ===== Saison 2 : mondes et saisons passées ===== */
 /* Activation de l’effet d’un monde */
 #fx .fx-rune-monde{position:absolute;margin:0;z-index:2}
@@ -4238,7 +4245,7 @@ ajouterTraductions("en", {
   [/^Les joueurs qui lancent une recherche rejoignent ce salon\. (\d+) joueurs? sur (\d+) · en attente depuis (\d+) s\.$/, (a, b, c) => `Players who start a search join this lobby. ${a} of ${b} players · waiting for ${c} s.`],
   [/^(\d+) places? tenues? par l’ordinateur$/, n => `${EN_PL(n, "seat")} held by the computer`], [/^Lancement possible dans (\d+) s, ou dès que le salon est complet\.$/, "Can start in $1 s, or as soon as the lobby is full."],
   [/^(.+) \(vous\)$/, "$1 (you)"], [/^Travail ([IVX]+) : (.+)$/, "Labour $1: $2"], [/^Ouvre le (.+)$/, "Opens on $1"], [/^dans (\d+) jours?$/, n => `in ${EN_PL(n, "day")}`], [/^Encore (\d+)$/, "$1 more"],
-  [/^fin le (.+)$/, "ends on $1"], [/^\/ (\d+) travaux accomplis$/, "/ $1 labours completed"], [/^Titre « (.+) »$/, t => `Title “${traduire(t)}”`], [/^Héros de la saison (\d+)$/, "Hero of season $1"],
+  [/^fin le (.+)$/, "ends on $1"], [/^\/ (\d+) travaux accomplis$/, "/ $1 labours completed"], 
   [/^jours? avant l’ouverture$/, "days before opening"], [/^jour restant$/, "day left"], [/^(\d+) travaux$/, "$1 labours"], [/^(\d+) \/ (\d+) travaux · encore (\d+) j$/, "$1 / $2 labours · $3 d left"],
   [/^Ouverture le (.+)$/, "Opens on $1"], [/^(\d+) jours? avant l’ouverture$/, n => `${EN_PL(n, "day")} before opening`], [/^Encore (\d+)$/, "$1 more"],
   [/^victoires \((\d+) %\)$/, "wins ($1%)"], [/^Votre cote : ([\d  ,.]+)$/, "Your rating: $1"], [/^(\d+)(?:er|e)$/, "$1"],
@@ -4391,7 +4398,7 @@ ajouterGabarits("en", {
   "divinité, au pouvoir un peu plus fort, et # de vos Trésors prennent la couleur du panthéon : elles comptent comme des cartes du panthéon et peuvent déclencher vos combos.":"deity, with a slightly stronger power, and # of your Treasures take on the pantheon’s colour: they count as pantheon cards and can trigger your combos.",
   "dure environ six semaines et propose":"lasts about six weeks and offers",
   "est formé des deux decks choisis par les joueurs, mélangés. # cartes sont visibles, plus Amulette Magique, toujours disponible.":"is made of the two decks chosen by the players, shuffled. # cards are visible, plus Magic Amulet, always available.",
-  "la #":"the #", "récompensent le nombre de travaux accomplis (par exemple #, #, # et #) : cartes de saison, paquets offerts, illustrations exclusives, titres.":"reward the number of labours accomplished (for example #, #, # and #): season cards, free packs, exclusive artwork, titles.",
+  "la #":"the #", "récompensent le nombre de travaux accomplis (par exemple #, #, # et #) : cartes de saison, paquets offerts, illustrations exclusives.":"reward the number of labours accomplished (for example #, #, # and #): season cards, free packs, exclusive artwork.",
   "recyclez vos exemplaires en trop pour obtenir de l’encre (# pour une commune, jusqu’à # pour une légendaire), et fabriquez les cartes qui vous manquent (de # à # encre).":"recycle your extra copies to get ink (# for a common, up to # for a legendary), and craft the cards you are missing (from # to # ink).",
   "un paquet coûte # or et contient # cartes, dont au moins une rare. Le paquet classique mélange toutes les factions ; chaque faction a aussi son paquet, qui ne contient que ses cartes. Des boosters spéciaux peuvent proposer des cartes promotionnelles (absentes des autres paquets et non fabricables) et des illustrations alternatives (même carte, apparence différente, à choisir dans votre collection). Chances par carte : commune # %, rare # %, épique # %, légendaire # %.":"a pack costs # gold and contains # cards, including at least one rare. The classic pack mixes all factions; each faction also has its own pack, containing only its cards. Special boosters may offer promotional cards (not in other packs and not craftable) and alternative artwork (same card, different look, to choose in your collection). Odds per card: common #%, rare #%, epic #%, legendary #%.",
   "une victoire rapporte # or, une défaite # (au maximum # or par jour). Chaque jour, # quêtes rapportent # or chacune (une quête peut être changée une fois par jour).":"a win earns # gold, a defeat # (at most # gold per day). Every day, # quests earn # gold each (a quest can be changed once a day).",
@@ -4433,6 +4440,17 @@ ajouterTraductions("en", {"Toutes les saisons":"All seasons", "Saisons":"Seasons
    [/^Lumière des elfes : (.+) récupère 1 PV\.$/, n => `Light of the Elves: ${T(n)} recovers 1 HP.`],
    [/^Royaume des morts : (.+) pioche une carte\.$/, n => `Realm of the Dead: ${T(n)} draws a card.`]]);
 
+// Saison 3 : les dix plaies
+ajouterTraductions("en", {"Règle du combat": "Fight rule", "Les Dix Plaies d’Égypte": "The Ten Plagues of Egypt", "Les Eaux de sang": "The Waters of Blood", "Les Grenouilles": "The Frogs", "Les Moustiques": "The Gnats", "Les Mouches": "The Flies", "La Mort du bétail": "The Death of Livestock", "Les Ulcères": "The Boils", "La Grêle de feu": "The Hail of Fire", "Les Sauterelles": "The Locusts", "Les Ténèbres": "The Darkness", "Les Premiers-nés": "The Firstborn", "Le Nil a rougi, et plus rien n’y vit.": "The Nile has turned red, and nothing lives in it anymore.", "Elles sont dans les maisons, les fours et les lits.": "They are in the houses, the ovens and the beds.", "La poussière elle-même s’est mise à piquer.": "The dust itself has begun to bite.", "Un essaim si dense qu’on ne s’entend plus.": "A swarm so thick you can’t hear yourself speak.", "Les étables sont muettes.": "The stables have fallen silent.", "Même les magiciens ne tiennent plus debout.": "Even the magicians can no longer stand.", "Le ciel tombe, glace et flammes mêlées.": "The sky is falling, ice and fire together.", "Ce que la grêle avait laissé, elles le mangent.": "What the hail left, they devour.", "Trois jours sans voir son propre frère.": "Three days without seeing one’s own brother.", "À minuit, un grand cri monte de l’Égypte.": "At midnight, a great cry rises from Egypt.", "Grenouille": "Frog", "Grenouille de Héqet": "Frog of Heqet", "Nuée de sauterelles": "Swarm of Locusts", "Sekhmet, Maîtresse des plaies": "Sekhmet, Mistress of Plagues", "Eaux de sang : il ne vous reste qu’un PV, vous ne pouvez plus rien acheter.": "Waters of Blood: you have only 1 HP left, you can’t buy anything more."}, [
+   [/^Gagner (\d+) combats? de la plaie (?:des |de la )(.+)$/, (n, m) => { const k = Object.keys(MONDES).find(x => MONDES[x].plaie && MONDES[x].de.replace(/^(des|de la) /, "")===m); return `Win ${n} plague fight${n==="1" ? "" : "s"}: ${k ? MONDES[k].nom_en : m}`; }],
+   [/^Plaie : (.+?)\. (.+)$/, m => { const k = Object.keys(MONDES).find(x => MONDES[x].nom===m); return k ? `Plague: ${MONDES[k].nom_en}. ${MONDES[k].texte_en()}` : `Plague: ${m}`; }],
+   [/^Eaux de sang : (.+) perd 1 PV\.$/, n => `Waters of Blood: ${T(n)} loses 1 HP.`],
+   [/^Les Grenouilles : une Grenouille rejoint le plateau de (.+)\.$/, n => `The Frogs: a Frog joins ${T(n)}’s board.`],
+   [/^Les Moustiques : 1 dégât à chaque créature de (.+)\.$/, n => `The Gnats: 1 damage to each of ${T(n)}’s creatures.`],
+   [/^La Grêle de feu : 3 dégâts à (.+)\.$/, n => `The Hail of Fire: 3 damage to ${traduireNom(n)}.`],
+   [/^Les Premiers-nés : (.+) est la plus ancienne créature de (.+)\.$/, (c, n) => `The Firstborn: ${traduireNom(c)} is ${T(n)}’s oldest creature.`],
+   [/^Les Sauterelles : (.+) est dévorée au marché\.$/, n => `The Locusts: ${traduireNom(n)} is devoured in the market.`],
+   [/^Les Ulcères : (.+) commence son tour avec 2 puissance en moins\.$/, n => `The Boils: ${T(n)} starts the turn with 2 less power.`]]);
 // Fragments génériques : « Nom : » et « : texte »
 ajouterTraductions("en", {"Booster cadeau":"Gift booster", "1 carte":"1 card",
   "Ce booster cadeau n’existe pas.":"This gift booster doesn’t exist.", "Vous n’avez pas ce booster cadeau.":"You don’t have this gift booster."},
@@ -4462,7 +4480,6 @@ ajouterTraductions("en", {
   [/^Vos créatures gagnent \+(\d+)\/\+(\d+)\.$/, (a, v) => `Your creatures get +${a}/+${v}.`],
   [/^Invoque (\d+) (.+)\.$/, (n, c) => `Summon ${n} ${traduireNom(c)}.`],
   [/^Pouvoir de votre équipe ?: (.+)$/, v => `Your team’s power: ${v}`],
-  [/^Héros de la saison (\d+)$/, n => `Hero of Season ${n}`],
 ]);
 ajouterGabarits("en", {"# / # pour le rang or":"# / # for the gold rank", "# / # pour le rang argent":"# / # for the silver rank", "# / # pour le rang bronze":"# / # for the bronze rank", "# / # pour le rang platine":"# / # for the platinum rank"});
 
@@ -4654,7 +4671,7 @@ ajouterTraductions("en", {
   "Choisissez une créature adverse : elle est détruite sur-le-champ, même avec Résistance. Sans créature à viser, l’effet est annulé.":"Choose an enemy creature: it is destroyed at once, even with Shield. With no creature to target, the effect is cancelled.",
   "Votre cible ?":"Your target?", "Choisissez une créature adverse qui brille en rouge.":"Choose an enemy creature glowing red.", "Choisissez d’abord la cible de votre effet.":"Choose the target of your effect first.",
   "Cette créature est Ethérée : impossible de la viser tant qu’elle n’a pas attaqué.":"This creature is Ethereal: it cannot be targeted until it has attacked.",
-  "Votre adversaire choisit une cible…":"Your opponent is choosing a target…", "Inflige ce nombre de dégâts à chaque créature adverse.":"Deals this much damage to each enemy creature.", "Vos créatures en jeu gagnent ce bonus d’attaque et de points de vie.":"Your creatures in play gain this attack and health bonus.", "équipe une de vos créatures : elle gagne son bonus d’attaque et de PV, tant qu’elle reste en vie. Sans créature, il donne son bonus d’attaque en puissance à votre héros.":"equips one of your creatures: it gains its attack and HP bonus, as long as it stays alive. Without a creature, it gives its attack bonus as power to your hero.", "Pose ce nombre de créatures sur votre plateau (des jetons : elles disparaissent à leur mort).":"Puts this many creatures on your board (tokens: they vanish when they die).", "Votre adversaire défausse ce nombre de cartes de sa main, de son choix.":"Your opponent discards this many cards of their choice from their hand.", "Équipe une de vos créatures : elle gagne ce bonus. Sans créature, votre héros gagne la puissance.":"Equips one of your creatures: it gains this bonus. Without a creature, your hero gains the power.", "Glossaire des symboles":"Symbol glossary", "Glossaire":"Glossary", "Tous les symboles des cartes":"Every symbol on the cards", "Ressources":"Resources", "Effets":"Effects", "Quand l’effet se déclenche":"When the effect triggers", "Capacités des créatures":"Creature abilities", "Sans symbole":"No symbol", "Effet immédiat quand vous jouez la carte.":"Immediate effect when you play the card.", "Bonus déclenché si une autre carte du panthéon indiqué par le symbole a été jouée ce tour.":"Bonus triggered if another card from the pantheon shown by the symbol was played this turn.", "Le chiffre à côté d’un symbole donne sa force :":"The number next to a symbol gives its strength:", "suivi du Courroux inflige 3 dégâts,":"followed by Wrath deals 3 damage,", "suivi du renfort donne +2 attaque et +1 PV.":"followed by reinforce gives +2 attack and +1 health.", "dure environ six semaines et propose une série d’étapes, ouvertes à intervalles réguliers (les travaux d’Héraclès, les mondes nordiques…). Elles s’enchaînent : une étape ne se débloque qu’une fois la précédente accomplie. Une étape ouverte le reste jusqu’à la fin de la saison : vous pouvez rattraper votre retard.":"lasts about six weeks and offers a series of stages, opening at regular intervals (the labours of Heracles, the Norse worlds…). They follow one another: a stage unlocks only once the previous one is completed. An opened stage stays open until the end of the season: you can catch up.", "Chaque étape compte plusieurs":"Each stage has several", ", qui rapportent un peu d’or ou d’encre. Elles comptent les parties jouées (contre l’ordinateur, en ligne ou en 2 contre 2) depuis le déblocage de l’étape. Une étape est accomplie quand toutes ses quêtes sont réclamées.":", which give a little gold or ink. They count games played (against the computer, online or in 2 vs 2) since the stage was unlocked. A stage is completed when all its quests are claimed.", "récompensent le nombre d’étapes accomplies : cartes de saison, paquets offerts, illustrations exclusives, titres.":"reward the number of stages completed: season cards, free packs, exclusive artwork, titles.", "récompensent le nombre d’étapes accomplies : cartes de saison, paquets offerts, illustrations exclusives.":"reward the number of stages completed: season cards, free packs, exclusive artwork.", "ne s’obtiennent qu’en accomplissant les étapes de la saison ; elles rejoignent ensuite les paquets.":"can only be earned by completing the season’s stages; they then join the packs.", ", accomplissez ses étapes pour gagner des cartes exclusives et une illustration unique.":", complete its stages to earn exclusive cards and a unique artwork.", "Vitesse":"Speed", "Rapide":"Fast", "Normale":"Normal", "Cinématique":"Cinematic", "Vitesse des animations":"Animation speed", "« Réduites » garde les éclats et les chiffres, sans objets qui volent. « Rapide » accélère les combats ; les grands moments (VS, pouvoir divin, coup fatal) gardent leur ampleur. Pendant une animation, un clic sur le plateau l’accélère.":"“Reduced” keeps sparks and numbers, without flying objects. “Fast” speeds up fights; big moments (VS, divine power, final blow) keep their full scale. During an animation, click the board to speed it up.", "Pouvoir divin":"Divine power", "Cote":"Rating", "Ordinateur · Expert":"Computer · Expert", "Travail accompli !":"Labour complete!", "Top 10 !":"Top 10!", "Classement :":"Rating:", "Nouvelle carte !":"New card!", "Nouvelle illustration !":"New artwork!", "Génial !":"Awesome!", "Suivante":"Next", "paquet":"pack", "paquets":"packs", "1 contre 1 · saison":"1 vs 1 · season", "1 contre 1 · depuis toujours":"1 vs 1 · all time", "cote de la saison":"season rating", "au classement":"in the ranking", "pas encore classé":"not ranked yet", "jours avant la fin de la saison":"days until the season ends", "Aucune saison en cours.":"No season in progress.", "Jouer une partie classée":"Play a ranked game", "Jouer !":"Play!", "Cote":"Rating", "Rang":"Rank", "Joueur":"Player", "Classement de la saison":"Season ranking", "Récompenses de fin de saison":"End-of-season rewards", "Pour les joueurs ayant terminé au moins une partie classée pendant la saison. À la fin de la saison, toutes les cotes repartent à 1200.":"For players who finished at least one ranked game during the season. At the end of the season, all ratings go back to 1200.", "Place libre":"Free spot", "(vous)":"(you)", "La suite du classement":"The rest of the ranking", "Récompense":"Reward", "Fin de saison aujourd’hui":"Season ends today", "Fin de saison demain":"Season ends tomorrow", "Pas encore classé cette saison : jouez une partie en ligne.":"Not ranked yet this season: play an online game.", "Personne n’est encore classé cette saison. Soyez le premier sur le podium !":"Nobody is ranked yet this season. Be the first on the podium!", "Personne n’est encore classé en 2 contre 2 : soyez le premier sur le podium !":"Nobody is ranked in 2 vs 2 yet: be the first on the podium!", "Terminez au moins une partie classée cette saison pour recevoir une récompense.":"Finish at least one ranked game this season to earn a reward.", "Champions de la saison":"Champions of the season", "Actuellement :":"Currently:", "J’ai compris":"Got it", "Partie perdue pendant votre absence":"Game lost while you were away", "Cote :":"Rating:", "Vous n’êtes pas revenu à temps dans votre partie contre":"You did not come back in time to your game against", "Vous n’avez plus joué pendant plusieurs tours dans votre partie contre":"You stopped playing for several turns in your game against", "Défaite : vous n’êtes pas revenu à temps et votre adversaire a été déclaré vainqueur.":"Defeat: you did not come back in time and your opponent was declared the winner.", "Votre partie vous attend !":"Your game is waiting for you!", "C’est à vous de jouer.":"It’s your turn.", "Revenir dans la partie":"Back to the game", "Connexion…":"Connecting…", "Votre adversaire doit aussi être connecté pour reprendre.":"Your opponent must also be online to resume.", "Vous êtes l’hôte : la partie reprend dès que vous revenez.":"You are the host: the game resumes as soon as you return.", "Cette partie n’est plus disponible.":"This game is no longer available.", "Cette partie est terminée ou n’est plus disponible.":"This game is over or no longer available.", "Contre":"Against", "Affichée":"Displayed", "Pas encore obtenue.":"Not obtained yet.", "À trouver dans :":"Found in:", "Afficher cette illustration":"Display this artwork", "Illustration d’origine.":"Original artwork.", "Comment l’obtenir :":"How to get it:", "1 contre 1":"1 vs 1", "victoires contre l’ordinateur":"wins against the computer", "victoires contre un joueur":"wins against a player", "Vous avez déjà 9 decks : supprimez-en un pour en créer un nouveau.":"You already have 9 decks: delete one to create a new one.",
+  "Votre adversaire choisit une cible…":"Your opponent is choosing a target…", "Inflige ce nombre de dégâts à chaque créature adverse.":"Deals this much damage to each enemy creature.", "Vos créatures en jeu gagnent ce bonus d’attaque et de points de vie.":"Your creatures in play gain this attack and health bonus.", "équipe une de vos créatures : elle gagne son bonus d’attaque et de PV, tant qu’elle reste en vie. Sans créature, il donne son bonus d’attaque en puissance à votre héros.":"equips one of your creatures: it gains its attack and HP bonus, as long as it stays alive. Without a creature, it gives its attack bonus as power to your hero.", "Pose ce nombre de créatures sur votre plateau (des jetons : elles disparaissent à leur mort).":"Puts this many creatures on your board (tokens: they vanish when they die).", "Votre adversaire défausse ce nombre de cartes de sa main, de son choix.":"Your opponent discards this many cards of their choice from their hand.", "Équipe une de vos créatures : elle gagne ce bonus. Sans créature, votre héros gagne la puissance.":"Equips one of your creatures: it gains this bonus. Without a creature, your hero gains the power.", "Glossaire des symboles":"Symbol glossary", "Glossaire":"Glossary", "Tous les symboles des cartes":"Every symbol on the cards", "Ressources":"Resources", "Effets":"Effects", "Quand l’effet se déclenche":"When the effect triggers", "Capacités des créatures":"Creature abilities", "Sans symbole":"No symbol", "Effet immédiat quand vous jouez la carte.":"Immediate effect when you play the card.", "Bonus déclenché si une autre carte du panthéon indiqué par le symbole a été jouée ce tour.":"Bonus triggered if another card from the pantheon shown by the symbol was played this turn.", "Le chiffre à côté d’un symbole donne sa force :":"The number next to a symbol gives its strength:", "suivi du Courroux inflige 3 dégâts,":"followed by Wrath deals 3 damage,", "suivi du renfort donne +2 attaque et +1 PV.":"followed by reinforce gives +2 attack and +1 health.", "dure environ six semaines et propose une série d’étapes, ouvertes à intervalles réguliers (les travaux d’Héraclès, les mondes nordiques…). Elles s’enchaînent : une étape ne se débloque qu’une fois la précédente accomplie. Une étape ouverte le reste jusqu’à la fin de la saison : vous pouvez rattraper votre retard.":"lasts about six weeks and offers a series of stages, opening at regular intervals (the labours of Heracles, the Norse worlds…). They follow one another: a stage unlocks only once the previous one is completed. An opened stage stays open until the end of the season: you can catch up.", "Chaque étape compte plusieurs":"Each stage has several", ", qui rapportent un peu d’or ou d’encre. Elles comptent les parties jouées (contre l’ordinateur, en ligne ou en 2 contre 2) depuis le déblocage de l’étape. Une étape est accomplie quand toutes ses quêtes sont réclamées.":", which give a little gold or ink. They count games played (against the computer, online or in 2 vs 2) since the stage was unlocked. A stage is completed when all its quests are claimed.", "récompensent le nombre d’étapes accomplies : cartes de saison, paquets offerts, illustrations exclusives.":"reward the number of stages completed: season cards, free packs, exclusive artwork.", "ne s’obtiennent qu’en accomplissant les étapes de la saison ; elles rejoignent ensuite les paquets.":"can only be earned by completing the season’s stages; they then join the packs.", ", accomplissez ses étapes pour gagner des cartes exclusives et une illustration unique.":", complete its stages to earn exclusive cards and a unique artwork.", "Vitesse":"Speed", "Rapide":"Fast", "Normale":"Normal", "Cinématique":"Cinematic", "Vitesse des animations":"Animation speed", "« Réduites » garde les éclats et les chiffres, sans objets qui volent. « Rapide » accélère les combats ; les grands moments (VS, pouvoir divin, coup fatal) gardent leur ampleur. Pendant une animation, un clic sur le plateau l’accélère.":"“Reduced” keeps sparks and numbers, without flying objects. “Fast” speeds up fights; big moments (VS, divine power, final blow) keep their full scale. During an animation, click the board to speed it up.", "Pouvoir divin":"Divine power", "Cote":"Rating", "Ordinateur · Expert":"Computer · Expert", "Travail accompli !":"Labour complete!", "Top 10 !":"Top 10!", "Classement :":"Rating:", "Nouvelle carte !":"New card!", "Nouvelle illustration !":"New artwork!", "Génial !":"Awesome!", "Suivante":"Next", "paquet":"pack", "paquets":"packs", "1 contre 1 · saison":"1 vs 1 · season", "1 contre 1 · depuis toujours":"1 vs 1 · all time", "cote de la saison":"season rating", "au classement":"in the ranking", "pas encore classé":"not ranked yet", "jours avant la fin de la saison":"days until the season ends", "Aucune saison en cours.":"No season in progress.", "Jouer une partie classée":"Play a ranked game", "Jouer !":"Play!", "Cote":"Rating", "Rang":"Rank", "Joueur":"Player", "Classement de la saison":"Season ranking", "Récompenses de fin de saison":"End-of-season rewards", "Pour les joueurs ayant terminé au moins une partie classée pendant la saison. À la fin de la saison, toutes les cotes repartent à 1200.":"For players who finished at least one ranked game during the season. At the end of the season, all ratings go back to 1200.", "Place libre":"Free spot", "(vous)":"(you)", "La suite du classement":"The rest of the ranking", "Récompense":"Reward", "Fin de saison aujourd’hui":"Season ends today", "Fin de saison demain":"Season ends tomorrow", "Pas encore classé cette saison : jouez une partie en ligne.":"Not ranked yet this season: play an online game.", "Personne n’est encore classé cette saison. Soyez le premier sur le podium !":"Nobody is ranked yet this season. Be the first on the podium!", "Personne n’est encore classé en 2 contre 2 : soyez le premier sur le podium !":"Nobody is ranked in 2 vs 2 yet: be the first on the podium!", "Terminez au moins une partie classée cette saison pour recevoir une récompense.":"Finish at least one ranked game this season to earn a reward.", "Champions de la saison":"Champions of the season", "Actuellement :":"Currently:", "J’ai compris":"Got it", "Partie perdue pendant votre absence":"Game lost while you were away", "Cote :":"Rating:", "Vous n’êtes pas revenu à temps dans votre partie contre":"You did not come back in time to your game against", "Vous n’avez plus joué pendant plusieurs tours dans votre partie contre":"You stopped playing for several turns in your game against", "Défaite : vous n’êtes pas revenu à temps et votre adversaire a été déclaré vainqueur.":"Defeat: you did not come back in time and your opponent was declared the winner.", "Votre partie vous attend !":"Your game is waiting for you!", "C’est à vous de jouer.":"It’s your turn.", "Revenir dans la partie":"Back to the game", "Connexion…":"Connecting…", "Votre adversaire doit aussi être connecté pour reprendre.":"Your opponent must also be online to resume.", "Vous êtes l’hôte : la partie reprend dès que vous revenez.":"You are the host: the game resumes as soon as you return.", "Cette partie n’est plus disponible.":"This game is no longer available.", "Cette partie est terminée ou n’est plus disponible.":"This game is over or no longer available.", "Contre":"Against", "Affichée":"Displayed", "Pas encore obtenue.":"Not obtained yet.", "À trouver dans :":"Found in:", "Afficher cette illustration":"Display this artwork", "Illustration d’origine.":"Original artwork.", "Comment l’obtenir :":"How to get it:", "1 contre 1":"1 vs 1", "victoires contre l’ordinateur":"wins against the computer", "victoires contre un joueur":"wins against a player", "Vous avez déjà 9 decks : supprimez-en un pour en créer un nouveau.":"You already have 9 decks: delete one to create a new one.",
   "Vous avez déjà le nombre maximum d’exemplaires.":"You already have the maximum number of copies.", "Vous avez déjà remplacé une quête aujourd’hui.":"You have already replaced a quest today.",
   "Vous ne pouvez défier que vos amis.":"You can only challenge your friends.", "Vous ne pouvez inviter que vos amis.":"You can only invite your friends.",
   "Vous n’avez pas de paquet offert de ce type.":"You have no free pack of this type.", "Vous n’êtes pas dans ce salon.":"You are not in this lobby.",
@@ -5304,7 +5321,7 @@ function fusionner(obj){
           musiques:{menu:(obj.musiques && obj.musiques.menu) || "", duel:(obj.musiques && Array.isArray(obj.musiques.duel)) ? [...obj.musiques.duel] : []},
           variantes:(obj.variantes && typeof obj.variantes==="object") ? copie(obj.variantes) : {},
           boosters:(obj.boosters && typeof obj.boosters==="object") ? copie(obj.boosters) : {},
-          saisons:(obj.saisons && typeof obj.saisons==="object") ? copie(obj.saisons) : {},
+          saisons:sansTitresSaison((obj.saisons && typeof obj.saisons==="object") ? copie(obj.saisons) : {}),
           bruitages:(obj.bruitages && typeof obj.bruitages==="object") ? copie(obj.bruitages) : {},
           regles2v2:(obj.regles2v2 && typeof obj.regles2v2==="object") ? copie(obj.regles2v2) : {},
           traductions:(obj.traductions && typeof obj.traductions==="object") ? copie(obj.traductions) : {},
@@ -5343,6 +5360,8 @@ function sauvegarderAvantChangement(ancienne){
   }
 }
 function lireSecours(){ try { return JSON.parse(localStorage.getItem(CLE_SECOURS)); } catch(e) { return null; } }
+// D’anciennes configurations contiennent encore ce champ inutile dans les paliers de saison
+function sansTitresSaison(l){ Object.values(l).forEach(s => (s && s.paliers || []).forEach(p => { if(p && p.recompense) delete p.recompense.titre; })); return l; }
 function sauver(){
   if(typeof marquerModifie==="function" && ui && ui.ecran==="admin") marquerModifie();
   if(typeof planifierTraductionAuto==="function" && ui && ui.ecran==="admin") planifierTraductionAuto();
@@ -5549,6 +5568,92 @@ const MONDES = {
     regle:"Royaume des morts", texte:() => "Quand une de vos créatures meurt, vous piochez une carte.",
     regle_en:"Realm of the Dead", texte_en:() => "When one of your creatures dies, you draw a card."}
 };
+/* ============================================================
+   SAISON 3 : LES DIX PLAIES D’ÉGYPTE
+   Chaque plaie est une règle de combat, branchée comme celle d’un monde (S.monde, quête vic_monde).
+   « Chaque tour » : au début du tour de chaque joueur, pour ce joueur.
+   ============================================================ */
+const HIERO = {"eaux":"M20.8 24.2 14.3 16.2 7.9 23.6H0L14.5 6.5L20.7 14.1L26.6 6.4L32.6 14.1L38.1 6.4L44.3 14.1L50 6.4L55.8 14.1L61.9 6.4L67.4 14.1L73.4 6.4L79.3 14.1L85.5 6.5L100 23.6H92.2L85.7 16.2L79.2 24.2L73.2 16.2L67.4 24.2L61.7 16.2L55.8 24.2L50 16.2L44.3 24.2L38.4 16.2L32.7 24.2L26.8 16.2ZM3.7 21.9H7.1L14.4 13.3L20.7 21.2L26.8 13.2L32.7 21.2L38.4 13.2L44.3 21.2L50 13.2L55.8 21.2L61.7 13.2L67.4 21.2L73.2 13.2L79.3 21.2L85.6 13.3L92.9 21.9H96.2L85.5 9.3L79.2 17L73.4 9.3L67.3 17.1L61.8 9.3L55.8 17.1L50 9.3L44.3 17.1L38.2 9.4L32.7 17.1L26.6 9.3L20.8 17L14.5 9.3ZM32.7 58.9 26.8 50.9 20.8 58.8 14.3 50.8 7.9 58.3H0L14.5 41.2L20.7 48.8L26.6 41.1L32.6 48.7L38.1 41.1L44.3 48.8L50 41.1L55.8 48.8L61.9 41.1L67.4 48.8L73.4 41.1L79.3 48.8L85.5 41.2L100 58.3H92.2L85.7 50.8L79.2 58.8L73.2 50.9L67.4 58.9L61.7 50.9L55.8 58.9L50 50.9L44.3 58.9L38.4 50.9ZM3.7 56.6H7.1L14.4 48L20.7 55.9L26.8 47.9L32.7 55.8L38.4 47.9L44.3 55.8L50 47.9L55.8 55.8L61.7 47.9L67.4 55.8L73.2 47.9L79.3 55.9L85.6 48L92.9 56.6H96.2L85.5 43.9L79.2 51.6L73.4 44L67.3 51.7L61.8 44L55.8 51.7L50 44L44.3 51.7L38.2 44.1L32.7 51.7L26.6 44L20.8 51.6L14.5 43.9ZM32.7 93.6 26.8 85.6 20.8 93.5 14.3 85.5 7.9 92.9H0L14.5 75.8L20.7 83.5L26.6 75.8L32.6 83.4L38.1 75.8L44.3 83.4L50 75.8L55.8 83.4L61.9 75.8L67.4 83.4L73.4 75.8L79.3 83.5L85.5 75.8L100 92.9H92.2L85.7 85.5L79.2 93.5L73.2 85.6L67.4 93.6L61.7 85.6L55.8 93.6L50 85.6L44.3 93.6L38.4 85.6ZM3.7 91.1H7.1L14.4 82.7L20.7 90.6L26.8 82.6L32.7 90.5L38.4 82.6L44.3 90.5L50 82.6L55.8 90.5L61.7 82.6L67.4 90.5L73.2 82.6L79.3 90.6L85.6 82.7L92.9 91.1H96.2L85.5 78.6L79.2 86.3L73.4 78.7L67.3 86.4L61.8 78.7L55.8 86.4L50 78.7L44.3 86.4L38.2 78.8L32.7 86.4L26.6 78.7L20.8 86.3L14.5 78.6Z","grenouilles":"M13.9 93.8Q12.8 93.8 12.1 93.2Q11.4 92.6 11.4 91.7Q11.4 90.5 12.1 90.1Q12.8 89.7 13.4 89.7H14Q14.1 89.5 14.5 89.3Q14.9 89 15.2 88.8L15.1 88.5L6.5 90Q6.2 90.2 5.5 90.6Q4.8 91 3.7 91Q2.8 91 1.8 90.5Q0.8 89.9 0.8 88.6Q0.8 87.6 1.7 86.7Q2.5 85.9 3.6 85.9Q4.6 85.9 5.3 86.1Q6.1 86.3 6.3 86.7L12.1 86L12.2 85.8L9 85.2Q8.3 85.7 6.6 85.7Q5.6 85.7 4.8 85.1Q4 84.4 4 83.3Q4 82.1 5 81.4Q5.9 80.6 6.9 80.6Q9.3 80.6 10.1 82.7L14.3 83.9L14.4 83.7L13.4 83.1Q12.7 83.1 11.8 82.7Q10.9 82.4 10.9 81.1Q10.9 80.2 11.5 79.6Q12 79.1 13.2 79.1Q14.4 79.1 15 79.8Q15.6 80.5 15.6 81.2L17.6 82.8L24.3 83.3Q25.4 83.3 26 83Q26.4 82.9 26.9 81.8Q27.4 80.8 27.9 79.3Q28.5 77.9 28.8 76.8Q29.1 75.6 29.5 74Q29.9 72.3 30.3 70.9Q30.6 69.4 30.7 68.7Q30.6 68.6 30.6 68L30.6 68.1Q28.9 66.3 26.7 63.9Q24.6 61.5 22.7 59.1Q20.9 56.7 19.9 55Q19.2 53.7 18.1 51.3Q17.1 48.9 16 45.8Q14.9 42.8 13.8 39.7Q12.7 36.6 11.9 33.9Q11.1 33.2 9.9 32.2Q8.8 31.2 7.6 30Q6.5 28.8 5.8 27.7Q5 26.4 4 24.8Q3 23.1 2.1 21.4Q1.2 19.7 0.5 18.5Q0.1 17.8 0.1 17.2Q0.1 16.8 0.4 16.2Q0.6 15.7 0.8 15.4Q0.5 15.1 0.2 14.4Q0 13.7 0 12.9Q0 11.3 1.5 9.8Q3 8.3 5.2 7.2Q7.5 6.2 9.8 6.2Q10.9 6.2 12.9 6.5Q15 6.9 17.3 7.4Q19.5 7.9 21.4 8.3Q21.8 7.9 23.1 7.2Q24.3 6.5 26.2 6.5Q28.5 6.5 29.8 8.3Q31.2 10.1 31.7 11.9Q32.3 12.2 34 13.1Q35.6 14 37.2 14.9Q38.4 15.6 40.2 16.5Q42 17.4 44 18.2Q46 19 47.7 19.4Q48.9 19.7 51.8 20.5Q54.7 21.4 58.2 22.8Q61.7 24.1 65.2 26Q68.6 27.8 71.1 30.1Q73.6 32.2 76.7 35.3Q79.8 38.3 82.7 41.5Q85.7 44.8 88 47.5Q90.3 50.3 91.4 52Q93.7 55.7 95.3 59.7Q97 63.8 98 67.6Q99 71.5 99.5 74.7Q100 77.9 100 79.8Q100 81.6 99.6 83.4Q99.3 85.1 98.3 86.8Q97.2 88.5 95.8 89.1Q94.3 89.7 93.6 89.8Q92.8 91.2 91.3 91.9Q89.7 92.5 88.5 92.5Q87.6 92.5 85.2 92.2Q82.8 91.9 81 91.6L69 89.6Q68.5 89.5 67.8 89.5Q67.2 89.4 66.2 89.4Q65.8 89.4 64.9 89.5Q63.9 89.5 62.7 90L60.6 91.6Q60.5 91.9 59.8 92.6Q59.1 93.4 58.1 93.3Q57 93.1 56.4 92.5Q55.7 91.8 55.8 90.9Q55.9 89.7 56.6 89.4Q57.4 89 58 89.1Q58.2 89.1 58.3 89.1Q58.5 89.2 58.6 89.2Q58.8 89 59.2 88.8Q59.6 88.5 59.9 88.4L59.8 88.1L51.1 88.8Q50.8 89 50 89.3Q49.3 89.6 48.2 89.5Q47.2 89.4 46.3 88.8Q45.4 88.1 45.5 86.8Q45.6 85.8 46.6 85Q47.5 84.3 48.6 84.4Q50.8 84.6 51.2 85.5L57 85.4L57.1 85.1L54 84.3Q53.3 84.7 51.6 84.5Q50.8 84.4 50.1 84Q49.5 83.5 49.4 82.7Q47.5 82 44.2 80.1Q40.9 78.2 38 74.8Q37.3 76.7 36.2 79Q35 81.3 33.7 83.4Q32.5 85.5 31.4 87Q30.3 88.5 29.9 88.9L18.2 90.1L16.3 91.8Q16.2 92.2 15.6 93Q14.9 93.8 13.9 93.8ZM13.9 92.4Q14.7 92.4 15.1 91.9Q15.4 91.4 15.4 90.9L17.5 88.9L29.5 87.5Q30.1 86.9 31.3 85.1Q32.5 83.2 33.8 80.8Q35.1 78.4 36.1 76Q37.1 73.7 37.3 72.2Q37.4 70.7 37.6 68.4Q37.8 66.2 38 63.8Q38.2 61.5 38.3 59.7L39.7 59.8Q39.6 61.5 39.4 63.9Q39.2 66.3 39 68.5Q38.8 70.8 38.6 72.3Q38.6 72.6 38.6 72.7Q38.5 72.9 38.5 73.1Q41.1 76.6 44.3 78.5Q47.5 80.5 49.5 81.3Q49.9 80.3 50.7 79.9Q51.6 79.4 52.4 79.5Q54.8 79.8 55.4 81.8L59.4 83.5L59.5 83.2L58.6 82.6Q58 82.5 57.1 82.1Q56.2 81.6 56.3 80.3Q56.5 78.4 58.8 78.6Q60 78.6 60.5 79.4Q61 80.2 61 80.9L62.8 82.6L68.7 84.3L73.3 84.2Q71.8 83.5 69.8 82.3Q67.8 81.2 66.1 79.7Q64.3 78.2 63.1 76.4Q62 74.6 62 72.6Q62 68.5 64.3 66.9Q66.5 65.2 69.9 65.2Q71.6 65.2 74.3 66.3Q76.9 67.3 79.9 69.1Q82.9 70.8 85.8 72.8Q88.8 74.8 91.2 76.7L90.4 77.8Q88 76 85.1 74Q82.2 72.1 79.4 70.4Q76.5 68.7 74 67.7Q71.5 66.6 69.9 66.6Q67.1 66.6 65.2 68Q63.3 69.3 63.3 72.6Q63.3 74.8 65 76.7Q66.6 78.6 69 80.2Q71.4 81.7 73.5 82.7Q75.7 83.7 76.6 84L85.4 86.5L85.1 87.8L76.8 85.5L69 85.6L62.4 83.7L59.9 81.5Q59.9 80.9 59.6 80.4Q59.3 79.8 58.6 79.8Q58.2 79.7 58 80Q57.7 80.2 57.6 80.5Q57.6 81 57.9 81.3Q58.2 81.5 58.5 81.5H59.1L60.9 83.2L59.9 84.5L54.5 82.8Q54.1 81.1 52.2 80.9Q51.6 80.8 51.1 81.2Q50.7 81.7 50.7 82Q50.6 82.7 51.1 83Q51.6 83.3 52.1 83.4Q53.8 83.5 54.3 83.2L58.3 84.4L57.9 86.4L50.7 86.7Q50.6 86.3 49.9 86.1Q49.2 85.9 48.4 85.9Q47 85.7 46.9 87Q46.8 87.6 47.3 87.9Q47.9 88.1 48.4 88.2Q49.4 88.3 50 88Q50.6 87.8 50.8 87.5L60.7 87L61.1 88.7L59 90.2Q58.8 90.1 58 90.1Q57.3 90.2 57.1 91Q57.1 91.3 57.4 91.6Q57.6 91.9 58.2 91.9Q59.1 92 59.4 91.5Q59.8 91 59.9 90.5L62.2 88.8Q63.6 88.3 64.6 88.1Q65.7 88 66.2 88Q67.4 88 68 88Q68.7 88.1 69.2 88.3L81.2 90.2Q83 90.5 85.3 90.8Q87.6 91.2 88.5 91.2Q89.7 91.2 91.3 90.3Q92.9 89.4 92.9 87.4Q92.9 86.4 91.5 85.3Q90.2 84.2 88.4 83.1Q86.5 82 84.7 81.2Q83 80.4 82 80Q81 79.6 79.1 78.4Q77.3 77.3 75.3 75.9Q73.3 74.5 71.7 73.3L72.6 72.1Q74.2 73.3 76.1 74.7Q78.1 76.1 79.8 77.2Q81.6 78.3 82.5 78.7Q83.6 79.1 85.5 80.1Q87.4 81 89.4 82.1Q91.4 83.3 92.8 84.7Q94.2 86 94.2 87.4Q94.2 87.6 94.2 87.9Q94.2 88.1 94.1 88.3Q94.4 88.2 94.8 88.1Q95.2 88 95.5 87.7Q95.5 87.3 95.5 87Q95.5 86.6 95.5 86.3Q95.5 82.8 94.9 79Q94.3 75.2 93.2 71.6Q92.1 67.9 90.5 64.9Q89.3 62.4 87.3 60Q85.3 57.5 83 55.2Q80.7 52.9 78.6 51.1Q76.6 49.3 75.3 48.2L76.1 47.2Q77.4 48.2 79.5 50.1Q81.6 51.9 83.9 54.3Q86.3 56.6 88.4 59.2Q90.5 61.8 91.8 64.3Q93.4 67.3 94.5 71.1Q95.6 74.9 96.3 78.8Q96.9 82.7 96.9 86.4Q97.9 85.4 98.2 83.2Q98.6 81.1 98.6 79.8Q98.6 77.9 98.1 74.9Q97.6 71.8 96.6 68Q95.6 64.2 94 60.3Q92.4 56.3 90.2 52.8Q89.2 51.1 86.9 48.3Q84.6 45.5 81.6 42.4Q78.6 39.2 75.7 36.2Q72.7 33.2 70.2 31.1Q67.8 28.9 64.5 27.2Q61.1 25.4 57.6 24Q54.2 22.7 51.4 21.9Q48.6 21 47.3 20.7Q45.5 20.3 43.5 19.5Q41.4 18.7 39.6 17.7Q37.8 16.8 36.5 16.1Q35.1 15.3 33.4 14.3Q31.6 13.4 30.4 12.8Q30.2 11.2 29.2 9.5Q28.1 7.9 26.2 7.9Q24.8 7.9 23.6 8.6Q22.3 9.2 21.7 9.8Q19.9 9.3 17.7 8.8Q15.4 8.3 13.3 7.9Q11.1 7.6 9.8 7.6Q8.1 7.6 6.1 8.5Q4.1 9.5 2.7 10.7Q1.3 12 1.3 12.9Q1.3 13.5 1.7 14.1Q2 14.8 2.3 15.2Q4 17.8 5.1 19.6Q6.2 21.3 7.4 22.9L6.4 23.8Q5.1 22.2 4 20.5Q3 18.9 1.6 16.7Q1.6 16.8 1.6 17.2Q1.6 17.6 1.7 17.9Q2.7 19.7 4.2 22.4Q5.8 25.1 7 27Q7.7 28 8.9 29.2Q10 30.4 11.2 31.4Q12.4 32.5 13.1 33Q13.9 35.7 15 38.9Q16.1 42 17.1 45Q18.2 48.1 19.3 50.6Q20.3 53 21 54.3Q22.1 56.1 23.8 58.3Q25.6 60.6 27.4 62.6Q29.2 64.6 30.3 65.8Q30.2 64.4 30 62.4Q29.7 60.5 29.5 58.5Q29.2 56.6 29 55.2L30.4 55L32 68.8Q32 69.4 31.6 71Q31.3 72.5 30.9 74.2Q30.5 75.9 30.1 77.2Q29.8 78.4 29.1 80Q28.4 81.6 27.8 82.9Q27.1 84.1 26.7 84.3Q25.4 84.9 24.2 84.7L17.3 83.9L14.6 81.8Q14.5 81.3 14.1 80.8Q13.8 80.3 13.1 80.3Q12.7 80.3 12.5 80.6Q12.2 80.8 12.2 81.1Q12.2 81.6 12.6 81.8Q12.9 82 13.2 82Q13.6 82 13.7 82L15.7 83.5L14.9 84.9L9.4 83.7Q9.1 83 8.5 82.5Q7.9 82 6.9 82Q6.2 82 5.8 82.5Q5.4 83 5.4 83.3Q5.4 83.9 6 84.2Q6.5 84.5 6.9 84.5Q7.8 84.5 8.4 84.4Q9 84.2 9.2 84.2L13.2 84.9L12.9 86.9L5.9 88Q5.7 87.6 5 87.4Q4.3 87.2 3.5 87.3Q2.1 87.5 2.1 88.6Q2.1 89.3 2.7 89.5Q3.3 89.7 3.8 89.7Q4.8 89.7 5.4 89.4Q5.9 89 6 88.8L15.9 87.3L16.4 88.9L14.5 90.7Q14.3 90.6 13.5 90.7Q12.7 90.7 12.7 91.7Q12.7 91.9 13 92.2Q13.3 92.4 13.9 92.4ZM22.5 31.3Q21.8 30.3 20.7 29.1Q19.6 27.9 18 26.6Q17 27.3 15.9 27.6Q14.9 27.9 14.1 27.9Q13.2 27.9 12.1 27.4Q10.9 27 10 26Q9.2 25 9.2 23.2Q9.2 22.2 9.5 21.3Q7.3 19.9 6.2 18.6L7.1 17.7Q8.3 19 10.1 20.1Q10.9 19.1 12 18.6Q13 18.2 14.1 18.2Q15.2 18.2 16.4 18.6Q17.7 19.1 18.5 20.2Q19.4 21.3 19.4 23.2Q19.4 24.5 18.8 25.5Q20.7 26.9 21.8 28.1Q22.9 29.4 23.6 30.4ZM17.7 24.7Q18 24 18 23.2Q18 21.1 16.7 20.4Q15.3 19.6 14.1 19.6Q12.4 19.6 11.3 20.9Q12.2 21.4 13 21.8Q13.8 22.2 14.5 22.6Q16.3 23.6 17.7 24.7ZM14.1 26.5Q14.6 26.5 15.4 26.3Q16.1 26.2 16.8 25.7Q16.1 25.2 15.4 24.7Q14.7 24.3 13.9 23.8Q13.1 23.4 12.3 22.9Q11.5 22.5 10.7 22.1Q10.7 22.3 10.6 22.6Q10.6 22.8 10.6 23.2Q10.6 25 11.9 25.8Q13.2 26.5 14.1 26.5Z","moustiques":"M88.6 61.4Q83.9 61.4 80.5 58.1Q77.1 54.7 77.1 50.1Q77.1 45.3 80.5 41.9Q83.9 38.6 88.6 38.6Q93.3 38.6 96.6 41.9Q100 45.3 100 50.1Q100 54.7 96.6 58.1Q93.3 61.4 88.6 61.4ZM11.4 61.4Q6.7 61.4 3.4 58.1Q0 54.7 0 50.1Q0 45.3 3.4 41.9Q6.7 38.6 11.4 38.6Q16.2 38.6 19.5 41.9Q22.8 45.3 22.8 50.1Q22.8 54.7 19.5 58.1Q16.2 61.4 11.4 61.4ZM49.9 61.4Q45.3 61.4 41.9 58.1Q38.6 54.7 38.6 50.1Q38.6 45.3 41.9 41.9Q45.3 38.6 49.9 38.6Q54.7 38.6 58.1 41.9Q61.4 45.3 61.4 50.1Q61.4 54.7 58.1 58.1Q54.7 61.4 49.9 61.4ZM11.4 59Q15 59 17.7 56.4Q20.4 53.7 20.4 50.1Q20.4 46.4 17.7 43.7Q15 41.1 11.4 41.1Q7.7 41.1 5.1 43.7Q2.4 46.4 2.4 50.1Q2.4 53.7 5.1 56.4Q7.7 59 11.4 59ZM49.9 59Q53.6 59 56.3 56.4Q58.9 53.7 58.9 50.1Q58.9 46.4 56.3 43.7Q53.6 41.1 49.9 41.1Q46.3 41.1 43.7 43.7Q41.1 46.4 41.1 50.1Q41.1 53.7 43.7 56.4Q46.3 59 49.9 59ZM88.6 59Q92.3 59 94.9 56.4Q97.5 53.7 97.5 50.1Q97.5 46.4 94.9 43.7Q92.3 41.1 88.6 41.1Q84.8 41.1 82.2 43.7Q79.6 46.4 79.6 50.1Q79.6 53.7 82.2 56.4Q84.8 59 88.6 59Z","mouches":"M24.3 100Q20.4 100 17.5 97.3Q14.6 94.6 12.9 90.3Q11.3 86.1 11.3 81.4Q11.3 75.2 12.8 71.1Q14.2 67.1 15.3 64.8L35.2 23.2Q35 22 34.7 20.6Q34.4 19.2 34.4 18.8Q34.4 17.5 35.2 16.6Q34.3 15.8 33.3 14.6Q32.3 13.4 32.3 11.3Q32.3 10.3 33.1 8.5Q33.8 6.7 35.2 4.7Q36.6 2.7 38.5 1.4Q40.5 0 42.9 0Q45.1 0 46.2 0.7Q47.4 1.4 47.9 2H52Q52.5 1.4 53.7 0.7Q54.9 0 57.1 0Q59.5 0 61.5 1.4Q63.4 2.7 64.8 4.7Q66.2 6.7 66.9 8.5Q67.7 10.3 67.7 11.3Q67.7 13.4 66.7 14.6Q65.7 15.8 64.7 16.6Q65.6 17.6 65.6 18.8Q65.6 19.2 65.3 20.6Q65 22 64.7 23.2L84.6 64.8Q85.9 67.2 87.3 71.2Q88.7 75.2 88.7 81.4Q88.7 86.1 87.1 90.3Q85.4 94.6 82.5 97.3Q79.6 100 75.6 100Q71.5 100 67.4 97Q63.4 94 59.8 88.7Q56.3 83.5 53.8 76.9Q51.2 70.4 50 63.1Q48.8 70.4 46.2 76.9Q43.6 83.5 40.1 88.7Q36.6 94 32.5 97Q28.4 100 24.3 100ZM63.3 15.5Q65.8 14.3 65.8 11.3Q65.8 10.5 65.2 9Q64.6 7.4 63.5 5.8Q62.4 4.1 60.8 2.9Q59.1 1.7 57.1 1.7Q55.2 1.7 54.3 2.6Q53.3 3.4 53.1 3.8Q53 4.1 52.8 4.9Q52.6 5.7 52.6 6.8Q52.6 8.5 53.5 10.3Q54.5 12.2 56.3 13.4Q57.9 13.8 59.7 14.4Q61.5 14.9 63.3 15.5ZM36.6 15.5Q38.4 14.9 40.3 14.4Q42.1 13.8 43.6 13.4Q45.5 12.2 46.5 10.3Q47.4 8.5 47.4 6.8Q47.4 5.7 47.2 4.9Q47 4.1 46.9 3.8H46.8Q46.6 3.4 45.7 2.6Q44.7 1.7 42.9 1.7Q40.9 1.7 39.2 2.9Q37.6 4.1 36.4 5.8Q35.3 7.4 34.7 9Q34.1 10.5 34.1 11.3Q34.1 12.7 34.8 13.8Q35.5 14.9 36.6 15.5ZM47 12.8Q47.5 12.6 48.4 12.5Q49.4 12.4 50 12.4Q50.6 12.4 51.6 12.5Q52.5 12.6 52.9 12.8Q51.8 11.4 51.3 9.8Q50.7 8.2 50.7 6.8Q50.7 5 51.2 3.8H48.7Q49.2 5 49.2 6.8Q49.2 8.2 48.6 9.8Q48.1 11.4 47 12.8ZM48 28.9Q48.4 28.8 48.9 28.8Q49.5 28.8 50 28.8Q50.5 28.8 51 28.8Q51.5 28.8 51.9 28.9L54.8 15Q53.6 14.6 52.3 14.4Q51.1 14.2 50 14.2Q48.8 14.2 47.6 14.4Q46.3 14.6 45.2 15ZM43.7 30.3Q44.3 29.9 45 29.6Q45.6 29.4 46.2 29.3L43.4 15.3L40.5 16.1ZM56.2 30.3 59.4 16.1 56.5 15.3 53.8 29.3Q55.1 29.6 56.2 30.3ZM40 33.8Q40.5 33 41 32.4Q41.5 31.8 42 31.3L38.7 16.7Q37.3 17.1 36.7 17.7Q36.2 18.3 36.2 18.8Q36.2 19.5 36.6 21.1Q36.9 22.8 37 23.2ZM60 33.8 62.9 23.2Q63.1 22.8 63.4 21.1Q63.7 19.5 63.7 18.8Q63.7 18.3 63.2 17.7Q62.6 17.1 61.2 16.7L57.9 31.3Q58.4 31.8 59 32.4Q59.5 33 60 33.8ZM75.6 98.3Q79 98.3 81.5 95.8Q84 93.3 85.5 89.5Q86.9 85.6 86.9 81.4Q86.9 75.6 85.5 71.7Q84.1 67.9 83 65.5L64 25.9L59.7 41.2Q58.9 44 58.1 45.9Q57.2 47.8 55.6 48.7Q54 49.6 50.8 49.7V52.8Q50.8 59.3 52.2 65.8Q53.7 72.3 56.1 78.1Q58.5 84 61.7 88.5Q64.8 93 68.4 95.7Q72 98.3 75.6 98.3ZM24.3 98.3Q28 98.3 31.5 95.7Q35.1 93 38.2 88.5Q41.4 84 43.9 78.1Q46.3 72.3 47.7 65.8Q49.1 59.3 49.1 52.8V49.7Q46 49.6 44.4 48.7Q42.8 47.8 41.9 45.9Q41.1 44 40.3 41.2L35.9 25.9L17 65.5Q15.8 67.9 14.4 71.7Q13 75.6 13 81.4Q13 85.6 14.5 89.5Q15.9 93.3 18.4 95.8Q21 98.3 24.3 98.3ZM41.1 35.5H58.8Q57.6 32.8 55.3 31.7Q52.9 30.6 50 30.6Q47.1 30.6 44.7 31.7Q42.4 32.8 41.1 35.5ZM50 47.8Q54 47.7 55.5 45.9Q57 44.1 58 40.6L58.9 37.2H41L41.9 40.6Q43 44.1 44.5 45.9Q46 47.7 50 47.8Z","betail":"M19 28.9Q21.1 27.2 22.5 25.1Q24 23 25.2 20.9Q26.5 18.9 27.8 17.3Q29.1 15.6 30.8 15L31.4 14.9L33.3 17.5L32.6 18Q31.2 19 30.2 21Q29.3 23.1 28.1 25.6Q26.9 28.2 24.6 30.7L25.6 30.2L27.6 29.6L28 30.3L27.3 32.6Q34.7 34.2 39.5 35.2Q44.2 36.3 47.7 36.8Q51.1 37.4 54.2 37.4Q56 37.4 59.1 37Q62.3 36.6 65.8 36.2Q69.3 35.7 72.6 35.3Q75.8 34.9 77.9 34.9Q84.4 34.9 87.9 36Q91.5 37.1 93 38.9Q94.6 40.8 95 43.3L97.4 58.3Q98.1 60.1 99.1 61.9Q100 63.7 100 66.8Q100 68.5 99.4 70.4L98.2 70.5Q96.3 69.4 95.5 67.5Q94.6 65.6 94.6 63.7Q94.6 62.8 94.8 61.7Q95 60.5 95.4 58.7L94.4 52.1L92.7 58.8L93.5 64.6L91.8 82.5L90.4 82.3L89.3 84.7L84.8 85.1L82.8 84.1L84.9 79.9L85.6 79.5L86.3 65.3L80.1 60.9L77.8 61.6L75.4 68.1L67.2 82.5L66.5 82.3L65.6 84.7L61 85.1L59.1 84.1L61.1 79.9L61.8 79.5L66.2 72.7L68.7 64.6L64 66L63.3 64.7L65.2 64L45.1 63.1L39.8 82.5L39 82.3L38 84.7L33.5 85.1L31.5 84.1L33.6 79.9L34.2 79.5L36.8 66.2Q36.2 66 35.7 65.9Q35.2 65.8 34.7 65.7L34.2 68.1L25.9 82.5L25.3 82.3L24.3 84.7L19.7 85.1L17.8 84.1L19.8 79.9L20.5 79.5L24.9 72.7L27.9 62.7Q26.1 61.3 24.9 59.7Q23.7 58.1 22.9 56.3L18.8 47.1L6.4 48.7L3.7 46.5L1 42.4V41.3Q3.2 39.1 5.5 37Q7.7 34.8 10 32.7Q8.1 30.7 7 28.8Q5.8 26.8 4.9 25Q3.8 22.9 3.2 21.8Q2.5 20.8 1.8 20.1Q1.1 19.4 0 18.6L1.9 16.1L2.4 16.3Q4.9 17.2 6.6 19.4Q8.4 21.6 10.1 24.2Q11.9 26.8 14.2 29Q15.3 28.4 16.7 28.4Q17.8 28.4 18.8 28.8Q18.9 28.8 18.9 28.8Q19 28.9 19 28.9ZM31.1 17.2 30.8 16.8Q29.5 17.6 28.2 19.3Q27 21.1 25.6 23.3Q24.3 25.5 22.5 27.6Q20.8 29.7 18.4 31.3L17.6 29.9Q16.2 29.5 14.9 30.4Q13.5 31.3 12.1 32.5L2.6 41.7L4.7 45.1L9.3 44.1L10.1 45.3L5.5 46.4L6.8 47.1L19.3 45.4L23.7 41.8L24.9 42.9L20.6 46.5L24.3 55.2Q26 59.2 29.2 61.4Q32.4 63.5 36.5 64.2L33.4 59.9Q31.4 57.3 30.7 54.6Q29.9 51.9 29.9 48.4H31.5Q31.5 51.8 32.2 54.2Q32.9 56.6 34.8 59.4L38.7 64.6L36 79.8L38.8 80.6L44.2 60.7L42.8 56.4L44.4 55.8L45.8 60.5L45.5 61.6L68.6 62.8L78.9 59.6L73.4 50.8L75 50L80.8 59.2L88 64.4L87.2 79.8L90.5 80.7L91.9 64.4L91 58.8L93.9 48.2L93.2 43.8Q92.9 41.9 91.6 40.3Q90.4 38.6 87.1 37.5Q83.9 36.5 77.9 36.5Q75.9 36.5 72.7 36.8Q69.4 37.2 65.8 37.7Q62.3 38.3 59.1 38.6Q56 39 54.3 39Q50.8 39 46.8 38.4Q42.8 37.7 38.9 36.9Q35.1 36 31.9 35.3Q28.8 34.5 26.9 34.3L26.2 36.5L21.9 37.2L21.3 35.8L24.9 35L25.9 31.4L20.1 34.2L19.4 33L19.3 32.8Q22.4 31.1 24.1 28.9Q25.9 26.7 26.9 24.5Q27.9 22.3 28.8 20.3Q29.7 18.4 31.1 17.2ZM2.4 18 2.2 18.3Q4.2 19.9 5.3 22.1Q6.3 24.3 7.6 26.8Q8.8 29.2 11.2 31.6L12.9 30.1Q10.7 27.9 9 25.5Q7.3 23.1 5.8 21Q4.3 18.9 2.4 18ZM15.2 34.9 15.5 36.3 13.3 37.4 12.2 38.9 11.1 39.1 10.7 37.1 11.2 35.8ZM6.4 40.7 7.1 42.2 5.4 43.7 3.9 41.3ZM75.7 62.3 70.9 63.9 68 73 63.5 79.8 66.3 80.6 74.1 67.3ZM29.3 63.5 26.6 73 22.1 79.8 25 80.6 32.8 67.3 33 65.2Q31.1 64.6 29.3 63.5ZM62.4 81.3 61.6 83.3H64.5L64.9 81.9ZM34.9 81.3 34.1 83.3H36.9L37.4 81.9ZM21.2 81.3 20.2 83.3H23.1L23.6 81.9ZM86.2 81.3 85.3 83.3H88.2L88.6 81.9Z","ulceres":"M20.7 94.9Q17 94.9 13.9 93.2Q10.8 91.5 8.3 89.1Q6.3 86.8 4.9 83.9Q3.5 80.9 3.5 77.4Q3.5 72.4 5.4 69.7Q7.2 66.9 9 65.7Q4.5 58.3 2.2 50.6Q-0 42.9 -0 35.5Q-0 28.1 2.5 21.4Q5 14.8 10 9.8Q14.9 4.8 21.6 2.4Q28.3 0 35.6 0Q43.7 0 52 2.6Q60.4 5.3 68.2 10.4Q69.3 8.7 72 6.9Q74.6 5.1 79.3 5.1Q83.1 5.1 86.4 6.7Q89.6 8.3 91.8 10.8Q96.5 15.7 96.5 22.5Q96.5 27.3 94.6 30.1Q92.8 32.9 91 34.2Q95.5 41.6 97.8 49.3Q100 57 100 64.4Q100 71.7 97.6 78.4Q95.2 85.1 90.2 90Q85.2 95 78.6 97.5Q71.9 100 64.5 100Q48 100 31.9 89.4Q30.8 91.2 28.1 93Q25.4 94.9 20.7 94.9ZM88 88Q92.6 83.3 94.8 77.2Q97 71.1 97 64.2Q97 53.8 92.1 42.8Q87.2 31.8 77.7 22.3Q68.4 12.8 57.2 7.9Q46.1 3 35.6 3Q28.7 3 22.8 5.2Q16.9 7.4 12.2 12Q7.7 16.5 5.4 22.6Q3 28.7 3 35.6Q3 45.9 7.9 57.1Q12.8 68.2 22.3 77.7Q31.8 87 43 92Q54.3 97 64.5 97Q71.4 97 77.4 94.7Q83.5 92.5 88 88ZM89.1 31.3Q90.4 30.7 91.9 28.8Q93.4 27 93.4 23Q93.4 16.9 89.6 13Q87.5 10.8 85 9.6Q82.5 8.3 79.3 8.3Q75.3 8.3 73.4 9.9Q71.6 11.4 70.9 12.4Q73.4 14.1 75.6 16Q77.8 17.8 79.9 20.1Q82.7 22.6 84.9 25.5Q87.2 28.4 89.1 31.3ZM20.7 91.7Q24.9 91.7 26.7 90.1Q28.6 88.6 29.1 87.5Q26.8 85.7 24.6 83.8Q22.3 81.9 20.1 79.8Q17.5 77 15.2 74.3Q13 71.6 10.9 68.7Q9.8 69.2 8.2 71Q6.6 72.9 6.6 77Q6.6 79.6 7.7 82.3Q8.8 85.1 10.4 86.8Q12.7 89.1 15.1 90.4Q17.5 91.7 20.7 91.7Z","grele":"M14.8 85.4V29.3L0 42.7V14.6H100V42.7L85.1 29.3V85.4H83.4V28.5H61.8V85.4H60V28.5H39.9V85.4H38.1V28.5H16.5V85.4ZM1.6 39 15.1 26.9H84.9L98.3 39V16.3H1.6Z","sauterelles":"M62.8 73.1Q62.6 73 62.1 72.7Q61.6 72.4 60.9 72.4H55.7Q55.5 72.3 54.9 71.9Q54.4 71.5 54 71.1L53.8 71.3Q53.8 71.3 53.4 71.2Q53.1 71.1 52.6 71.1L45.7 70.7L44.2 69.5Q44 69 43.8 67Q43.5 65.1 43.4 62.9Q43.2 60.8 43 59.8Q42.2 59.8 41.1 60Q40.1 60.2 38.9 60.4Q36.9 60.7 34.7 60.9Q32.5 61.2 31.2 61.2Q31.4 62.3 31.3 63.9Q31.3 65.5 31.2 66.9Q31.2 68.3 31.3 69Q32 69.3 33.3 69.9Q34.7 70.5 35.9 71.2L35.1 72.3Q34.3 72 33 71.6Q31.7 71.3 30.4 71L30.3 70.9L29.5 71.8Q28.4 71.3 26.8 70.5Q25.2 69.6 24.2 68.3Q24.5 66.1 24.9 64.4Q25.2 62.6 25.3 61Q21.6 60.7 18.9 59.8Q18.2 60.6 16.9 61.9Q15.7 62.9 15 63.8L13.2 69.3Q12.1 69.7 10.7 70.2Q9.2 70.7 8.5 70.9Q7.4 71.4 7.3 72.1L6.6 71.7L7.3 70.2L7.5 69.8L2.5 70.9L1.7 72.1L0.8 71.4L2.3 69.3L6.3 68L8.5 61.8L13.7 59.3Q13.6 58.3 13.9 56.9Q13.5 56.6 13.3 56.4Q13 56.2 12.7 55.9L10.9 55.2Q9.6 57.5 7.5 57.5H7.3L7.4 58.8L6.3 59L6.1 57.2Q5.9 57.2 5.7 57.1L5.3 58.8L4.1 58.3L4.6 56.3Q3.2 54.7 3.2 51.1Q3.2 49.3 3.9 47.4Q4.6 45.5 5.7 44.4Q5.3 43.7 4.2 41.6Q3 39.6 2.1 37.2Q1.2 34.7 0.6 32.3Q0 29.9 0 29.5Q0 28.8 0.2 28.4Q0.4 27.9 0.8 27.9Q1.1 27.8 1.4 28.2Q1.6 28.6 1.7 29Q2.1 30.4 2.7 32.9Q3.4 35.3 4.4 38.1Q5.4 40.8 6.8 43.4L7.2 43.3Q7 42.6 6.6 40.4Q6.1 38.3 6.1 35.9Q6.2 34.3 6.3 32.5Q6.4 30.8 6.6 29.4Q6.8 28.1 6.8 27.8Q7.1 27.4 7.3 27.1Q7.5 26.9 7.9 26.9Q8.4 26.9 8.5 27.4Q8.7 28 8.6 28.5Q8.6 29.1 8.3 31.2Q7.9 33.3 7.9 35.8Q7.9 38.3 8.1 39.9Q8.3 41.5 8.6 43.1Q10.7 43.3 11.7 45H13.8Q14.2 44.7 15.6 43.9Q17 43 18.6 42.3Q20.3 41.6 21.4 41.6Q22.1 41.6 22.7 41.8Q24.2 41.7 27.2 41.3Q30.2 40.8 33.6 40.4Q34.2 39.2 35.2 37.5Q36.2 35.8 37.4 34Q38.5 32.2 39.7 30.9Q40.8 29.5 41.7 29Q42.3 28.9 43.1 29.6Q43.8 30.3 43.9 30.7L44.1 33Q45.2 31.7 46 30.9Q46.8 30.2 47.2 30.2Q48.4 30.2 48.9 30.8Q49.4 31.4 49.4 32.2Q49.6 33.8 49.8 35.3Q50 36.9 50.3 38.5Q54.6 38 58.4 37.7Q62.1 37.4 64.7 37.4Q71.3 37.4 77.3 37.8Q83.2 38.2 87.7 39.1Q92.3 40 94.9 41.5Q97.5 43.1 97.5 45.6Q97.5 46.6 96.6 47.3Q95.7 47.9 94.2 48.4Q96.4 49.6 98.2 51.1Q100 52.6 100 53.7Q100 54.7 99.2 55.7Q98.5 56.6 97.4 57.1Q96.8 57.4 95.2 57.7Q93.6 57.9 91.8 58Q89.9 58.2 88.6 58.2Q86.7 58.2 83.6 57.9Q80.4 57.7 76.5 57.4L79.8 58.3Q80 58.3 80.9 58.6Q81.9 58.9 82.8 59.4Q83.8 59.9 83.8 60.7Q83.8 61.6 82.1 62.8Q80.5 64.1 78.4 64.9Q76.3 65.8 74.9 65.8Q73 65.8 70.4 65.3Q67.7 64.8 65.6 64.3L54 61.5Q54.4 63.8 54.7 65.4Q55 66.9 55.1 67.1Q56 68.4 56.9 69Q57.3 69 58 69Q58.7 69.1 59.5 69.1Q62.6 69.6 64.6 70.9ZM35.5 40.2 38.4 39.7Q38.6 39 39.1 37.7Q39.5 36.4 39.9 35.3Q40.3 34.2 40.5 34.1Q41.1 32.7 42.4 30.9Q42.6 30.7 42.4 30.6Q42.2 30.4 42 30.6Q41.2 31.3 39.9 33Q38.7 34.7 37.5 36.7Q36.3 38.6 35.5 40.2ZM30.9 59.6Q32.1 59.6 34.3 59.3Q36.4 59 38.6 58.7Q40.6 58.4 42.2 58.2Q43.9 57.9 44.7 57.9Q45.3 57.9 46.2 58Q47.2 58.2 49.6 58.7L48.9 54.9L48.4 54.8Q46.7 54.6 43.9 54.3Q41 53.9 37.6 53.6Q36.6 55 35.7 56.2Q34.7 57.4 34.3 57.8L33.2 56.8Q33.8 56.2 35 54.7Q36.1 53.3 37.3 51.4Q38.5 49.5 39.4 47.7Q40.2 45.9 41.3 43.4Q42.3 40.8 43.4 38.5Q44.5 36.1 45.5 35Q47.8 32.1 47.8 32.2Q47.8 31.7 47.2 31.7Q47 31.7 45.6 33.4Q44.3 35.1 42.4 37.5Q40.5 40 38.7 42.3Q36.9 44.6 35.8 46Q35.1 47 34.3 49Q33.5 51.1 32.9 53.3Q32.3 55.6 31.9 57.5L30.3 57.1Q30.5 56.6 30.8 55.4Q31 54.2 31.4 52.9Q27.7 52.5 24.8 52.1Q21.9 51.7 20.9 51.6Q20.4 52.1 19.8 52.5Q19.2 52.9 18.6 53.3Q17.8 53.9 16.7 54.4Q15.6 54.9 14.6 55.4L15.6 55.7Q15.3 56.3 15.2 57.3Q15 58.2 14.9 58.9Q15.2 58.3 15.8 57.2Q16.5 56 17 55.2L18 55.8L17.2 57.2Q18.3 57.7 19.6 58.3L19.9 57.3Q20.9 57.3 21.7 57.1Q22.4 56.9 23.5 56.4Q24.6 55.9 25.3 55.5Q25.3 55.4 25.2 55.3Q25.2 55.2 25.2 55.1Q24.6 55.4 23.5 55.8Q22.4 56.2 21.6 56.6L21 55.5L25.9 53.3Q27.5 53.3 27.6 55.6Q27.7 56.2 27.8 57.1Q27.8 58.1 27.7 59.5Q28.5 59.6 29.3 59.6Q30.1 59.6 30.9 59.6ZM42.7 34.6 43.2 34 43 32.2 42.5 33ZM62.6 71.4 62.8 71Q62.2 70.8 61.2 70.6Q60.3 70.4 59.4 70.3Q58.5 70.2 57.7 70.2Q56.9 70.2 56.5 70.2Q56 69.9 55.4 69.4Q54.9 69 54.2 67.8Q54 67.4 53.5 65.1Q52.9 62.9 52.3 59.8Q51.7 56.7 51.2 53.8Q50.5 48.9 49.7 44.1Q48.9 39.3 48.1 34.4L47.6 34.9L51.1 58.7Q51.4 59.8 51.9 61.7Q52.3 63.7 52.9 65.5Q53.4 67.4 53.8 68.2Q54.2 69.1 54.8 69.8Q55.5 70.4 56 70.9Q56.8 70.9 57.8 70.9Q58.8 70.8 59.3 70.9Q59.8 70.9 60.8 71Q61.8 71.2 62.6 71.4ZM41 36.7 41.8 35.8 41.7 34.7Q41.6 35 41.4 35.5Q41.2 36.1 41 36.7ZM44.9 39.1 46.6 38.8 46.2 36.6Q45.5 37.7 44.9 39.1ZM91.7 47.3Q93.6 46.8 94.7 46.4Q95.9 46.1 95.9 45.6Q95.9 43.6 93.4 42.4Q91 41.2 86.6 40.4Q82.2 39.7 76.6 39.4Q71 39.1 64.7 39.1Q59.4 39.1 50.5 40.1L51.2 43.9Q53.7 43.8 55.8 43.7Q58 43.7 59.4 43.7Q61.6 43.7 65 43.9Q68.3 44.1 72.1 44.5Q75.9 44.8 79.5 45.2Q83.2 45.6 86.1 46Q89 46.4 90.4 46.7Q90.8 46.8 91.1 47Q91.4 47.1 91.7 47.3ZM42.6 44 47.3 43.9 46.8 40.5 44 40.8Q43.6 41.6 43.3 42.4Q42.9 43.2 42.6 44ZM24.3 44.5 26.5 44.4 35.2 44.2 37.2 41.6 24.1 43.3Q24.3 44 24.3 44.5ZM13.1 54.2Q13.8 53.9 15.2 53.3Q16.7 52.6 17.7 51.9Q19.5 50.8 21.1 48.8Q22.7 46.8 22.7 44.5Q22.7 43.2 21.4 43.2Q20.4 43.2 18.2 44.3Q16 45.5 14.3 46.6H12.2Q12.4 47.7 12.4 49.2Q12.4 51.7 11.7 53.7ZM7.5 55.8Q9 55.8 9.9 53.8Q10.8 51.9 10.8 49.2Q10.8 46.6 10.1 45.6Q9.4 44.7 8.1 44.7Q6.8 44.7 5.8 46.8Q4.8 48.9 4.8 51.1Q4.8 53.3 5.5 54.5Q6.2 55.8 7.5 55.8ZM88.6 56.6Q89.9 56.6 91.5 56.4Q93.2 56.3 94.6 56.1Q96.1 55.9 96.6 55.6Q98.4 54.9 98.4 53.7Q98.4 52.9 97 51.9Q95.7 50.9 93.7 49.9Q91.7 48.9 89.9 48.4Q88.8 48 86.1 47.6Q83.3 47.2 79.8 46.8Q76.2 46.4 72.3 46.1Q68.5 45.8 65.1 45.6Q61.7 45.4 59.4 45.4Q58 45.4 56 45.4Q53.9 45.4 51.5 45.5Q51.9 47.4 52.2 49.5Q52.4 51.5 52.7 53.5Q57.1 53.9 62.3 54.4Q67.5 54.9 72.6 55.5Q77.7 56 81.9 56.3Q86.1 56.6 88.6 56.6ZM48.7 53.2Q48.4 51.4 48.2 49.5Q47.9 47.5 47.6 45.5L41.9 45.6Q41.7 46.3 41.4 47Q41.1 47.7 40.8 48.4Q40.4 49.2 39.9 50.2Q39.3 51.1 38.6 52.1Q41.7 52.4 44.3 52.7Q46.9 52.9 48.5 53.1ZM31.9 51.3Q32.3 49.9 32.9 48.4Q33.5 46.9 34.1 45.8L26.5 46.1L24.1 46.2Q23.9 47.3 23.4 48.2Q22.9 49.1 22.2 50Q23.7 50.2 26.2 50.5Q28.8 50.9 31.9 51.3ZM7.7 49.6Q6.9 49.6 6.6 49Q6.3 48.4 6.3 47.7Q6.3 46.9 6.7 46.4Q7.1 45.8 7.7 45.8Q9.2 45.8 9.2 47.7Q9.2 48.5 8.8 49.1Q8.5 49.6 7.7 49.6ZM7.7 48.5Q8.2 48.5 8.2 47.7Q8.2 47.4 8.1 47.1Q8 46.8 7.7 46.8Q7.4 46.8 7.2 47.1Q7.1 47.4 7.1 47.7Q7.1 48.5 7.7 48.5ZM74.9 64.1Q76 64.1 77.6 63.4Q79.2 62.8 80.5 62Q81.7 61.2 81.7 60.9Q81.5 60.3 79.1 59.6Q78.3 59.3 76.3 58.8Q74.4 58.2 72.2 57.7Q70 57.1 68 56.7Q64.4 56.3 60.7 55.9Q56.9 55.5 53 55.2Q53.2 56.3 53.4 57.4Q53.6 58.6 53.8 59.7Q56 60.3 59 61Q62 61.8 66 62.7Q68 63.2 70.5 63.7Q73 64.1 74.9 64.1ZM25.4 59.3Q25.5 58.8 25.5 58.1Q25.4 57.3 25.4 56.8L22.1 58.2Q21.6 58.4 21.1 58.5Q20.6 58.5 20.4 58.5Q21.3 58.7 22.7 59Q24.2 59.2 25.4 59.3ZM7.7 69.4 11.5 68 13.3 62.6Q13.9 62.2 14.6 61.6Q15.3 60.9 15.6 60.7Q16 60.4 16.4 59.8Q16.7 59.3 17 58.9Q16.9 58.8 16.8 58.8Q16.7 58.7 16.5 58.7L15.6 60.1L10.4 62.9ZM53 69.7Q52.7 69.4 52.4 68.9Q52 67.8 51.2 65.2Q50.5 62.6 50 60.5Q48.2 60.1 47.2 59.9Q46.2 59.8 45.6 59.7Q45.8 60.9 45.9 63.1Q46.1 65.2 46.2 66.9Q46.4 68.6 46.7 68.8Q47.3 68.9 48.4 69.1Q49.5 69.2 50.5 69.3Q51.1 69.4 51.8 69.5Q52.4 69.6 53 69.7ZM29.2 69.8Q29.1 69.1 29 67.3Q29 65.5 29 63.7Q29 61.9 28.9 61.2H27.6Q27.6 62.6 27.1 64.6Q26.6 66.6 26.4 67.8Q27 68.1 27.7 68.6Q28.4 69.1 29.2 69.8Z","tenebres":"M53.5 100Q51 98.4 48.8 96.7Q46.6 95 45.4 92.7Q44.1 90.4 44.1 86.7Q44.1 83.9 45.1 82Q46 80.1 47.5 79Q49 77.8 50.3 77.2Q51.6 76.6 52.3 76.4V38.6L39.7 49.8V13.9H15.8L0.3 28V0H99.7V28L84.1 13.9H46.4V34.1L59.1 22.9V76.4Q59.8 76.6 61.1 77.2Q62.5 77.8 63.9 79Q65.4 80.1 66.4 82Q67.5 83.9 67.5 86.7Q67.5 90.4 66.1 92.7Q64.8 95 62.7 96.7Q60.5 98.4 58 100L57 99.1Q58.6 96.2 59.6 93.4Q60.6 90.6 60.6 87.1Q60.6 85.5 59.4 84Q58.3 82.5 55.8 82.5Q53.4 82.5 52.1 84Q50.9 85.5 50.9 87.1Q50.9 90.6 51.9 93.4Q52.9 96.2 54.6 99.1ZM1.9 24.3 15.3 12.2H84.7L98 24.3V1.6H1.9ZM51.4 96.6Q50.3 94.3 49.7 92.1Q49.2 89.9 49.2 87.1Q49.2 84.9 50.9 82.8Q52.5 80.8 55.8 80.8Q59 80.8 60.7 82.8Q62.3 84.9 62.3 87.1Q62.3 89.9 61.7 92.1Q61.2 94.3 60.2 96.6Q62.6 94.8 64.2 92.6Q65.7 90.4 65.7 86.7Q65.7 83.7 64.3 81.8Q62.8 79.8 60.8 78.8Q58.9 77.9 57.4 77.9V26.6L44.8 37.9V13.9H41.3V46.1L54 34.9V77.9Q52.6 77.9 50.6 78.8Q48.7 79.8 47.2 81.8Q45.8 83.7 45.8 86.7Q45.8 90.4 47.4 92.6Q49 94.8 51.4 96.6Z","premiers":"M0 69.4Q0 64 2.2 58.5Q4.4 52.9 8.6 47.9Q12.9 43 19 39.1Q25.1 35.2 32.9 32.9Q40.7 30.6 50 30.6Q59.3 30.6 67.1 32.9Q75 35.2 81 39.1Q87.1 43 91.4 47.9Q95.6 52.9 97.8 58.5Q100 64 100 69.4H97.9Q96.8 67.3 94.1 64Q91.3 60.7 87 57.1Q82.7 53.5 77.1 50.3Q71.4 47.1 64.6 45Q57.7 43 50 43Q42.3 43 35.4 45Q28.6 47.1 22.9 50.3Q17.3 53.5 13 57.1Q8.7 60.7 5.9 64Q3.2 67.3 2.1 69.4ZM98.4 67.5Q98.3 62.6 96 57.5Q93.8 52.4 89.7 47.9Q85.5 43.4 79.7 39.8Q73.8 36.3 66.4 34.3Q58.9 32.2 50 32.2Q39 32.2 30.2 35.3Q21.4 38.4 15.1 43.5Q8.8 48.6 5.4 54.8Q2 61 1.6 67.1Q3 64.8 6 61.6Q8.9 58.3 13.3 54.8Q17.8 51.3 23.4 48.3Q29 45.3 35.7 43.4Q42.4 41.5 50 41.5Q57.7 41.5 64.5 43.4Q71.3 45.4 77 48.5Q82.7 51.7 87.1 55.2Q91.5 58.8 94.4 62Q97.2 65.3 98.4 67.5Z"};   // hiéroglyphes : Noto Sans Egyptian Hieroglyphs (licence OFL), convertis en tracés
+const symHiero = k => `<svg class="hiero" viewBox="-4 -4 108 108" aria-hidden="true" focusable="false"><path d="${HIERO[k]}"/></svg>`;
+Object.assign(MONDES, {
+  eaux:{nom:"Les Eaux de sang", de:"des Eaux de sang", couleur:"#b3202c", texte:() => "Chaque carte achetée coûte aussi 1 PV.",
+    nom_en:"The Waters of Blood", texte_en:() => "Each card bought also costs 1 HP."},
+  grenouilles:{nom:"Les Grenouilles", de:"des Grenouilles", couleur:"#4f9a4a", texte:() => "Chaque tour, une Grenouille 1/1 rejoint votre plateau.",
+    nom_en:"The Frogs", texte_en:() => "Each turn, a 1/1 Frog joins your board."},
+  moustiques:{nom:"Les Moustiques", de:"des Moustiques", couleur:"#c9a468", texte:() => "Chaque tour, 1 dégât à chacune de vos créatures.",
+    nom_en:"The Gnats", texte_en:() => "Each turn, 1 damage to each of your creatures."},
+  mouches:{nom:"Les Mouches", de:"des Mouches", couleur:"#6f8a86", texte:() => "Vos créatures ont -1 attaque.",
+    nom_en:"The Flies", texte_en:() => "Your creatures have -1 attack."},
+  betail:{nom:"La Mort du bétail", de:"de la Mort du bétail", couleur:"#a8845c", texte:() => "Les créatures du marché coûtent 1 or de plus.",
+    nom_en:"The Death of Livestock", texte_en:() => "Creatures in the market cost 1 more gold."},
+  ulceres:{nom:"Les Ulcères", de:"des Ulcères", couleur:"#cf5a3c", texte:() => "Votre héros a 2 puissance en moins.",
+    nom_en:"The Boils", texte_en:() => "Your hero has 2 less power."},
+  grele:{nom:"La Grêle de feu", de:"de la Grêle de feu", couleur:"#e8863a", texte:() => "Chaque tour, 3 dégâts à une de vos créatures au hasard.",
+    nom_en:"The Hail of Fire", texte_en:() => "Each turn, 3 damage to one of your creatures at random."},
+  sauterelles:{nom:"Les Sauterelles", de:"des Sauterelles", couleur:"#98a83c", texte:() => "Chaque tour, une carte du marché est dévorée et remplacée.",
+    nom_en:"The Locusts", texte_en:() => "Each turn, a market card is devoured and replaced."},
+  tenebres:{nom:"Les Ténèbres", de:"des Ténèbres", couleur:"#5b4a8a", texte:() => "Le marché est caché : seuls les prix restent visibles.",
+    nom_en:"The Darkness", texte_en:() => "The market is hidden: only prices stay visible."},
+  premiers:{nom:"Les Premiers-nés", de:"des Premiers-nés", couleur:"#6c8fbf", texte:() => "Chaque tour, votre plus ancienne créature en jeu meurt.",
+    nom_en:"The Firstborn", texte_en:() => "Each turn, your oldest creature in play dies."}
+});
+Object.keys(HIERO).forEach(k => Object.assign(MONDES[k], {plaie:true, sym:symHiero(k), regle:MONDES[k].nom, regle_en:MONDES[k].nom_en}));
+const estPlaie = m => !!(MONDES[m] && MONDES[m].plaie);
+const nomMonde = m => { const M = MONDES[m]; return M ? (LANGUE==="en" && M.nom_en) || M.nom : ""; };
+const titreCombatMonde = m => estPlaie(m) ? `${LANGUE==="en" ? "Fight: " : "Combat : "}${nomMonde(m)}` : `${T("Combat dans le monde")} ${LANGUE==="en" ? "of " + MONDES[m].nom : MONDES[m].de}`;
+const plaieEnCours = k => !!S && S.monde===k;
+const GRENOUILLE = "grenouille";
+// Le jeton est créé avec la saison, dans l’administration ; sans lui, une Grenouille simple, hors de la configuration
+function assurerGrenouille(){
+  if(!CARTES[GRENOUILLE]) Object.defineProperty(CARTES, GRENOUILLE, {value:{nom:"Grenouille", type:"creature", faction:"egy", jeton:true, attaque:1, vie:1}, enumerable:false, configurable:true, writable:true});
+}
+// Achats : ce que la plaie refuse, et ce que l’ordinateur s’interdit
+const refusAchatMonde = j => plaieEnCours("eaux") && j.pv<=1 ? "Eaux de sang : il ne vous reste qu’un PV, vous ne pouvez plus rien acheter." : null;
+function payerSang(j, src){
+  if(!plaieEnCours("eaux")) return;
+  j.pv -= 1; fxEvt({t:"sang", j:S.joueurs.indexOf(j), src}); log(`Eaux de sang : ${j.nom} perd 1 PV.`);
+}
+function achatPossibleIA(c, j){
+  if(plaieEnCours("eaux") && j.pv<=6) return false;
+  return !!c && prixAchatFleau(c)<=j.or;
+}
+const baseUtileIA = j => !(plaieEnCours("eaux") && j.pv<=20);
+function debutTourPlaie(j, i){
+  const k = S.monde, ordre = () => { nettoyer(); validerCiblages(); verifierVictoire(); };
+  if(S.tour===1) S.mondeTour = {j:i, tour:1};
+  if(k==="grenouilles"){
+    if(j.plateau.length>=REGLES.plateauMax) return;
+    assurerGrenouille(); const c = creature(inst(GRENOUILLE)); j.plateau.push(c);
+    fxEvt({t:"plaie", k, j:i, uid:c.uid}); if(S.tour===1) S.mondeTour.uid = c.uid;
+    log(`Les Grenouilles : une Grenouille rejoint le plateau de ${j.nom}.`);
+  } else if(k==="moustiques"){
+    if(!j.plateau.length) return;
+    fxEvt({t:"plaie", k, j:i, uids:j.plateau.map(c => c.uid)}); log(`Les Moustiques : 1 dégât à chaque créature de ${j.nom}.`);
+    j.plateau.forEach(c => blesser(c, 1)); ordre();
+  } else if(k==="grele"){
+    if(!j.plateau.length) return;
+    const c = j.plateau[Math.floor(Math.random()*j.plateau.length)];
+    fxEvt({t:"plaie", k, j:i, uid:c.uid}); log(`La Grêle de feu : 3 dégâts à ${def(c).nom}.`);
+    blesser(c, 3); ordre();
+  } else if(k==="premiers"){
+    const c = j.plateau[0]; if(!c) return;   // le plateau garde l’ordre d’arrivée
+    fxEvt({t:"plaie", k, j:i, uid:c.uid}); log(`Les Premiers-nés : ${def(c).nom} est la plus ancienne créature de ${j.nom}.`);
+    c.deg = c.vieMax; ordre();
+  } else if(k==="sauterelles"){
+    if(!S.marche.length || !S.marcheDeck.length) return;
+    const n = Math.floor(Math.random()*S.marche.length), c = S.marche[n], v = S.marcheDeck.pop();
+    S.marche[n] = v; fxEvt({t:"plaie", k, j:i, uid:c.uid, neuf:v.uid}); if(S.tour===1) S.mondeTour.uid = v.uid;
+    log(`Les Sauterelles : ${def(c).nom} est dévorée au marché.`);
+  } else if(k==="ulceres"){
+    j.combat -= 2; S.mondeTour = {j:i, tour:S.tour};
+    log(`Les Ulcères : ${j.nom} commence son tour avec 2 puissance en moins.`);
+  }
+}
+// Les Ténèbres : une carte du marché retournée, avec son prix
+function htmlCarteCachee(c, k, achetable){
+  const p = prixAchatFleau(c);
+  return `<button type="button" class="carte plaie-cachee ${achetable ? "achetable" : ""}" data-act="marche" data-id="${k}" data-uid="${c.uid}" aria-label="Carte cachée par les ténèbres, ${p} or"><span class="cadre"><span class="art"><span class="nuit">${symHiero("tenebres")}</span></span><span class="prix" title="Prix en or">${p}</span></span></button>`;
+}
 const regleMonde = m => { const M = MONDES[m]; return M ? (LANGUE==="en" ? M.regle_en : M.regle) : ""; };
 const texteMonde = m => { const M = MONDES[m]; return M ? (LANGUE==="en" ? M.texte_en : M.texte)(REGLES_BASE || REGLES) : ""; };
 // Règles d’une partie : celles du jeu, modifiées par le monde
@@ -5566,6 +5671,7 @@ function reglesMonde(m){
 function debutTourMonde(j){
   if(!S || !S.monde || S.vainqueur!==null || !j) return;
   const i = S.joueurs.indexOf(j);
+  if(MONDES[S.monde].plaie) return debutTourPlaie(j, i);
   if(S.tour===1 && ["vanaheim", "jotunheim", "muspelheim"].includes(S.monde)) S.mondeTour = {j:i, tour:1};
   if(S.monde==="midgard"){
     j.or -= 1; S.mondeTour = {j:i, tour:S.tour};
@@ -5581,14 +5687,14 @@ function debutTourMonde(j){
 // Libellé du monde dans la barre de la partie
 function htmlModeMonde(){
   const M = MONDES[S.monde];
-  return `<span class="mode-monde" style="--cm:${M.couleur}" title="${esc(texteMonde(S.monde))}"><span class="rune-monde" aria-hidden="true">${M.sym}</span><b data-sans-trad>${esc(M.nom)}</b> · ${esc(regleMonde(S.monde))}<span class="regle-monde-barre"> : ${esc(texteMonde(S.monde))}</span></span>`;
+  return `<span class="mode-monde" style="--cm:${M.couleur}" title="${esc(texteMonde(S.monde))}"><span class="rune-monde" aria-hidden="true">${M.sym}</span><b data-sans-trad>${esc(nomMonde(S.monde))}</b>${M.plaie ? "" : ` · ${esc(regleMonde(S.monde))}`}<span class="regle-monde-barre"> : ${esc(texteMonde(S.monde))}</span></span>`;
 }
 // Encart d’un monde (choix du deck, quêtes de saison)
 function htmlEncartMonde(m, compact){
   const M = MONDES[m]; if(!M) return "";
   return `<div class="encart-monde ${compact ? "compact" : ""}" style="--cm:${M.couleur}">
     <span class="rune-monde" aria-hidden="true">${M.sym}</span>
-    <div><b><span data-sans-trad>${esc(M.nom)}</span> · ${esc(regleMonde(m))}</b><span>${esc(texteMonde(m))}</span></div>
+    <div><b><span data-sans-trad>${esc(nomMonde(m))}</span>${M.plaie ? "" : ` · ${esc(regleMonde(m))}`}</b><span>${esc(texteMonde(m))}</span></div>
   </div>`;
 }
 // Lancer un combat dans un monde : choix du deck et du niveau, comme une partie contre l’ordinateur
@@ -5635,7 +5741,7 @@ function nouvellePartie(mode, decks, variantesJeu, opts = {}){
   if(S.niveauIA==="expert") S.joueurs[1].nom = "Ordinateur (Expert)";
   else if(S.niveauIA==="intermediaire") S.joueurs[1].nom = "Ordinateur (Intermédiaire)";
   log(`${S.joueurs[S.courant].nom} commence.`);
-  if(S.monde){ log(`Monde ${MONDES[S.monde].de} : ${MONDES[S.monde].regle}. ${MONDES[S.monde].texte(REGLES_BASE || REGLES)}`); debutTourMonde(S.joueurs[S.courant]); }
+  if(S.monde){ log(estPlaie(S.monde) ? `Plaie : ${MONDES[S.monde].nom}. ${MONDES[S.monde].texte()}` : `Monde ${MONDES[S.monde].de} : ${MONDES[S.monde].regle}. ${MONDES[S.monde].texte(REGLES_BASE || REGLES)}`); debutTourMonde(S.joueurs[S.courant]); }
   // Bruitages : préchargés au début de la partie, puis le son d’ouverture (sans retarder la distribution)
   if(typeof prechargerBruitages==="function" && typeof window!=="undefined"){ prechargerBruitages(); SONS.file = []; SONS.vu = null; jouerSon("debut_partie", {fixe:true}); }
 }
@@ -5690,7 +5796,7 @@ function creatureBase(c){
           bouclier:mots.includes("resistance"), peutAttaquer:mots.includes("rapidite"),
           aAttaque:false, revele:false, arme:null};
 }
-const atkTotal = c => { const v = c.atk + (c.arme ? CARTES[c.arme.id].bonus : 0); return S && S.fleau ? Math.max(0, v + modAtkFleau(c)) : v; };
+const atkTotal = c => { const v = c.atk + (c.arme ? CARTES[c.arme.id].bonus : 0); if(S && S.monde==="mouches") return Math.max(0, v - 1); return S && S.fleau ? Math.max(0, v + modAtkFleau(c)) : v; };
 const vieRestante = c => c.vieMax - c.deg;
 const aMot = (c,m) => ((c.motsPlus && c.motsPlus.includes(m)) || (CARTES[c.id].mots || []).includes(m)) && !(c.motsMoins && c.motsMoins.includes(m));
 const adversaire = i => S.joueurs[1-i];
@@ -6072,21 +6178,22 @@ function acheter(k){
   if(k==="base"){
     const b = CARTES[REGLES.carteBase];
     if(!b) return false;
+    const refus = refusAchatMonde(j); if(refus) return erreur(refus);
     if(j.or<(b.prix||0)) return erreur(`Il vous faut ${b.prix} or pour ${b.nom}.`);
     j.or -= (b.prix||0); { const nb = inst(REGLES.carteBase); if(j.prophetie>0){ j.prophetie--; surLeDeck(j, nb); log(`Prophétie : ${b.nom} va sur le dessus du deck de ${j.nom}.`); } else j.defausse.push(nb); }
-    fxEvt({t:"achat", j:S.courant, src:"base"});
+    fxEvt({t:"achat", j:S.courant, src:"base"}); payerSang(j, "base");
     if(S.stats && S.stats[S.courant]){ const st = S.stats[S.courant]; st.achats++; if(st.achetees) st.achetees[REGLES.carteBase] = (st.achetees[REGLES.carteBase] || 0) + 1; }
     log(`${j.nom} achète ${b.nom}.`);
     return true;
   }
   const c = S.marche[k];
   if(!c) return false;
-  const d = def(c), prix = S.fleau ? prixAchatFleau(c) : d.prix, refus = S.fleau ? refusAchatFleau(k) : null;
+  const d = def(c), prix = prixAchatFleau(c), refus = S.fleau ? refusAchatFleau(k) : refusAchatMonde(j);
   if(refus) return erreur(refus);
   if(j.or<prix) return erreur(`Il vous faut ${prix} or pour acheter ${d.nom}.`);
   j.or -= prix;
   if(j.prophetie>0){ j.prophetie--; surLeDeck(j, c); log(`Prophétie : ${d.nom} va sur le dessus du deck de ${j.nom}.`); } else j.defausse.push(c);
-  fxEvt({t:"achat", j:S.courant, src:c.uid});
+  fxEvt({t:"achat", j:S.courant, src:c.uid, prix}); payerSang(j, c.uid);
   if(S.stats && S.stats[S.courant]){ const st = S.stats[S.courant]; st.achats++; if(st.achetees) st.achetees[c.id] = (st.achetees[c.id] || 0) + 1; }
   S.marche.splice(k, 1, ...(S.marcheDeck.length ? [S.marcheDeck.pop()] : []));
   if(S.marche[k]) fxEvt({t:"marche", uid:S.marche[k].uid});
@@ -7074,6 +7181,7 @@ function payerDanger(uid){
 function prixAchatFleau(c){
   const d = def(c);
   let p = d.prix || 0;
+  if(plaieEnCours("betail") && d.type==="creature") p += 1;
   if(!estFleau()) return p;
   if(d.fleauBiere) p += S.fleau.tmp.biere;
   if(S.fleau.achatsTour===0) p += sommeDangers("surcoutPremier");
@@ -8946,9 +9054,9 @@ async function tourIAInterne(partie){
     if(progres){ render(); await pauseIA(420); }
   }
   while(S.vainqueur===null){
-    const options = S.marche.map((c,k) => ({k, p:def(c).prix})).filter(o => o.p<=j.or).sort((a,b) => b.p-a.p);
+    const options = S.marche.map((c,k) => ({k, p:prixAchatFleau(c)})).filter(o => achatPossibleIA(S.marche[o.k], j)).sort((a,b) => b.p-a.p);
     if(options.length) acheter(options[0].k);
-    else if(CARTES[REGLES.carteBase] && j.or>=(CARTES[REGLES.carteBase].prix||0) && (CARTES[REGLES.carteBase].prix||0)>0) acheter("base");
+    else if(CARTES[REGLES.carteBase] && baseUtileIA(j) && j.or>=(CARTES[REGLES.carteBase].prix||0) && (CARTES[REGLES.carteBase].prix||0)>0) acheter("base");
     else break;
     render(); await pauseIA(420);
   }
@@ -9168,7 +9276,7 @@ function htmlCarte(c, o={}){
     <span class="cadre">
       <span class="art ${srcImg ? "" : "sans-image"}" data-sym="${sym}">${srcImg ? `<img class="illu" src="${srcImg}" alt="" ${o.hd ? "" : `loading="lazy" decoding="async"`}>` : ""}<span class="nom-bande ${tailleNom(d.nom)}"><span class="nom-texte">${d.nom}</span>${tamponEdition(c)}</span>${lignes.length ? `<span class="texte">${texte}</span>` : ""}</span>
       <span class="pied" title="${typeLigne(d)}"><span aria-hidden="true">${sym}</span><span class="type">${d.typeAffiche || (d.odyssee ? {creature:"Créature", sort:"Sort", arme:"Arme"}[d.type] : d.depart ? "Départ" : d.base ? "Base" : d.jeton ? "Jeton" : {creature:"Créature", sort:"Sort", arme:"Arme"}[d.type])}</span>${NOMS_RARETE[d.rarete] && !d.depart && !d.base && !d.jeton ? `<span class="gemme" title="${NOMS_RARETE[d.rarete]}"></span>` : ""}</span>
-      ${d.fl && d.fl.sym ? badgeSymFleau(d) : d.prix!=null && !d.depart ? `<span class="prix" title="Prix en or">${d.prix}</span>` : ""}
+      ${d.fl && d.fl.sym ? badgeSymFleau(d) : d.prix!=null && !d.depart ? `<span class="prix ${o.prix!=null && o.prix!==d.prix ? "majore" : ""}" title="Prix en or">${o.prix ?? d.prix}</span>` : ""}
       ${stats}${o.extra || ""}
     </span></button>`;
 }
@@ -9411,7 +9519,7 @@ function render(){
       <section class="marche">
         <h2>Marché <span class="reste">${S.marcheDeck.length} en réserve</span></h2>
         <div class="marche-cartes">
-          ${S.marche.map((c,k) => S.fleau && marcheCacheFleau(k) ? `<div class="carte fl-cachee" aria-label="Carte cachée par les ténèbres" title="Cachée par les ténèbres jusqu’au palier 2"><span>?</span></div>` : htmlCarte(c, {act:"marche", id:k, classes: inter && moi.or>=(S.fleau ? prixAchatFleau(c) : def(c).prix) ? "achetable" : "", extra: S.fleau && prixAchatFleau(c)!==(def(c).prix || 0) ? `<span class="illimite">Coûte ${prixAchatFleau(c)} or ce tour</span>` : ""})).join("")}
+          ${S.marche.map((c,k) => S.fleau && marcheCacheFleau(k) ? `<div class="carte fl-cachee" aria-label="Carte cachée par les ténèbres" title="Cachée par les ténèbres jusqu’au palier 2"><span>?</span></div>` : plaieEnCours("tenebres") ? htmlCarteCachee(c, k, inter && moi.or>=prixAchatFleau(c)) : htmlCarte(c, {act:"marche", id:k, prix:plaieEnCours("betail") ? prixAchatFleau(c) : null, classes: inter && moi.or>=(S.fleau || S.monde ? prixAchatFleau(c) : def(c).prix) ? "achetable" : "", extra: S.fleau && prixAchatFleau(c)!==(def(c).prix || 0) ? `<span class="illimite">Coûte ${prixAchatFleau(c)} or ce tour</span>` : ""})).join("")}
           ${base ? htmlCarte(base, {act:"base", classes: inter && moi.or>=(def(base).prix||0) ? "achetable" : "", extra:'<span class="illimite">Toujours disponible</span>'}) : ""}
         </div>
       </section>
@@ -9565,11 +9673,11 @@ function animerChangements(){
     const degats = soins.length ? d - totalSoin : d<0 ? d : 0, soin = soins.length ? totalSoin : d>0 ? d : 0;
     const sel = `.medaillon[data-joueur="${i}"] .pv-ecu`, selM = `.medaillon[data-joueur="${i}"]`;
     let pvAff = avant.pv[i];
-    const brasier = plan ? (S.evt || []).find(e => e.t==="brasier" && e.j===i && plan.delais.has(e.n)) : null;
+    const brasier = plan ? (S.evt || []).find(e => (e.t==="brasier" || e.t==="sang") && e.j===i && plan.delais.has(e.n)) : null;
     if(retient || soins.length || brasier) afficherValeur(sel, pvAff);
     const fin = () => { if(lot===AFF_LOT && S && S.joueurs[i]){ afficherValeur(sel, S.joueurs[i].pv); AFFICHAGE.delete(sel); } };
     // Les dégâts au moment du coup
-    if(degats<0) (brasier ? (q, fn) => minuteur(() => { const el = document.querySelector(q); if(el) fn(el, true); }, (plan.delais.get(brasier.n) || 0) + T_BRASIER*FX_LENT/(SCENE.accel || 1)) : aLImpact)(selM, el => {
+    if(degats<0) (brasier ? (q, fn) => minuteur(() => { const el = document.querySelector(q); if(el) fn(el, true); }, (plan.delais.get(brasier.n) || 0) + (brasier.t==="sang" ? T_SANG : T_BRASIER)*FX_LENT/(SCENE.accel || 1)) : aLImpact)(selM, el => {
       if(lot===AFF_LOT){ pvAff += degats; afficherValeur(sel, soin ? pvAff : pv); }
       indiquer(el, degats, "degat", 0); el.classList.remove("touche"); void el.offsetWidth; el.classList.add("touche"); chocDegats(degats, true);
     });
@@ -9700,7 +9808,7 @@ function retenirCompteurs(avant, apres, lot){
       etapes.push([t, e.t==="or" ? "or" : "combat", e.v || 0]); finale = Math.max(finale, t);
     }
     if(e.j===moi && e.t==="achat"){
-      const idA = e.src==="base" ? REGLES.carteBase : idDeUid(e.src), prix = idA && CARTES[idA] ? CARTES[idA].prix || 0 : 0;
+      const idA = e.src==="base" ? REGLES.carteBase : idDeUid(e.src), prix = e.prix!=null ? e.prix : idA && CARTES[idA] ? CARTES[idA].prix || 0 : 0;
       etapes.push([d, "or", -prix]);
     }
   }
@@ -10652,12 +10760,12 @@ function actionAdmin(act, id, el){
       const f = !FILTRES_SPECIAUX.includes(adm.filtre) ? adm.filtre : Object.keys(FACTIONS)[0];
       CARTES[nid] = adm.filtre==="odyssee" ? {nom:"Nouvelle carte d’Odyssée", type:"sort", depart:true, odyssee:true, effet:{or:1}} : {nom:"Nouvelle carte", type:"sort", prix:2, rarete:"commune", effet:{or:1}};
       if(f) CARTES[nid].faction = f;
-      adm.sel = nid; adm.recherche = ""; sauver(); break;
+      CONFIG.cartes[nid] = CARTES[nid]; adm.sel = nid; adm.recherche = ""; sauver(); break;
     }
     case "carte-dupliquer": {
       const nid = idUnique("carte");
       CARTES[nid] = copie(CARTES[id]); CARTES[nid].nom += " (copie)";
-      adm.sel = nid; sauver(); break;
+      CONFIG.cartes[nid] = CARTES[nid]; adm.sel = nid; sauver(); break;
     }
     case "image-choisir": { const f = document.querySelector(`[data-image="${id}"]`); if(f) f.click(); return; }
     case "image-suppr": {
@@ -10683,7 +10791,7 @@ function actionAdmin(act, id, el){
     case "carte-suppr-non": adm.suppr = null; break;
     case "carte-suppr-ok": {
       const imgSuppr = CARTES[id].image;
-      delete CARTES[id];
+      delete CARTES[id]; delete CONFIG.cartes[id];
       liberer(imgSuppr);
       delete REGLES.deckDepart[id];
       if(REGLES.carteBase===id) REGLES.carteBase = "";
@@ -12141,7 +12249,7 @@ function htmlChoixDeck(){
     <div class="actions"><button type="button" class="btn" data-act="prog-decks">Mes decks</button><button type="button" class="btn second" data-act="choix-retour">Retour</button></div></div>`;
   c.d1 = v.some(d => d.id===c.d1) ? c.d1 : v[0].id;
   c.d2 = v.some(d => d.id===c.d2) ? c.d2 : v[0].id;
-  return `<div class="boite ${c.monde ? "boite-monde" : ""}" role="dialog" aria-label="Choisir un deck"><h2>${c.monde && MONDES[c.monde] ? `${esc(T("Combat dans le monde"))} ${esc(LANGUE==="en" ? "of " + MONDES[c.monde].nom : MONDES[c.monde].de)}` : c.mode==="2v2" ? "2 contre 2 : choisir votre deck" : `Choisir ${c.mode==="duo" ? "les decks" : "votre deck"}`}</h2>
+  return `<div class="boite ${c.monde ? "boite-monde" : ""}" role="dialog" aria-label="Choisir un deck"><h2>${c.monde && MONDES[c.monde] ? esc(titreCombatMonde(c.monde)) : c.mode==="2v2" ? "2 contre 2 : choisir votre deck" : `Choisir ${c.mode==="duo" ? "les decks" : "votre deck"}`}</h2>
     ${c.monde ? htmlEncartMonde(c.monde) : ""}
     <p>Les deux decks sont mélangés pour former le marché commun de la partie.</p>
     <label class="champ"><span>${c.mode==="duo" ? "Joueur 1" : "Votre deck"}</span>${selectDeck("d1", c.d1)}</label>
@@ -14483,9 +14591,10 @@ function animerEvenement(ev){
       const clone = document.createElement("div"); clone.className = "fx-carte";
       clone.style.width = av.r.width + "px"; clone.style.marginLeft = -av.r.width/2 + "px"; clone.style.marginTop = -av.r.height/2 + "px";
       clone.innerHTML = av.html;
-      const idA = ev.src==="base" ? REGLES.carteBase : idDeUid(ev.src), prix = idA && CARTES[idA] ? CARTES[idA].prix || 0 : 0;
+      const idA = ev.src==="base" ? REGLES.carteBase : idDeUid(ev.src), prix = ev.prix!=null ? ev.prix : idA && CARTES[idA] ? CARTES[idA].prix || 0 : 0;
       const bourse = moi ? document.querySelector(".ressource.or .jeton") : document.querySelector(`.medaillon[data-joueur="${ev.j}"]`), rb = bourse && bourse.getBoundingClientRect();
       if(prix && rb) for(let k = 0; k<Math.min(5, prix); k++) voler(icoVolante("or", 22), centre(rb), centre(av.r), 380, k*55, {e0:.8, e2:.6, o2:0});
+      retournerAchetee(clone, ev.src);
       voler(clone, centre(av.r), centre(rp), 600, prix ? 220 : 0, {e0:1, e2:rp.width/av.r.width, o2:1});
       break;
     }
@@ -14607,7 +14716,7 @@ function renderEnScene(){
   attendreScene(6000).then(() => { renderEnScene.attente = false; render(); });
 }
 const FANTOMES = new Map();   // créatures mortes encore visibles jusqu’à leur animation de mort
-const TYPES_CAUSE = new Set(["carte", "attaque", "frappe", "pouvoir", "achat", "arme", "sacrifice"]);
+const TYPES_CAUSE = new Set(["carte", "attaque", "frappe", "pouvoir", "achat", "arme", "sacrifice", "plaie"]);
 function seraRevelee(ev, niveau){
   if(!S || S.simulation || S.mode==="duo" || ev.j===vue() || !niveau) return false;
   if(S.fleau && ev.j===1) return false;
@@ -14624,6 +14733,7 @@ function impactFx(ev, niveau){
     case "arme": return (niveau>=2 ? 440 : 300)*L;
     case "sacrifice": return 280*L;
     case "carte": return (niveau>=2 ? 330 : 120)*L;
+    case "plaie": return impactPlaie(ev, niveau)*L;
     default: return 0;
   }
 }
@@ -14639,6 +14749,8 @@ function dureeFx(ev, niveau){
     case "pioche": return 600*L;
     case "forge": return 640*L;
     case "brasier": return 620*L;
+    case "sang": return 560*L;
+    case "plaie": return (impactPlaie(ev, niveau) + 260)*L;
     case "melange": return 720*L;
     case "combo": return 500*L;
     case "carte": return (niveau>=2 ? 460 : 300)*L;
@@ -14661,7 +14773,7 @@ function planifierLot(){
   // Plusieurs actions dans le même affichage (en ligne surtout) : elles sont rejouées l’une après l’autre
   const lots = []; let cour = null;
   for(const e of nouveaux){
-    const nouvelle = !cour || (TYPES_CAUSE.has(e.t) && cour.cause) || (e.t==="defausse" && cour.evts.length);
+    const nouvelle = !cour || (TYPES_CAUSE.has(e.t) && cour.cause) || (e.t==="plaie" && cour.evts.length) || (e.t==="defausse" && cour.evts.length);
     if(nouvelle){ cour = {evts:[], cause:false}; lots.push(cour); }
     cour.evts.push(e); if(TYPES_CAUSE.has(e.t)) cour.cause = true;
   }
@@ -14680,6 +14792,7 @@ function planifierLot(){
         du = finRev - maintenant - t; imp = du - (niveau>=2 ? 560 : 300)*L/2;
         if(e.type==="creature") atterrit.set(e.uid, {t:du, revele:true});
       } else if(e.t==="carte" && e.type==="creature" && niveau>=2 && POS_AVANT[e.uid]) atterrit.set(e.uid, {t:t + 330*L, revele:false});
+      if(e.t==="plaie" && e.k==="grenouilles") atterrit.set(e.uid, {t:t + imp, revele:false});
       impact = Math.max(impact, imp); f = Math.max(f, du);
     }
     if(!lot.cause) impact = 0;
@@ -14719,7 +14832,7 @@ function planifierLot(){
     if(ef){ delais.set(ef.n, t + (morts.length ? tMort + morts.length*90*L + 260*L : impact)); segments.set(ef.n, idx); }
     if(lot.cause){
       if(impact1 < 0) impact1 = t + impact;
-      if(lot.evts.some(e => ["attaque", "frappe", "pouvoir", "arme", "sacrifice"].includes(e.t))) impactDegats = t + impact;
+      if(lot.evts.some(e => ["attaque", "frappe", "pouvoir", "arme", "sacrifice", "plaie"].includes(e.t))) impactDegats = t + impact;
     }
     fin = Math.max(fin, t + f);
     t += f + (lots.length > 1 ? 150*L : 0);
@@ -14795,12 +14908,13 @@ function jouerEffets(){
   nouveaux.forEach(ev => {
     const d = plan ? plan.get(ev.n) || 0 : 0;
     if(niveau>=2 && ev.t==="achat" && POS_AVANT[ev.src]){
-      const idA = ev.src==="base" ? REGLES.carteBase : idDeUid(ev.src), prix = idA && CARTES[idA] ? CARTES[idA].prix || 0 : 0;
+      const idA = ev.src==="base" ? REGLES.carteBase : idDeUid(ev.src), prix = ev.prix!=null ? ev.prix : idA && CARTES[idA] ? CARTES[idA].prix || 0 : 0;
       retenirPile(ev.j, 1, d + (600 + (prix ? 220 : 0))*FX_LENT/(SCENE.accel || 1));
     }
     // Une créature détruite n’arrive dans la défausse qu’à la fin de sa mort ; la jauge du pouvoir se remplit à ce moment-là
     if(ev.t==="mort" && S.joueurs[ev.j] && S.joueurs[ev.j].defausse.some(c => c.uid===ev.uid)) retenirPile(ev.j, 1, d + (niveau>=2 ? 900 : 550)*FX_LENT/(SCENE.accel || 1));
     if(niveau>=2 && ev.t==="defausse" && (ev.uids || []).length) retenirPile(ev.j, ev.uids.length, d + (460 + ev.uids.length*45)*FX_LENT/(SCENE.accel || 1));
+    if(ev.t==="plaie" && ev.k==="sauterelles") garderDevoree(ev);
     if(d <= 30) return lancer(ev);
     // En attendant son tour : la créature qui va mourir reste visible, la carte piochée reste cachée
     if(ev.t==="mort" && !FANTOMES.has(ev.uid)){
@@ -14874,6 +14988,8 @@ function cloneCarte(uid){
   const w = av.w || av.r.width, h = av.h || av.r.height;
   el.style.width = w + "px"; el.style.marginLeft = -w/2 + "px"; el.style.marginTop = -h/2 + "px";
   el.innerHTML = av.html;
+  // Téléphone : les créatures y sont moins hautes qu’une carte, la copie garde leur forme
+  if(document.body.classList.contains("compact") && el.firstElementChild && el.firstElementChild.classList.contains("crea")) el.firstElementChild.style.cssText += `;width:${w}px;height:${h}px;aspect-ratio:auto;min-height:0;margin:0`;
   // Rectangle « à plat » (centré au même endroit) : les effets de mort s’y calent
   const c = centre(av.r), r = {left:c.x - w/2, top:c.y - h/2, width:w, height:h, right:c.x + w/2, bottom:c.y + h/2};
   return {el, c, r};
@@ -14915,7 +15031,7 @@ function eveilRune(){
   const M = MONDES[S.monde], o = [...document.querySelectorAll("#app .rune-monde")].find(e => e.offsetWidth); if(!M || !o) return null;
   if(document.querySelector("#fx .fx-rune-monde")) return centre(o.getBoundingClientRect());
   const r = o.getBoundingClientRect(), c = centre(r), e = document.createElement("span"), k = 2.3, bas = Math.max(0, r.width*k/2 + 5 - c.y), cote = Math.max(0, r.width*k/2 + 5 - c.x), h = `color-mix(in srgb, ${M.couleur} 70%, #fff)`;
-  e.className = "rune-monde fx-rune-monde"; e.textContent = M.sym;
+  e.className = "rune-monde fx-rune-monde"; e.innerHTML = M.sym;
   e.style.cssText = `--cm:${M.couleur};left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;font-size:${getComputedStyle(o).fontSize};text-shadow:0 0 3px rgba(0,0,0,.75)`;
   calqueFx().appendChild(e);
   const grand = `translate(${cote}px,${bas}px) scale(${k})`;
@@ -14960,11 +15076,14 @@ function retenirMondeTour(){
     const c = S.joueurs[vue()].main.at(-1); if(!c) return;
     V.retenu = {uid:c.uid}; const cacher = () => { if(V.retenu && V.retenu.uid===c.uid){ PIOCHE_CACHEES.add(c.uid); const e = document.querySelector(`.zone-main .main .carte[data-uid="${c.uid}"]`); if(e) e.style.visibility = "hidden"; } };
     cacher(); queueMicrotask(cacher);
-  } else return;
+  } else if(!(MONDES[S.monde].plaie && retenirPlaieTour(m))) return;
   setTimeout(() => { if(S && S.idPartie===id && S.tour===t) relacherMondeTour(); }, 14000);   // sécurité
 }
 function relacherMondeTour(){
   const V = MONDE_VU, q = V.retenu; V.retenu = null; if(!q || !S) return;
+  if(q.crea) return atterrir(q.crea);
+  if(q.nuit){ document.querySelectorAll(".marche-cartes .plaie-cachee").forEach(e => { e.style.filter = ""; }); return; }
+  if(q.prix){ S.marche.forEach(c => { const e = prixMarche(c.uid); if(e) e.textContent = prixAchatFleau(c); }); return; }
   if(q.uid){ PIOCHE_CACHEES.delete(q.uid); const e = document.querySelector(`.zone-main .main .carte[data-uid="${q.uid}"]`); if(e) e.style.visibility = ""; return; }
   if(!AFFICHAGE.delete(q.sel)) return;
   const el = document.querySelector(q.sel); if(el) el.textContent = q.v();
@@ -14976,7 +15095,8 @@ function animerMondeTour(){
   minuteur(() => {
     if(!S || S.idPartie!==id) return;
     try {
-      if(S.monde==="midgard") animerMidgard(m.j);
+      if(MONDES[S.monde].plaie) animerPlaieTour(m);
+      else if(S.monde==="midgard") animerMidgard(m.j);
       else if(S.monde==="vanaheim") animerVanaheim();
       else if(S.monde==="jotunheim") animerPierres();
       else if(S.monde==="muspelheim"){
@@ -15115,6 +15235,7 @@ function animerForge(ev){
 }
 /* Jötunheim : la créature grandit, retombe et fait trembler le sol */
 function geantMonde(uid, idc){
+  if(S && S.monde==="mouches") return essaimMouches(uid);
   if(!S || S.monde!=="jotunheim" || !niveauAnim()) return;
   const j = S.joueurs.findIndex(x => x.plateau.some(c => c.uid===uid)); if(j<0) return;
   const id = S.idPartie, entier = premiereFoisMonde(j), rar = (CARTES[idc] || {}).rarete, avant = rar==="legendaire" ? 820 : rar==="epique" ? 640 : 330, C = MONDES.jotunheim.couleur, sel = `#app .crea[data-id="${uid}"]`;
@@ -15208,7 +15329,223 @@ function animerAsgard(j, v, seuil){
     for(const q of E){ const t0b = plein ? .25 + q.k*.07 : .04, t = (p - t0b)/.85; if(t<=0 || t>=1) continue; const O = plein ? pts[q.k] || c : c; g.globalAlpha = 1 - t; g.fillStyle = "#ffe9a0"; g.beginPath(); g.arc(O.x + Math.cos(q.a)*q.v*R*t*1.3, O.y + Math.sin(q.a)*q.v*R*t*1.3 + t*t*R*.7, q.r*w*1.3*(1 - t*.5), 0, 6.284); g.fill(); }
   });
 }
+/* ============================================================
+   LES DIX PLAIES : ACTIVATION
+   Le signe de la plaie s’illumine, puis elle frappe ce qu’elle touche ; les chiffres changent à l’impact.
+   ============================================================ */
+const T_PLAIE = {grenouilles:560, moustiques:430, grele:440, sauterelles:640, premiers:520};   // instant où la plaie touche (ms nominales)
+const impactPlaie = (ev, niveau) => niveau<2 || mondeSobre() ? 120 : T_PLAIE[ev.k] || 300;
+const estIci = id => !!S && S.idPartie===id;
+const rectCrea = uid => rectDe(`#app .crea[data-id="${uid}"]`) || (POS_AVANT[uid] || {}).r || null;
+const nappeFondu = (p, a, b) => p<a ? lissM(p/a) : p>b ? 1 - lissM((p - b)/(1 - b)) : 1;
+function animerPlaie(ev, niveau){
+  const entier = premiereFoisMonde(ev.j), rune = eveilRune();
+  if(niveau<2 || mondeSobre()){
+    if(ev.k==="grenouilles") atterrir(ev.uid);
+    else if(ev.k!=="sauterelles") (ev.uids || [ev.uid]).forEach(u => { const r = rectCrea(u); if(r) eclat(centre(r), "impact"); });
+    return;
+  }
+  if(ev.k==="grenouilles") bondGrenouille(ev.uid);
+  else if(ev.k==="moustiques") nuageMoustiques(ev, entier, rune);
+  else if(ev.k==="grele") grelonPlaie(ev, entier, rune);
+  else if(ev.k==="sauterelles") devorerCarte(ev.uid, ev.neuf);
+  else if(ev.k==="premiers") souffleNuit(ev, entier, rune);
+}
+/* Eaux de sang : l’onde rouge traverse le plateau, puis le portrait saigne */
+const T_SANG = 300;
+function animerSang(ev){
+  const med = rectDe(`.medaillon[data-joueur="${ev.j}"]`), pl = rectDe("#app .plateau"); if(!med) return;
+  const entier = premiereFoisMonde(ev.j), c = centre(med), R = med.width/2, id = S.idPartie; eveilRune(); if(mondeSobre()) return eclat(c, "impact");
+  if(pl){
+    const D = entier ? 900 : 560, h = pl.height, w = pl.width, B = Array.from({length:entier ? 46 : 22}, (_, i) => ({y:bruitM(i + 2), d:bruitM(i + 40)*.5, r:1.5 + bruitM(i + 80)*4}));
+    toileMonde(pl.left, pl.top, w, h, attenteMonde(D), (g, p) => {
+      const x0 = -w*.25 + w*1.5*(1 - Math.pow(1 - p, 1.6)), L = w*(entier ? .5 : .26), f = nappeFondu(p, .12, .62), bord = (y, k) => x0 + Math.sin(y/h*9 + p*9 + k)*w*.012 + Math.sin(y/h*23 - p*14)*w*.006;
+      const d = g.createLinearGradient(x0 - L, 0, x0 + 8, 0); d.addColorStop(0, "rgba(120,6,16,0)"); d.addColorStop(.7, "rgba(140,8,20,.38)"); d.addColorStop(1, "rgba(196,22,32,.6)");
+      g.globalAlpha = f*(entier ? 1 : .8); g.fillStyle = d; g.beginPath(); g.moveTo(x0 - L, 0); for(let i = 0; i<=24; i++) g.lineTo(bord(i/24*h, 0), i/24*h); g.lineTo(x0 - L, h); g.closePath(); g.fill();
+      g.globalCompositeOperation = "lighter"; g.strokeStyle = "#ff8a7c"; g.lineWidth = 2.4; g.globalAlpha = f*.8; g.beginPath(); for(let i = 0; i<=40; i++) g[i ? "lineTo" : "moveTo"](bord(i/40*h, 0), i/40*h); g.stroke();
+      g.globalCompositeOperation = "source-over"; g.fillStyle = "#c3121f"; for(const q of B){ const X = bord(q.y*h, 1) + 10 + q.d*w*.06, Y = q.y*h - Math.sin(Math.min(1, p*1.6)*Math.PI)*q.r*5; g.globalAlpha = f*.9; g.beginPath(); g.arc(X, Y, q.r, 0, 6.284); g.fill(); }
+    });
+  }
+  minuteur(() => {
+    if(!estIci(id)) return; const l = R*5, G = Array.from({length:12}, (_, i) => ({a:i*.5236 + Math.random()*.3, v:.5 + Math.random()*.6, r:.05 + Math.random()*.06}));
+    toileMonde(c.x - l/2, c.y - l/2, l, l, attenteMonde(460), (g, p) => { const o = l/2, e = 1 - Math.pow(1 - p, 3); g.globalCompositeOperation = "lighter"; lueurM(g, o, o, R*1.9, "#ff5a4a", "#8e0c18", (1 - p)*.75); g.globalCompositeOperation = "source-over"; g.fillStyle = "#b50f1c"; for(const q of G){ const X = o + Math.cos(q.a)*R*(.9 + e*q.v), Y = o + Math.sin(q.a)*R*(.9 + e*q.v) + p*p*R*.9; g.globalAlpha = 1 - p*p; g.beginPath(); g.ellipse(X, Y, R*q.r, R*q.r*(1.1 + p), 0, 0, 6.284); g.fill(); } });
+  }, attenteMonde(T_SANG*.8));
+}
+/* Grenouilles : trois bonds depuis le bord, avec un rond dans l’eau à chaque appui */
+function bondGrenouille(uid){
+  const el = document.querySelector(`#app .crea[data-id="${uid}"]`), pl = rectDe("#app .plateau"); if(!el || !pl) return atterrir(uid);
+  const r = el.getBoundingClientRect(), c = centre(r), k = r.width/(el.offsetWidth || r.width), g0 = c.x - pl.left < pl.width/2 ? pl.left - r.width*.6 : pl.right + r.width*.6, id = S.idPartie, D = T_PLAIE.grenouilles, sens = g0<c.x ? 1 : -1;
+  const cl = document.createElement("div"); cl.className = "fx-carte"; cl.style.cssText += `width:${el.offsetWidth}px;margin-left:${-el.offsetWidth/2}px;margin-top:${-el.offsetHeight/2}px;z-index:3`; cl.innerHTML = el.outerHTML.replace(/visibility:\s*hidden;?/g, "");
+  if(cl.firstElementChild){ cl.firstElementChild.style.visibility = ""; cl.firstElementChild.classList.remove("arrivee"); } calqueFx().appendChild(cl);
+  const P = [0, .36, .68, 1].map(t => g0 + (c.x - g0)*t), H = [r.height*.55, r.height*.5, r.height*.42], tr = (x, y, sx, sy, a) => `translate(${x}px,${y}px) scale(${k*sx},${k*sy}) rotate(${a*sens}deg)`, K = [];
+  for(let i = 0; i<3; i++){ const a = i/3; K.push({transform:tr(P[i], c.y + r.height*.06, 1.1, .86, 0), offset:a, easing:"cubic-bezier(.2,.7,.5,1)"}, {transform:tr((P[i] + P[i+1])/2, c.y - H[i], .94, 1.08, i<2 ? -7 : -3), offset:a + 1/6, easing:"cubic-bezier(.5,0,.8,.3)"}); }
+  K.push({transform:tr(c.x, c.y, 1, 1, 0), offset:1});
+  const fin = () => {   // elle se pose sans rejouer l’entrée des cartes invoquées
+    cl.remove(); ATTERRIT.delete(uid); REVELE.cachees.delete(uid); const e = document.querySelector(`#app .crea[data-id="${uid}"]`); if(!e) return; e.style.visibility = "";
+    e.animate([{scale:"1.1 .86"}, {scale:".96 1.05", offset:.5}, {scale:"1"}], {duration:240, easing:"ease-out"});
+  }; cl.animate(K, {duration:D, fill:"both"}).finished.then(fin, fin);
+  [1, 2, 3].forEach(i => minuteur(() => {
+    if(!estIci(id)) return; const l = r.width*2.6, h = r.height*.8, x = P[i], G = Array.from({length:10}, () => ({s:Math.random() - .5, v:.5 + Math.random()*.8, r:1.5 + Math.random()*2.5}));
+    toileMonde(x - l/2, r.bottom - h*.62, l, h, attenteMonde(380), (g, p) => { const o = l/2, y = h*.58, e = 1 - Math.pow(1 - p, 2); g.globalCompositeOperation = "lighter"; for(const q of [0, .28]){ const t = e - q*(1 - p*.3); if(t<=0) continue; g.strokeStyle = "#a8ec9c"; g.globalAlpha = (1 - p)*(.9 - q); g.lineWidth = 3*(1 - p) + .6; g.beginPath(); g.ellipse(o, y, r.width*(.3 + t*.85), r.width*(.07 + t*.17), 0, 0, 6.284); g.stroke(); } g.fillStyle = "#dffbd6"; for(const q of G){ g.globalAlpha = (1 - p)*.9; g.beginPath(); g.arc(o + q.s*r.width*(.5 + p*1.1), y - (q.v*p*1.7 - 2*p*p)*r.height*.5, q.r, 0, 6.284); g.fill(); } });
+  }, attenteMonde(D*i/3)));
+}
+/* Moustiques : un nuage de poussière vivante passe sur les créatures */
+function nuageMoustiques(ev, entier, rune){
+  const Q = (ev.uids || []).map(rectCrea).filter(Boolean); if(!Q.length) return;
+  const x0 = Math.min(...Q.map(r => r.left)), x1 = Math.max(...Q.map(r => r.right)), y0 = Math.min(...Q.map(r => r.top)), y1 = Math.max(...Q.map(r => r.bottom)), w = Q[0].width, m = w*1.5, l = x1 - x0 + 2*m, h = y1 - y0 + w, D = 860, pic = T_PLAIE.moustiques/D, id = S.idPartie;
+  if(entier && rune) filetMonde(rune, {x:x0, y:(y0 + y1)/2}, attenteMonde(240), "#c9a468", "#fff2d2");
+  const N = Array.from({length:18}, (_, i) => ({x:bruitM(i + 1), y:bruitM(i + 31), r:.35 + bruitM(i + 61)*.45, v:bruitM(i + 91)})), M = Array.from({length:Math.min(260, 90 + Q.length*34)}, () => ({x:Math.random(), y:Math.random(), f:8 + Math.random()*16, w:Math.random()*6.3, a:.1 + Math.random()*.28, r:.8 + Math.random()*1.5}));
+  toileMonde(x0 - m, y0 - w/2, l, h, attenteMonde(D), (g, p) => {
+    const f = nappeFondu(p, .22, .62), dx = (p - pic)*l*.5;
+    for(const q of N) lueurM(g, l*(.08 + q.x*.84) + dx*(.4 + q.v*.6), h*(.22 + q.y*.56) + Math.sin(p*5 + q.v*6)*w*.08, w*q.r*(1 + p*.35), "rgba(222,190,138,.62)", "rgba(150,112,62,.36)", f*.85);
+    for(const q of M){ const X = l*q.x + dx + Math.sin(p*q.f + q.w)*w*q.a, Y = h*q.y + Math.cos(p*q.f*1.3 + q.w*2)*w*q.a; g.globalAlpha = f; g.fillStyle = q.w>4.6 ? "#f4dcae" : "#2a1b0c"; g.beginPath(); g.arc(X, Y, q.r, 0, 6.284); g.fill(); }
+    const t = (p - pic)/.16; if(t>=0 && t<1){ g.globalCompositeOperation = "lighter"; for(const r of Q) lueurM(g, r.left + r.width/2 - x0 + m, r.top + r.height/2 - y0 + w/2, w*(.45 + t*.35), "#ffe0a0", "#c2772a", (1 - t)*.6); }
+  });
+  minuteur(() => { if(!estIci(id)) return; (ev.uids || []).forEach((u, i) => { const e = document.querySelector(`#app .crea[data-id="${u}"]`); if(e) e.animate([{translate:"0 0"}, {translate:"-4px 1px"}, {translate:"4px -1px"}, {translate:"-2px 0"}, {translate:"0 0"}], {duration:260, delay:i*25}); }); }, attenteMonde(D*pic));
+}
+/* Mouches : l’essaim tourne autour de la créature qui arrive */
+function essaimMouches(uid){
+  if(!S || S.monde!=="mouches" || !niveauAnim()) return;
+  const el = document.querySelector(`#app .crea[data-id="${uid}"]`); if(!el) return; const j = S.joueurs.findIndex(x => x.plateau.some(c => c.uid===uid)); if(j<0) return;
+  const id = S.idPartie, entier = premiereFoisMonde(j), r = el.getBoundingClientRect(), c = centre(r), atk = () => { const a = rectDe(`#app .crea[data-id="${uid}"] .atk`); return a && a.width ? centre(a) : {x:r.left, y:r.bottom}; }; if(entier) eveilRune();
+  if(mondeSobre()){ const a = atk(); return chiffreMonde(a.x, a.y - r.height*.2, "−1"); }
+  const w = r.width, L = w*3, D = entier ? 980 : 760, M = Array.from({length:entier ? 34 : 22}, (_, i) => ({a:Math.random()*6.3, v:(5 + Math.random()*5)*(i%2 ? 1 : -1), rx:.42 + Math.random()*.4, ry:.42 + Math.random()*.34, z:.8 + Math.random()*.7, w:Math.random()*6}));
+  SCENE.fin = Math.max(SCENE.fin, performance.now() + attenteMonde(D*.7));
+  toileMonde(c.x - L/2, c.y - L/2, L, L, attenteMonde(D), (g, p) => {
+    const o = L/2, e = lissM(p/.3), s = lissM((p - .68)/.32), f = nappeFondu(p, .15, .74); lueurM(g, o, o, w*.95, "rgba(10,16,16,.55)", "rgba(20,30,30,.3)", f*.8);
+    for(const q of M){ const t = q.a + p*q.v, k = 1.9 - e*.9 + s*1.3, X = o + Math.cos(t)*w*q.rx*k + Math.sin(p*30 + q.w)*w*.03, Y = o + Math.sin(t)*w*q.ry*1.25*k + Math.cos(p*26 + q.w)*w*.03, z = w*.034*q.z;
+      g.save(); g.translate(X, Y); g.rotate(t + (q.v>0 ? 1.57 : -1.57)); g.globalAlpha = f*.55; g.fillStyle = "#c6dcd8"; const b = .6 + Math.abs(Math.sin(p*90 + q.w))*.7; g.beginPath(); g.ellipse(-z*.3, -z*b, z*1.15, z*.5, -.5, 0, 6.284); g.ellipse(-z*.3, z*b, z*1.15, z*.5, .5, 0, 6.284); g.fill(); g.globalAlpha = f; g.fillStyle = "#0e1413"; g.beginPath(); g.ellipse(0, 0, z*1.25, z*.62, 0, 0, 6.284); g.fill(); g.fillStyle = "#b8321e"; g.beginPath(); g.arc(z*1.05, 0, z*.36, 0, 6.284); g.fill(); g.restore(); }
+  });
+  minuteur(() => { if(!estIci(id)) return; const a = atk(); chiffreMonde(a.x, a.y - r.height*.22, "−1"); pulser(document.querySelector(`#app .crea[data-id="${uid}"] .atk`)); }, attenteMonde(D*.4));
+}
+/* Mort du bétail : au début de la partie, les prix des créatures se ternissent et montent */
+const prixMarche = uid => document.querySelector(`.marche-cartes .carte[data-uid="${uid}"] .prix`);
+function ternirPrix(){
+  const id = S.idPartie, L = S.marche.filter(c => def(c).type==="creature"), rune = eveilRune();
+  if(mondeSobre()) return relacherMondeTour();
+  L.forEach((c, k) => {
+    const d = attenteMonde(160 + k*110), e0 = prixMarche(c.uid), q0 = e0 && e0.getBoundingClientRect(); if(k===0 && rune && q0 && q0.width) filetMonde(rune, centre(q0), d, "#a8845c", "#f3dcb4");
+    minuteur(() => {
+      const e = estIci(id) && prixMarche(c.uid), q = e && e.getBoundingClientRect(); if(!e || !q.width) return; const p0 = centre(q), w = q.width, l = w*5, G = Array.from({length:16}, (_, i) => ({a:bruitM(i + k*7)*6.28, v:.4 + bruitM(i + 20)*.9, r:.05 + bruitM(i + 40)*.09}));
+      e.textContent = prixAchatFleau(c); e.animate([{scale:"1", filter:"brightness(1.5)"}, {scale:"1.75", filter:"brightness(.45) saturate(.3)", offset:.4}, {scale:"1", filter:"none"}], {duration:460, easing:"ease-out"});
+      toileMonde(p0.x - l/2, p0.y - l/2, l, l, attenteMonde(420), (g, p) => { const o = l/2, s = 1 - Math.pow(1 - p, 2); lueurM(g, o, o, w*(.8 + s*.6), "rgba(66,42,26,.7)", "rgba(120,84,54,.4)", (1 - p)*.9); g.fillStyle = "#c9ad86"; for(const z of G){ g.globalAlpha = (1 - p)*.9; g.beginPath(); g.arc(o + Math.cos(z.a)*w*s*z.v*1.5, o + Math.sin(z.a)*w*s*z.v*1.2 + p*p*w*.8, w*z.r, 0, 6.284); g.fill(); } });
+    }, d);
+  });
+  minuteur(relacherMondeTour, attenteMonde(200 + L.length*110));
+}
+/* Ulcères : le portrait se couvre de braises, la puissance tombe de 2 */
+const selPuissanceMonde = j => j===vue() ? ".ressource.puissance .jeton" : ".ressources-autre .mini-jeton.puissance";
+function animerUlceres(j){
+  const m = rectDe(`.medaillon[data-joueur="${j}"]`), s = document.querySelector(selPuissanceMonde(j)), rs = s && s.offsetWidth ? s.getBoundingClientRect() : m; if(!m) return relacherMondeTour();
+  const entier = premiereFoisMonde(j), c = centre(m), v = centre(rs), R = m.width/2, id = S.idPartie, D = entier ? 860 : 620, tir = D*.42, vol = 230, haut = v.y<innerHeight/2 ? 1 : -1; eveilRune();
+  SCENE.fin = Math.max(SCENE.fin, performance.now() + (mondeSobre() ? 0 : attenteMonde(tir + vol)));
+  const poser = () => { relacherMondeTour(); if(!estIci(id)) return; pulser(document.querySelector(selPuissanceMonde(j))); chiffreMonde(v.x, v.y + haut*Math.max(rs.height, innerHeight*.05)*1.1, "−2"); }; if(mondeSobre()) return minuteur(poser, attenteMonde(120));
+  const U = Array.from({length:entier ? 15 : 10}, (_, i) => { const a = i*2.4 + bruitM(i)*.6, d = Math.sqrt((i + .5)/15)*.86; return {x:Math.cos(a)*d, y:Math.sin(a)*d, r:.09 + bruitM(i + 20)*.13, t:bruitM(i + 50)*.42}; }), F = Array.from({length:34}, () => ({a:Math.random()*6.28, t:Math.random()*.7, v:.4 + Math.random()*.8, r:.05 + Math.random()*.1})), l = R*5;
+  toileMonde(c.x - l/2, c.y - l/2, l, l, attenteMonde(D), (g, p) => {
+    const o = l/2, f = nappeFondu(p, .18, .66); g.save(); g.beginPath(); g.arc(o, o, R, 0, 6.284); g.clip(); g.globalAlpha = f*.38; g.fillStyle = "#5c1208"; g.fillRect(0, 0, l, l);
+    for(const q of U){ const t = (p - q.t)/.34; if(t<=0) continue; const k = lissM(t), z = R*q.r*(.3 + k*.55), X = o + q.x*R, Y = o + q.y*R, v = .75 + Math.sin(p*26 + q.t*40)*.25; g.globalCompositeOperation = "source-over"; lueurM(g, X, Y, z*1.9, "rgba(40,6,2,.85)", "rgba(70,12,4,.5)", f); g.globalCompositeOperation = "lighter"; lueurM(g, X, Y, z*1.25, "#ffb65a", "#d83a10", f*v); }
+    g.restore(); g.globalCompositeOperation = "lighter"; g.strokeStyle = "#ff7a4a"; g.lineWidth = R*.07; g.globalAlpha = f*.75; g.beginPath(); g.arc(o, o, R*1.02, 0, 6.284); g.stroke();
+    for(const q of F){ const t = (p - q.t)/.3; if(t<=0 || t>=1) continue; lueurM(g, o + Math.cos(q.a)*R*(1 + t*.2), o + Math.sin(q.a)*R - t*R*q.v*1.2, R*q.r*(1 - t*.5)*2, "#ffdf9a", "#e0501e", (1 - t)*.85); }
+  });
+  minuteur(() => { if(estIci(id)) filetMonde(c, v, attenteMonde(vol), "#e0562e", "#ffe2b8"); }, attenteMonde(tir)); minuteur(poser, attenteMonde(tir + vol*.95));
+}
+/* Grêle de feu : un grêlon enflammé tombe du ciel sur la créature */
+function grelonPlaie(ev, entier, rune){
+  const r = rectCrea(ev.uid); if(!r) return; const c = centre(r), w = r.width, id = S.idPartie, D = 900, pic = T_PLAIE.grele/D, de = {x:c.x + (c.x<innerWidth/2 ? 1 : -1)*innerHeight*.34, y:-w}, graine = Math.random()*50;
+  const T = Array.from({length:60}, () => ({d:Math.random()*.16, n:(Math.random() - .5), r:.16 + Math.random()*.24})), E = Array.from({length:46}, (_, i) => ({a:-Math.PI*Math.random(), v:.5 + Math.random()*1.7, r:.03 + Math.random()*.06, glace:i%2, w:Math.random()*6})), P = entier ? Array.from({length:12}, (_, i) => ({x:(bruitM(i + 3) - .5)*innerWidth*.6, t:bruitM(i + 33)*.5, r:.05 + bruitM(i + 66)*.08})) : [];
+  toileMonde(0, 0, innerWidth, innerHeight, attenteMonde(D), (g, p) => {
+    const q = Math.min(1, p/pic), e = q*q*(.35 + .65*q), pt = t => ({x:de.x + (c.x - de.x)*t, y:de.y + (c.y - de.y)*t});
+    for(const z of P){ const t = (p - z.t)/.35; if(t<=0 || t>=1) continue; const X = c.x + z.x - (c.x - de.x)*(1 - t)*.5, Y = t*t*innerHeight*.9; g.globalCompositeOperation = "lighter"; lueurM(g, X, Y, w*z.r*3, "#fff0c8", "#e8702a", (1 - t)*.6); g.globalCompositeOperation = "source-over"; g.globalAlpha = 1 - t; g.fillStyle = "#e6f6ff"; g.beginPath(); g.arc(X, Y, w*z.r*.7, 0, 6.284); g.fill(); }
+    if(q<1){
+      g.globalCompositeOperation = "lighter"; for(const z of T){ const s = e - z.d; if(s<0) continue; const A = pt(s), k = z.d/.16; lueurM(g, A.x + z.n*w*.34*(1 - k*.3), A.y + z.n*w*.2, w*z.r*(1.3 - k), k<.35 ? "#fff0b8" : "#ff9a35", k<.6 ? "#ff6a1a" : "#a82408", (1 - k)*.5); }
+      const A = pt(e); lueurM(g, A.x, A.y, w*.62, "#ffe3a0", "#ff7a22", .8); g.globalCompositeOperation = "source-over"; g.save(); g.translate(A.x, A.y); g.rotate(p*9 + graine); g.globalAlpha = 1;
+      const d = g.createRadialGradient(-w*.08, -w*.1, w*.02, 0, 0, w*.27); d.addColorStop(0, "#ffffff"); d.addColorStop(.5, "#bfe4f6"); d.addColorStop(1, "#5d98bb"); g.fillStyle = d; g.beginPath(); for(let i = 0; i<9; i++){ const a = i*.698, z = w*.25*(.82 + bruitM(graine + i)*.34); g[i ? "lineTo" : "moveTo"](Math.cos(a)*z, Math.sin(a)*z); } g.closePath(); g.fill(); g.strokeStyle = "rgba(255,255,255,.8)"; g.lineWidth = 1.5; g.stroke(); g.beginPath(); g.moveTo(-w*.16, -w*.04); g.lineTo(0, w*.03); g.lineTo(w*.05, -w*.17); g.moveTo(0, w*.03); g.lineTo(w*.1, w*.15); g.stroke(); g.restore(); return;
+    }
+    const t = (p - pic)/(1 - pic), s = 1 - Math.pow(1 - t, 2.4); g.globalCompositeOperation = "lighter"; if(t<.5) lueurM(g, c.x, c.y, w*(.7 + s*1.1), "#fff6dc", "#ff7a22", (1 - t*2)*.95); g.strokeStyle = "#ffc27a"; g.lineWidth = 6*(1 - t) + .5; g.globalAlpha = (1 - t)*.8; g.beginPath(); g.arc(c.x, c.y, w*(.35 + s*1.15), 0, 6.284); g.stroke();
+    for(const z of E){ const X = c.x + Math.cos(z.a)*z.v*w*s*1.1, Y = c.y + Math.sin(z.a)*z.v*w*s*.9 + t*t*w*1.1; if(!z.glace){ g.globalCompositeOperation = "lighter"; lueurM(g, X, Y, w*z.r*2.2*(1 - t*.5), "#ffe9a8", "#ff5f18", 1 - t); continue; } g.globalCompositeOperation = "source-over"; g.save(); g.translate(X, Y); g.rotate(z.w + t*8); g.globalAlpha = 1 - t*t; g.fillStyle = "#e9f8ff"; g.strokeStyle = "#6fa9c9"; g.lineWidth = .8; const u = w*z.r; g.beginPath(); g.moveTo(0, -u*1.6); g.lineTo(u*.8, 0); g.lineTo(0, u*1.2); g.lineTo(-u*.7, .1*u); g.closePath(); g.fill(); g.stroke(); g.restore(); }
+  });
+  minuteur(() => { if(estIci(id)) secouerPlateau(entier ? 9 : 6, 280); }, attenteMonde(D*pic));
+}
+/* Sauterelles : la nuée se pose sur une carte du marché et la ronge ; la nouvelle carte apparaît dessous */
+const DEVOREES = new Map();
+function garderDevoree(ev){
+  if(niveauAnim()<2 || mondeSobre() || DEVOREES.has(ev.uid)) return; const cl = cloneCarte(ev.uid); if(!cl || !document.querySelector(`.marche-cartes .carte[data-uid="${ev.neuf}"]`)) return;
+  const v = getComputedStyle(document.querySelector(`.marche-cartes .carte[data-uid="${ev.neuf}"]`)); cl.el.style.opacity = v.opacity; cl.el.style.filter = v.filter;   // même éclat que ses voisines
+  cl.el.style.transform = `translate(${cl.c.x}px,${cl.c.y}px)`; calqueFx().appendChild(cl.el); DEVOREES.set(ev.uid, cl); setTimeout(() => { if(DEVOREES.get(ev.uid)===cl){ DEVOREES.delete(ev.uid); cl.el.remove(); } }, 15000);
+}
+function devorerCarte(uid, neuf){
+  const cl = uid && DEVOREES.get(uid), r = cl ? cl.r : rectDe(`.marche-cartes .carte[data-uid="${neuf}"]`); if(!r || !r.width) return; if(cl) DEVOREES.delete(uid);
+  const w = r.width, h = r.height, D = 980, m = w*1.1, l = w + 2*m, H = h + 2*m, t0 = performance.now(), duree = attenteMonde(D), cote = r.left>innerWidth/2 ? -1 : 1, id = S.idPartie;
+  const B = Array.from({length:17}, (_, i) => { const a = i*2.39996, q = 1 - i/17, d = .25 + q*.6; return {x:.5 + Math.cos(a)*d*.62, y:.5 + Math.sin(a)*d*.62, t:.2 + i/17*.44, r:.2 + bruitM(i + 7)*.12}; });
+  if(cl){ const face = cl.el.firstElementChild || cl.el, ronger = () => {
+    const p = (performance.now() - t0)/duree; if(p>=.78 || !cl.el.isConnected || !estIci(id)) return cl.el.remove();
+    const M = B.filter(b => p>b.t).map(b => `radial-gradient(circle ${(w*b.r*lissM((p - b.t)/.1)*(1 + Math.max(0, p - b.t)*1.9)).toFixed(1)}px at ${(b.x*100).toFixed(1)}% ${(b.y*100).toFixed(1)}%, transparent 96%, #000)`);
+    if(M.length){ face.style.webkitMaskImage = face.style.maskImage = M.join(","); face.style.webkitMaskComposite = "source-in"; face.style.maskComposite = "intersect"; } requestAnimationFrame(ronger); }; ronger(); }
+  const N = Array.from({length:46}, (_, i) => ({b:B[i%B.length], x:cote*(.9 + bruitM(i)*1.1), y:(bruitM(i + 50) - .5)*1.6, w:bruitM(i + 90)*6.28, z:.055 + bruitM(i + 130)*.035, s:bruitM(i + 170) - .5, d:bruitM(i + 210)*.12}));
+  toileMonde(r.left - m, r.top - m, l, H, duree, (g, p) => {
+    const f = nappeFondu(p, .1, .84); lueurM(g, l/2, H/2, w*1.05, "rgba(40,48,10,.5)", "rgba(70,80,20,.26)", f*.7);
+    for(const q of N){ const a = lissM((p - q.d)/.2), s = lissM((p - .68 - q.d*.6)/.28), vol = 1 - a + s, X0 = m + q.b.x*w + q.s*w*.3, Y0 = m + q.b.y*h + q.s*h*.12, X = X0 + q.x*w*(1 - a) - q.x*w*1.3*s + Math.sin(p*34 + q.w)*w*.025*(1 + vol*3), Y = Y0 + q.y*h*(1 - a) - h*.7*s*(1 + q.s) + Math.cos(p*29 + q.w)*w*.02, z = w*q.z, dir = vol>.15 ? (s>0 ? Math.atan2(-h*.7, -q.x*w) : Math.atan2(-q.y, -q.x)) : q.w;
+      g.save(); g.translate(X, Y); g.rotate(dir); g.globalAlpha = f; if(vol>.15){ const b = Math.abs(Math.sin(p*70 + q.w)); g.fillStyle = "rgba(232,240,186,.6)"; g.beginPath(); g.ellipse(-z*.4, -z*(.5 + b*.7), z*1.3, z*.42, -.4, 0, 6.284); g.ellipse(-z*.4, z*(.5 + b*.7), z*1.3, z*.42, .4, 0, 6.284); g.fill(); }
+      g.strokeStyle = "#3c4410"; g.lineWidth = z*.2; g.beginPath(); g.moveTo(-z*.2, 0); g.lineTo(-z*.9, -z*.95); g.lineTo(-z*1.5, -z*.2); g.moveTo(-z*.2, 0); g.lineTo(-z*.9, z*.95); g.lineTo(-z*1.5, z*.2); g.stroke();
+      g.fillStyle = "#93a433"; g.strokeStyle = "#2c330a"; g.lineWidth = z*.12; g.beginPath(); g.ellipse(-z*.15, 0, z*1.35, z*.4, 0, 0, 6.284); g.fill(); g.stroke(); g.fillStyle = "#c2d052"; g.beginPath(); g.arc(z*1.15, 0, z*.38, 0, 6.284); g.fill(); g.stroke(); g.restore(); }
+    for(const b of B){ const t = (p - b.t)/.26; if(t<=0 || t>=1 || !cl) continue; g.fillStyle = "#d8c49a"; for(let i = 0; i<5; i++){ const k = bruitM(i + b.x*99); g.globalAlpha = (1 - t)*.95; g.fillRect(m + b.x*w + (k - .5)*w*.5*t, m + b.y*h + (t*t*1.1 - t*.35*k)*h*.35, w*.022, w*.022); } }
+  });
+}
+const FILTRE_JOUR = "brightness(3.2) saturate(.5) sepia(.5)";
+/* Ténèbres : au début de la partie, le marché s’éteint carte par carte */
+function eteindreMarche(){
+  const E = [...document.querySelectorAll(".marche-cartes .plaie-cachee")], id = S.idPartie, rune = eveilRune(); relacherMondeTour(); if(mondeSobre()) return;
+  SCENE.fin = Math.max(SCENE.fin, performance.now() + attenteMonde(300));
+  E.forEach((e0, k) => {
+    const u = e0.dataset.uid, sel = () => document.querySelector(`.marche-cartes .carte[data-uid="${u}"]`), d = 90 + k*130; e0.animate([{filter:FILTRE_JOUR}, {filter:FILTRE_JOUR, offset:d/(d + 420)}, {filter:"none"}], {duration:d + 420, easing:"ease-in", fill:"backwards"});
+    minuteur(() => {
+      const e = estIci(id) && sel(), r = e && e.getBoundingClientRect(); if(!e || !r.width) return; const w = r.width, h = r.height, m = w*.5, N = Array.from({length:16}, (_, i) => ({x:bruitM(i + k*9), y:bruitM(i + 40), r:.22 + bruitM(i + 70)*.26, v:bruitM(i + 100) - .5}));
+      if(!k && rune) filetMonde(rune, centre(r), attenteMonde(220), "#5b4a8a", "#cfc2ff");
+      toileMonde(r.left - m, r.top - m, w + 2*m, h + 2*m, attenteMonde(560), (g, p) => { const f = Math.sin(Math.min(1, p*1.08)*Math.PI); for(const q of N) lueurM(g, m + q.x*w + q.v*w*p*.5, m + h*(1 - p*1.1) + (q.y - .3)*h*.75, w*q.r*(1 + p*.4), "rgba(8,5,20,.92)", "rgba(34,24,70,.6)", f*.9); });
+    }, attenteMonde(d));
+  });
+}
+// La carte achetée se retourne en volant vers la défausse
+function retournerAchetee(clone, uid){
+  const face = clone.firstElementChild; if(!face || !face.classList.contains("plaie-cachee")) return; const idc = idDeUid(uid); if(!idc) return;
+  face.animate([{transform:"perspective(700px) rotateY(0)"}, {transform:"perspective(700px) rotateY(90deg)"}], {duration:150, delay:200, easing:"ease-in", fill:"both"}).finished.then(() => {
+    clone.innerHTML = htmlCarte({id:idc, uid:"vol"}); const f2 = clone.firstElementChild; f2.style.cssText += "width:100%"; f2.animate([{transform:"perspective(700px) rotateY(-90deg)"}, {transform:"perspective(700px) rotateY(0)"}], {duration:170, easing:"ease-out"});
+  }, () => {});
+}
+/* Premiers-nés : un souffle froid descend de la nuit et éteint la plus ancienne créature */
+function souffleNuit(ev, entier, rune){
+  const r = rectCrea(ev.uid); if(!r) return; const c = centre(r), w = r.width, h = r.height, id = S.idPartie, D = 940, pic = T_PLAIE.premiers/D, haut = c.y + h, L = w*4.4, F = FANTOMES.get(ev.uid);
+  const N = Array.from({length:26}, (_, i) => ({x:bruitM(i + 1) - .5, d:bruitM(i + 30)*.3, r:.16 + bruitM(i + 60)*.26, w:bruitM(i + 90)*6.28})), V = Array.from({length:22}, (_, i) => ({x:(bruitM(i + 200) - .5), d:bruitM(i + 230)*.36, l:.16 + bruitM(i + 260)*.22, w:bruitM(i + 290)*6.28})), G = Array.from({length:26}, () => ({x:Math.random() - .5, y:Math.random() - .5, v:.3 + Math.random()*.7, r:1 + Math.random()*1.8}));
+  if(F) (F.el.firstElementChild || F.el).animate([{filter:"none"}, {filter:"brightness(.85) saturate(.6)", offset:pic*.7}, {filter:"grayscale(1) brightness(.42)", offset:Math.min(.95, pic*1.15)}, {filter:"grayscale(1) brightness(.42)"}], {duration:D, fill:"forwards"});
+  toileMonde(c.x - L/2, 0, L, haut + h*.5, attenteMonde(D), (g, p) => {
+    const o = L/2, f = nappeFondu(p, .16, .66), d = g.createLinearGradient(0, 0, 0, c.y + h*.5); d.addColorStop(0, "rgba(122,160,220,.34)"); d.addColorStop(.8, "rgba(150,188,240,.2)"); d.addColorStop(1, "rgba(150,188,240,0)");
+    g.globalCompositeOperation = "lighter"; g.globalAlpha = f; g.fillStyle = d; g.beginPath(); g.moveTo(o - w*.22, 0); g.lineTo(o + w*.22, 0); g.lineTo(o + w*.72, c.y + h*.55); g.lineTo(o - w*.72, c.y + h*.55); g.closePath(); g.fill();
+    const y = t => -w*.3 + (c.y + h*.25 + w*.3)*t; g.lineCap = "round";
+    for(const q of N){ const t = (p - q.d)/(pic*1.02); if(t<=0) continue; const e = Math.min(1, lissM(t)), s = Math.max(0, t - 1); lueurM(g, o + (q.x*(.7 + s*1.6) + Math.sin(t*5 + q.w)*.12)*w*1.3, y(e) + s*h*.12, w*q.r*(1 + s*.8), "rgba(206,226,255,.6)", "rgba(96,132,200,.3)", f*.6); }
+    g.strokeStyle = "#dcebff"; for(const q of V){ const t = (p - q.d)/pic; if(t<=0 || t>=1.15) continue; g.globalAlpha = f*.55; g.lineWidth = 1.6; g.beginPath(); for(let i = 0; i<9; i++){ const k = Math.max(0, t - q.l*(1 - i/8)); g[i ? "lineTo" : "moveTo"](o + (q.x + Math.sin(k*6 + q.w)*.1)*w*1.25, y(Math.min(1.05, k*k*(3 - 2*Math.min(1, k))))); } g.stroke(); }
+    const t = (p - pic)/(1 - pic); if(t>0){ g.strokeStyle = "#cfe3ff"; g.globalAlpha = (1 - t)*.8; g.lineWidth = 3*(1 - t) + .5; rectRondM(g, o - w/2 - t*w*.25, c.y - h/2 - t*w*.25, w*(1 + t*.5), h + t*w*.5, 10); g.stroke(); g.fillStyle = "#f1f7ff"; for(const q of G){ g.globalAlpha = (1 - t); g.beginPath(); g.arc(o + q.x*w*(1 + t*q.v), c.y + q.y*h - t*h*.5*q.v, q.r*(1 - t*.5), 0, 6.284); g.fill(); } }
+  });
+}
+// Début de partie : effets installés dès le premier tour
+function retenirPlaieTour(m){
+  const V = suiviMonde(), j = S.joueurs[m.j];
+  if(S.monde==="ulceres"){ V.retenu = {sel:selPuissanceMonde(m.j), v:() => j.combat}; afficherValeur(V.retenu.sel, j.combat + 2); return true; }
+  if(mondeSobre()) return false;
+  if(S.monde==="grenouilles" && m.uid){ V.retenu = {crea:m.uid}; ATTERRIT.add(m.uid); REVELE.cachees.add(m.uid); const e = document.querySelector(`#app .crea[data-id="${m.uid}"]`); if(e) e.style.visibility = "hidden"; return true; }
+  if(S.monde==="betail"){ V.retenu = {prix:1}; S.marche.forEach(c => { const e = def(c).type==="creature" && prixMarche(c.uid); if(e) e.textContent = def(c).prix || 0; }); return true; }
+  if(S.monde==="tenebres"){ V.retenu = {nuit:1}; document.querySelectorAll(".marche-cartes .plaie-cachee").forEach(e => { e.style.filter = FILTRE_JOUR; }); return true; }
+  return false;
+}
+function animerPlaieTour(m){
+  const k = S.monde; if(k==="ulceres") return animerUlceres(m.j);
+  if(k==="betail") return ternirPrix(); if(k==="tenebres") return eteindreMarche();
+  if(k==="grenouilles" && m.uid){ MONDE_VU.retenu = null; premiereFoisMonde(m.j); eveilRune(); if(mondeSobre()) return atterrir(m.uid); SCENE.fin = Math.max(SCENE.fin, performance.now() + attenteMonde(T_PLAIE.grenouilles)); return bondGrenouille(m.uid); }
+  if(k==="sauterelles" && m.uid){ premiereFoisMonde(m.j); eveilRune(); if(!mondeSobre()) devorerCarte(null, m.uid); return; }
+  eveilRune();
+}
 function animerEvenement2(ev, niveau){
+  if(ev.t==="plaie"){ animerPlaie(ev, niveau); return true; }
+  if(ev.t==="sang"){ animerSang(ev); return true; }
   if(ev.t==="forge"){ animerForge(ev); return true; }
   if(ev.t==="gel"){ animerGel(ev); return true; }
   if(ev.t==="ame"){ animerAme(ev); return true; }
@@ -15408,6 +15745,7 @@ function animerEvenement2(ev, niveau){
 
 /* ===== Mobile : appui long pour voir une carte en grand ===== */
 function idCarteDe(el){
+  if(el.classList.contains("plaie-cachee")) return null;
   const uid = el.dataset.uid || (el.classList.contains("crea") ? el.dataset.id : null);
   if(uid==="base") return REGLES.carteBase;
   if(uid && S){
@@ -15795,7 +16133,7 @@ function htmlHall(){
       <div class="hall-logo"><div class="bloc-logo"><h1 class="logo">${NOM_JEU}${betaActive() ? `<span class="tampon-beta" aria-hidden="true">Bêta</span>` : ""}</h1><span class="sous-logo">Le choc des panthéons</span></div>${htmlPastilleRecherche()}</div>
       <div class="hall-droite">
         <div class="hall-compte">${bourse()}
-        <button type="button" class="hall-profil" data-act="prog-profil" title="Mon profil"><span class="avatar" aria-hidden="true">${esc((pseudo || "?").charAt(0).toUpperCase())}</span><span class="nom-profil">${pseudo ? esc(pseudo) : "Choisir un pseudo"}${p.titre ? `<small class="titre-joueur">${esc(p.titre)}</small>` : ""}</span></button></div>
+        <button type="button" class="hall-profil" data-act="prog-profil" title="Mon profil"><span class="avatar" aria-hidden="true">${esc((pseudo || "?").charAt(0).toUpperCase())}</span><span class="nom-profil">${pseudo ? esc(pseudo) : "Choisir un pseudo"}</span></button></div>
         <div class="hall-icones">${PROG.actif && PROG.pret ? `<button type="button" class="hall-icone avec-pastille" data-act="prog-nouveautes" aria-label="Nouveautés${notesNonLues() ? ` (${notesNonLues()} non lue${notesNonLues()>1 ? "s" : ""})` : ""}" title="Nouveautés">${ico("nouveautes")}${notesNonLues() ? `<span class="pastille-compte">${notesNonLues()}</span>` : ""}</button>
         <button type="button" class="hall-icone avec-pastille" data-act="prog-boite" aria-label="Boîte aux lettres${SOC.boite && SOC.boite.non_lus ? ` (${SOC.boite.non_lus} message${SOC.boite.non_lus>1 ? "s" : ""} non lu${SOC.boite.non_lus>1 ? "s" : ""})` : ""}" title="Boîte aux lettres">${ico("lettre")}${SOC.boite && SOC.boite.non_lus ? `<span class="pastille-compte">${SOC.boite.non_lus}</span>` : ""}</button>` : ""}
         ${aDesMusiques() ? `<button type="button" class="hall-icone" data-act="son" aria-pressed="${prefsMusique().actif}" aria-label="${prefsMusique().actif ? "Couper la musique" : "Activer la musique"}" title="${prefsMusique().actif ? "Couper la musique" : "Activer la musique"}">${SVG_SON(prefsMusique().actif)}</button>` : ""}
@@ -16995,7 +17333,7 @@ const TYPES_QUETES_SAISON = {
   combos:["Déclencher des combos", n => `Déclencher ${n} combos`],
   equipements:["Jouer des équipements", n => `Jouer ${n} équipement${n>1 ? "s" : ""}`],
   bannis:["Bannir des cartes", n => `Bannir ${n} cartes`],
-  vic_monde:["Gagner dans un monde (contre l’ordinateur)", (n, p) => `Gagner ${n} combat${n>1 ? "s" : ""} dans le monde ${(MONDES[p] || {}).de || "?"}`, "monde"]
+  vic_monde:["Gagner dans un monde ou une plaie (contre l’ordinateur)", (n, p) => estPlaie(p) ? `Gagner ${n} combat${n>1 ? "s" : ""} de la plaie ${MONDES[p].de}` : `Gagner ${n} combat${n>1 ? "s" : ""} dans le monde ${(MONDES[p] || {}).de || "?"}`, "monde"]
 };
 const texteQueteSaison = q => (TYPES_QUETES_SAISON[q.type] || ["", () => ""])[1](q.but, q.param);
 const ouvertureTravail = k => Math.floor(k/2)*7 + (k%2)*3;   // lundi et jeudi si la saison commence un lundi
@@ -17020,6 +17358,38 @@ function saisonNeufMondes(){
       quetes:qs.map(([type, but, param], m) => { const q = {id:`m${k+1}q${m+1}`, type, but, recompense:m===1 ? {encre:10} : {or:20}}; if(param!==undefined) q.param = String(param); q.texte = texteQueteSaison(q); return q; })})),
     paliers:[{travaux:3, recompense:{paquets:["nor"]}}, {travaux:6, recompense:{paquets:["classique"], or:50}},
              {travaux:8, recompense:{paquets:["classique"]}}]};
+}
+// Saison 3 : Les Dix Plaies d’Égypte (panthéon égyptien), 10 étapes
+function cartesDixPlaies(){
+  const s = {faction:"egy", saisonFin:"2027-03-22", sortie:"2027-02-08"}, C = {
+    [GRENOUILLE]:{nom:"Grenouille", type:"creature", faction:"egy", jeton:true, attaque:1, vie:1},
+    grenouille_heqet:{nom:"Grenouille de Héqet", type:"creature", prix:2, rarete:"commune", attaque:1, vie:3, mots:["provocation"], conjuration:{soin:2}, echo:{invoque:{id:GRENOUILLE, n:1}}, ...s},
+    nuee_sauterelles:{nom:"Nuée de sauterelles", type:"sort", prix:5, rarete:"epique", effet:{or:1, defausse:2, degatsHasard:3}, allie:{soin:3}, ...s},
+    sekhmet_plaies:{nom:"Sekhmet, Maîtresse des plaies", type:"creature", prix:8, rarete:"legendaire", attaque:6, vie:6, mots:["resistance"], conjuration:{degatsTous:1, soin:3}, ...s}
+  };
+  // Une carte déjà créée garde ses réglages et ses illustrations
+  for(const [k, d] of Object.entries(C)) if(!CONFIG.cartes[k]){ delete CARTES[k]; CONFIG.cartes[k] = CARTES[k] = d; }
+}
+function saisonDixPlaies(){
+  const T = [
+    ["eaux", 0, "Le Nil a rougi, et plus rien n’y vit.", [["parties", 3], ["soins", 20], ["victoires", 1]]],
+    ["grenouilles", 4, "Elles sont dans les maisons, les fours et les lits.", [["creatures", 10], ["sorts", 8], ["victoires", 2]]],
+    ["moustiques", 8, "La poussière elle-même s’est mise à piquer.", [["degats", 80], ["achats", 12], ["vic_pantheon", 1, "egy"]]],
+    ["mouches", 12, "Un essaim si dense qu’on ne s’entend plus.", [["combos", 5], ["creatures", 8], ["victoires", 2]]],
+    ["betail", 15, "Les étables sont muettes.", [["achats", 15], ["equipements", 3], ["vic_pv", 1, 20]]],
+    ["ulceres", 19, "Même les magiciens ne tiennent plus debout.", [["soins", 40], ["bannis", 5], ["vic_pantheon", 1, "egy"]]],
+    ["grele", 23, "Le ciel tombe, glace et flammes mêlées.", [["degats", 120], ["sorts", 12], ["pouvoirs", 2]]],
+    ["sauterelles", 27, "Ce que la grêle avait laissé, elles le mangent.", [["achats", 20], ["bannis", 6], ["vic_rapide", 1, 10]]],
+    ["tenebres", 31, "Trois jours sans voir son propre frère.", [["pouvoirs", 3], ["combos", 6], ["vic_devotion", 1, 1]]],
+    ["premiers", 35, "À minuit, un grand cri monte de l’Égypte.", [["victoires", 3], ["creatures", 12], ["vic_pantheon", 2, "egy"]], 2]
+  ];
+  return {nom:"Les Dix Plaies d’Égypte", pantheon:"egy", debut:"2027-02-08", duree_jours:42, active:false, annonce:"2027-02-01",
+    mots:{un:"plaie", des:"plaies", fait:"surmontée", faits:"surmontées", article:"la ", imperatif:"Surmontez", continuer:"Continuer la saison",
+      un_en:"plague", des_en:"plagues", fait_en:"overcome", imperatif_en:"Overcome", continuer_en:"Continue the season"},
+    travaux:T.map(([m, jour, description, qs, combats = 1], k) => ({nom:MONDES[m].nom, description, ouverture_jour:jour,
+      quetes:[...qs, ["vic_monde", combats, m]].map(([type, but, param], n) => { const q = {id:`p${k+1}q${n+1}`, type, but, recompense:n===1 ? {encre:10} : {or:n===3 ? 30 : 20}}; if(param!==undefined) q.param = String(param); q.texte = texteQueteSaison(q); return q; })})),
+    paliers:[{travaux:1, recompense:{cartes:["grenouille_heqet"]}}, {travaux:5, recompense:{cartes:["nuee_sauterelles"]}},
+             {travaux:9, recompense:{cartes:["sekhmet_plaies"]}}, {travaux:10, recompense:{}}]};
 }
 // Enchaînement avec les autres saisons : trou ou chevauchement entre deux saisons
 function htmlEnchainementSaisons(sid){
@@ -17084,6 +17454,7 @@ function admSaisons(){
       ${ids.map(k => `<button type="button" class="adm-lien" data-act="saison-sel" data-id="${k}" ${k===sid ? 'aria-current="page"' : ""}>${esc(CONFIG.saisons[k].nom || k)}${CONFIG.saisons[k].active ? "" : ` <span class="aide">(pas prête)</span>`}</button>`).join("")}
       <button type="button" class="btn second" data-act="saison-modele">Créer « Les Douze Travaux d’Héraclès »</button>
       <button type="button" class="btn second" data-act="saison-modele-mondes">Créer « L’Exploration des Neuf Mondes »</button>
+      <button type="button" class="btn second" data-act="saison-modele-plaies">Créer « Les Dix Plaies d’Égypte »</button>
       <button type="button" class="btn-discret" data-act="saison-vide">Nouvelle saison vide</button>
     </div>
     ${s ? `<div class="editeur-saison">
@@ -17143,7 +17514,7 @@ function admSaisons(){
           <label class="champ"><span>Type</span><select data-saison-type="${base}">${Object.entries(TYPES_QUETES_SAISON).map(([v, [l]]) => `<option value="${v}" ${q.type===v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
           ${champNombre("Objectif", base + ".but", q.but)}
           ${tq[2]==="pantheon" ? `<label class="champ"><span>Panthéon</span><select data-chemin="${base}.param">${Object.entries(FACTIONS).map(([f, x]) => `<option value="${f}" ${q.param===f ? "selected" : ""}>${esc(x.nom)}</option>`).join("")}</select></label>`
-            : tq[2]==="monde" ? `<label class="champ"><span>Monde</span><select data-chemin="${base}.param">${Object.entries(MONDES).map(([m, x]) => `<option value="${m}" ${q.param===m ? "selected" : ""}>${esc(x.nom)} : ${esc(x.regle)}</option>`).join("")}</select></label>`
+            : tq[2]==="monde" ? `<label class="champ"><span>Monde ou plaie</span><select data-chemin="${base}.param">${Object.entries(MONDES).map(([m, x]) => `<option value="${m}" ${q.param===m ? "selected" : ""}>${esc(x.nom)} : ${esc(x.regle)}</option>`).join("")}</select></label>`
             : tq[2]==="nombre" ? champTexte(q.type==="vic_devotion" ? "Palier minimum" : q.type==="vic_pv" ? "PV minimum" : "Tours maximum", base + ".param", q.param || "") : ""}
           <label class="champ"><span>Récompense</span><select data-saison-rec="${base}.recompense"><option value="or" ${q.recompense && q.recompense.or!==undefined ? "selected" : ""}>Or</option><option value="encre" ${q.recompense && q.recompense.encre!==undefined ? "selected" : ""}>Encre</option></select></label>
           ${champNombre("Quantité", base + ".recompense." + (q.recompense && q.recompense.encre!==undefined ? "encre" : "or"), (q.recompense || {}).or ?? (q.recompense || {}).encre ?? 20)}
@@ -17166,6 +17537,7 @@ function actionSaisons(act, id){
         paliers:[4, 8, 11, 12].map(t => ({travaux:t, recompense:{}}))}; adm.saison = k; sauver(); break; }
     case "saison-active": CONFIG.saisons[id].active = !CONFIG.saisons[id].active; sauver(); break;
     case "saison-modele-mondes": { const k = idUnique("saison"); CONFIG.saisons[k] = saisonNeufMondes(); adm.saison = k; sauver(); erreur("Saison créée : vérifiez les dates, les quêtes et les récompenses, puis envoyez-la au serveur. Elle reste invisible pour les joueurs jusqu’à sa date d’annonce ou d’ouverture."); break; }
+    case "saison-modele-plaies": { if(!FACTIONS.egy) return erreur("Le panthéon égyptien est introuvable."); const k = idUnique("saison"); cartesDixPlaies(); CONFIG.saisons[k] = saisonDixPlaies(); adm.saison = k; sauver(); erreur("Saison, trois cartes et jeton Grenouille créés. Ajoutez les illustrations, puis envoyez les cartes et la saison au serveur."); break; }
     case "saison-travail-ajouter": { const s = CONFIG.saisons[id]; s.travaux = s.travaux || []; const n = s.travaux.length;
       s.travaux.push({nom:`${motsSaison(s).Un} ${n + 1}`, description:"", ouverture_jour:Math.min((s.duree_jours || 42) - 7, n ? ouvertureJour(s.travaux[n-1], n-1) + 4 : 0), quetes:[]}); adm.travailOuvert = n; sauver(); break; }
     case "saison-travail-suppr": { const [sid, k] = id.split("|"); const s = CONFIG.saisons[sid];
@@ -17353,11 +17725,11 @@ function scoreAchatExpert(d, j){
   return scoreAchat(d, j) + 0.5*Math.max(-1.5, Math.min(1.5, valeurCarteIA(d).ecart));
 }
 function meilleursAchats(j){
-  const offres = S.marche.map((c, k) => ({k, d:def(c)})).filter(o => o.d && (o.d.prix || 0)<=j.or)
-    .map(o => ({k:o.k, sc:scoreAchatExpert(o.d, j)})).sort((a, b) => b.sc - a.sc);
+  const offres = S.marche.map((c, k) => ({k, d:def(c)})).filter(o => o.d && achatPossibleIA(S.marche[o.k], j))
+    .map(o => ({k:o.k, sc:plaieEnCours("tenebres") ? o.d.prix || 0 : scoreAchatExpert(o.d, j)})).sort((a, b) => b.sc - a.sc);
   if(offres.length) return [offres[0]];
   const base = CARTES[REGLES.carteBase];
-  if(base && (base.prix || 0)>0 && j.or>=base.prix) return [{k:"base", sc:0}];
+  if(base && (base.prix || 0)>0 && j.or>=base.prix && baseUtileIA(j)) return [{k:"base", sc:0}];
   return [];
 }
 
@@ -17401,11 +17773,11 @@ function actionFacile(i){
     }
   }
   const rang = {arme:0, creature:1, sort:2};
-  const offres = S.marche.map((c, k) => ({k, d:def(c)})).filter(o => o.d && (o.d.prix || 0)<=j.or)
-    .sort((a, b) => (rang[a.d.type] ?? 3) - (rang[b.d.type] ?? 3) || (b.d.prix || 0) - (a.d.prix || 0));
+  const offres = S.marche.map((c, k) => ({k, d:def(c)})).filter(o => o.d && achatPossibleIA(S.marche[o.k], j))
+    .sort((a, b) => plaieEnCours("tenebres") ? (b.d.prix || 0) - (a.d.prix || 0) : (rang[a.d.type] ?? 3) - (rang[b.d.type] ?? 3) || (b.d.prix || 0) - (a.d.prix || 0));
   if(offres.length) return {type:"acheter", k:offres[0].k};
   const base = CARTES[REGLES.carteBase];
-  if(base && (base.prix || 0)>0 && j.or>=base.prix) return {type:"acheter", k:"base"};
+  if(base && (base.prix || 0)>0 && j.or>=base.prix && baseUtileIA(j)) return {type:"acheter", k:"base"};
   const t = cibles(i), pretes = j.plateau.filter(c => c.peutAttaquer && !c.aAttaque);
   const cand = adversaire(i).plateau.filter(v => t.creatures.has(v.uid));
   if(pretes.length){
@@ -17577,7 +17949,7 @@ function admFicheJoueur(){
     <button type="button" class="btn second bouton-msg-fiche" data-act="msg-joueur" data-id="${f.id}">Envoyer un message</button>
     <section class="tete-fiche">
       <div><h2>${esc(f.pseudo || "Sans pseudo")}</h2>
-        <p class="aide">${esc(f.email || "")}${f.titre ? ` · titre : <b>${esc(f.titre)}</b>` : ""} · inscrit le ${f.cree ? new Date(f.cree).toLocaleDateString(LOC()) : "–"} · dernière visite : ${ilYa(f.derniere_vue)}${f.alertes ? ` · <b style="color:var(--danger)">${f.alertes} alerte${f.alertes>1 ? "s" : ""}</b> (onglet Surveillance)` : ""}</p></div>
+        <p class="aide">${esc(f.email || "")} · inscrit le ${f.cree ? new Date(f.cree).toLocaleDateString(LOC()) : "–"} · dernière visite : ${ilYa(f.derniere_vue)}${f.alertes ? ` · <b style="color:var(--danger)">${f.alertes} alerte${f.alertes>1 ? "s" : ""}</b> (onglet Surveillance)` : ""}</p></div>
     </section>
     <section><h3>Ressources</h3>
       <div class="ligne-fiche">
@@ -20743,7 +21115,7 @@ function vsDePartie(){
     return afficherVS(nous.map(camp), eux.map(camp), T("2 contre 2"));
   }
   const me = S.mode==="duo" ? 0 : vue();
-  const sous = S.monde ? `${MONDES[S.monde].nom} · ${regleMonde(S.monde)}` : S.mode==="ia" ? (S.niveauIA==="expert" ? T("Ordinateur · Expert") : S.niveauIA==="intermediaire" ? T("Ordinateur · Intermédiaire") : S.niveauIA==="facile" ? T("Ordinateur · Facile") : T("Contre l’ordinateur")) : S.mode==="enligne" ? T("En ligne") : T("Deux joueurs sur cet écran");
+  const sous = S.monde ? (estPlaie(S.monde) ? `${nomMonde(S.monde)} · ${texteMonde(S.monde)}` : `${MONDES[S.monde].nom} · ${regleMonde(S.monde)}`) : S.mode==="ia" ? (S.niveauIA==="expert" ? T("Ordinateur · Expert") : S.niveauIA==="intermediaire" ? T("Ordinateur · Intermédiaire") : S.niveauIA==="facile" ? T("Ordinateur · Facile") : T("Contre l’ordinateur")) : S.mode==="enligne" ? T("En ligne") : T("Deux joueurs sur cet écran");
   afficherVS([camp(me)], [camp(1 - me)], sous);
   if(S.mode==="enligne" && PROG.actif){ const id = S.idPartie; rpc("classement", {p_limite:1}).then(r => { if(r && r.moi && r.moi.rang) PROG.rangDebut = {id, rang:r.moi.rang}; }, () => {}); }
 }
@@ -22092,6 +22464,7 @@ const sourisPrecise = () => window.matchMedia && matchMedia("(hover: hover) and 
 function cacherSurvol(){ clearTimeout(SURVOL.minuteur); SURVOL.cible = null; if(SURVOL.el){ SURVOL.el.remove(); SURVOL.el = null; } }
 // Objet carte (avec son illustration alternative) derrière un élément affiché
 function objetCarteDe(el){
+  if(el.classList.contains("plaie-cachee")) return null;
   const uid = el.dataset.uid || (el.classList.contains("crea") ? el.dataset.id : null);
   if(uid && S){
     if(uid==="base") return {id:REGLES.carteBase, uid:"base"};
@@ -22388,7 +22761,7 @@ const PROPOSITIONS_EN = {
   "Foudre de Zeus":"Zeus’s Thunderbolt", "Festin de l’Olympe":"Olympian Feast", "Travaux d’Héraclès":"Labours of Heracles", "Boîte de Pandore":"Pandora’s Box",
   "Glaive d’hoplite":"Hoplite Sword", "Lance d’Achille":"Spear of Achilles", "Momie":"Mummy", "Esprit vengeur":"Vengeful Spirit", "Loup de Fenrir":"Fenrir Wolf", "Tête d’hydre":"Hydra Head",
   // Saison 1
-  "Les Travaux d’Héraclès":"The Labours of Heracles", "Héros de la saison 1":"Hero of Season 1",
+  "Les Travaux d’Héraclès":"The Labours of Heracles", 
   // Titres des divinités
   "Dieu destructeur hindou":"Hindu god of destruction", "Dieu protecteur hindou":"Hindu god of preservation", "Dieu créateur hindou":"Hindu creator god",
   "Père des dieux nordiques":"Father of the Norse gods", "Géant primordial nordique":"Norse primordial giant", "Roi des dieux grecs":"King of the Greek gods", "Abîme primordial grec":"Greek primordial abyss"
@@ -22424,7 +22797,6 @@ function textesContenu(){
   Object.values(CONFIG.saisons || {}).forEach(s => {
     aS(s.nom, "Nom de la saison"); aS(s.description, `Description (${s.nom || "saison"})`);
     (s.travaux || []).forEach((t, k) => { aS(t.nom, `Travail ${k + 1}`); aS(t.description, `Description du travail ${k + 1}`); });
-    (s.paliers || []).forEach(p => { const r = p.recompense || {}; aS(r.titre, `Titre offert (${p.travaux} travaux)`); });
   });
   const aB = groupe("Boosters et illustrations");
   Object.values(CONFIG.boosters || {}).forEach(b => { aB(b.nom, "Booster spécial"); aB(b.description, `Description (${b.nom || "booster"})`); });
@@ -23225,7 +23597,7 @@ function saisonT(){
   const t = s.travaux[sel], e = etat(t), m = monde(t), sy = m.m ? m.m.sym : ROMAINS[sel] || sel + 1, prec = s.travaux[sel - 1], jt = joursRestants(t.ouverture), img = imageTravail(s.id, sel), im = img ? `<span class="t-pim" style="--tp:${couleurSaison(s)}"><img src="${img}" alt="" style="object-position:${((confTravail(s.id, sel) || {}).cadrage || {}).posX ?? 50}% 0"></span>` : "";
   const qs = (t.quetes || []).map(q => { const fini = q.progres>=q.but, w = q.type==="vic_monde", M2 = w && MONDES[q.param], r = q.recompense || {};
     return `<li class="${q.faite ? "t-faite" : fini ? "t-finie" : ""}"><div class="t-ql"><span>${esc(q.texte)}</span>${q.faite ? `<b class="t-ck">✓</b>` : fini && e!=="ferme" && e!=="attend" ? `<button type="button" class="t-b t-or t-leve t-pulse" data-act="saison-quete" data-id="${esc(q.id)}">+${esc(texteRecompenseSaison(r))}</button>` : lotT(r)}</div>${M2 && q.param!==m.k ? `<small class="t-rm" title="${esc(texteMonde(q.param))}">${M2.sym} ${esc(regleMonde(q.param))}</small>` : ""}<div class="t-qb"><i><u style="width:${Math.min(100, q.progres/q.but*100)}%"></u></i><span>${q.progres || 0} / ${q.but}</span>${w && e==="ouvert" && !fini ? `<button type="button" class="t-b t-or t-leve" data-act="monde-combattre" data-id="${esc(q.param)}">Combattre</button>` : ""}</div></li>`; }).join("");
-  const pan = `<aside class="t-plaque t-pmo ${E.glisse ? "glisse" : ""}" data-defil="pmo${sel}" style="right:calc(var(--xd));top:${u(120, 48)};bottom:${u(30, 8)};width:${u(L)};--c:${col(t, sel)}">${im}<div class="t-ph"><span class="t-ps" style="${m.m ? "" : `font-size:${u(34, 15)}`}">${sy}</span><div><small>${esc(M.Un)} ${ROMAINS[sel] || sel + 1} sur ${ROMAINS[N - 1] || N}</small><h2>${esc(m.sur ? m.court : t.nom)}</h2>${m.sur ? `<em>${esc(m.sur)}</em>` : ""}</div></div>${t.description && !(TEL() && m.m) ? `<p class="t-de">${esc(t.description)}</p>` : ""}${m.m ? `<div class="t-reg"><b>${esc(regleMonde(m.k))}</b><span>${esc(texteMonde(m.k))}</span></div>` : ""}${e==="ferme" ? `<div class="t-ver"><b>Ouvre le ${dateLongue(t.ouverture)}</b><span>dans ${jt} jour${jt>1 ? "s" : ""}</span></div>` : e==="attend" && prec ? `<div class="t-ver"><b>Verrouillé</b><span>${esc(M.imperatif)} d’abord ${esc(monde(prec).court)}</span></div>` : ""}${t.fini ? `<div class="t-ver t-ok2"><b>✓ ${esc(M.Fait)}</b></div>` : ""}<ul class="${e==="ouvert" || t.fini ? "" : "t-voilee"}">${qs}</ul></aside>`;
+  const pan = `<aside class="t-plaque t-pmo ${E.glisse ? "glisse" : ""}" data-defil="pmo${sel}" style="right:calc(var(--xd));top:${u(120, 48)};bottom:${u(30, 8)};width:${u(L)};--c:${col(t, sel)}">${im}<div class="t-ph"><span class="t-ps" style="${m.m ? "" : `font-size:${u(34, 15)}`}">${sy}</span><div><small>${esc(M.Un)} ${ROMAINS[sel] || sel + 1} sur ${ROMAINS[N - 1] || N}</small><h2>${esc(m.sur ? m.court : t.nom)}</h2>${m.sur ? `<em>${esc(m.sur)}</em>` : ""}</div></div>${t.description && !(TEL() && m.m) ? `<p class="t-de">${esc(t.description)}</p>` : ""}${m.m ? `<div class="t-reg"><b>${m.m.plaie ? "Règle du combat" : esc(regleMonde(m.k))}</b><span>${esc(texteMonde(m.k))}</span></div>` : ""}${e==="ferme" ? `<div class="t-ver"><b>Ouvre le ${dateLongue(t.ouverture)}</b><span>dans ${jt} jour${jt>1 ? "s" : ""}</span></div>` : e==="attend" && prec ? `<div class="t-ver"><b>Verrouillé</b><span>${esc(M.imperatif)} d’abord ${esc(monde(prec).court)}</span></div>` : ""}${t.fini ? `<div class="t-ver t-ok2"><b>✓ ${esc(M.Fait)}</b></div>` : ""}<ul class="${e==="ouvert" || t.fini ? "" : "t-voilee"}">${qs}</ul></aside>`;
   const pal = (s.paliers || []).map((x, k) => [x, k]).filter(([x]) => !palierVide(x)), se = C.w<p(960, 460) || pal.length>4, cw = se ? p(92, 29) : p(98, 37), av = s.a_venir;
   const gains = s.passee ? `<p class="t-exp">Cette saison est terminée : ses cartes sont désormais dans les boosters.</p>` : `<div class="t-fil"><i style="width:${Math.min(100, s.finis/N*100)}%"></i></div><div class="t-gs">${pal.map(([x, k]) => { const re = (s.paliers_reclames || []).includes(String(k)), at = s.finis>=x.travaux && !av, v = visuelLot(x.recompense, k); return `<div class="t-ga ${re ? "t-recu" : at ? "t-at" : ""}">${v.html ? `<div role="button" tabindex="0" class="t-gc t-carteT" data-t="lot:${k}" aria-label="Voir ${esc(v.nom)}" style="width:${u(cw)}">${v.html}${v.alt ? `<span class="t-holo"></span>` : ""}</div>` : ""}<div><b>${se ? `${x.travaux} / ${N}` : `${x.travaux} ${esc(x.travaux>1 ? M.des : M.un)}`}</b><span class="t-gn">${esc(v.nom)}</span>${re ? `<span class="t-rc">✓ Obtenue</span>` : at ? `<button type="button" class="t-b t-or t-leve t-pulse" data-act="saison-palier" data-id="${k}">Réclamer</button>` : `<span class="t-rs">${av ? "" : `Encore ${x.travaux - s.finis}`}</span>`}</div></div>`; }).join("")}</div>`;
   const lot = E.lot!=null && (s.paliers || [])[E.lot], vl = lot ? visuelLot(lot.recompense, "z") : null;
@@ -23362,7 +23734,7 @@ function choixT(o){
 function choixDeckT(){
   const c = PROG.choixDeck, v = decksValides(); if(!v.length || ancienne()) return null;
   c.d1 = v.some(d => d.id===c.d1) ? c.d1 : v[0].id; c.d2 = v.some(d => d.id===c.d2) ? c.d2 : v[0].id; const q = c.mode==="duo" && E.jd===2 ? "d2" : "d1";
-  return choixT({titre:c.monde && MONDES[c.monde] ? `Combat dans le monde ${esc(MONDES[c.monde].de)}` : "Choisissez votre deck", sel:c[q], retour:"choix-retour", clic:k => `data-t="choix:${q}|${k.id}"`,
+  return choixT({titre:c.monde && MONDES[c.monde] ? esc(titreCombatMonde(c.monde)) : "Choisissez votre deck", sel:c[q], retour:"choix-retour", clic:k => `data-t="choix:${q}|${k.id}"`,
     bas:`<div class="t-ctxt">${c.monde ? htmlEncartMonde(c.monde) : c.mode==="duo" ? `<div class="t-nivs">${[1, 2].map(i => `<button type="button" class="t-b t-leve t-${(E.jd===2 ? 2 : 1)===i ? "or" : "sec"}" data-t="jd:${i}">Joueur ${i} : ${esc((v.find(d => d.id===c["d" + i]) || {}).nom || "")}</button>`).join("")}</div>` : `<h2>${c.mode==="2v2" ? "2 contre 2" : "Contre l’ordinateur"}</h2><p>${p("Les deux decks sont mélangés pour former le marché commun de la partie.", "Les deux decks forment le marché commun.")}</p>`}</div>${c.mode==="ia" ? niveauxT() : ""}<button type="button" class="t-b t-or t-leve t-combat" data-act="choix-lancer">Combattre</button>`});
 }
 /* Tête du héros d’un deck, et ses caractéristiques */
@@ -23497,7 +23869,7 @@ function anglaisT(){
     "« Réduites » garde les éclats et les chiffres. Les grands moments (VS, pouvoir divin, coup fatal) gardent leur ampleur. Pendant une animation, un clic sur le plateau l’accélère.":"“Reduced” keeps the sparks and numbers. The great moments (VS, divine power, final blow) keep their scale. During an animation, click the board to speed it up.","Les grands moments (VS, pouvoir divin, coup fatal) gardent toujours leur ampleur.":"The great moments (VS, divine power, final blow) always keep their scale.",
     "Le soleil règne sur l’arène":"The sun reigns over the arena","Le soleil se lève à nouveau":"The sun rises again","Les géants du givre triomphent":"The frost giants triumph","Le givre se retire… pour l’instant":"The frost retreats… for now","L’harmonie est restaurée":"Harmony is restored","Le cycle recommence toujours":"The cycle always begins again","L’Olympe célèbre votre gloire":"Olympus celebrates your glory","L’Olympe attend votre retour":"Olympus awaits your return",
     "Récompense":"Reward","Classement":"Ranking","Heure des dieux":"Hour of the Gods","Effacer":"Clear","Filtres":"Filters","Équipements":"Equipment","Copier":"Copy","Garder":"Keep","Nouveau deck":"New deck","Compléter":"Complete","Compléter automatiquement":"Auto-complete","Vider":"Empty","Quel dieu ?":"Which god?","Votre panthéon principal choisira votre divinité.":"Your main pantheon will choose your deity.","Touchez une carte pour l’ajouter.":"Tap a card to add it.","Égalité":"Tie","Soutenir le jeu":"Support the game","Soutenir":"Support","Paquets offerts":"Free packs","Ouvrir":"Open","Classique":"Classic","Recherche d’un adversaire":"Looking for an opponent","Adversaire trouvé !":"Opponent found!","Votre adversaire":"Your opponent","a 30 secondes pour accepter":"has 30 seconds to accept","d’attente":"waiting","Personne pour l’instant":"Nobody yet","Jouez contre l’ordinateur en attendant : vous serez prévenu si un joueur vous cherche.":"Play against the computer meanwhile: you will be told if a player is looking for you.","Partie classée":"Ranked game","D’abord un joueur de votre niveau. Si personne n’est là, l’ordinateur prend le relais.":"First a player of your level. If nobody is there, the computer takes over.","Un joueur d’abord, l’ordinateur ensuite.":"A player first, then the computer.","Contre l’ordinateur":"Against the computer","Les deux decks forment le marché commun.":"Both decks form the shared market.","Encre":"Ink","Une nouvelle apparence pour vos cartes, sans avantage en jeu.":"A new look for your cards, with no in-game advantage.","Pour fabriquer les cartes de votre choix.":"To craft the cards of your choice.","Pour acheter des boosters, au contenu tiré au hasard.":"To buy boosters, whose contents are random.","18 ans et plus":"18 and over","Déjà possédée":"Already owned","Chaque achat aide à faire vivre le jeu. Paiement sécurisé par PayPal, crédité immédiatement.":"Every purchase helps keep the game alive. Secure payment with PayPal, credited immediately.","Coût moyen":"Average cost","Divinité tirée au sort":"Deity drawn at random","C’est votre deck actuel.":"This is your current deck.","Validez pour jouer avec ce deck.":"Confirm to play with this deck.","À valider":"To confirm","Valider":"Confirm","✓ Deck actuel":"✓ Current deck","Choisir votre deck":"Choose your deck","Votre code":"Your code","tout au max":"all maxed","Rang platine atteint":"Platinum rank reached","Mes amis":"My friends","Demandes reçues":"Requests received","Aucune demande reçue.":"No requests received.","en ligne":"online","en attente":"pending","Personne n’est encore classé : soyez le premier sur le podium !":"Nobody is ranked yet: be the first on the podium!","Pas encore classé : jouez une partie en ligne":"Not ranked yet: play an online game","Place libre":"Free seat","l’ordinateur la tiendra":"the computer will hold it","ordinateur":"computer","Quitter le salon":"Leave the lobby","Code du salon":"Lobby code","Recherche de partie · code du salon":"Searching · lobby code","Copié !":"Copied!","Les équipes jouent en alternance : 1, 2, 3 puis 4. Touchez une place libre pour la prendre.":"Teams alternate: 1, 2, 3 then 4. Tap a free seat to take it.","Ajoutez des amis depuis la page Amis, ou donnez-leur le code du salon.":"Add friends from the Friends page, or give them the lobby code.","dans le salon":"in the lobby","invité":"invited","Lancer la partie":"Start the game","Vous et votre allié contre deux adversaires":"You and your ally against two opponents","avec un allié ordinateur":"with a computer ally","achats et attaques calculés":"calculated purchases and attacks","attaques calculées":"calculated attacks","✓ Victoire du jour obtenue, revenez demain":"✓ Win of the day done, come back tomorrow","Première victoire du jour en 2 contre 2 :":"First 2 vs 2 win of the day:","Vous":"You","Votre allié":"Your ally","Adversaire":"Opponent","Au hasard":"Random","Nouveau":"New","Cartes modifiées":"Changed cards","Supprimer ce message":"Delete this message","Le cadeau sera perdu. Supprimer quand même ?":"The gift will be lost. Delete anyway?","Coupé":"Off","Crédits":"Credits","Aucune saison pour le moment.":"No season yet.","Les saisons terminées restent ouvertes : votre progression est gardée et leurs quêtes rapportent moitié moins.":"Finished seasons stay open: your progress is kept and their quests give half the reward.","Cette saison est terminée : ses cartes sont désormais dans les boosters.":"This season is over: its cards are now in boosters.","Aucune saison n’est prévue pour le moment. Revenez bientôt !":"No season is planned at the moment. Come back soon!","Verrouillé":"Locked","✓ Obtenue":"✓ Obtained","Réclamer":"Claim","Informations":"Information","Contacter le créateur":"Contact the creator","Me contacter":"Contact me","Signaler un bug":"Report a bug","Précédent":"Previous","Suivant":"Next","Retour":"Back","Boîte aux lettres":"Mailbox","Courrier":"Mail","Règles":"Rules","Tutoriel":"Tutorial","votre cote":"your rating","Jouer une partie classée":"Play a ranked game","Jouer en 2 contre 2":"Play 2 vs 2","Jouer":"Play","Un jeu créé par":"A game created by","Vide":"Empty","Marché":"Market","Joueur 1 :":"Player 1:","Joueur 2 :":"Player 2:"},
-    [[/^(\d+) nouveaux? messages?\.$/, (m, a) => `${a} new message${a>1 ? "s" : ""}.`], [/^(\d+) cartes · Dévotion (✦+)$/, (m, a, b) => `${a} cards · Devotion ${b}`], [/^(\d+) cartes, dont au moins une rare$/, (m, a) => `${a} cards, at least one rare`], [/^Dévotion maximale · (.+) cartes$/, (m, a) => `Maximum Devotion · ${a} cards`], [/^Dévotion( ✦)? · (.+) cartes$/, (m, a, b) => `Devotion${a || ""} · ${b} cards`], [/^sur ([\d\s]+) joueurs$/, (m, a) => `of ${a} players`], [/^([\d\s]+) en ligne sur (\d+)$/, (m, a, b) => `${a} online out of ${b}`], [/^Illustration exclusive(.*)$/, (m, a) => `Exclusive artwork${a.replace("Titre", "Title")}`], [/^Il vous manque (\d+) or : .*$/, (m, a) => `You need ${a} more gold: play and complete your quests`], [/^([\d\s]+) parties? · meilleure cote : ([\d\s]+)$/, (m, a, b) => `${a} games · best rating: ${b}`], [/^Cote ([\d\s]+) ± (\d+)$/, (m, a, b) => `Rating ${a} ± ${b}`], [/^Encore (\d+)$/, (m, a) => `${a} to go`], [/^Tout recycler · \+(.*)$/, (m, a) => `Recycle all · +${a}`], [/^Recycler · \+(.*)$/, (m, a) => `Recycle · +${a}`]]);
+    [[/^(\d+) nouveaux? messages?\.$/, (m, a) => `${a} new message${a>1 ? "s" : ""}.`], [/^(\d+) cartes · Dévotion (✦+)$/, (m, a, b) => `${a} cards · Devotion ${b}`], [/^(\d+) cartes, dont au moins une rare$/, (m, a) => `${a} cards, at least one rare`], [/^Dévotion maximale · (.+) cartes$/, (m, a) => `Maximum Devotion · ${a} cards`], [/^Dévotion( ✦)? · (.+) cartes$/, (m, a, b) => `Devotion${a || ""} · ${b} cards`], [/^sur ([\d\s]+) joueurs$/, (m, a) => `of ${a} players`], [/^([\d\s]+) en ligne sur (\d+)$/, (m, a, b) => `${a} online out of ${b}`], [/^Illustration exclusive(.*)$/, (m, a) => `Exclusive artwork${a}`], [/^Il vous manque (\d+) or : .*$/, (m, a) => `You need ${a} more gold: play and complete your quests`], [/^([\d\s]+) parties? · meilleure cote : ([\d\s]+)$/, (m, a, b) => `${a} games · best rating: ${b}`], [/^Cote ([\d\s]+) ± (\d+)$/, (m, a, b) => `Rating ${a} ± ${b}`], [/^Encore (\d+)$/, (m, a) => `${a} to go`], [/^Tout recycler · \+(.*)$/, (m, a) => `Recycle all · +${a}`], [/^Recycler · \+(.*)$/, (m, a) => `Recycle · +${a}`]]);
 }
 
 /* ---- Emplacements fixes : une créature garde sa place, un emplacement libéré attend la suivante ---- */
