@@ -3252,6 +3252,10 @@ body:not(.compact) .plateau:not(.plateau-2v2) .camp-adv > .ligne-heros:has(> .me
 /* Admin */
 .case-cadeau{display:flex;gap:8px;align-items:flex-start;margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
 .alerte-cadeau{margin:4px 0 8px;padding:6px 10px;border-radius:8px;background:rgba(214,120,40,.15);border:1px solid rgba(214,120,40,.5);color:#f0b070;font-size:13px}
+/* ===== Tribut : or en moins au prochain tour ===== */
+.ressource.or{position:relative}
+.tribut-du{display:inline-grid;place-items:center;min-width:1.7em;height:1.5em;padding:0 .35em;border-radius:999px;font:700 11px/1 Cinzel,serif;color:#f6dcb0;background:#4a1410;border:1px solid #c0553a;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.ressource.or .tribut-du{position:absolute;top:-8px;left:calc(100% - 12px);z-index:2}
 /* ===== Saison 3 : les dix plaies ===== */
 .hiero{display:block;width:1.12em;height:1.12em;margin:auto;fill:#fff;stroke:#fff;stroke-width:2.6;stroke-linejoin:round;overflow:visible}
 .t-bo .hiero,.t-ps .hiero{width:1.05em;height:1.05em;fill:currentColor;stroke:currentColor;stroke-width:2}
@@ -4440,6 +4444,11 @@ ajouterTraductions("en", {"Toutes les saisons":"All seasons", "Saisons":"Seasons
    [/^Lumière des elfes : (.+) récupère 1 PV\.$/, n => `Light of the Elves: ${T(n)} recovers 1 HP.`],
    [/^Royaume des morts : (.+) pioche une carte\.$/, n => `Realm of the Dead: ${T(n)} draws a card.`]]);
 
+// Effet Tribut
+ajouterTraductions("en", {"Tribut":"Tribute", "Votre adversaire commence son prochain tour avec ce nombre d’or en moins.":"Your opponent starts their next turn with this much less gold."}, [
+  [/^Tribut : (\d+) or en moins au prochain tour$/, n => `Tribute: ${n} less gold next turn`],
+  [/^Tribut : (.+) aura (\d+) or en moins à son prochain tour\.$/, (j, n) => `Tribute: ${T(j)} will have ${n} less gold next turn.`],
+  [/^Tribut : (.+) commence son tour avec (\d+) or en moins\.$/, (j, n) => `Tribute: ${T(j)} starts the turn with ${n} less gold.`]]);
 // Saison 3 : les dix plaies
 ajouterTraductions("en", {"Règle du combat": "Fight rule", "Les Dix Plaies d’Égypte": "The Ten Plagues of Egypt", "Les Eaux de sang": "The Waters of Blood", "Les Grenouilles": "The Frogs", "Les Moustiques": "The Gnats", "Les Mouches": "The Flies", "La Mort du bétail": "The Death of Livestock", "Les Ulcères": "The Boils", "La Grêle de feu": "The Hail of Fire", "Les Sauterelles": "The Locusts", "Les Ténèbres": "The Darkness", "Les Premiers-nés": "The Firstborn", "Le Nil a rougi, et plus rien n’y vit.": "The Nile has turned red, and nothing lives in it anymore.", "Elles sont dans les maisons, les fours et les lits.": "They are in the houses, the ovens and the beds.", "La poussière elle-même s’est mise à piquer.": "The dust itself has begun to bite.", "Un essaim si dense qu’on ne s’entend plus.": "A swarm so thick you can’t hear yourself speak.", "Les étables sont muettes.": "The stables have fallen silent.", "Même les magiciens ne tiennent plus debout.": "Even the magicians can no longer stand.", "Le ciel tombe, glace et flammes mêlées.": "The sky is falling, ice and fire together.", "Ce que la grêle avait laissé, elles le mangent.": "What the hail left, they devour.", "Trois jours sans voir son propre frère.": "Three days without seeing one’s own brother.", "À minuit, un grand cri monte de l’Égypte.": "At midnight, a great cry rises from Egypt.", "Grenouille": "Frog", "Grenouille de Héqet": "Frog of Heqet", "Nuée de sauterelles": "Swarm of Locusts", "Sekhmet, Maîtresse des plaies": "Sekhmet, Mistress of Plagues", "Eaux de sang : il ne vous reste qu’un PV, vous ne pouvez plus rien acheter.": "Waters of Blood: you have only 1 HP left, you can’t buy anything more."}, [
    [/^Gagner (\d+) combats? de la plaie (?:des |de la )(.+)$/, (n, m) => { const k = Object.keys(MONDES).find(x => MONDES[x].plaie && MONDES[x].de.replace(/^(des|de la) /, "")===m); return `Win ${n} plague fight${n==="1" ? "" : "s"}: ${k ? MONDES[k].nom_en : m}`; }],
@@ -4697,6 +4706,7 @@ function traduireEffetFR(s){
     [/^recyclage : piochez (\d+) cartes? puis défaussez-en (\d+)$/i, (n, m) => `Recycle: draw ${n} card${n>1 ? "s" : ""}, then discard ${m}`],
     [/^prophétie : votre prochain achat de ce tour va sur le dessus de votre deck$/i, () => `Prophecy: your next purchase this turn goes on top of your deck`],
     [/^prophétie : vos (\d+) prochains achats de ce tour vont sur le dessus de votre deck$/i, n => `Prophecy: your next ${n} purchases this turn go on top of your deck`],
+    [/^tribut : l’adversaire a (\d+) or en moins à son prochain tour$/i, n => `Tribute: your opponent has ${n} less gold on their next turn`],
     [/^résurgence : remettez (\d+) cartes? de votre défausse sur le dessus de votre deck$/i, n => `Resurgence: put ${n} card${n>1 ? "s" : ""} from your discard pile on top of your deck`]
   ];
   const morceaux = t.split(", ").map(m => { for(const [re, f] of P){ const x = m.match(re); if(x) return f(...x.slice(1)); } return null; });
@@ -5403,6 +5413,7 @@ function textesNouveauxEffets(e, html){
   if(e.defausse) t.push(`l’adversaire défausse ${e.defausse} carte${pl(e.defausse)} de son choix`);
   if(e.recyclage) t.push(`${gras("Recyclage")} : piochez ${e.recyclage} carte${pl(e.recyclage)} puis défaussez-en ${e.recyclage}`);
   if(e.prophetie) t.push(`${gras("Prophétie")} : ${e.prophetie>1 ? `vos ${e.prophetie} prochains achats de ce tour vont` : "votre prochain achat de ce tour va"} sur le dessus de votre deck`);
+  if(e.tribut) t.push(`${gras("Tribut")} : l’adversaire a ${e.tribut} or en moins à son prochain tour`);
   if(e.resurgence) t.push(`${gras("Résurgence")} : remettez ${e.resurgence} carte${pl(e.resurgence)} de votre défausse sur le dessus de votre deck`);
   return t;
 }
@@ -5885,11 +5896,26 @@ function appliquer(i, e, src){
   }
   // Prophétie : les prochaines cartes achetées ce tour vont sur le dessus du deck
   if(e.prophetie) j.prophetie = (j.prophetie || 0) + e.prophetie;
+  if(e.tribut) imposerTribut(i, e.tribut, src);
   // Résurgence : remettre des cartes de la défausse sur le dessus du deck
   if(e.resurgence && i===S.courant) S.resurgenceEnAttente = Math.min((S.resurgenceEnAttente || 0) + e.resurgence, j.defausse.length);
   nettoyer();
   validerCiblages();
 }
+// Tribut : l’adversaire commencera son prochain tour avec moins d’or (en 2 contre 2, le prochain adversaire à jouer).
+// Plusieurs tributs s’additionnent. Le Fléau des Odyssées n’a pas d’or : il n’est pas concerné.
+function imposerTribut(i, n, src){
+  if(S.fleau) return;
+  const k = est2v2() ? [1, 2, 3].map(d => (S.courant + d) % 4).find(k => ennemisDe(i).includes(k) && !S.joueurs[k].esprit) : 1 - i, v = S.joueurs[k]; if(!v) return;
+  v.tribut = (v.tribut || 0) + n;
+  fxEvt({t:"tribut", j:i, cible:k, v:n, src}); log(`Tribut : ${v.nom} aura ${n} or en moins à son prochain tour.`);
+}
+function payerTribut(j){
+  if(!j || !j.tribut || S.vainqueur!==null) return;
+  const n = j.tribut; j.tribut = 0; j.or -= n;
+  fxEvt({t:"tributPaye", j:S.joueurs.indexOf(j), v:n}); log(`Tribut : ${j.nom} commence son tour avec ${n} or en moins.`);
+}
+const htmlTributDu = j => j.tribut>0 ? `<span class="tribut-du" title="Tribut : ${j.tribut} or en moins au prochain tour" aria-label="Tribut : ${j.tribut} or en moins au prochain tour">−${j.tribut}</span>` : "";
 /* ----- CHOIX DE CIBLE : Courroux (dégâts, clé « degatsHasard ») et Châtiment (destruction, clé « detruire ») -----
    Les choix attendent dans S.ciblages, qui voyage avec l’état de la partie (en ligne et 2 contre 2).
    Un choix peut appartenir au joueur dont ce n’est pas le tour : l’Echo d’une créature qui vient de mourir. */
@@ -6281,6 +6307,7 @@ function finTour(){
   n.plateau.forEach(c => { c.peutAttaquer = true; c.aAttaque = false; });
   log(`Tour de ${n.nom}.`);
   if(finJoueurFleau) apresTourJoueurFleau();
+  payerTribut(n);
   debutTourMonde(n);
 }
 
@@ -7474,7 +7501,7 @@ const ODY_POUVOIRS_DEFAUT = {
     competence:{nom:"Pesée du cœur", cout:2, niveaux:[{soin:2}, {soin:2, combat:1}, {soin:3, combat:2}]},
     capacite:{nom:"Renaissance d’Osiris", niveaux:[{soin:5, invoque:{id:"momie", n:1}}, {soin:7, invoque:{id:"momie", n:2}}, {soin:10, pioche:1, invoque:{id:"momie", n:2}}]}}
 };
-const odyEffetsPouvoir = () => EFFETS.filter(([k]) => k!=="defausse" && k!=="prophetie");
+const odyEffetsPouvoir = () => EFFETS.filter(([k]) => k!=="defausse" && k!=="prophetie" && k!=="tribut");
 // Effet nettoyé : sans les valeurs à 0 ni l’invocation vide
 function effetPouvoirOdy(e){
   const r = {};
@@ -7892,7 +7919,7 @@ function htmlDialogueOdy(chemin, val, titre){
       <button type="button" class="btn-discret hist-suppr" data-act="ody-h-replique-suppr" data-id="${chemin}|${i}" aria-label="Retirer cette réplique">✕</button></div>`).join("")}
     <button type="button" class="btn second petit" data-act="ody-h-replique-ajout" data-id="${chemin}">＋ Réplique</button></div>`;
 }
-const EFFETS_ARTEFACT = () => EFFETS.filter(([k]) => k!=="prophetie");
+const EFFETS_ARTEFACT = () => EFFETS.filter(([k]) => k!=="prophetie" && k!=="tribut");
 
 function htmlConseqOdy(h, base, liste){
   const lignes = (liste || []).map((q, i) => {
@@ -8359,7 +8386,7 @@ function odyRunes(){
     <fieldset><legend>Mots-clés (créatures)</legend><div class="mots-rune"><div><b>Ajoute</b>${rCases("mods.motsAjout", m.motsAjout, ODY_MOTS)}</div><div><b>Retire</b>${rCases("mods.motsRetrait", m.motsRetrait, ODY_MOTS)}</div></div></fieldset>
     ${blocsVus.map(([b, nb]) => { const e = (m.blocs || {})[b] || {}, actif = Object.values(e).some(v => Number(v));
       return `<details class="bloc-rune" ${actif ? "open" : ""}><summary>${esc(nb)}${actif ? ` <span class="aide">· ${esc(Object.entries(e).filter(([, v]) => Number(v)).map(([k, v]) => `${v>0 ? "+" : ""}${v} ${nomEffetOdy(k).toLowerCase()}`).join(", "))}</span>` : ""}</summary>
-        <div class="champs petits">${EFFETS.map(([k, l]) => rNum(l, `mods.blocs.${b}.${k}`, e[k])).join("")}</div></details>`; }).join("")}
+        <div class="champs petits">${EFFETS.filter(([k]) => k!=="tribut").map(([k, l]) => rNum(l, `mods.blocs.${b}.${k}`, e[k])).join("")}</div></details>`; }).join("")}
     <p class="aide">Les runes s’utilisent dans Histoires : conséquence « Rune » (le joueur choisit la carte de son marché) ou « Rune imposée » (vous choisissez la carte). Une carte ne reçoit qu’une rune ; elle est alors forgée pour toujours.</p>
   </div>`;
   // Aperçu : la rune et son effet sur une carte d’exemple
@@ -9129,6 +9156,7 @@ const TEXTES_AIDE = {
   onde:"Inflige ce nombre de dégâts à chaque créature adverse.",
   renfort:"Vos créatures en jeu gagnent ce bonus d’attaque et de points de vie.",
   invocation:"Pose ce nombre de créatures sur votre plateau (des jetons : elles disparaissent à leur mort).",
+  tribut:"Votre adversaire commence son prochain tour avec ce nombre d’or en moins.",
   tourment:"Votre adversaire défausse ce nombre de cartes de sa main, de son choix.",
   equipement:"Équipe une de vos créatures : elle gagne ce bonus. Sans créature, votre héros gagne la puissance.",
   prophetie:"La prochaine carte que vous achetez ce tour va sur le dessus de votre deck : elle sera dans votre prochaine main.",
@@ -9176,13 +9204,14 @@ const ICONES = {
   // L’adversaire défausse : une carte barrée
   tourment:'<rect x="4.5" y="3.5" width="11" height="15" rx="2" fill="#eadbc2" stroke="#5a2318" stroke-width="1.3" transform="rotate(-12 10 11)"/><path d="M13.6 13.4l6.6 6.6M20.2 13.4l-6.6 6.6" stroke="#c0392b" stroke-width="2.8" stroke-linecap="round"/>',
   recyclage:'<path d="M19 9.6A7.6 7.6 0 0 0 5.7 7.9" fill="none" stroke="#1f8a8a" stroke-width="2.4" stroke-linecap="round"/><path d="M5 4.2v4.2h4.2" fill="none" stroke="#1f8a8a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 14.4a7.6 7.6 0 0 0 13.3 1.7" fill="none" stroke="#3fb0b0" stroke-width="2.4" stroke-linecap="round"/><path d="M19 19.8v-4.2h-4.2" fill="none" stroke="#3fb0b0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  tribut:'<circle cx="12" cy="12" r="9.4" fill="#e2a93a" stroke="#5a2a0c" stroke-width="1.4"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#8a5212" stroke-width="1"/><path d="M13.6 2.4l-3 6.2 3.6 2.6-3.4 4 1.8 6.4" fill="none" stroke="#5a140c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M15.4 12.2h4.4" stroke="#7d1a10" stroke-width="2.4" stroke-linecap="round"/>',
   prophetie:'<path d="M2.4 12S6 5.4 12 5.4 21.6 12 21.6 12 18 18.6 12 18.6 2.4 12 2.4 12z" fill="#efe3fb" stroke="#4b2a72" stroke-width="1.4"/><circle cx="12" cy="12" r="3.7" fill="#8e5bd1" stroke="#4b2a72" stroke-width="1.2"/><circle cx="12" cy="12" r="1.4" fill="#24123a"/>',
   resurgence:'<rect x="3.2" y="9.4" width="9" height="12" rx="1.8" fill="#d8c7a3" stroke="#4b3a1a" stroke-width="1.2"/><path d="M7.7 9.6V8.2a5 5 0 0 1 5-5h3.2" fill="none" stroke="#2f8a6a" stroke-width="2.4" stroke-linecap="round"/><path d="M15 1 18.6 3.2 15 5.4" fill="none" stroke="#2f8a6a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13.2" y="9.4" width="7.6" height="10" rx="1.6" fill="#86cdb0" stroke="#1d4a3a" stroke-width="1.2"/>',
   // Équipement : une enclume
   equipement:'<path d="M2.8 6.8h12.7c2.9 0 5.2 1.7 5.7 3.7-2.4 0-3.8.8-4.5 2.2H14v2.4l2.6 3.1H7.4l2.6-3.1v-2.4H8C5 12.7 2.8 10.4 2.8 6.8z" fill="#aab2bc" stroke="#2f343b" stroke-width="1.2" stroke-linejoin="round"/>'
 };
-const NOMS_ICONES = {or:"Or", soin:"Soin", puissance:"Puissance", pioche:"Pioche", fleche:"Courroux", chatiment:"Châtiment", onde:"Cataclysme", renfort:"Renfort", invocation:"Invocation", tourment:"Malédiction", recyclage:"Recyclage", prophetie:"Prophétie", resurgence:"Résurgence", equipement:"Équipement"};
-const NOMS_ICONES_EN = {or:"Gold", soin:"Healing", puissance:"Power", pioche:"Draw", fleche:"Wrath", chatiment:"Smite", onde:"Cataclysm", renfort:"Reinforce", invocation:"Summon", tourment:"Curse", recyclage:"Recycle", prophetie:"Prophecy", resurgence:"Resurgence", equipement:"Equipment"};
+const NOMS_ICONES = {or:"Or", soin:"Soin", puissance:"Puissance", pioche:"Pioche", fleche:"Courroux", chatiment:"Châtiment", onde:"Cataclysme", renfort:"Renfort", invocation:"Invocation", tourment:"Malédiction", recyclage:"Recyclage", tribut:"Tribut", prophetie:"Prophétie", resurgence:"Résurgence", equipement:"Équipement"};
+const NOMS_ICONES_EN = {or:"Gold", soin:"Healing", puissance:"Power", pioche:"Draw", fleche:"Wrath", chatiment:"Smite", onde:"Cataclysm", renfort:"Reinforce", invocation:"Summon", tourment:"Curse", recyclage:"Recycle", tribut:"Tribute", prophetie:"Prophecy", resurgence:"Resurgence", equipement:"Equipment"};
 const nomIcone = k => (LANGUE==="en" ? NOMS_ICONES_EN : NOMS_ICONES)[k] || k;
 const icone = k => `<span class="ico-effet" data-aide="${k}" data-titre="${nomIcone(k)}" role="img" aria-label="${nomIcone(k)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[k]}</svg></span>`;
 // ----- Glossaire : tous les symboles des cartes, avec leur nom et leur effet -----
@@ -9193,7 +9222,7 @@ function htmlGlossaireListe(){
   const combo = ligne(Object.keys(FACTIONS_JEU()).map(k => symCombo(k)).join(""), TERMES.allie || "Combo", "Bonus déclenché si une autre carte du panthéon indiqué par le symbole a été jouée ce tour.");
   const sections = [
     ["Ressources", ["or", "puissance", "soin", "pioche"].map(ic).join("")],
-    ["Effets", ["fleche", "chatiment", "onde", "renfort", "invocation"].map(ic).join("") + sy("bannir") + ["tourment", "recyclage", "prophetie", "resurgence", "equipement"].map(ic).join("")],
+    ["Effets", ["fleche", "chatiment", "onde", "renfort", "invocation"].map(ic).join("") + sy("bannir") + ["tourment", "tribut", "recyclage", "prophetie", "resurgence", "equipement"].map(ic).join("")],
     ["Quand l’effet se déclenche", sy("conjuration") + sy("echo") + combo + sy("sacrifice") + ligne("", "Sans symbole", "Effet immédiat quand vous jouez la carte.")],
     ["Capacités des créatures", ["provocation", "rapidite", "resistance", "ethere"].map(sy).join("")]
   ];
@@ -9232,6 +9261,7 @@ function decrireHTML(e){
   if(e.renfort) p.push(`+${e.renfort.atk || 0}/+${e.renfort.vie || 0}${icone("renfort")}`);
   if(e.invoque && e.invoque.id && e.invoque.n){ const jt = CARTES[e.invoque.id]; p.push(`${e.invoque.n}${icone("invocation")}<span class="nom-jeton" data-aide="carte" data-titre="${esc(jt ? traduireNom(jt.nom) : "?")}" data-texte="${esc(jt ? `${jt.attaque}/${jt.vie}${(jt.mots || []).length ? ", " + jt.mots.map(m => nomMot(m)).join(", ") : ""}` : "")}">${esc(jt ? traduireNom(jt.nom) : "?")}</span>`); }
   if(e.defausse) p.push(`${e.defausse}${icone("tourment")}`);
+  if(e.tribut) p.push(`${e.tribut}${icone("tribut")}`);
   if(e.recyclage) p.push(`${e.recyclage}${icone("recyclage")}`);
   if(e.prophetie) p.push(`${e.prophetie}${icone("prophetie")}`);
   if(e.resurgence) p.push(`${e.resurgence}${icone("resurgence")}`);
@@ -9503,7 +9533,7 @@ function render(){
         <div class="ligne-heros">
           ${htmlMedaillon(moi, true, inter, false)}
           <div class="ressources-jeu">
-            <span class="ressource or"><span class="jeton">${moi.or}</span>or</span>
+            <span class="ressource or"><span class="jeton">${moi.or}</span>or${htmlTributDu(moi)}</span>
             <span class="ressource puissance ${inter && moi.combat>0 ? "dispo" : ""}" data-aide="puissance" data-titre="Puissance"><span class="jeton">${moi.combat}</span>puissance</span>
           </div>
 
@@ -10007,7 +10037,7 @@ function listeCartes(ids){
 const RARETES = [["commune","Commune"],["rare","Rare"],["epique","Épique"],["legendaire","Légendaire"]];
 const EFFETS = [["or","Or"],["combat","Puissance"],["soin","Soin"],["pioche","Cartes piochées"],["bannir","Cartes à bannir"],
                 ["degatsTous","Dégâts à chaque créature adverse"],["degatsHasard","Courroux : dégâts à une créature adverse choisie"],["detruire","Châtiment : créatures adverses détruites (choisies)"],
-                ["defausse","Défausse : cartes que l’adversaire défausse"],["recyclage","Recyclage : piocher puis défausser"],
+                ["defausse","Défausse : cartes que l’adversaire défausse"],["tribut","Tribut : or en moins au prochain tour adverse"],["recyclage","Recyclage : piocher puis défausser"],
                 ["prophetie","Prophétie : achats mis sur le deck"],["resurgence","Résurgence : défausse → dessus du deck"]];
 const BLOCS = {
   effet:"Effet quand on la joue",
@@ -14750,6 +14780,7 @@ function dureeFx(ev, niveau){
     case "forge": return 640*L;
     case "brasier": return 620*L;
     case "sang": return 560*L;
+    case "tribut": return 700*L;
     case "plaie": return (impactPlaie(ev, niveau) + 260)*L;
     case "melange": return 720*L;
     case "combo": return 500*L;
@@ -15058,7 +15089,7 @@ function filetMonde(de, a, duree, couleur, coeur = "#fff"){
   });
 }
 function chiffreMonde(x, y, texte, duree = 620){
-  const e = document.createElement("span"); e.className = "fx-chiffre-monde"; e.textContent = texte; e.style.cssText = `left:${x}px;top:${y}px;--cm:${MONDES[S.monde].couleur}`; calqueFx().appendChild(e);
+  const e = document.createElement("span"); e.className = "fx-chiffre-monde"; e.textContent = texte; e.style.cssText = `left:${x}px;top:${y}px;--cm:${(MONDES[S.monde] || {}).couleur || "#c0553a"}`; calqueFx().appendChild(e);
   const T = "translate(-50%,-50%) ";
   e.animate([{opacity:0, transform:T + "scale(.5)"}, {opacity:1, transform:T + "scale(1.2)", offset:.2}, {opacity:1, transform:T + "scale(1)", offset:.7}, {opacity:0, transform:T + "translateY(-14px) scale(1)"}], {duration:duree, easing:"ease-out", fill:"both"})
     .finished.then(() => e.remove(), () => e.remove());
@@ -15543,7 +15574,20 @@ function animerPlaieTour(m){
   if(k==="sauterelles" && m.uid){ premiereFoisMonde(m.j); eveilRune(); if(!mondeSobre()) devorerCarte(null, m.uid); return; }
   eveilRune();
 }
+/* Tribut : la malédiction rejoint l’or de l’adversaire, une pièce noircit et tombe en poussière */
+function rectOrJoueur(j){ const e = document.querySelector(selOrMonde(j)), r = e && !est2v2() && e.offsetWidth ? e.getBoundingClientRect() : rectDe(`.medaillon[data-joueur="${j}"]`); return r && r.width ? r : null; }
+function animerTribut(ev){
+  const r = rectOrJoueur(ev.cible); if(!r) return; const c = centre(r), haut = c.y<innerHeight/2 ? 1 : -1, d = Math.max(Math.min(r.width, innerHeight*.07), innerHeight*.05), id = S.idPartie;
+  if(mondeSobre()) return chiffreMonde(c.x, c.y + haut*d*1.5, `−${ev.v} or`);
+  filetMonde(origine(ev), c, attenteMonde(300), "#b0442c", "#ffd9a0");
+  minuteur(() => { if(!estIci(id)) return; pieceCorrompue(c, d*.7, d*1.5, haut*d*1.5, attenteMonde(620), {sym:"−", couleur:"#b0442c"}); minuteur(() => { if(estIci(id)) chiffreMonde(c.x + d*1.8, c.y + haut*d*1.5, `−${ev.v}`); }, attenteMonde(260)); }, attenteMonde(270));
+}
+function animerTributPaye(ev){
+  const r = rectOrJoueur(ev.j); if(!r) return; const c = centre(r), haut = c.y<innerHeight/2 ? 1 : -1; if(!mondeSobre()) eclat(c, "impact"); pulser(document.querySelector(selOrMonde(ev.j))); chiffreMonde(c.x, c.y + haut*Math.max(r.height, innerHeight*.05)*1.1, `−${ev.v}`, 800);
+}
 function animerEvenement2(ev, niveau){
+  if(ev.t==="tribut"){ animerTribut(ev); return true; }
+  if(ev.t==="tributPaye"){ animerTributPaye(ev); return true; }
   if(ev.t==="plaie"){ animerPlaie(ev, niveau); return true; }
   if(ev.t==="sang"){ animerSang(ev); return true; }
   if(ev.t==="forge"){ animerForge(ev); return true; }
@@ -16194,6 +16238,7 @@ function decrireEN(e){
   if(e.renfort) p.push(`your creatures get +${e.renfort.atk}/+${e.renfort.vie}`);
   if(e.invoque && e.invoque.id && e.invoque.n) p.push(`summon ${e.invoque.n} ${CARTES[e.invoque.id] ? traduireNom(CARTES[e.invoque.id].nom) : "?"}`);
   if(e.defausse) p.push(`your opponent discards ${pl(e.defausse, "card")} of their choice`);
+  if(e.tribut) p.push(`Tribute: your opponent has ${e.tribut} less gold on their next turn`);
   if(e.recyclage) p.push(`Recycle: draw ${pl(e.recyclage, "card")}, then discard ${e.recyclage}`);
   if(e.prophetie) p.push(`Prophecy: ${e.prophetie>1 ? `your next ${e.prophetie} purchases this turn go` : "your next purchase this turn goes"} on top of your deck`);
   if(e.resurgence) p.push(`Resurgence: put ${pl(e.resurgence, "card")} from your discard pile on top of your deck`);
@@ -16587,6 +16632,7 @@ function debutTour2v2(){
   }
   j.plateau.forEach(c => { c.peutAttaquer = true; c.aAttaque = false; });
   if(!j.esprit && j.reserve){ j.combat += j.reserve; log(`${heroDe(j).nom} reçoit ${j.reserve} puissance de son allié esprit.`); j.reserve = 0; }
+  if(j.esprit) j.tribut = 0; else payerTribut(j);
 }
 function htmlFinTemps(){
   const d = S.r2.finTempsTour, t = tourTable();
@@ -16809,7 +16855,7 @@ function render2v2(){
       <div class="barre-moi">
         <div class="main-allie" aria-label="Main de votre allié"><span class="aide">Main de votre allié</span><div class="cartes-allie">${allie.main.map(c => htmlCarte(c)).join("") || `<span class="aide">vide</span>`}</div></div>
         <div class="ressources-jeu">
-          <span class="ressource or"><span class="jeton">${moi.or}</span>or</span>
+          <span class="ressource or"><span class="jeton">${moi.or}</span>or${htmlTributDu(moi)}</span>
           <span class="ressource puissance ${inter && moi.combat>0 ? "dispo" : ""}" data-aide="puissance" data-titre="Puissance"><span class="jeton">${moi.combat}</span>puissance</span>
         </div>
         ${moi.joues.length ? `<div class="joues joues-2v2" aria-label="Cartes jouées ce tour">${moi.joues.map(c => htmlJoue(c, inter)).join("")}</div>` : ""}
@@ -16926,7 +16972,7 @@ document.addEventListener("keydown", e => {
   if((e.key==="Enter" || e.key===" ") && e.target.classList && e.target.classList.contains("pile-defausse")){ e.preventDefault(); e.target.click(); }
 });
 // Mini jetons d’or et de puissance d’un autre joueur
-const htmlRessourcesAutre = j => `<span class="ressources-autre" title="Or et puissance de ce joueur, en temps réel"><span class="mini-jeton or" aria-label="${j.or} or">${j.or}</span><span class="mini-jeton puissance" aria-label="${j.combat} puissance">${j.combat}</span></span>`;
+const htmlRessourcesAutre = j => `<span class="ressources-autre" title="Or et puissance de ce joueur, en temps réel"><span class="mini-jeton or" aria-label="${j.or} or">${j.or}</span>${htmlTributDu(j)}<span class="mini-jeton puissance" aria-label="${j.combat} puissance">${j.combat}</span></span>`;
 
 /* ----- Dévotion : administration, éditeur de decks, règles ----- */
 const PALIERS_HEROS = () => { const [s1, s2] = seuilsDevotion(); return [["-0", `moins de ${s1} cartes`], ["-1", `${s1} à ${s2-1} cartes`], ["", `${s2} cartes (divinité primordiale)`]]; };
@@ -18646,10 +18692,10 @@ function valeurEffetIA(e, notes){
   v += (e.degatsHasard || 0) * 0.85 + (e.detruire || 0) * 5 + (e.degatsTous || 0) * 1.5;
   // Défausse : une carte de moins dans la main adverse ; Recyclage : tri de la main ;
   // Prophétie : la carte achetée sert dès le tour suivant ; Résurgence : une bonne carte garantie dans la prochaine main
-  v += (e.defausse || 0) * 3 + (e.recyclage || 0) * 0.8 + (e.prophetie || 0) * 1 + (e.resurgence || 0) * 1.2;
+  v += (e.defausse || 0) * 3 + (e.tribut || 0) * 1 + (e.recyclage || 0) * 0.8 + (e.prophetie || 0) * 1 + (e.resurgence || 0) * 1.2;
   if(e.renfort) v += (e.renfort.atk || 0) * 0.6 + (e.renfort.vie || 0) * 0.25;       // environ une autre créature
   if(e.invoque && e.invoque.id){ const t = CARTES[e.invoque.id] || {}; v += ((t.attaque || 0) * 0.6 + (t.vie || 0) * 0.25 + (t.mots || []).length * 0.5) * Math.max(1, e.invoque.n || 1); }
-  const connus = new Set(["or","combat","soin","pioche","bannir","degatsHasard","detruire","degatsTous","renfort","invoque","defausse","recyclage","prophetie","resurgence"]);
+  const connus = new Set(["or","combat","soin","pioche","bannir","degatsHasard","detruire","degatsTous","renfort","invoque","defausse","tribut","recyclage","prophetie","resurgence"]);
   Object.keys(e).filter(k => !connus.has(k) && e[k]).forEach(k => notes.add(k));
   return v;
 }
@@ -18684,10 +18730,10 @@ function valeurEffet(e, notes){
   v += (e.degatsHasard || 0) * 1.1 + (e.detruire || 0) * 5 + (e.degatsTous || 0) * 1.5;
   // Défausse : une carte de moins dans la main adverse ; Recyclage : tri de la main ;
   // Prophétie : la carte achetée sert dès le tour suivant ; Résurgence : une bonne carte garantie dans la prochaine main
-  v += (e.defausse || 0) * 1.5 + (e.recyclage || 0) * 2 + (e.prophetie || 0) * 1 + (e.resurgence || 0) * 1.75;
+  v += (e.defausse || 0) * 1.5 + (e.tribut || 0) * 1.15 + (e.recyclage || 0) * 2 + (e.prophetie || 0) * 1 + (e.resurgence || 0) * 1.75;
   if(e.renfort) v += (e.renfort.atk || 0) * 0.7 + (e.renfort.vie || 0) * 0.4;       // environ une autre créature
   if(e.invoque && e.invoque.id){ const t = CARTES[e.invoque.id] || {}; v += ((t.attaque || 0) * 0.7 + (t.vie || 0) * 0.4 + valeurMots(t.mots)) * Math.max(1, e.invoque.n || 1); }
-  const connus = new Set(["or","combat","soin","pioche","bannir","degatsHasard","detruire","degatsTous","renfort","invoque","defausse","recyclage","prophetie","resurgence"]);
+  const connus = new Set(["or","combat","soin","pioche","bannir","degatsHasard","detruire","degatsTous","renfort","invoque","defausse","tribut","recyclage","prophetie","resurgence"]);
   Object.keys(e).filter(k => !connus.has(k) && e[k]).forEach(k => notes.add(k));
   return v;
 }
@@ -22480,8 +22526,8 @@ function htmlTexteApercu(d){
   const cles = new Set();
   if(d.type==="creature") (d.mots || []).forEach(m => cles.add(m));
   ["conjuration", "echo", "allie", "sacrifice"].forEach(k => { if(d[k]) cles.add(k); });
-  [d.effet, d.conjuration, d.echo, d.allie, d.sacrifice, d.choixSacrifice].forEach(e => { if(e) ["bannir", "recyclage", "prophetie", "resurgence"].forEach(k => { if(e[k]) cles.add(k); }); if(e && e.degatsHasard) cles.add("fleche"); if(e && e.detruire) cles.add("chatiment"); });
-  const nomTerme = k => (MOTS && MOTS[k]) || (TERMES && TERMES[k]) || ({fleche:"Courroux", chatiment:"Châtiment", bannir:"Bannir", recyclage:"Recyclage", prophetie:"Prophétie", resurgence:"Résurgence"})[k] || k;
+  [d.effet, d.conjuration, d.echo, d.allie, d.sacrifice, d.choixSacrifice].forEach(e => { if(e) ["bannir", "tribut", "recyclage", "prophetie", "resurgence"].forEach(k => { if(e[k]) cles.add(k); }); if(e && e.degatsHasard) cles.add("fleche"); if(e && e.detruire) cles.add("chatiment"); });
+  const nomTerme = k => (MOTS && MOTS[k]) || (TERMES && TERMES[k]) || ({fleche:"Courroux", chatiment:"Châtiment", bannir:"Bannir", tribut:"Tribut", recyclage:"Recyclage", prophetie:"Prophétie", resurgence:"Résurgence"})[k] || k;
   const glossaire = [...cles].filter(k => TEXTES_AIDE[k]).map(k => `<li><b>${esc(nomTerme(k))}</b> <span>${esc(TEXTES_AIDE[k])}</span></li>`).join("");
   return `<div class="texte-apercu">
     <h3>${esc(d.nom)}</h3><p class="type-apercu"><span>${esc(typeLigne(d))}</span>${d.prix!=null && !d.depart ? ` · <span>${d.prix} or</span>` : ""}</p>
